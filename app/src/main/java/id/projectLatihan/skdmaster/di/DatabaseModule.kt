@@ -20,6 +20,9 @@ import id.projectLatihan.skdmaster.domain.engine.FactDataProvider
 import id.projectLatihan.skdmaster.domain.engine.PoolProvider
 import id.projectLatihan.skdmaster.domain.engine.QuestionResolutionService
 import id.projectLatihan.skdmaster.domain.engine.StaticQuestionResolver
+import id.projectLatihan.skdmaster.domain.engine.figural.FiguralAnalogyGenerator
+import id.projectLatihan.skdmaster.domain.engine.figural.FiguralMatrixGenerator
+import id.projectLatihan.skdmaster.domain.engine.figural.FiguralSerialGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.AnalyticalGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.ArithmeticGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.BahasaIndonesiaGenerator
@@ -69,6 +72,7 @@ object DatabaseModule {
         randomProvider: RandomProvider,
         poolProvider: PoolProvider,
         factDataProvider: FactDataProvider,
+        json: Json,
     ): GeneratorRegistry = GeneratorRegistry(
         listOf(
             ArithmeticGenerator(randomProvider),
@@ -80,6 +84,9 @@ object DatabaseModule {
             InductiveGenerator(randomProvider, factDataProvider),
             TwkFactGenerator(randomProvider, factDataProvider),
             BahasaIndonesiaGenerator(randomProvider, factDataProvider),
+            FiguralSerialGenerator(randomProvider, json),
+            FiguralAnalogyGenerator(randomProvider, json),
+            FiguralMatrixGenerator(randomProvider, json),
         ),
     )
 

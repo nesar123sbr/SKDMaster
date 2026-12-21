@@ -81,7 +81,7 @@ class AttemptRepositoryImpl @Inject constructor(
                 seed = qSeed,
                 context = ResolveContext(isLiveTest = mode == AttemptMode.LIVE_TEST),
             ) ?: continue
-            val stemKey = resolved.stem.trim().lowercase()
+            val stemKey = resolved.renderedDedupKey()
             if (!seenRenderedStems.add(stemKey)) continue
 
             val resolvedJson = json.encodeToString(ResolvedQuestion.serializer(), resolved)

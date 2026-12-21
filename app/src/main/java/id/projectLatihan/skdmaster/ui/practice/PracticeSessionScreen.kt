@@ -38,6 +38,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
+import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -207,6 +209,12 @@ fun PracticeSessionScreen(
                 )
             }
 
+            resolved.figurePromptJson?.let { promptJson ->
+                item {
+                    FiguralPromptView(promptJson = promptJson)
+                }
+            }
+
             itemsIndexed(resolved.options, key = { _, opt -> opt.id }) { index, option ->
                 val letter = ('A' + index).toString()
                 val isSelected = selectedId == option.id
@@ -247,11 +255,21 @@ fun PracticeSessionScreen(
                             text = "$letter.",
                             style = MaterialTheme.typography.titleMedium,
                         )
-                        Text(
-                            text = option.text,
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.weight(1f),
-                        )
+                        if (option.figureJson != null) {
+                            FigureFromJsonTile(figureJson = option.figureJson, size = 64.dp)
+                            Text(
+                                text = option.text,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f),
+                            )
+                        } else {
+                            Text(
+                                text = option.text,
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
                         if (checked && resolved.category == TestCategory.TKP) {
                             Text(
                                 text = stringResource(R.string.session_option_score_fmt, option.score),

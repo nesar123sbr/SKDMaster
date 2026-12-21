@@ -30,4 +30,7 @@ sealed interface AppRoute {
 
     @Serializable
     data object QuestionBank : AppRoute
+
+    @Serializable
+    data object FiguralGallery : AppRoute
 }

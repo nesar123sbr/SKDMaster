@@ -13,6 +13,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -31,6 +32,7 @@ import id.projectLatihan.skdmaster.ui.home.FoundationViewModel
 fun SettingsScreen(
     onBack: () -> Unit,
     onOpenQuestionBank: () -> Unit,
+    onOpenFiguralGallery: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: FoundationViewModel = hiltViewModel(),
 ) {
@@ -101,6 +103,14 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(text = stringResource(R.string.settings_open_bank_button))
+                    }
+                    if (BuildConfig.DEBUG) {
+                        OutlinedButton(
+                            onClick = onOpenFiguralGallery,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(text = stringResource(R.string.figural_gallery_open_button))
+                        }
                     }
                 }
             }

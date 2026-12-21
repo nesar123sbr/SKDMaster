@@ -152,4 +152,30 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Tabel fakta TWK hanya memuat fakta dasar mapan (sila & lambang Pancasila, tonggak sejarah kebangsaan utama, 5 nilai bela negara, 9 nilai integritas KPK) serta 1 baris draf `verified:false` (`TODO_VERIFY`) yang otomatis hanya boleh muncul di latihan biasa dan tidak pernah di Live Test.
 
 ### Langkah Berikutnya
-- **Fase 6 — Figural**: Membangun model data `Figure` murni Kotlin, transformasi geometris, perbandingan bentuk kanonik dengan kesetaraan simetri rotasi/cermin (memastikan tidak ada dua opsi tampak identik!), generator + verifier `figural.serial` (`FIGURAL_SERIAL`), `figural.analogy` (`FIGURAL_ANALOGI`), `figural.matrix` (`FIGURAL_MATRIKS`), renderer Jetpack Compose Canvas kontras terang/gelap dengan isian berpola (bukan hanya warna) + `contentDescription`, paket figural, integrasi tampil di sesi & hasil, layar galeri debug figural untuk inspeksi visual, serta fuzz test 1.000 seed.
+- **Fase 6 — Figural**: Selesai (lihat bagian di bawah).
+
+---
+
+## Fase 6 — Figural (SELESAI)
+
+### Yang Dikerjakan
+- Membangun model data figural murni Kotlin (`FigureModels.kt`: `ShapeType`, `FillPattern`, `FigureSize`, `GridSlot`, `FigureElement`, `Figure`, `FiguralPrompt` Serial/Analogy/Matrix) tanpa dependensi `android.*` dan tanpa berkas gambar bitmap.
+- Membangun `FigureCanonicalizer`, `FigureTransforms`, dan `FiguralVerifier`:
+  - Normalisasi kanonik berbasis simetri rotasi (`CIRCLE` 1°, `SQUARE`/`PLUS` 90°, `RECTANGLE` 180°, `TRIANGLE`/`ARROW`/`SEMICIRCLE`/`L_SHAPE` 360°) dan kiralitas cermin (`L_SHAPE` kiral, bangun simetris vertikal diseragamkan), sehingga dua opsi yang tampak identik otomatis terdeteksi dan ditolak.
+  - Deskripsi aksesibilitas Bahasa Indonesia otomatis (`describeFigure`) untuk `contentDescription` TalkBack.
+- Membangun 3 generator figural resmi SKD 2026 (tanpa ketidaksamaan gambar): `figural.serial` (`FIGURAL_SERIAL` 4→5), `figural.analogy` (`FIGURAL_ANALOGI` A:B = C:?), dan `figural.matrix` (`FIGURAL_MATRIKS` kisi 3×3) dengan paket `app/src/main/assets/packs/pack_dinamis_figural_2026.json`.
+- Membangun renderer Jetpack Compose Canvas (`FiguralCanvas.kt`) dengan kontras tinggi di mode terang & gelap serta pola isian berbeda (kosong, arsir garis diagonal, titik-titik, penuh gelap — tidak hanya dibedakan warna), terintegrasi ke `PracticeSessionScreen` dan `ResultScreen`.
+- Menambahkan layar **Galeri Inspeksi Figural (Debug)** (`FiguralGalleryScreen`) yang dapat diakses dari Pengaturan pada build debug untuk inspeksi visual Serial/Analogi/Matriks dan acak seed.
+- Menyempurnakan deduplikasi soal ter-render (`ResolvedQuestion.renderedDedupKey()`) agar mencakup teks, bacaan, prompt figural, dan opsi.
+- Menambahkan `FiguralFuzzTest`: uji kesetaraan simetri & kiralitas + fuzz 1.000 seed untuk tiap generator (`figural.serial`, `figural.analogy`, `figural.matrix`) dengan bukti 0 opsi kembar visual.
+
+### Bukti Gerbang
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (0 warning kompilasi, seluruh unit test termasuk 3.000 seed fuzz figural & validasi pack lulus, lint debug lulus).
+- Pemeriksaan arsitektur: `domain/` dan `core/` bebas `android.*`.
+- Status perangkat: `BELUM DIUJI DI PERANGKAT` (langkah uji Fase 6 ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Asumsi Tercatat
+- Galeri Inspeksi Figural ditampilkan khusus pada `BuildConfig.DEBUG` di layar Pengaturan agar tidak mengganggu pengguna akhir pada build release.
+
+### Langkah Berikutnya
+- **Fase 7 — Belajar**: Membangun parser & renderer lesson blocks dari JSON (`heading`, `paragraph`, `bullets`, `table`, `figure`, `callout(RUMUS|TIPS|JEBAKAN|INGAT)`, `example(templateId, tombol "Contoh lain")`, `quiz(tags, count)`), menyediakan minimal 1 lesson (`reviewed:false`) untuk seluruh 21 submateri SKD 2026 di `assets/lessons/`, pencarian, bookmark, pengatur ukuran font, dan penyimpanan progres di Room.

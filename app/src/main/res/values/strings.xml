@@ -128,4 +128,12 @@
     <string name="bank_restore_question">Aktifkan Lagi</string>
     <string name="bank_report_counts_fmt">Dibaca: %1$d • Baru: %2$d • Diperbarui: %3$d • Dilewati: %4$d • Peringatan: %5$d</string>
     <string name="action_close">Tutup</string>
+
+    <!-- Figural -->
+    <string name="result_your_figural_label">Pilihan Anda</string>
+    <string name="result_best_figural_label">Kunci Benar</string>
+    <string name="figural_gallery_title">Galeri Figural (Debug)</string>
+    <string name="figural_gallery_open_button">Galeri Inspeksi Figural (Debug)</string>
+    <string name="figural_gallery_resample">Acak Seed Baru</string>
+    <string name="figural_gallery_seed_fmt">Seed galeri #%1$d • Ketuk ikon muat ulang untuk melihat pola baru</string>
 </resources>

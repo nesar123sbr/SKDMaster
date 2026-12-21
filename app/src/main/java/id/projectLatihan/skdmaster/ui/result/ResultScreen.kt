@@ -34,6 +34,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
+import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -256,6 +258,30 @@ fun ResultScreen(
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Text(text = resolved.stem, style = MaterialTheme.typography.bodyLarge)
+                        resolved.figurePromptJson?.let { FiguralPromptView(promptJson = it) }
+                        if (selectedOpt?.figureJson != null || bestOpt?.figureJson != null) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                selectedOpt?.figureJson?.let { fig ->
+                                    Column {
+                                        Text(
+                                            text = stringResource(R.string.result_your_figural_label),
+                                            style = MaterialTheme.typography.labelMedium,
+                                        )
+                                        FigureFromJsonTile(figureJson = fig, size = 56.dp)
+                                    }
+                                }
+                                bestOpt?.figureJson?.let { fig ->
+                                    Column {
+                                        Text(
+                                            text = stringResource(R.string.result_best_figural_label),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = semantic.success,
+                                        )
+                                        FigureFromJsonTile(figureJson = fig, size = 56.dp)
+                                    }
+                                }
+                            }
+                        }
 
                         val userAnswerText = selectedOpt?.text ?: stringResource(R.string.result_not_answered)
                         Text(

@@ -48,3 +48,9 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Uji **Latihan TWK (10 Soal)**; pastikan muncul variasi soal fakta (langsung, dibalik, "yang BUKAN") dan soal Bahasa Indonesia (kata baku KBBI, peluluhan imbuhan meN-, kalimat efektif).
 - [ ] Uji **Latihan TIU (10 Soal)**; pastikan soal silogisme, penalaran analitis (urutan/jadwal/kursi), dan penalaran induktif berubah nama/pola antar sesi dan pembahasannya konsisten.
 - [ ] Uji **Latihan TKP (10 Soal)**; pastikan soal dengan variasi `slots` dan `stemVariants` menampilkan kalimat alami tanpa tanda kurung `{...}` yang tertinggal.
+
+### Fase 6 — Figural Berbasis Canvas & Galeri Debug
+- [ ] Buka **Pengaturan** → **Galeri Inspeksi Figural (Debug)**; pastikan contoh **Figural Serial** (4 gambar + `?`), **Figural Analogi** (`A : B = C : ?`), dan **Figural Matriks** (kisi 3×3 dengan `?`) tergambar tajam tanpa gambar bitmap eksternal.
+- [ ] Ketuk ikon **Acak Seed Baru** berkali-kali; periksa dengan mata bahwa tidak ada 2 opsi yang tampak identik dan kunci bertanda `★` sesuai pola pembahasan.
+- [ ] Uji tampilan Galeri Figural di **Mode Gelap (Dark Mode)** dan pastikan pola isian (kosong, arsir garis, titik-titik, penuh) tetap mudah dibedakan tanpa bergantung pada warna saja.
+- [ ] Uji **Latihan TIU** dan pastikan soal figural tampil rapi saat mengerjakan maupun pada layar **Hasil & Pembahasan**.

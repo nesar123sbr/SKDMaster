@@ -104,6 +104,16 @@ data class ResolvedQuestion(
         if (optionId == null) return 0
         return options.firstOrNull { it.id == optionId }?.score ?: 0
     }
+
+    fun renderedDedupKey(): String = buildString {
+        append(stem.trim().lowercase())
+        append('|')
+        append(passage.orEmpty().trim().lowercase())
+        append('|')
+        append(figurePromptJson.orEmpty())
+        append('|')
+        append(options.map { "${it.text.trim().lowercase()}:${it.figureJson.orEmpty()}" }.sorted().joinToString("||"))
+    }
 }
 
 data class StoredQuestion(

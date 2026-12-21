@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_dinamis_figural_2026",
+  "title": "Paket Dinamis TIU Figural Canvas 2026",
+  "version": 1,
+  "questions": [
+    {"id": "tiu-fig-ser-gen-01", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_SERIAL", "tags": ["figural", "serial"], "difficulty": 1, "generator": "figural.serial", "reviewed": true},
+    {"id": "tiu-fig-ser-gen-02", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_SERIAL", "tags": ["figural", "serial"], "difficulty": 2, "generator": "figural.serial", "reviewed": true},
+    {"id": "tiu-fig-ser-gen-03", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_SERIAL", "tags": ["figural", "serial"], "difficulty": 2, "generator": "figural.serial", "reviewed": true},
+    {"id": "tiu-fig-ser-gen-04", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_SERIAL", "tags": ["figural", "serial"], "difficulty": 3, "generator": "figural.serial", "reviewed": true},
+
+    {"id": "tiu-fig-ana-gen-01", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_ANALOGI", "tags": ["figural", "analogi"], "difficulty": 1, "generator": "figural.analogy", "reviewed": true},
+    {"id": "tiu-fig-ana-gen-02", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_ANALOGI", "tags": ["figural", "analogi"], "difficulty": 2, "generator": "figural.analogy", "reviewed": true},
+    {"id": "tiu-fig-ana-gen-03", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_ANALOGI", "tags": ["figural", "analogi"], "difficulty": 3, "generator": "figural.analogy", "reviewed": true},
+
+    {"id": "tiu-fig-mat-gen-01", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_MATRIKS", "tags": ["figural", "matriks"], "difficulty": 2, "generator": "figural.matrix", "reviewed": true},
+    {"id": "tiu-fig-mat-gen-02", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_MATRIKS", "tags": ["figural", "matriks"], "difficulty": 2, "generator": "figural.matrix", "reviewed": true},
+    {"id": "tiu-fig-mat-gen-03", "kind": "GENERATOR", "category": "TIU", "subCategory": "FIGURAL_MATRIKS", "tags": ["figural", "matriks"], "difficulty": 3, "generator": "figural.matrix", "reviewed": true}
+  ]
+}
