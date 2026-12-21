@@ -43,6 +43,7 @@ data class ResultUiState(
     val reportedQuestionIds: Set<String> = emptySet(),
     val bookmarkedQuestionIds: Set<String> = emptySet(),
     val isStartingRetry: Boolean = false,
+    val exportMessage: String? = null,
 ) {
     val wrongOrSuboptimalCount: Int
         get() = items.count {
@@ -128,6 +129,16 @@ class ResultViewModel @Inject constructor(
             questionRepository.markQuestionReportedWrong(questionId)
             _uiState.update { it.copy(reportedQuestionIds = it.reportedQuestionIds + questionId) }
         }
+    }
+
+    suspend fun buildReportedWrongExportJson(): String {
+        val ids = questionRepository.getReportedWrongIds()
+        val quoted = ids.joinToString(",") { "\"${it.replace("\"", "\\\"")}\"" }
+        return """{"reportedWrongQuestionIds":[$quoted]}"""
+    }
+
+    fun setExportMessage(msg: String?) {
+        _uiState.update { it.copy(exportMessage = msg) }
     }
 
     fun retryWrongQuestions() {

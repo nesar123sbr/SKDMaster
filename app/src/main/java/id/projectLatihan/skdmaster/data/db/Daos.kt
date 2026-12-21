@@ -159,6 +159,12 @@ interface AttemptDao {
     @Query("SELECT * FROM attempts WHERE status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
     fun observeLatestInProgress(): Flow<AttemptEntity?>
 
+    @Query("SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
+    fun observeLatestInProgressLiveTest(): Flow<AttemptEntity?>
+
+    @Query("SELECT * FROM attempts WHERE status = 'IN_PROGRESS' AND endsAtEpochMs IS NOT NULL AND endsAtEpochMs <= :nowEpochMs")
+    suspend fun getExpiredInProgressAttempts(nowEpochMs: Long): List<AttemptEntity>
+
     @Query(
         "SELECT packId, COUNT(*) AS attemptCount, MAX(total) AS bestScore, MAX(finishedAt) AS lastFinishedAt " +
             "FROM attempts WHERE packId IS NOT NULL AND status = 'COMPLETED' GROUP BY packId",

@@ -16,6 +16,9 @@ import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.domain.repo.PackAttemptStats
 import id.projectLatihan.skdmaster.domain.repo.PracticeAttemptRequest
+import id.projectLatihan.skdmaster.domain.repo.StartLiveTestOutcome
+import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
+import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -247,6 +250,20 @@ private class FakeAttemptRepository(
     override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = "retry-$sourceAttemptId"
     override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = itemsFlow.value.size
     override fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>> = flowOf(emptyMap())
+    override suspend fun inspectLiveTestAvailability(
+        scope: LiveTestScope,
+        useVisualImpairmentDuration: Boolean,
+        onlyReviewed: Boolean,
+    ): LiveTestAvailability = error("unused")
+    override suspend fun startLiveTestAttempt(
+        scope: LiveTestScope,
+        profile: ThresholdProfile,
+        useVisualImpairmentDuration: Boolean,
+        allowMiniProportional: Boolean,
+        onlyReviewed: Boolean,
+    ): StartLiveTestOutcome = StartLiveTestOutcome.Started(attemptFlow.value.id)
+    override fun observeLatestInProgressLiveTest(): Flow<AttemptRecord?> = flowOf(null)
+    override suspend fun autoFinishExpiredLiveTests(): List<String> = emptyList()
 
     override fun observeAttempt(attemptId: String): Flow<AttemptRecord?> = attemptFlow
     override fun observeAttemptItems(attemptId: String): Flow<List<AttemptItemRecord>> = itemsFlow

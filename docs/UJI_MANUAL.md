@@ -68,3 +68,11 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Mulai latihan, uji tombol **Bookmark** di pojok kanan atas, dan selesaikan sampai layar **Hasil & Pembahasan**.
 - [ ] Pada layar Hasil, jika ada soal salah/kurang optimal, ketuk **Ulangi yang Salah** dan pastikan sesi baru hanya berisi soal-soal tersebut dengan acakan baru.
 - [ ] Pindah ke segmen **Paket**; kerjakan salah satu paket hingga akhir (tanpa umpan balik per soal, bisa bolak-balik **Sebelumnya/Berikutnya**, lalu **Kumpulkan Paket**). Pastikan status paket berubah menjadi `Sudah dikerjakan 1× • Skor terbaik: ...` dan tombol berubah menjadi **Ulangi (Acakan Baru)**.
+
+### Fase 9 — Live Test CAT (Timer, Grid, Ragu-ragu, Resume, Auto-Submit & Ekspor)
+- [ ] Buka tab **Live Test**; pilih **SKD Penuh (110)**, ubah profil ambang batas (`Umum` / `Cumlaude` / `Disabilitas-Papua`), uji sakelar durasi 130 menit, dan pastikan keterangan kuota simulasi + catatan "Memenuhi ambang batas" tampil jelas.
+- [ ] Ketuk **Mulai Live Test CAT**; pastikan layar tetap menyala (`KEEP_SCREEN_ON`), timer berjalan mundur di atas, dan tidak ada umpan balik jawaban selama ujian.
+- [ ] Jawab beberapa soal, tandai **Ragu-ragu**, buka **Grid Nomor** di pojok kanan atas, dan lompat ke nomor 65 (bagian TKP); pastikan warna status grid membedakan aktif, dijawab, ragu-ragu, dan belum dijawab.
+- [ ] Putar layar (portrait ↔ landscape) dan coba tutup paksa aplikasi (force close), lalu buka lagi tab **Live Test**; pastikan kartu **Lanjutkan Live Test** muncul dengan sisa waktu sebenarnya dan posisi soal terakhir tetap terjaga.
+- [ ] Uji tombol **Back** saat ujian (harus muncul dialog konfirmasi); uji **Kumpul** (dialog harus menampilkan jumlah terjawab, kosong, dan ragu-ragu).
+- [ ] Pada layar **Hasil**, pastikan status ambang batas sesuai profil, laporkan 1 soal salah, lalu ketuk **Ekspor Daftar Soal Dilaporkan (JSON)** dan pastikan file JSON tersimpan.

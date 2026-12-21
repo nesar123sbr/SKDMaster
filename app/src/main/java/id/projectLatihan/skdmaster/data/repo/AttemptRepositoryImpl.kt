@@ -26,7 +26,12 @@ import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.PackAttemptStats
 import id.projectLatihan.skdmaster.domain.repo.PracticeAttemptRequest
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
+import id.projectLatihan.skdmaster.domain.repo.StartLiveTestOutcome
 import id.projectLatihan.skdmaster.domain.scoring.SkdScorer
+import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
+import id.projectLatihan.skdmaster.domain.selector.LiveTestComposer
+import id.projectLatihan.skdmaster.domain.selector.LiveTestCompositionResult
+import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import id.projectLatihan.skdmaster.domain.selector.QuestionStatSnapshot
 import id.projectLatihan.skdmaster.domain.selector.SelectionCriteria
 import id.projectLatihan.skdmaster.domain.selector.WeightedQuestionSelector
@@ -253,6 +258,122 @@ class AttemptRepositoryImpl @Inject constructor(
                 )
             }
         }
+
+    override suspend fun inspectLiveTestAvailability(
+        scope: LiveTestScope,
+        useVisualImpairmentDuration: Boolean,
+        onlyReviewed: Boolean,
+    ): LiveTestAvailability = withContext(dispatchers.io) {
+        questionRepository.ensureBundledPacksLoaded()
+        val eligible = questionRepository.getEligibleQuestions(onlyReviewed = onlyReviewed)
+        LiveTestComposer.inspectAvailability(
+            config = skdConfig,
+            scope = scope,
+            eligibleQuestions = eligible,
+            useVisualImpairmentDuration = useVisualImpairmentDuration,
+        )
+    }
+
+    override suspend fun startLiveTestAttempt(
+        scope: LiveTestScope,
+        profile: ThresholdProfile,
+        useVisualImpairmentDuration: Boolean,
+        allowMiniProportional: Boolean,
+        onlyReviewed: Boolean,
+    ): StartLiveTestOutcome = withContext(dispatchers.io) {
+        questionRepository.ensureBundledPacksLoaded()
+        val eligible = questionRepository.getEligibleQuestions(onlyReviewed = onlyReviewed)
+        val statsById = loadStatSnapshots()
+        val now = clock.nowEpochMs()
+        val sessionSeed = randomProvider.nextSessionSeed(now, "livetest-${scope.name}")
+        val attemptId = "lt-$now-${sessionSeed.toULong().toString(16)}"
+        val rng = randomProvider.create(sessionSeed)
+
+        val result = LiveTestComposer.compose(
+            config = skdConfig,
+            scope = scope,
+            eligibleQuestions = eligible,
+            statsById = statsById,
+            nowEpochMs = now,
+            attemptId = attemptId,
+            useVisualImpairmentDuration = useVisualImpairmentDuration,
+            allowMiniProportional = allowMiniProportional,
+            rng = rng,
+            resolve = { q, seed ->
+                resolutionService.resolve(q, seed, ResolveContext(isLiveTest = true))
+            },
+        )
+
+        when (result) {
+            is LiveTestCompositionResult.Shortage -> StartLiveTestOutcome.Shortage(result.availability)
+            is LiveTestCompositionResult.Ready -> {
+                val scopeLabel = when (scope) {
+                    LiveTestScope.FULL_SKD -> if (result.isMiniProportional) {
+                        "Live Test Mini SKD (${result.items.size} Soal)"
+                    } else {
+                        "Live Test SKD Penuh (${result.items.size} Soal)"
+                    }
+                    LiveTestScope.TWK_ONLY -> "Live Test TWK (${result.items.size} Soal)"
+                    LiveTestScope.TIU_ONLY -> "Live Test TIU (${result.items.size} Soal)"
+                    LiveTestScope.TKP_ONLY -> "Live Test TKP (${result.items.size} Soal)"
+                }
+                val endsAt = now + result.durationMinutes * 60_000L
+                val threshold = skdConfig.thresholdFor(profile)
+                val attemptEntity = AttemptEntity(
+                    id = attemptId,
+                    mode = AttemptMode.LIVE_TEST.name,
+                    title = scopeLabel,
+                    startedAt = now,
+                    endsAtEpochMs = endsAt,
+                    finishedAt = null,
+                    status = AttemptStatus.IN_PROGRESS.name,
+                    profile = profile.name,
+                    thresholdsJson = json.encodeToString(ThresholdRule.serializer(), threshold),
+                    scoreTwk = 0,
+                    scoreTiu = 0,
+                    scoreTkp = 0,
+                    total = 0,
+                    passed = false,
+                    currentPosition = 0,
+                    packId = null,
+                )
+                val itemEntities = result.items.map { item ->
+                    AttemptItemEntity(
+                        id = "$attemptId#${item.position}",
+                        attemptId = attemptId,
+                        position = item.position,
+                        questionId = item.questionId,
+                        seed = item.seed,
+                        resolvedJson = json.encodeToString(ResolvedQuestion.serializer(), item.resolved),
+                        selectedOptionId = null,
+                        scoreEarned = 0,
+                        flagged = false,
+                        timeSpentMs = 0L,
+                        answeredAt = null,
+                    )
+                }
+                database.withTransaction {
+                    database.attemptDao().insertAttempt(attemptEntity)
+                    database.attemptDao().insertItems(itemEntities)
+                }
+                StartLiveTestOutcome.Started(attemptId)
+            }
+        }
+    }
+
+    override fun observeLatestInProgressLiveTest(): Flow<AttemptRecord?> =
+        database.attemptDao().observeLatestInProgressLiveTest().map { it?.toDomain() }
+
+    override suspend fun autoFinishExpiredLiveTests(): List<String> = withContext(dispatchers.io) {
+        val now = clock.nowEpochMs()
+        val expired = database.attemptDao().getExpiredInProgressAttempts(now)
+        val finishedIds = mutableListOf<String>()
+        for (attempt in expired) {
+            finishAttempt(attempt.id)
+            finishedIds.add(attempt.id)
+        }
+        finishedIds
+    }
 
     override fun observeAttempt(attemptId: String): Flow<AttemptRecord?> =
         database.attemptDao().observeAttempt(attemptId).map { it?.toDomain() }

@@ -33,6 +33,7 @@ import id.projectLatihan.skdmaster.ui.home.HomeScreen
 import id.projectLatihan.skdmaster.ui.learn.LearnScreen
 import id.projectLatihan.skdmaster.ui.learn.LessonDetailScreen
 import id.projectLatihan.skdmaster.ui.livetest.LiveTestScreen
+import id.projectLatihan.skdmaster.ui.livetest.LiveTestSessionScreen
 import id.projectLatihan.skdmaster.ui.practice.PracticeScreen
 import id.projectLatihan.skdmaster.ui.practice.PracticeSessionScreen
 import id.projectLatihan.skdmaster.ui.result.ResultScreen
@@ -154,7 +155,24 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
                 )
             }
             composable<AppRoute.LiveTest> {
-                LiveTestScreen()
+                LiveTestScreen(
+                    onOpenLiveSession = { attemptId ->
+                        navController.navigate(AppRoute.LiveTestSession(attemptId))
+                    },
+                    onOpenResult = { attemptId ->
+                        navController.navigate(AppRoute.AttemptResult(attemptId))
+                    },
+                )
+            }
+            composable<AppRoute.LiveTestSession> {
+                LiveTestSessionScreen(
+                    onExitTemporarily = { navController.popBackStack() },
+                    onSubmitted = { attemptId ->
+                        navController.navigate(AppRoute.AttemptResult(attemptId)) {
+                            popUpTo<AppRoute.LiveTestSession> { inclusive = true }
+                        }
+                    },
+                )
             }
             composable<AppRoute.Stats> {
                 StatsScreen()

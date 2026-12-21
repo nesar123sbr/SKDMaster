@@ -1,5 +1,7 @@
 package id.projectLatihan.skdmaster.ui.result
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,7 +33,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -41,6 +46,7 @@ import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
 import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,6 +58,26 @@ fun ResultScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val semantic = LocalSemanticColors.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val exportDoneText = stringResource(R.string.result_export_reported_done)
+
+    val exportReportedLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val payload = viewModel.buildReportedWrongExportJson()
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(payload.toByteArray(Charsets.UTF_8))
+                    }
+                }.onSuccess {
+                    viewModel.setExportMessage(exportDoneText)
+                }
+            }
+        }
+    }
 
     LaunchedEffect(viewModel) {
         viewModel.retryAttemptEvents.collect { newId ->
@@ -367,6 +393,27 @@ fun ResultScreen(
                             ),
                         )
                     }
+                }
+            }
+
+            if (state.reportedQuestionIds.isNotEmpty()) {
+                item {
+                    OutlinedButton(
+                        onClick = { exportReportedLauncher.launch("skd_reported_wrong.json") },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(text = stringResource(R.string.result_export_reported_button))
+                    }
+                }
+            }
+
+            state.exportMessage?.let { msg ->
+                item {
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = semantic.success,
+                    )
                 }
             }
 

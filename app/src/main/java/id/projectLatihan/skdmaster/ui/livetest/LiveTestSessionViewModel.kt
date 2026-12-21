@@ -1,0 +1,179 @@
+package id.projectLatihan.skdmaster.ui.livetest
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
+import dagger.hilt.android.lifecycle.HiltViewModel
+import id.projectLatihan.skdmaster.core.AppClock
+import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
+import id.projectLatihan.skdmaster.domain.model.AttemptRecord
+import id.projectLatihan.skdmaster.domain.model.AttemptStatus
+import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
+import id.projectLatihan.skdmaster.ui.nav.AppRoute
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+data class LiveTestSessionUiState(
+    val isLoading: Boolean = true,
+    val attempt: AttemptRecord? = null,
+    val items: List<AttemptItemRecord> = emptyList(),
+    val currentIndex: Int = 0,
+    val remainingSeconds: Long = 0L,
+    val isSubmitting: Boolean = false,
+) {
+    val currentItem: AttemptItemRecord?
+        get() = items.getOrNull(currentIndex)
+
+    val answeredCount: Int
+        get() = items.count { it.selectedOptionId != null }
+
+    val unansweredCount: Int
+        get() = items.count { it.selectedOptionId == null }
+
+    val flaggedCount: Int
+        get() = items.count { it.flagged }
+}
+
+@HiltViewModel
+class LiveTestSessionViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    private val attemptRepository: AttemptRepository,
+    private val clock: AppClock,
+) : ViewModel() {
+
+    val attemptId: String = savedStateHandle.get<String>("attemptId")
+        ?: savedStateHandle.toRoute<AppRoute.LiveTestSession>().attemptId
+
+    private val _uiState = MutableStateFlow(LiveTestSessionUiState())
+    val uiState: StateFlow<LiveTestSessionUiState> = _uiState.asStateFlow()
+
+    private val _submittedEvents = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val submittedEvents: SharedFlow<String> = _submittedEvents.asSharedFlow()
+
+    private var hasSyncedPosition = false
+    private var timerStarted = false
+    private var timerJob: Job? = null
+    private var enteredQuestionAtMs = clock.nowEpochMs()
+
+    init {
+        viewModelScope.launch {
+            combine(
+                attemptRepository.observeAttempt(attemptId),
+                attemptRepository.observeAttemptItems(attemptId),
+            ) { attempt, items ->
+                attempt to items
+            }.collect { (attempt, items) ->
+                if (attempt != null && attempt.status == AttemptStatus.COMPLETED) {
+                    _submittedEvents.tryEmit(attemptId)
+                    return@collect
+                }
+                val endMs = attempt?.endsAtEpochMs
+                val remSec = endMs?.let { ((it - clock.nowEpochMs()) / 1_000L).coerceAtLeast(0L) } ?: 0L
+
+                _uiState.update { prev ->
+                    val idx = if (!hasSyncedPosition && attempt != null && items.isNotEmpty()) {
+                        hasSyncedPosition = true
+                        attempt.currentPosition.coerceIn(0, items.lastIndex)
+                    } else {
+                        prev.currentIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))
+                    }
+                    prev.copy(
+                        isLoading = false,
+                        attempt = attempt,
+                        items = items,
+                        currentIndex = idx,
+                        remainingSeconds = remSec,
+                    )
+                }
+
+                if (endMs != null && attempt.status == AttemptStatus.IN_PROGRESS && !timerStarted) {
+                    timerStarted = true
+                    if (clock.nowEpochMs() >= endMs) {
+                        submitExam()
+                    } else {
+                        startCountdown(endMs)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun startCountdown(endsAtEpochMs: Long) {
+        timerJob?.cancel()
+        timerJob = viewModelScope.launch {
+            while (true) {
+                val rem = ((endsAtEpochMs - clock.nowEpochMs()) / 1_000L).coerceAtLeast(0L)
+                _uiState.update { it.copy(remainingSeconds = rem) }
+                if (rem <= 0L) {
+                    submitExam()
+                    break
+                }
+                delay(1_000L)
+            }
+        }
+    }
+
+    fun selectOption(optionId: String) {
+        val item = _uiState.value.currentItem ?: return
+        val elapsed = (clock.nowEpochMs() - enteredQuestionAtMs).coerceAtLeast(0L)
+        enteredQuestionAtMs = clock.nowEpochMs()
+        viewModelScope.launch {
+            attemptRepository.recordAnswer(
+                attemptId = attemptId,
+                itemId = item.id,
+                selectedOptionId = optionId,
+                timeSpentDeltaMs = elapsed,
+                updateQuestionStat = false,
+            )
+        }
+    }
+
+    fun toggleFlagCurrent() {
+        val item = _uiState.value.currentItem ?: return
+        viewModelScope.launch {
+            attemptRepository.toggleFlag(item.id, !item.flagged)
+        }
+    }
+
+    fun jumpTo(index: Int) {
+        val state = _uiState.value
+        if (state.items.isEmpty()) return
+        val clamped = index.coerceIn(0, state.items.lastIndex)
+        enteredQuestionAtMs = clock.nowEpochMs()
+        _uiState.update { it.copy(currentIndex = clamped) }
+        viewModelScope.launch {
+            attemptRepository.updateCurrentPosition(attemptId, clamped)
+        }
+    }
+
+    fun goNext() {
+        val s = _uiState.value
+        if (s.currentIndex < s.items.lastIndex) jumpTo(s.currentIndex + 1)
+    }
+
+    fun goPrevious() {
+        val s = _uiState.value
+        if (s.currentIndex > 0) jumpTo(s.currentIndex - 1)
+    }
+
+    fun submitExam() {
+        if (_uiState.value.isSubmitting) return
+        timerJob?.cancel()
+        _uiState.update { it.copy(isSubmitting = true) }
+        viewModelScope.launch {
+            attemptRepository.finishAttempt(attemptId)
+            _submittedEvents.tryEmit(attemptId)
+        }
+    }
+}

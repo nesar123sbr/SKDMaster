@@ -11,8 +11,15 @@ import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.domain.pack.ImportReportSummary
+import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
+import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import id.projectLatihan.skdmaster.domain.selector.QuestionSourceFilter
 import kotlinx.coroutines.flow.Flow
+
+sealed interface StartLiveTestOutcome {
+    data class Started(val attemptId: String) : StartLiveTestOutcome
+    data class Shortage(val availability: LiveTestAvailability) : StartLiveTestOutcome
+}
 
 data class PracticeAttemptRequest(
     val title: String,
@@ -87,6 +94,20 @@ interface AttemptRepository {
     suspend fun createWrongRetryAttempt(sourceAttemptId: String): String
     suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int
     fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>>
+    suspend fun inspectLiveTestAvailability(
+        scope: LiveTestScope,
+        useVisualImpairmentDuration: Boolean,
+        onlyReviewed: Boolean = false,
+    ): LiveTestAvailability
+    suspend fun startLiveTestAttempt(
+        scope: LiveTestScope,
+        profile: ThresholdProfile,
+        useVisualImpairmentDuration: Boolean,
+        allowMiniProportional: Boolean,
+        onlyReviewed: Boolean = false,
+    ): StartLiveTestOutcome
+    fun observeLatestInProgressLiveTest(): Flow<AttemptRecord?>
+    suspend fun autoFinishExpiredLiveTests(): List<String>
     suspend fun finishAttempt(attemptId: String): AttemptRecord
     fun observeRecentAttempts(limit: Int = 20): Flow<List<AttemptRecord>>
 }
