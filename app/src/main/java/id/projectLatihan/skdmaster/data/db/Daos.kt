@@ -21,6 +21,9 @@ interface QuestionDao {
     @Query("SELECT category, COUNT(*) AS count FROM questions WHERE active = 1 AND reportedWrong = 0 GROUP BY category")
     fun observeCategoryCounts(): Flow<List<CategoryCountRow>>
 
+    @Query("SELECT * FROM questions WHERE id = :id")
+    suspend fun getById(id: String): QuestionEntity?
+
     @Query("SELECT * FROM questions WHERE id IN (:ids)")
     suspend fun getByIds(ids: List<String>): List<QuestionEntity>
 
@@ -174,6 +177,12 @@ interface BookmarkDao {
     @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
     fun observeAll(): Flow<List<BookmarkEntity>>
 
+    @Query("SELECT targetId FROM bookmarks WHERE targetType = :targetType")
+    fun observeTargetIds(targetType: String): Flow<List<String>>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM bookmarks WHERE targetType = :targetType AND targetId = :targetId)")
+    suspend fun exists(targetType: String, targetId: String): Boolean
+
     @Query("SELECT EXISTS(SELECT 1 FROM bookmarks WHERE targetType = :targetType AND targetId = :targetId)")
     fun observeIsBookmarked(targetType: String, targetId: String): Flow<Boolean>
 
@@ -189,8 +198,17 @@ interface LessonDao {
     @Query("SELECT * FROM lessons ORDER BY orderIndex ASC, lessonId ASC")
     fun observeAllLessons(): Flow<List<LessonEntity>>
 
+    @Query("SELECT * FROM lessons WHERE lessonId = :lessonId")
+    fun observeLesson(lessonId: String): Flow<LessonEntity?>
+
     @Query("SELECT * FROM lesson_progress")
     fun observeAllProgress(): Flow<List<LessonProgressEntity>>
+
+    @Query("SELECT * FROM lesson_progress WHERE lessonId = :lessonId")
+    fun observeProgress(lessonId: String): Flow<LessonProgressEntity?>
+
+    @Query("SELECT * FROM lesson_progress WHERE lessonId = :lessonId")
+    suspend fun getProgress(lessonId: String): LessonProgressEntity?
 
     @Upsert
     suspend fun upsertLessons(lessons: List<LessonEntity>)

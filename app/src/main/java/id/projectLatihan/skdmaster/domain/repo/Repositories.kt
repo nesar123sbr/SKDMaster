@@ -3,7 +3,9 @@ package id.projectLatihan.skdmaster.domain.repo
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
+import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.PackSummary
+import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
@@ -60,4 +62,18 @@ interface AttemptRepository {
     suspend fun updateCurrentPosition(attemptId: String, position: Int)
     suspend fun finishAttempt(attemptId: String): AttemptRecord
     fun observeRecentAttempts(limit: Int = 20): Flow<List<AttemptRecord>>
+}
+
+interface LessonRepository {
+    suspend fun ensureBundledLessonsLoaded()
+    fun observeLessonsWithProgress(): Flow<List<LessonWithProgress>>
+    fun observeLesson(lessonId: String): Flow<LessonWithProgress?>
+    suspend fun updateProgress(lessonId: String, scrollPos: Int, completed: Boolean)
+    suspend fun toggleLessonBookmark(lessonId: String)
+    suspend fun resolveDynamicExample(questionId: String, variantIndex: Int): ResolvedQuestion?
+}
+
+interface BookmarkRepository {
+    fun observeBookmarkedIds(targetType: String): Flow<Set<String>>
+    suspend fun toggleBookmark(targetType: String, targetId: String)
 }

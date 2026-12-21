@@ -54,3 +54,11 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Ketuk ikon **Acak Seed Baru** berkali-kali; periksa dengan mata bahwa tidak ada 2 opsi yang tampak identik dan kunci bertanda `★` sesuai pola pembahasan.
 - [ ] Uji tampilan Galeri Figural di **Mode Gelap (Dark Mode)** dan pastikan pola isian (kosong, arsir garis, titik-titik, penuh) tetap mudah dibedakan tanpa bergantung pada warna saja.
 - [ ] Uji **Latihan TIU** dan pastikan soal figural tampil rapi saat mengerjakan maupun pada layar **Hasil & Pembahasan**.
+
+### Fase 7 — Mode Belajar (Lesson Blocks, Contoh Dinamis & Mini-Kuis)
+- [ ] Buka tab **Belajar**; pastikan tampil **21 materi** (5 TWK, 10 TIU, 6 TKP) beserta bilah progres belajar (`0 dari 21 materi selesai`).
+- [ ] Uji kotak pencarian (misal ketik `Berpapasan` atau `Silogisme`) dan filter chip (`TWK`, `TIU`, `TKP`, `Bookmark`).
+- [ ] Buka materi **Soal Cerita** dan **Figural Serial**; pastikan blok heading, paragraf, bullets, tabel, gambar Canvas (`figure`), callout (`RUMUS`/`TIPS`/`JEBAKAN`/`INGAT`), contoh dinamis, dan mini-kuis tampil lengkap.
+- [ ] Ketuk **A+** dan **A-** di pojok kanan atas untuk mengubah ukuran huruf bacaan; ketuk ikon **Bookmark** dan pastikan muncul di filter Bookmark.
+- [ ] Pada kartu contoh dinamis, ketuk **Lihat Jawaban** lalu **Contoh lain**; pastikan angka/gambar berubah otomatis.
+- [ ] Ketuk **Mulai Mini-Kuis (3 Soal)** dan selesaikan sampai layar hasil; kembali ke materi dan ketuk **Tandai Materi Selesai**, lalu pastikan progres di tab Belajar naik menjadi `1 dari 21`.

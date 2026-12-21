@@ -38,6 +38,30 @@
     <!-- Belajar -->
     <string name="learn_header">Materi Pembelajaran SKD 2026</string>
     <string name="learn_subtitle">Seluruh 21 submateri resmi sesuai acuan terbaru.</string>
+    <string name="learn_progress_fmt">Progres Belajar: %1$d dari %2$d materi selesai</string>
+    <string name="learn_search_hint">Cari judul materi atau submateri…</string>
+    <string name="learn_filter_bookmarked">Bookmark</string>
+    <string name="learn_empty_filtered">Tidak ada materi yang cocok dengan filter pencarian.</string>
+    <string name="learn_status_completed">Selesai dibaca</string>
+    <string name="learn_status_in_progress">Sedang dipelajari</string>
+    <string name="learn_status_not_started">Belum dibuka</string>
+    <string name="learn_font_smaller">A-</string>
+    <string name="learn_font_larger">A+</string>
+    <string name="learn_not_found">Materi tidak ditemukan.</string>
+    <string name="learn_unreviewed_note">Catatan: materi draf awal (belum ditinjau ulang secara formal).</string>
+    <string name="learn_loading_example">Menyiapkan contoh dinamis…</string>
+    <string name="learn_show_solution">Lihat Jawaban</string>
+    <string name="learn_hide_solution">Tutup Jawaban</string>
+    <string name="learn_another_example">Contoh lain</string>
+    <string name="learn_start_miniquiz_fmt">Mulai Mini-Kuis (%1$d Soal)</string>
+    <string name="learn_mark_complete_button">Tandai Materi Selesai</string>
+    <string name="learn_completed_button">Materi Sudah Selesai</string>
+    <string name="callout_rumus">RUMUS</string>
+    <string name="callout_tips">TIPS</string>
+    <string name="callout_jebakan">JEBAKAN</string>
+    <string name="callout_ingat">INGAT</string>
+    <string name="cd_bookmarked">Tersimpan di bookmark</string>
+    <string name="cd_toggle_bookmark">Simpan atau hapus bookmark</string>
 
     <!-- Latihan -->
     <string name="practice_header">Latihan Soal Adaptif</string>

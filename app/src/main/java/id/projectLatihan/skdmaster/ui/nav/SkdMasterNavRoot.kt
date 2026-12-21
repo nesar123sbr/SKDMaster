@@ -31,6 +31,7 @@ import id.projectLatihan.skdmaster.ui.bank.QuestionBankScreen
 import id.projectLatihan.skdmaster.ui.components.FiguralGalleryScreen
 import id.projectLatihan.skdmaster.ui.home.HomeScreen
 import id.projectLatihan.skdmaster.ui.learn.LearnScreen
+import id.projectLatihan.skdmaster.ui.learn.LessonDetailScreen
 import id.projectLatihan.skdmaster.ui.livetest.LiveTestScreen
 import id.projectLatihan.skdmaster.ui.practice.PracticeScreen
 import id.projectLatihan.skdmaster.ui.practice.PracticeSessionScreen
@@ -113,7 +114,19 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
                 )
             }
             composable<AppRoute.Learn> {
-                LearnScreen()
+                LearnScreen(
+                    onOpenLesson = { lessonId ->
+                        navController.navigate(AppRoute.LessonDetail(lessonId))
+                    },
+                )
+            }
+            composable<AppRoute.LessonDetail> {
+                LessonDetailScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenQuizAttempt = { attemptId ->
+                        navController.navigate(AppRoute.PracticeSession(attemptId))
+                    },
+                )
             }
             composable<AppRoute.Practice> {
                 PracticeScreen(

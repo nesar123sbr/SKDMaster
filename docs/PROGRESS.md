@@ -178,4 +178,26 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Galeri Inspeksi Figural ditampilkan khusus pada `BuildConfig.DEBUG` di layar Pengaturan agar tidak mengganggu pengguna akhir pada build release.
 
 ### Langkah Berikutnya
-- **Fase 7 — Belajar**: Membangun parser & renderer lesson blocks dari JSON (`heading`, `paragraph`, `bullets`, `table`, `figure`, `callout(RUMUS|TIPS|JEBAKAN|INGAT)`, `example(templateId, tombol "Contoh lain")`, `quiz(tags, count)`), menyediakan minimal 1 lesson (`reviewed:false`) untuk seluruh 21 submateri SKD 2026 di `assets/lessons/`, pencarian, bookmark, pengatur ukuran font, dan penyimpanan progres di Room.
+- **Fase 7 — Belajar**: Selesai (lihat bagian di bawah).
+
+---
+
+## Fase 7 — Belajar (SELESAI)
+
+### Yang Dikerjakan
+- Membangun model lesson blocks polimorfik murni Kotlin (`LessonModels.kt`): `heading`, `paragraph`, `bullets`, `table`, `figure` (Canvas figural), `callout` (`RUMUS` | `TIPS` | `JEBAKAN` | `INGAT`), `example` (`templateId` + tombol **"Contoh lain"**), dan `quiz` (`tags`/`subCategory`, `count`).
+- Menyusun 21 materi belajar lengkap dalam JSON (`app/src/main/assets/lessons/lessons_skd_2026.json`) mencakup seluruh 21 submateri resmi SKD 2026 (5 TWK, 10 TIU termasuk 3 figural, 6 TKP), seluruhnya ditandai `reviewed:false` tanpa fakta karangan, dan dimuat ke Room melalui `AssetLessonBootstrap` di `Dispatchers.IO`.
+- Membangun `LessonRepositoryImpl` & `BookmarkRepositoryImpl`: menyimpan progres (`NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`, `scrollPos`, `completedAt`), bookmark materi, serta resolusi contoh dinamis langsung dari mesin soal.
+- Membangun UI Belajar lengkap (`LearnScreen` + `LearnViewModel`, `LessonDetailScreen` + `LessonDetailViewModel` + `LessonBlockRenderer`): bilah progres `X / 21`, pencarian materi, filter kategori & bookmark, pengatur ukuran huruf `A-`/`A+`, tombol **"Contoh lain"** dinamis, tombol **Mulai Mini-Kuis** yang membuka sesi latihan nyata, dan **Tandai Materi Selesai**.
+- Menambahkan `LessonValidationTest`: memverifikasi seluruh 21 submateri 2026 tercakup, semua `reviewed:false`, seluruh 8 jenis blok terpakai, dan setiap `example.templateId` merujuk ID soal yang valid serta berhasil di-resolve lintas seed.
+
+### Bukti Gerbang
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (0 warning kompilasi, seluruh unit test lulus, lint debug lulus).
+- Pemeriksaan arsitektur: `domain/` dan `core/` bebas `android.*`; seluruh materi berasal dari JSON assets (bukan Kotlin).
+- Status perangkat: `BELUM DIUJI DI PERANGKAT` (langkah uji Fase 7 ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Asumsi Tercatat
+- Seluruh 21 materi awal ditandai `reviewed: false` sesuai spesifikasi Fase 7 dan menampilkan catatan halus bahwa materi adalah draf awal.
+
+### Langkah Berikutnya
+- **Fase 8 — Latihan Penuh**: Membangun `WeightedQuestionSelector` (prioritas belum pernah dilihat > pernah salah > lama tidak muncul, pengurangan bobot yang dilihat <7 hari, penambahan bobot submateri lemah khusus Latihan, pengecualian `reportedWrong`, filter opsional `onlyReviewed`), layar Latihan bersegmen **Topik | Paket** (wizard materi/submateri, jumlah soal, tingkat kesulitan 1–3, sumber: semua/baru/pernah salah/bookmark, timer opsional; daftar paket + status + skor terbaik + ulangi dengan acakan baru), tombol **"Ulangi yang salah"** di akhir sesi, tombol bookmark soal, paket TKP lengkap agar bank memadai, serta unit test selector & alur penuh.

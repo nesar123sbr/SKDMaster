@@ -14,6 +14,8 @@ import id.projectLatihan.skdmaster.data.db.SkdMigrations
 import id.projectLatihan.skdmaster.data.pack.AssetFactDataProvider
 import id.projectLatihan.skdmaster.data.pack.AssetPoolProvider
 import id.projectLatihan.skdmaster.data.repo.AttemptRepositoryImpl
+import id.projectLatihan.skdmaster.data.repo.BookmarkRepositoryImpl
+import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.QuestionRepositoryImpl
 import id.projectLatihan.skdmaster.domain.engine.DefaultQuestionResolutionService
 import id.projectLatihan.skdmaster.domain.engine.FactDataProvider
@@ -35,6 +37,8 @@ import id.projectLatihan.skdmaster.domain.engine.generator.TwkFactGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.WordProblemGenerator
 import id.projectLatihan.skdmaster.domain.engine.template.TemplateEngine
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
+import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
+import id.projectLatihan.skdmaster.domain.repo.LessonRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import kotlinx.serialization.json.Json
 import javax.inject.Singleton
@@ -124,4 +128,12 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAttemptRepository(impl: AttemptRepositoryImpl): AttemptRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindLessonRepository(impl: LessonRepositoryImpl): LessonRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBookmarkRepository(impl: BookmarkRepositoryImpl): BookmarkRepository
 }

@@ -33,4 +33,7 @@ sealed interface AppRoute {
 
     @Serializable
     data object FiguralGallery : AppRoute
+
+    @Serializable
+    data class LessonDetail(val lessonId: String) : AppRoute
 }
