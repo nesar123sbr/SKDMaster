@@ -225,4 +225,30 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Pada mode Paket (`PRACTICE_PACK`), pengguna bebas berpindah soal dan mengubah jawaban tanpa umpan balik langsung; seluruh skor, statistik, dan pembahasan ditampilkan setelah menekan **Kumpulkan Paket**.
 
 ### Langkah Berikutnya
-- **Fase 9 — Live Test**: Membangun `LiveTestComposer` (menyusun simulasi penuh 30 TWK + 35 TIU + 45 TKP = 110 soal atau per kategori dengan durasi proporsional, tanpa duplikat hasil render, mengecualikan fakta `verified:false`, dan penanganan transparan saat bank kurang dengan tawaran **Simulasi Mini Proporsional**), layar pra-tes Live Test (pilih penuh/TWK/TIU/TKP, profil ambang batas, durasi 100/130 menit, keterangan kuota asumsi, tombol "Lanjutkan" bila ada sesi aktif), ruang ujian CAT (`LiveTestSessionScreen` + `LiveTestSessionViewModel`: timer tetap terlihat dari `endsAtEpochMs`, tahan rotasi & process death, auto-submit termasuk bila waktu habis saat app tertutup, grid nomor belum/dijawab/ragu/aktif, tombol ragu-ragu, layar tetap menyala `FLAG_KEEP_SCREEN_ON`, konfirmasi tombol Back & konfirmasi Kumpul menampilkan jumlah kosong & ragu), ekspor daftar soal dilaporkan salah, serta unit test composer & ViewModel Live Test dengan jam palsu.
+- Dilanjutkan ke rangkaian tugas **V2 (`docs/TUGAS_V2.md`)** dimulai dari **Tahap 0** (lihat bagian di bawah).
+
+---
+
+## V2 Tahap 0 — Perbaikan Tes Menggantung & Pengaman Anti-Macet (SELESAI)
+
+### Yang Dikerjakan
+- Menyimpan salinan lengkap tugas V2 (Tahap 0–6 + TAMBAHAN) ke `docs/TUGAS_V2.md` dan memperbarui `AGENTS.md` (3.655 karakter, < 4.000 karakter) agar mengacu langsung ke `docs/TUGAS_V2.md`, aturan anti-macet, dan standar tes ViewModel.
+- Mengamankan pekerjaan Fase 9 yang tertunda ke commit `61a20c5` (`wip fase 9`) tanpa membuang pekerjaan sebelumnya.
+- Menghentikan daemon Gradle lama (`gradlew --stop`) dan memastikan tidak ada proses tes Java tersisa dari sesi sebelumnya.
+- Menambahkan konfigurasi timeout 10 menit dan logging event `started/passed/failed` untuk seluruh task `Test` di `app/build.gradle.kts`.
+- Memverifikasi akar masalah tes menggantung: `Dispatchers.setMain(StandardTestDispatcher())` berbagi scheduler dengan `runTest`; karena `LiveTestSessionViewModel` & `PracticeSessionViewModel` menjalankan loop `while (true) { delay(1_000L) }` pada `viewModelScope`, jam palsu yang membeku membuat `advanceUntilIdle()` di akhir `runTest` berputar tanpa akhir ketika `viewModelScope` tidak dibatalkan.
+- Memperbaiki seluruh tes ViewModel (`LiveTestSessionViewModelTest` dan `PracticeSessionViewModelTest`) menggunakan jam palsu dinamis `startTime + testScheduler.currentTime` serta membatalkan `viewModelScope` di blok `finally` tanpa mengurangi satu pun assertion.
+- Meninjau diff `LiveTestSessionViewModel.kt`: tidak ada perubahan produksi yang dibuat semata demi meluluskan tes.
+
+### Bukti Gerbang
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 2m 53s`
+- Jumlah tes: **47 unit test** (18 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus.
+- Status perangkat: **BELUM DIUJI DI PERANGKAT** (akan dicek ulang pada gerbang berikutnya dan Penutup).
+
+### Langkah Berikutnya
+- **V2 Tahap 1 — Tuntaskan Live Test (Fase 9 + TAMBAHAN)**:
+  1. Ubah navigasi ke Hasil di `LiveTestSessionViewModel` (dan `PracticeSessionViewModel`) menjadi state di `UiState` agar pindah layar terjadi tepat sekali + unit test.
+  2. Pada layar Latihan dan Live Test, opsi figural hanya menampilkan gambar Canvas (deskripsi cukup menjadi `contentDescription`).
+  3. "Laporkan soal salah" pada soal `GENERATOR`/`TEMPLATE` hanya memblokir variasi spesifik (sidik jari + snapshot di Room v4) tanpa menonaktifkan seluruh generator.
+  4. Bangun `app-debug.apk`, laporkan lokasi file dan cara pasangnya, lalu lanjut ke Tahap 2.

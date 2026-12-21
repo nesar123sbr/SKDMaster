@@ -1,6 +1,7 @@
 package id.projectLatihan.skdmaster.ui.livetest
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import id.projectLatihan.skdmaster.core.AppClock
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
@@ -20,6 +21,7 @@ import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
 import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -27,6 +29,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -34,18 +38,10 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LiveTestSessionViewModelTest {
-
-    private val dispatcher = StandardTestDispatcher()
-
-    @Before
-    fun setUp() {
-        Dispatchers.setMain(dispatcher)
-    }
 
     @After
     fun tearDown() {
@@ -54,49 +50,63 @@ class LiveTestSessionViewModelTest {
 
     @Test
     fun liveTestPersistsAnswerFlagPositionAndSurvivesRecreate() = runTest {
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 100_000L
         val fakeClock = object : AppClock {
-            override fun nowEpochMs(): Long = 100_000L
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
         }
         val repo = InMemoryLiveTestRepo(
             attemptId = "lt-1",
-            endsAtEpochMs = 100_000L + 600_000L, // 10 min left
+            endsAtEpochMs = startTime + 600_000L, // 10 min left
             itemCount = 5,
         )
 
-        val vm1 = LiveTestSessionViewModel(
-            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-1")),
-            attemptRepository = repo,
-            clock = fakeClock,
-        )
-        dispatcher.scheduler.runCurrent()
-        assertEquals(0, vm1.uiState.value.currentIndex)
+        var vm1: LiveTestSessionViewModel? = null
+        var vm2: LiveTestSessionViewModel? = null
+        try {
+            vm1 = LiveTestSessionViewModel(
+                savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-1")),
+                attemptRepository = repo,
+                clock = fakeClock,
+            )
+            runCurrent()
+            assertEquals(0, vm1.uiState.value.currentIndex)
 
-        vm1.selectOption("a")
-        vm1.toggleFlagCurrent()
-        vm1.jumpTo(3)
-        dispatcher.scheduler.runCurrent()
+            vm1.selectOption("a")
+            vm1.toggleFlagCurrent()
+            vm1.jumpTo(3)
+            runCurrent()
 
-        assertEquals(3, vm1.uiState.value.currentIndex)
-        assertEquals(1, vm1.uiState.value.answeredCount)
-        assertEquals(4, vm1.uiState.value.unansweredCount)
-        assertEquals(1, vm1.uiState.value.flaggedCount)
+            assertEquals(3, vm1.uiState.value.currentIndex)
+            assertEquals(1, vm1.uiState.value.answeredCount)
+            assertEquals(4, vm1.uiState.value.unansweredCount)
+            assertEquals(1, vm1.uiState.value.flaggedCount)
 
-        // Simulate process death / rotation by creating a brand new ViewModel instance
-        val vm2 = LiveTestSessionViewModel(
-            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-1")),
-            attemptRepository = repo,
-            clock = fakeClock,
-        )
-        dispatcher.scheduler.runCurrent()
-        assertEquals(3, vm2.uiState.value.currentIndex)
-        assertEquals("a", vm2.uiState.value.items[0].selectedOptionId)
-        assertTrue(vm2.uiState.value.items[0].flagged)
+            // Simulate process death / rotation by clearing vm1 and creating a brand new ViewModel instance
+            vm1.viewModelScope.cancel()
+            vm2 = LiveTestSessionViewModel(
+                savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-1")),
+                attemptRepository = repo,
+                clock = fakeClock,
+            )
+            runCurrent()
+            assertEquals(3, vm2.uiState.value.currentIndex)
+            assertEquals("a", vm2.uiState.value.items[0].selectedOptionId)
+            assertTrue(vm2.uiState.value.items[0].flagged)
+        } finally {
+            vm1?.viewModelScope?.cancel()
+            vm2?.viewModelScope?.cancel()
+        }
     }
 
     @Test
     fun liveTestAutoSubmitsImmediatelyWhenExpiredWhileAppWasClosed() = runTest {
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 500_000L
         val fakeClock = object : AppClock {
-            override fun nowEpochMs(): Long = 500_000L // past endsAtEpochMs = 400_000L
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
         }
         val repo = InMemoryLiveTestRepo(
             attemptId = "lt-expired",
@@ -109,24 +119,30 @@ class LiveTestSessionViewModelTest {
             clock = fakeClock,
         )
         val events = mutableListOf<String>()
-        val job = launch { events.add(vm.submittedEvents.first()) }
-
-        dispatcher.scheduler.runCurrent()
-        runCurrent()
-        assertEquals(listOf("lt-expired"), events)
-        assertEquals(AttemptStatus.COMPLETED, repo.getAttempt("lt-expired")?.status)
-        job.cancel()
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            events.add(vm.submittedEvents.first())
+        }
+        try {
+            runCurrent()
+            assertEquals(listOf("lt-expired"), events)
+            assertEquals(AttemptStatus.COMPLETED, repo.getAttempt("lt-expired")?.status)
+        } finally {
+            job.cancel()
+            vm.viewModelScope.cancel()
+        }
     }
 
     @Test
     fun liveTestAutoSubmitsWhenFakeClockReachesZeroDuringSession() = runTest {
-        var now = 100_000L
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 100_000L
         val fakeClock = object : AppClock {
-            override fun nowEpochMs(): Long = now
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
         }
         val repo = InMemoryLiveTestRepo(
             attemptId = "lt-tick",
-            endsAtEpochMs = 103_000L,
+            endsAtEpochMs = startTime + 3_000L,
             itemCount = 2,
         )
         val vm = LiveTestSessionViewModel(
@@ -135,17 +151,20 @@ class LiveTestSessionViewModelTest {
             clock = fakeClock,
         )
         val events = mutableListOf<String>()
-        val job = launch { events.add(vm.submittedEvents.first()) }
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            events.add(vm.submittedEvents.first())
+        }
+        try {
+            runCurrent()
+            advanceTimeBy(3_500L)
+            runCurrent()
 
-        dispatcher.scheduler.runCurrent()
-        now = 104_000L
-        dispatcher.scheduler.advanceTimeBy(1_500L)
-        dispatcher.scheduler.runCurrent()
-        runCurrent()
-
-        assertEquals(listOf("lt-tick"), events)
-        assertEquals(AttemptStatus.COMPLETED, repo.getAttempt("lt-tick")?.status)
-        job.cancel()
+            assertEquals(listOf("lt-tick"), events)
+            assertEquals(AttemptStatus.COMPLETED, repo.getAttempt("lt-tick")?.status)
+        } finally {
+            job.cancel()
+            vm.viewModelScope.cancel()
+        }
     }
 }
 

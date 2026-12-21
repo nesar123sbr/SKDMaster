@@ -1,6 +1,7 @@
 package id.projectLatihan.skdmaster.ui.practice
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import id.projectLatihan.skdmaster.core.AppClock
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
@@ -21,6 +22,7 @@ import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
 import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -28,27 +30,20 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PracticeSessionViewModelTest {
-
-    private val testDispatcher = StandardTestDispatcher()
-
-    @Before
-    fun setUp() {
-        Dispatchers.setMain(testDispatcher)
-    }
 
     @After
     fun tearDown() {
@@ -57,9 +52,11 @@ class PracticeSessionViewModelTest {
 
     @Test
     fun practiceFlowChecksAnswerAdvancesAndFinishesAttempt() = runTest {
-        var now = 1_000L
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 1_000L
         val fakeClock = object : AppClock {
-            override fun nowEpochMs(): Long = now
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
         }
         val fakeRepo = FakeAttemptRepository("att-test-1", itemCount = 2)
         val fakeBookmarks = FakeBookmarkRepository()
@@ -69,49 +66,54 @@ class PracticeSessionViewModelTest {
             bookmarkRepository = fakeBookmarks,
             clock = fakeClock,
         )
-
-        advanceUntilIdle()
-        assertEquals(0, vm.uiState.value.currentIndex)
-        assertEquals(2, vm.uiState.value.items.size)
-
-        vm.toggleBookmarkCurrent()
-        advanceUntilIdle()
-        assertTrue(vm.uiState.value.isCurrentBookmarked)
-
-        now = 5_000L
-        vm.selectOption("a")
-        vm.checkAnswer()
-        advanceUntilIdle()
-
-        assertTrue(vm.uiState.value.isCurrentChecked)
-        assertEquals(4_000L, vm.uiState.value.items[0].timeSpentMs)
-
-        vm.nextOrFinish()
-        advanceUntilIdle()
-        assertEquals(1, vm.uiState.value.currentIndex)
-        assertTrue(vm.uiState.value.isLastQuestion)
-
         val finishedEvents = mutableListOf<String>()
-        val collectJob = launch {
+        val collectJob = launch(UnconfinedTestDispatcher(testScheduler)) {
             finishedEvents.add(vm.finishedEvents.first())
         }
+        try {
+            runCurrent()
+            assertEquals(0, vm.uiState.value.currentIndex)
+            assertEquals(2, vm.uiState.value.items.size)
 
-        now = 9_000L
-        vm.selectOption("a")
-        vm.checkAnswer()
-        advanceUntilIdle()
-        vm.nextOrFinish()
-        advanceUntilIdle()
+            vm.toggleBookmarkCurrent()
+            runCurrent()
+            assertTrue(vm.uiState.value.isCurrentBookmarked)
 
-        assertEquals(listOf("att-test-1"), finishedEvents)
-        assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-test-1")?.status)
-        collectJob.cancel()
+            advanceTimeBy(4_000L)
+            vm.selectOption("a")
+            vm.checkAnswer()
+            runCurrent()
+
+            assertTrue(vm.uiState.value.isCurrentChecked)
+            assertEquals(4_000L, vm.uiState.value.items[0].timeSpentMs)
+
+            vm.nextOrFinish()
+            runCurrent()
+            assertEquals(1, vm.uiState.value.currentIndex)
+            assertTrue(vm.uiState.value.isLastQuestion)
+
+            advanceTimeBy(4_000L)
+            vm.selectOption("a")
+            vm.checkAnswer()
+            runCurrent()
+            vm.nextOrFinish()
+            runCurrent()
+
+            assertEquals(listOf("att-test-1"), finishedEvents)
+            assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-test-1")?.status)
+        } finally {
+            collectJob.cancel()
+            vm.viewModelScope.cancel()
+        }
     }
 
     @Test
     fun workbookPackModeSavesWithoutImmediateFeedbackAndAllowsPrevNext() = runTest {
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 10_000L
         val fakeClock = object : AppClock {
-            override fun nowEpochMs(): Long = 10_000L
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
         }
         val fakeRepo = FakeAttemptRepository("att-pack-1", itemCount = 2, mode = AttemptMode.PRACTICE_PACK)
         val vm = PracticeSessionViewModel(
@@ -120,33 +122,38 @@ class PracticeSessionViewModelTest {
             bookmarkRepository = FakeBookmarkRepository(),
             clock = fakeClock,
         )
+        try {
+            runCurrent()
+            assertTrue(vm.uiState.value.isPackWorkbookMode)
 
-        advanceUntilIdle()
-        assertTrue(vm.uiState.value.isPackWorkbookMode)
+            vm.selectOption("a")
+            runCurrent()
+            assertFalse(vm.uiState.value.isCurrentChecked) // No immediate feedback in Pack mode!
+            assertEquals("a", vm.uiState.value.items[0].selectedOptionId)
 
-        vm.selectOption("a")
-        advanceUntilIdle()
-        assertFalse(vm.uiState.value.isCurrentChecked) // No immediate feedback in Pack mode!
-        assertEquals("a", vm.uiState.value.items[0].selectedOptionId)
-
-        vm.nextOrFinish()
-        advanceUntilIdle()
-        assertEquals(1, vm.uiState.value.currentIndex)
-        vm.goPrevious()
-        advanceUntilIdle()
-        assertEquals(0, vm.uiState.value.currentIndex)
+            vm.nextOrFinish()
+            runCurrent()
+            assertEquals(1, vm.uiState.value.currentIndex)
+            vm.goPrevious()
+            runCurrent()
+            assertEquals(0, vm.uiState.value.currentIndex)
+        } finally {
+            vm.viewModelScope.cancel()
+        }
     }
 
     @Test
     fun optionalTimerAutoFinishesWhenFakeClockExpires() = runTest {
-        var now = 10_000L
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 10_000L
         val fakeClock = object : AppClock {
-            override fun nowEpochMs(): Long = now
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
         }
         val fakeRepo = FakeAttemptRepository(
             attemptId = "att-timed",
             itemCount = 2,
-            endsAtEpochMs = 12_000L, // 2 seconds left
+            endsAtEpochMs = startTime + 2_000L, // 2 seconds left
         )
         val vm = PracticeSessionViewModel(
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-timed")),
@@ -154,17 +161,21 @@ class PracticeSessionViewModelTest {
             bookmarkRepository = FakeBookmarkRepository(),
             clock = fakeClock,
         )
-
         val finished = mutableListOf<String>()
-        val job = launch { finished.add(vm.finishedEvents.first()) }
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            finished.add(vm.finishedEvents.first())
+        }
+        try {
+            runCurrent()
+            advanceTimeBy(2_500L)
+            runCurrent()
 
-        now = 12_500L
-        advanceTimeBy(1_500L)
-        advanceUntilIdle()
-
-        assertEquals(listOf("att-timed"), finished)
-        assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-timed")?.status)
-        job.cancel()
+            assertEquals(listOf("att-timed"), finished)
+            assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-timed")?.status)
+        } finally {
+            job.cancel()
+            vm.viewModelScope.cancel()
+        }
     }
 }
 
