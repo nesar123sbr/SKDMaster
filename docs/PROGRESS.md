@@ -49,4 +49,26 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Tema bawaan memakai palet akademik kontras tinggi aplikasi (`dynamicColor = false`) agar warna status dan keterbacaan konsisten di mode terang maupun gelap (opsi tema akan bisa dipilih pengguna di Fase 11).
 
 ### Langkah Berikutnya
-- **Fase 2 — Irisan Tipis**: Skema Room v1 lengkap (`Question`, `Pack`, `Lesson`, `LessonProgress`, `Attempt`, `AttemptItem`, `Bookmark`, `QuestionStat`) dengan export schema, 1 pack JSON awal berisi 3 soal per submateri non-figural (54 soal berkualitas), impor pack ke Room, mesin skoring SKD 2026 lengkap dengan unit test, serta alur latihan 10 soal → umpan balik langsung & pembahasan → layar hasil.
+- **Fase 2 — Irisan Tipis**: Selesai (lihat bagian di bawah).
+
+---
+
+## Fase 2 — Irisan Tipis (SELESAI)
+
+### Yang Dikerjakan
+- Membangun skema Room v1 (`SkdDatabase`) dengan export schema otomatis (`app/schemas/id.projectLatihan.skdmaster.data.db.SkdDatabase/1.json`) yang mencakup seluruh 8 tabel spesifikasi (`questions`, `packs`, `lessons`, `lesson_progress`, `attempts`, `attempt_items`, `bookmarks`, `question_stats`) beserta indeks komposit `(category, subCategory, active)`, `difficulty`, `packId`, dan relasi cascade.
+- Menyusun paket soal awal `app/src/main/assets/packs/pack_dasar_skd_2026.json` berisi **54 soal** terverifikasi (3 soal per submateri untuk seluruh 18 submateri non-figural SKD 2026: TWK 15, TIU 21, TKP 18), lengkap dengan `slots` pada TKP, `passage` pada Bahasa Indonesia, dan opsi tetap 4 pilihan pada `PERBANDINGAN_KUANTITATIF`.
+- Membangun `SkdScorer` (TWK/TIU benar 5 salah/kosong 0; TKP 1–5 kosong 0; 3 profil ambang batas; rincian submateri & distribusi TKP), `StaticQuestionResolver` deterministik berbasis FNV-1a, `AssetPackBootstrap` (berjalan di `Dispatchers.IO`, transaksi per 500 soal, menjaga `reportedWrong`), serta `QuestionRepositoryImpl` & `AttemptRepositoryImpl`.
+- Menghubungkan alur penuh end-to-end: Tab Latihan → Latihan Cepat 10 Soal / per kategori → `PracticeSessionScreen` (huruf opsi A–E dinamis, umpan balik langsung + pembahasan, skor semua opsi pada TKP, penyimpanan langsung ke Room) → `ResultScreen` (membaca snapshot `resolvedJson` tanpa membangkitkan ulang, filter ulasan, dan tombol "Laporkan soal salah").
+- Menambahkan unit test: `SkdScorerTest` (nilai maksimum 150/175/225, batas tepat & batas−1 di 3 profil), `StaticQuestionResolverTest`, `StarterPackValidationTest`, dan `PracticeSessionViewModelTest`.
+
+### Bukti Gerbang
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (seluruh 16 unit test lulus, lint debug lulus, schema Room v1 terekspor, 0 warning kompilasi).
+- Pemeriksaan arsitektur & diff: `domain/` dan `core/` bebas `android.*`; seluruh query DB di `Dispatchers.IO`; `PracticeSessionViewModel` & `ResultViewModel` tahan rotasi karena membaca state & posisi dari Room.
+- Status perangkat: `BELUM DIUJI DI PERANGKAT` (langkah uji Fase 2 ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Asumsi Tercatat
+- Pada mode Latihan Topik / Mini-Kuis, statistik `QuestionStat` diperbarui saat pengguna menekan "Periksa Jawaban", sedangkan pada mode Live Test & Paket Soal akan diperbarui saat sesi dikumpulkan agar tidak terjadi penghitungan ganda.
+
+### Langkah Berikutnya
+- **Fase 3 — Bank Soal**: Membangun validator soal penuh (error vs peringatan lint: pembahasan menyebut huruf opsi, opsi terbaik terpanjang >40%, kemiripan trigram nyaris duplikat, `reviewed:false`), importer streaming latar belakang dengan batas ukuran & keamanan path gambar/base64, impor SAF, laporan impor detail (id + alasan), daftar soal dengan Paging 3, serta migrasi Room v1→v2 + tes migrasi & tes importer.

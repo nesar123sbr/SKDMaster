@@ -1,0 +1,173 @@
+package id.projectLatihan.skdmaster.data.db
+
+import androidx.paging.PagingSource
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+data class CategoryCountRow(
+    val category: String,
+    val count: Int,
+)
+
+@Dao
+interface QuestionDao {
+    @Query("SELECT COUNT(*) FROM questions WHERE active = 1 AND reportedWrong = 0")
+    fun observeActiveCount(): Flow<Int>
+
+    @Query("SELECT category, COUNT(*) AS count FROM questions WHERE active = 1 AND reportedWrong = 0 GROUP BY category")
+    fun observeCategoryCounts(): Flow<List<CategoryCountRow>>
+
+    @Query("SELECT * FROM questions WHERE id IN (:ids)")
+    suspend fun getByIds(ids: List<String>): List<QuestionEntity>
+
+    @Query("SELECT * FROM questions WHERE active = 1 AND reportedWrong = 0")
+    suspend fun getAllActiveEligible(): List<QuestionEntity>
+
+    @Query("SELECT * FROM questions WHERE active = 1 AND reportedWrong = 0 AND category = :category")
+    suspend fun getActiveByCategory(category: String): List<QuestionEntity>
+
+    @Query("SELECT * FROM questions WHERE active = 1 AND reportedWrong = 0 AND packId = :packId")
+    suspend fun getActiveByPack(packId: String): List<QuestionEntity>
+
+    @Query("SELECT * FROM questions WHERE active = 1 ORDER BY category, subCategory, id")
+    fun pagingAllActive(): PagingSource<Int, QuestionEntity>
+
+    @Upsert
+    suspend fun upsertAll(questions: List<QuestionEntity>)
+
+    @Query("UPDATE questions SET reportedWrong = 1 WHERE id = :questionId")
+    suspend fun markReportedWrong(questionId: String)
+
+    @Query("UPDATE questions SET active = :active WHERE packId = :packId")
+    suspend fun setPackQuestionsActive(packId: String, active: Boolean)
+
+    @Query("DELETE FROM questions WHERE packId = :packId")
+    suspend fun deleteByPack(packId: String)
+}
+
+@Dao
+interface PackDao {
+    @Query("SELECT * FROM packs ORDER BY importedAt DESC, packId ASC")
+    fun observeAll(): Flow<List<PackEntity>>
+
+    @Query("SELECT * FROM packs WHERE packId = :packId")
+    suspend fun getById(packId: String): PackEntity?
+
+    @Upsert
+    suspend fun upsert(pack: PackEntity)
+
+    @Query("UPDATE packs SET active = :active WHERE packId = :packId")
+    suspend fun setActive(packId: String, active: Boolean)
+
+    @Query("DELETE FROM packs WHERE packId = :packId")
+    suspend fun delete(packId: String)
+}
+
+@Dao
+interface AttemptDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAttempt(attempt: AttemptEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertItems(items: List<AttemptItemEntity>)
+
+    @Query("SELECT * FROM attempts WHERE id = :attemptId")
+    fun observeAttempt(attemptId: String): Flow<AttemptEntity?>
+
+    @Query("SELECT * FROM attempts WHERE id = :attemptId")
+    suspend fun getAttempt(attemptId: String): AttemptEntity?
+
+    @Query("SELECT * FROM attempt_items WHERE attemptId = :attemptId ORDER BY position ASC")
+    fun observeItems(attemptId: String): Flow<List<AttemptItemEntity>>
+
+    @Query("SELECT * FROM attempt_items WHERE attemptId = :attemptId ORDER BY position ASC")
+    suspend fun getItems(attemptId: String): List<AttemptItemEntity>
+
+    @Query("SELECT * FROM attempt_items WHERE id = :itemId")
+    suspend fun getItem(itemId: String): AttemptItemEntity?
+
+    @Query(
+        "UPDATE attempt_items SET selectedOptionId = :selectedOptionId, scoreEarned = :scoreEarned, " +
+            "timeSpentMs = timeSpentMs + :timeSpentDeltaMs, answeredAt = :answeredAt WHERE id = :itemId",
+    )
+    suspend fun updateItemAnswer(
+        itemId: String,
+        selectedOptionId: String?,
+        scoreEarned: Int,
+        timeSpentDeltaMs: Long,
+        answeredAt: Long?,
+    )
+
+    @Query("UPDATE attempt_items SET flagged = :flagged WHERE id = :itemId")
+    suspend fun updateItemFlag(itemId: String, flagged: Boolean)
+
+    @Query("UPDATE attempts SET currentPosition = :position WHERE id = :attemptId")
+    suspend fun updateCurrentPosition(attemptId: String, position: Int)
+
+    @Query(
+        "UPDATE attempts SET status = :status, finishedAt = :finishedAt, scoreTwk = :scoreTwk, " +
+            "scoreTiu = :scoreTiu, scoreTkp = :scoreTkp, total = :total, passed = :passed WHERE id = :attemptId",
+    )
+    suspend fun completeAttempt(
+        attemptId: String,
+        status: String,
+        finishedAt: Long,
+        scoreTwk: Int,
+        scoreTiu: Int,
+        scoreTkp: Int,
+        total: Int,
+        passed: Boolean,
+    )
+
+    @Query("SELECT * FROM attempts ORDER BY startedAt DESC LIMIT :limit")
+    fun observeRecentAttempts(limit: Int): Flow<List<AttemptEntity>>
+
+    @Query("SELECT * FROM attempts WHERE status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
+    fun observeLatestInProgress(): Flow<AttemptEntity?>
+}
+
+@Dao
+interface QuestionStatDao {
+    @Query("SELECT * FROM question_stats WHERE questionId = :questionId")
+    suspend fun getByQuestionId(questionId: String): QuestionStatEntity?
+
+    @Query("SELECT * FROM question_stats")
+    suspend fun getAll(): List<QuestionStatEntity>
+
+    @Upsert
+    suspend fun upsert(stat: QuestionStatEntity)
+}
+
+@Dao
+interface BookmarkDao {
+    @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM bookmarks WHERE targetType = :targetType AND targetId = :targetId)")
+    fun observeIsBookmarked(targetType: String, targetId: String): Flow<Boolean>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(bookmark: BookmarkEntity)
+
+    @Query("DELETE FROM bookmarks WHERE targetType = :targetType AND targetId = :targetId")
+    suspend fun delete(targetType: String, targetId: String)
+}
+
+@Dao
+interface LessonDao {
+    @Query("SELECT * FROM lessons ORDER BY orderIndex ASC, lessonId ASC")
+    fun observeAllLessons(): Flow<List<LessonEntity>>
+
+    @Query("SELECT * FROM lesson_progress")
+    fun observeAllProgress(): Flow<List<LessonProgressEntity>>
+
+    @Upsert
+    suspend fun upsertLessons(lessons: List<LessonEntity>)
+
+    @Upsert
+    suspend fun upsertProgress(progress: LessonProgressEntity)
+}

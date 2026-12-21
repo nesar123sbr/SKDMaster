@@ -1,0 +1,164 @@
+package id.projectLatihan.skdmaster.domain.model
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+enum class QuestionKind {
+    STATIC,
+    TEMPLATE,
+    GENERATOR,
+}
+
+@Serializable
+enum class AttemptMode {
+    PRACTICE_TOPIC,
+    PRACTICE_PACK,
+    LIVE_TEST,
+    MINI_QUIZ,
+}
+
+@Serializable
+enum class AttemptStatus {
+    IN_PROGRESS,
+    COMPLETED,
+    ABANDONED,
+}
+
+@Serializable
+data class PackFileJson(
+    val schemaVersion: Int = 1,
+    val syllabus: String = "2026",
+    val packId: String,
+    val title: String,
+    val version: Int = 1,
+    val questions: List<RawQuestionJson> = emptyList(),
+)
+
+@Serializable
+data class RawQuestionJson(
+    val id: String,
+    val kind: String = "STATIC",
+    val category: String,
+    val subCategory: String,
+    val tags: List<String> = emptyList(),
+    val difficulty: Int = 2,
+    val passage: String? = null,
+    val stem: String? = null,
+    val stemVariants: List<String> = emptyList(),
+    val stemImage: String? = null,
+    val slots: Map<String, List<String>> = emptyMap(),
+    val options: List<RawOptionJson> = emptyList(),
+    val shuffleOptions: Boolean = true,
+    val explanation: String = "",
+    val sourceNote: String? = null,
+    val reviewed: Boolean = false,
+    // Template fields (used in Phase 4+)
+    val params: Map<String, kotlinx.serialization.json.JsonObject> = emptyMap(),
+    val derived: Map<String, String> = emptyMap(),
+    val constraints: List<String> = emptyList(),
+    val answer: kotlinx.serialization.json.JsonObject? = null,
+    val distractors: List<kotlinx.serialization.json.JsonObject> = emptyList(),
+    // Generator fields (used in Phase 4-6)
+    val generator: String? = null,
+    val config: kotlinx.serialization.json.JsonObject? = null,
+)
+
+@Serializable
+data class RawOptionJson(
+    val id: String,
+    val text: String,
+    val score: Int,
+    val image: String? = null,
+    val pinned: Boolean = false,
+)
+
+@Serializable
+data class ResolvedOption(
+    val id: String,
+    val text: String,
+    val score: Int,
+    val imageBase64: String? = null,
+    val figureJson: String? = null,
+)
+
+@Serializable
+data class ResolvedQuestion(
+    val questionId: String,
+    val kind: QuestionKind,
+    val category: TestCategory,
+    val subCategory: SubCategory,
+    val difficulty: Int,
+    val passage: String? = null,
+    val stem: String,
+    val stemImageBase64: String? = null,
+    val figurePromptJson: String? = null,
+    val options: List<ResolvedOption>,
+    val explanation: String,
+    val sourceNote: String? = null,
+    val reviewed: Boolean = false,
+) {
+    val maxOptionScore: Int
+        get() = options.maxOfOrNull { it.score } ?: 0
+
+    fun scoreForOption(optionId: String?): Int {
+        if (optionId == null) return 0
+        return options.firstOrNull { it.id == optionId }?.score ?: 0
+    }
+}
+
+data class StoredQuestion(
+    val id: String,
+    val packId: String,
+    val kind: QuestionKind,
+    val category: TestCategory,
+    val subCategory: SubCategory,
+    val tags: List<String>,
+    val difficulty: Int,
+    val payloadJson: String,
+    val contentHash: String,
+    val reviewed: Boolean,
+    val active: Boolean,
+    val reportedWrong: Boolean,
+)
+
+data class PackSummary(
+    val packId: String,
+    val title: String,
+    val version: Int,
+    val source: String,
+    val questionCount: Int,
+    val importedAt: Long,
+    val active: Boolean,
+)
+
+data class AttemptRecord(
+    val id: String,
+    val mode: AttemptMode,
+    val title: String,
+    val startedAt: Long,
+    val endsAtEpochMs: Long?,
+    val finishedAt: Long?,
+    val status: AttemptStatus,
+    val profile: ThresholdProfile,
+    val thresholdsJson: String,
+    val scoreTwk: Int,
+    val scoreTiu: Int,
+    val scoreTkp: Int,
+    val total: Int,
+    val passed: Boolean,
+    val currentPosition: Int,
+)
+
+data class AttemptItemRecord(
+    val id: String,
+    val attemptId: String,
+    val position: Int,
+    val questionId: String,
+    val seed: Long,
+    val resolved: ResolvedQuestion,
+    val selectedOptionId: String?,
+    val scoreEarned: Int,
+    val flagged: Boolean,
+    val timeSpentMs: Long,
+    val answeredAt: Long?,
+)

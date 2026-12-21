@@ -25,3 +25,10 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Dari **Beranda**, ketuk tombol aksi cepat (Pelajari Materi, Latihan Soal, Simulasi Live Test) dan ikon **Pengaturan** di pojok kanan atas, lalu tekan tombol kembali.
 - [ ] Putar layar (portrait ↔ landscape) pada tiap tab; pastikan tidak crash dan konten tetap rapi.
 - [ ] Uji mode gelap (Dark Mode) di pengaturan sistem HP; pastikan kontras teks dan kartu jelas.
+
+### Fase 2 — Irisan Tipis (Pack JSON → Room → Latihan 10 Soal → Pembahasan → Hasil)
+- [ ] Buka tab **Latihan**; pastikan jumlah soal aktif dari `pack_dasar_skd_2026.json` tampil (54 soal: TWK 15, TIU 21, TKP 18) tanpa macet saat startup.
+- [ ] Ketuk **Mulai Latihan 10 Soal**; kerjakan satu per satu, pilih opsi, ketuk **Periksa Jawaban**, dan pastikan pembahasan langsung muncul (untuk TKP, skor 1–5 setiap opsi muncul).
+- [ ] Putar layar saat berada di tengah sesi latihan; pastikan posisi soal dan jawaban yang sudah diperiksa tidak hilang.
+- [ ] Selesaikan sampai soal ke-10 dan ketuk **Lihat Hasil**; pastikan total skor, rincian TWK/TIU/TKP, rincian submateri, dan ulasan soal tampil sesuai snapshot jawaban.
+- [ ] Coba filter ulasan (`Semua` / `Perlu Diperbaiki` / `Optimal`) dan tombol **Laporkan soal salah** pada salah satu soal; pastikan jumlah soal aktif berkurang 1.

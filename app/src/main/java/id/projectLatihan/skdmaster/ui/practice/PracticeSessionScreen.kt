@@ -1,0 +1,308 @@
+package id.projectLatihan.skdmaster.ui.practice
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import id.projectLatihan.skdmaster.R
+import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PracticeSessionScreen(
+    onBack: () -> Unit,
+    onFinished: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: PracticeSessionViewModel = hiltViewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val semantic = LocalSemanticColors.current
+
+    LaunchedEffect(viewModel) {
+        viewModel.finishedEvents.collect { id ->
+            onFinished(id)
+        }
+    }
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = {
+                    val label = if (state.items.isNotEmpty()) {
+                        stringResource(
+                            R.string.session_progress_fmt,
+                            state.currentIndex + 1,
+                            state.items.size,
+                        )
+                    } else {
+                        stringResource(R.string.nav_practice)
+                    }
+                    Text(text = label)
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                        )
+                    }
+                },
+            )
+        },
+        bottomBar = {
+            if (state.currentItem != null) {
+                Surface(tonalElevation = 3.dp) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                    ) {
+                        if (!state.isCurrentChecked) {
+                            Button(
+                                onClick = viewModel::checkAnswer,
+                                enabled = state.pendingOptionId != null,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .defaultMinSize(minHeight = 48.dp),
+                            ) {
+                                Text(text = stringResource(R.string.session_check_answer))
+                            }
+                        } else {
+                            Button(
+                                onClick = viewModel::nextOrFinish,
+                                enabled = !state.isFinishing,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .defaultMinSize(minHeight = 48.dp),
+                            ) {
+                                val nextLabel = if (state.isLastQuestion) {
+                                    stringResource(R.string.session_finish_and_result)
+                                } else {
+                                    stringResource(R.string.session_next_question)
+                                }
+                                Text(text = nextLabel)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+    ) { innerPadding ->
+        val item = state.currentItem
+        if (state.isLoading) {
+            LinearProgressIndicator(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(innerPadding),
+            )
+            return@Scaffold
+        }
+        if (item == null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(16.dp),
+            ) {
+                Text(text = stringResource(R.string.session_empty_error))
+            }
+            return@Scaffold
+        }
+
+        val resolved = item.resolved
+        val checked = state.isCurrentChecked
+        val selectedId = if (checked) item.selectedOptionId else state.pendingOptionId
+        val maxOptScore = resolved.maxOptionScore
+
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                val progress = (state.currentIndex + 1).toFloat() / state.items.size.coerceAtLeast(1)
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AssistChip(onClick = {}, enabled = false, label = { Text(resolved.category.name) })
+                    AssistChip(
+                        onClick = {},
+                        enabled = false,
+                        label = { Text(resolved.subCategory.displayTitle) },
+                    )
+                }
+            }
+
+            resolved.passage?.takeIf { it.isNotBlank() }?.let { passage ->
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        ),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.session_passage_label),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = passage,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                    }
+                }
+            }
+
+            item {
+                Text(
+                    text = resolved.stem,
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+
+            itemsIndexed(resolved.options, key = { _, opt -> opt.id }) { index, option ->
+                val letter = ('A' + index).toString()
+                val isSelected = selectedId == option.id
+                val isBest = option.score == maxOptScore && option.score > 0
+
+                val containerColor = when {
+                    checked && isBest -> semantic.successContainer
+                    checked && isSelected && resolved.category != TestCategory.TKP && !isBest ->
+                        MaterialTheme.colorScheme.errorContainer
+                    isSelected -> MaterialTheme.colorScheme.primaryContainer
+                    else -> MaterialTheme.colorScheme.surface
+                }
+                val borderColor = when {
+                    checked && isBest -> semantic.success
+                    checked && isSelected && resolved.category != TestCategory.TKP && !isBest ->
+                        MaterialTheme.colorScheme.error
+                    isSelected -> MaterialTheme.colorScheme.primary
+                    else -> MaterialTheme.colorScheme.outline
+                }
+
+                OutlinedCard(
+                    onClick = { viewModel.selectOption(option.id) },
+                    enabled = !checked,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 52.dp),
+                    colors = CardDefaults.outlinedCardColors(containerColor = containerColor),
+                    border = BorderStroke(if (isSelected || (checked && isBest)) 2.dp else 1.dp, borderColor),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text(
+                            text = "$letter.",
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            text = option.text,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (checked && resolved.category == TestCategory.TKP) {
+                            Text(
+                                text = stringResource(R.string.session_option_score_fmt, option.score),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (isBest) semantic.success else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (checked) {
+                item {
+                    val earned = resolved.scoreForOption(item.selectedOptionId)
+                    val isOptimal = earned >= maxOptScore && earned > 0
+                    val bannerBg = when {
+                        isOptimal -> semantic.successContainer
+                        resolved.category == TestCategory.TKP -> semantic.warningContainer
+                        else -> MaterialTheme.colorScheme.errorContainer
+                    }
+                    val bannerTitle = when {
+                        resolved.category == TestCategory.TKP ->
+                            stringResource(R.string.session_feedback_tkp_fmt, earned)
+                        isOptimal -> stringResource(R.string.session_feedback_correct, earned)
+                        else -> stringResource(R.string.session_feedback_wrong)
+                    }
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = bannerBg),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = bannerTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = stringResource(R.string.session_explanation_title),
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                            Text(
+                                text = resolved.explanation,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

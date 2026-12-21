@@ -1,0 +1,134 @@
+package id.projectLatihan.skdmaster.data.db
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(
+    tableName = "questions",
+    indices = [
+        Index(value = ["category", "subCategory", "active"]),
+        Index(value = ["difficulty"]),
+        Index(value = ["packId"]),
+    ],
+)
+data class QuestionEntity(
+    @PrimaryKey val id: String,
+    val packId: String,
+    val kind: String,
+    val category: String,
+    val subCategory: String,
+    val tagsJson: String,
+    val difficulty: Int,
+    val payloadJson: String,
+    val contentHash: String,
+    val reviewed: Boolean,
+    val active: Boolean,
+    val reportedWrong: Boolean,
+)
+
+@Entity(tableName = "packs")
+data class PackEntity(
+    @PrimaryKey val packId: String,
+    val title: String,
+    val version: Int,
+    val source: String,
+    val questionCount: Int,
+    val importedAt: Long,
+    val active: Boolean,
+)
+
+@Entity(
+    tableName = "lessons",
+    indices = [Index(value = ["category", "subCategory"])],
+)
+data class LessonEntity(
+    @PrimaryKey val lessonId: String,
+    val category: String,
+    val subCategory: String,
+    val title: String,
+    val summary: String,
+    val orderIndex: Int,
+    val blocksJson: String,
+    val reviewed: Boolean,
+)
+
+@Entity(tableName = "lesson_progress")
+data class LessonProgressEntity(
+    @PrimaryKey val lessonId: String,
+    val status: String,
+    val scrollPos: Int,
+    val completedAt: Long?,
+)
+
+@Entity(
+    tableName = "attempts",
+    indices = [Index(value = ["mode", "status"]), Index(value = ["startedAt"])],
+)
+data class AttemptEntity(
+    @PrimaryKey val id: String,
+    val mode: String,
+    val title: String,
+    val startedAt: Long,
+    val endsAtEpochMs: Long?,
+    val finishedAt: Long?,
+    val status: String,
+    val profile: String,
+    val thresholdsJson: String,
+    val scoreTwk: Int,
+    val scoreTiu: Int,
+    val scoreTkp: Int,
+    val total: Int,
+    val passed: Boolean,
+    val currentPosition: Int,
+)
+
+@Entity(
+    tableName = "attempt_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = AttemptEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["attemptId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [
+        Index(value = ["attemptId", "position"], unique = true),
+        Index(value = ["questionId"]),
+    ],
+)
+data class AttemptItemEntity(
+    @PrimaryKey val id: String,
+    val attemptId: String,
+    val position: Int,
+    val questionId: String,
+    val seed: Long,
+    val resolvedJson: String,
+    val selectedOptionId: String?,
+    val scoreEarned: Int,
+    val flagged: Boolean,
+    val timeSpentMs: Long,
+    val answeredAt: Long?,
+)
+
+@Entity(
+    tableName = "bookmarks",
+    indices = [Index(value = ["targetType", "targetId"], unique = true)],
+)
+data class BookmarkEntity(
+    @PrimaryKey val id: String,
+    val targetType: String,
+    val targetId: String,
+    val createdAt: Long,
+)
+
+@Entity(tableName = "question_stats")
+data class QuestionStatEntity(
+    @PrimaryKey val questionId: String,
+    val timesSeen: Int,
+    val timesBest: Int,
+    val lastSeenAt: Long,
+    val lastWasWrong: Boolean,
+)

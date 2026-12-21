@@ -15,6 +15,7 @@
     <string name="cat_twk_title">TWK — Tes Wawasan Kebangsaan</string>
     <string name="cat_tiu_title">TIU — Tes Intelegensia Umum</string>
     <string name="cat_tkp_title">TKP — Tes Karakteristik Pribadi</string>
+    <string name="cat_all_label">Campuran SKD</string>
     <string name="skd_syllabus_badge">Kisi-kisi SKD %1$d • Offline Penuh</string>
     <string name="skd_summary_counts">%1$d Soal • %2$d Menit • Maks %3$d</string>
     <string name="skd_category_rule_fmt">%1$d soal • Maks %2$d</string>
@@ -40,7 +41,50 @@
 
     <!-- Latihan -->
     <string name="practice_header">Latihan Soal Adaptif</string>
-    <string name="practice_subtitle">Pilih topik atau paket soal untuk mulai berlatih.</string>
+    <string name="practice_subtitle">Pilih topik atau mulai latihan cepat 10 soal dengan pembahasan langsung.</string>
+    <string name="practice_quick_title">Latihan Cepat 10 Soal</string>
+    <string name="practice_quick_desc">Campuran acak TWK, TIU, dan TKP dengan pembahasan langsung setiap soal.</string>
+    <string name="practice_start_10">Mulai Latihan 10 Soal</string>
+    <string name="practice_start_category_fmt">Latihan %1$s (10 Soal)</string>
+    <string name="practice_bank_count_fmt">Tersedia %1$d soal aktif di bank lokal</string>
+    <string name="practice_category_count_fmt">%1$d soal tersedia</string>
+    <string name="practice_loading_bank">Menyiapkan bank soal lokal…</string>
+
+    <!-- Sesi Latihan -->
+    <string name="session_progress_fmt">Soal %1$d dari %2$d</string>
+    <string name="session_passage_label">Bacaan</string>
+    <string name="session_check_answer">Periksa Jawaban</string>
+    <string name="session_next_question">Soal Berikutnya</string>
+    <string name="session_finish_and_result">Lihat Hasil</string>
+    <string name="session_feedback_correct">Jawaban Benar (+%1$d)</string>
+    <string name="session_feedback_wrong">Jawaban Belum Tepat (+0)</string>
+    <string name="session_feedback_tkp_fmt">Skor TKP Diperoleh: %1$d / 5</string>
+    <string name="session_explanation_title">Pembahasan</string>
+    <string name="session_option_score_fmt">Skor %1$d</string>
+    <string name="session_empty_error">Sesi latihan tidak ditemukan.</string>
+
+    <!-- Hasil & Review -->
+    <string name="result_title">Hasil &amp; Pembahasan</string>
+    <string name="result_total_score_fmt">Total Skor: %1$d</string>
+    <string name="result_status_passed">Memenuhi ambang batas</string>
+    <string name="result_status_failed">Belum memenuhi ambang batas</string>
+    <string name="result_category_scores">Ringkasan Nilai</string>
+    <string name="result_twk_summary_fmt">TWK: %1$d (Benar %2$d • Salah %3$d • Kosong %4$d)</string>
+    <string name="result_tiu_summary_fmt">TIU: %1$d (Benar %2$d • Salah %3$d • Kosong %4$d)</string>
+    <string name="result_tkp_summary_fmt">TKP: %1$d (Rata-rata %2$.2f/5)</string>
+    <string name="result_tkp_dist_fmt">Skor 5: %1$d • Skor 3–4: %2$d • Skor 1–2: %3$d • Kosong: %4$d</string>
+    <string name="result_subcategories_title">Rincian per Submateri</string>
+    <string name="result_subcategory_row_fmt">%1$s: %2$d/%3$d optimal • Skor %4$d/%5$d</string>
+    <string name="result_review_title">Ulasan Soal</string>
+    <string name="result_filter_all">Semua</string>
+    <string name="result_filter_wrong">Perlu Diperbaiki</string>
+    <string name="result_filter_best">Optimal</string>
+    <string name="result_your_answer_fmt">Jawaban Anda: %1$s</string>
+    <string name="result_not_answered">Tidak dijawab</string>
+    <string name="result_best_answer_fmt">Jawaban Terbaik: %1$s</string>
+    <string name="result_report_wrong">Laporkan soal salah</string>
+    <string name="result_reported_done">Dilaporkan &amp; disembunyikan</string>
+    <string name="result_done_button">Selesai</string>
 
     <!-- Live Test -->
     <string name="livetest_header">Simulasi CAT Live Test</string>
