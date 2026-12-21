@@ -18,3 +18,10 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 
 ### Fase 0 — Baseline Proyek
 - [ ] Proyek bawaan berhasil di-build dan dipasang tanpa error.
+
+### Fase 1 — Fondasi & Navigasi 5 Tab
+- [ ] Aplikasi terbuka langsung ke tab **Beranda** tanpa crash dan tanpa izin internet.
+- [ ] Ketuk kelima tab di bilah bawah: **Beranda**, **Belajar**, **Latihan**, **Live Test**, **Statistik**; pastikan perpindahan lancar dan state terjaga.
+- [ ] Dari **Beranda**, ketuk tombol aksi cepat (Pelajari Materi, Latihan Soal, Simulasi Live Test) dan ikon **Pengaturan** di pojok kanan atas, lalu tekan tombol kembali.
+- [ ] Putar layar (portrait ↔ landscape) pada tiap tab; pastikan tidak crash dan konten tetap rapi.
+- [ ] Uji mode gelap (Dark Mode) di pengaturan sistem HP; pastikan kontras teks dan kartu jelas.

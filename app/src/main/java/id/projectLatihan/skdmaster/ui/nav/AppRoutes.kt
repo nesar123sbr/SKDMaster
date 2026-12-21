@@ -1,0 +1,24 @@
+package id.projectLatihan.skdmaster.ui.nav
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+sealed interface AppRoute {
+    @Serializable
+    data object Home : AppRoute
+
+    @Serializable
+    data object Learn : AppRoute
+
+    @Serializable
+    data object Practice : AppRoute
+
+    @Serializable
+    data object LiveTest : AppRoute
+
+    @Serializable
+    data object Stats : AppRoute
+
+    @Serializable
+    data object Settings : AppRoute
+}

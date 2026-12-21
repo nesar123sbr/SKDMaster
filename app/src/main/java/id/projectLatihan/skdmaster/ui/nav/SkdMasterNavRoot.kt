@@ -1,0 +1,128 @@
+package id.projectLatihan.skdmaster.ui.nav
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import id.projectLatihan.skdmaster.R
+import id.projectLatihan.skdmaster.ui.home.HomeScreen
+import id.projectLatihan.skdmaster.ui.learn.LearnScreen
+import id.projectLatihan.skdmaster.ui.livetest.LiveTestScreen
+import id.projectLatihan.skdmaster.ui.practice.PracticeScreen
+import id.projectLatihan.skdmaster.ui.settings.SettingsScreen
+import id.projectLatihan.skdmaster.ui.stats.StatsScreen
+
+private data class TopLevelTab(
+    val route: AppRoute,
+    @param:StringRes val labelRes: Int,
+    val icon: ImageVector,
+)
+
+private val topLevelTabs = listOf(
+    TopLevelTab(AppRoute.Home, R.string.nav_home, Icons.Outlined.Home),
+    TopLevelTab(AppRoute.Learn, R.string.nav_learn, Icons.AutoMirrored.Outlined.MenuBook),
+    TopLevelTab(AppRoute.Practice, R.string.nav_practice, Icons.Outlined.EditNote),
+    TopLevelTab(AppRoute.LiveTest, R.string.nav_livetest, Icons.Outlined.Timer),
+    TopLevelTab(AppRoute.Stats, R.string.nav_stats, Icons.Outlined.BarChart),
+)
+
+@Composable
+fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+
+    val showBottomBar = topLevelTabs.any { tab ->
+        currentDestination?.hasRoute(tab.route::class) == true
+    } || currentDestination == null
+
+    fun navigateTopLevel(route: AppRoute) {
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar {
+                    topLevelTabs.forEach { tab ->
+                        val selected = currentDestination?.hasRoute(tab.route::class) == true
+                        val label = stringResource(tab.labelRes)
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { navigateTopLevel(tab.route) },
+                            icon = { Icon(imageVector = tab.icon, contentDescription = label) },
+                            label = {
+                                Text(
+                                    text = label,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                        )
+                    }
+                }
+            }
+        },
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = AppRoute.Home,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+        ) {
+            composable<AppRoute.Home> {
+                HomeScreen(
+                    onOpenLearn = { navigateTopLevel(AppRoute.Learn) },
+                    onOpenPractice = { navigateTopLevel(AppRoute.Practice) },
+                    onOpenLiveTest = { navigateTopLevel(AppRoute.LiveTest) },
+                    onOpenSettings = { navController.navigate(AppRoute.Settings) },
+                )
+            }
+            composable<AppRoute.Learn> {
+                LearnScreen()
+            }
+            composable<AppRoute.Practice> {
+                PracticeScreen()
+            }
+            composable<AppRoute.LiveTest> {
+                LiveTestScreen()
+            }
+            composable<AppRoute.Stats> {
+                StatsScreen()
+            }
+            composable<AppRoute.Settings> {
+                SettingsScreen(onBack = { navController.popBackStack() })
+            }
+        }
+    }
+}

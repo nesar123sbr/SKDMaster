@@ -1,0 +1,87 @@
+{
+  "syllabusYear": 2026,
+  "referenceRegulation": "KepmenPANRB Nomor 674 Tahun 2026 (20 November 2026)",
+  "defaultDurationMinutes": 100,
+  "visualImpairmentDurationMinutes": 130,
+  "simulationQuotaDisclaimer": "Kuota soal per submateri di bawah ini adalah asumsi simulasi (tidak diatur resmi pada KepmenPANRB) dan dapat disesuaikan melalui berkas konfigurasi.",
+  "categories": [
+    {
+      "category": "TWK",
+      "questionCount": 30,
+      "correctScore": 5,
+      "wrongScore": 0,
+      "emptyScore": 0,
+      "minOptionScore": 0,
+      "maxOptionScore": 5,
+      "maxTotalScore": 150
+    },
+    {
+      "category": "TIU",
+      "questionCount": 35,
+      "correctScore": 5,
+      "wrongScore": 0,
+      "emptyScore": 0,
+      "minOptionScore": 0,
+      "maxOptionScore": 5,
+      "maxTotalScore": 175
+    },
+    {
+      "category": "TKP",
+      "questionCount": 45,
+      "correctScore": 5,
+      "wrongScore": 1,
+      "emptyScore": 0,
+      "minOptionScore": 1,
+      "maxOptionScore": 5,
+      "maxTotalScore": 225
+    }
+  ],
+  "thresholds": [
+    {
+      "profile": "UMUM",
+      "minTwk": 65,
+      "minTiu": 80,
+      "minTkp": 166,
+      "minTotal": null
+    },
+    {
+      "profile": "CUMLAUDE_DIASPORA",
+      "minTwk": null,
+      "minTiu": 85,
+      "minTkp": null,
+      "minTotal": 311
+    },
+    {
+      "profile": "DISABILITAS_PAPUA",
+      "minTwk": null,
+      "minTiu": 60,
+      "minTkp": null,
+      "minTotal": 286
+    }
+  ],
+  "subCategoryQuotas": [
+    { "subCategory": "NASIONALISME", "quota": 6 },
+    { "subCategory": "INTEGRITAS", "quota": 6 },
+    { "subCategory": "BELA_NEGARA", "quota": 6 },
+    { "subCategory": "EMPAT_KONSENSUS", "quota": 6 },
+    { "subCategory": "BAHASA_INDONESIA", "quota": 6 },
+
+    { "subCategory": "SILOGISME", "quota": 4 },
+    { "subCategory": "INDUKTIF", "quota": 3 },
+    { "subCategory": "ANALITIS", "quota": 4 },
+    { "subCategory": "BERHITUNG", "quota": 4 },
+    { "subCategory": "DERET_ANGKA", "quota": 5 },
+    { "subCategory": "PERBANDINGAN_KUANTITATIF", "quota": 3 },
+    { "subCategory": "SOAL_CERITA", "quota": 5 },
+    { "subCategory": "FIGURAL_SERIAL", "quota": 3 },
+    { "subCategory": "FIGURAL_ANALOGI", "quota": 2 },
+    { "subCategory": "FIGURAL_MATRIKS", "quota": 2 },
+
+    { "subCategory": "PELAYANAN_PUBLIK", "quota": 8 },
+    { "subCategory": "JEJARING_KERJA", "quota": 7 },
+    { "subCategory": "SOSIAL_BUDAYA", "quota": 7 },
+    { "subCategory": "ADAPTASI_TIK", "quota": 7 },
+    { "subCategory": "PROFESIONALISME", "quota": 8 },
+    { "subCategory": "ANTI_RADIKALISME", "quota": 8 }
+  ]
+}

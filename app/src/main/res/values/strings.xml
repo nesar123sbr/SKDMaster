@@ -1,3 +1,63 @@
 <resources>
     <string name="app_name">SKD Master</string>
+
+    <!-- Navigasi Utama -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_learn">Belajar</string>
+    <string name="nav_practice">Latihan</string>
+    <string name="nav_livetest">Live Test</string>
+    <string name="nav_stats">Statistik</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_open_settings">Buka Pengaturan</string>
+
+    <!-- Kategori & Informasi Umum SKD -->
+    <string name="cat_twk_title">TWK — Tes Wawasan Kebangsaan</string>
+    <string name="cat_tiu_title">TIU — Tes Intelegensia Umum</string>
+    <string name="cat_tkp_title">TKP — Tes Karakteristik Pribadi</string>
+    <string name="skd_syllabus_badge">Kisi-kisi SKD %1$d • Offline Penuh</string>
+    <string name="skd_summary_counts">%1$d Soal • %2$d Menit • Maks %3$d</string>
+    <string name="skd_category_rule_fmt">%1$d soal • Maks %2$d</string>
+    <string name="skd_threshold_label">Ambang Batas (%1$s)</string>
+    <string name="skd_threshold_umum_fmt">TWK ≥ %1$d, TIU ≥ %2$d, TKP ≥ %3$d</string>
+    <string name="skd_threshold_total_fmt">Total ≥ %1$d, TIU ≥ %2$d</string>
+    <string name="skd_quota_disclaimer_title">Catatan Kuota Simulasi</string>
+    <string name="skd_subcategories_count_fmt">%1$d submateri resmi</string>
+    <string name="skd_quota_item_fmt">%1$s (%2$d soal)</string>
+
+    <!-- Beranda -->
+    <string name="home_greeting">Siap Hadapi SKD CPNS 2026</string>
+    <string name="home_subtitle">Belajar materi, latihan adaptif, dan simulasi CAT tanpa internet.</string>
+    <string name="home_quick_actions">Mulai Cepat</string>
+    <string name="home_action_learn">Pelajari Materi</string>
+    <string name="home_action_practice">Latihan Soal</string>
+    <string name="home_action_livetest">Simulasi Live Test</string>
+    <string name="home_reference_title">Acuan Aturan SKD</string>
+
+    <!-- Belajar -->
+    <string name="learn_header">Materi Pembelajaran SKD 2026</string>
+    <string name="learn_subtitle">Seluruh 21 submateri resmi sesuai acuan terbaru.</string>
+
+    <!-- Latihan -->
+    <string name="practice_header">Latihan Soal Adaptif</string>
+    <string name="practice_subtitle">Pilih topik atau paket soal untuk mulai berlatih.</string>
+
+    <!-- Live Test -->
+    <string name="livetest_header">Simulasi CAT Live Test</string>
+    <string name="livetest_subtitle">Struktur soal, durasi, dan nilai ambang batas resmi SKD 2026.</string>
+    <string name="livetest_duration_normal">Durasi standar: %1$d menit</string>
+    <string name="livetest_duration_special">Durasi kebutuhan khusus disabilitas netra: %1$d menit</string>
+    <string name="livetest_passing_note">Status hasil disebut \"Memenuhi ambang batas\", bukan \"Lulus CPNS\", karena kelolosan ke SKB juga ditentukan peringkat.</string>
+
+    <!-- Statistik -->
+    <string name="stats_header">Statistik &amp; Riwayat</string>
+    <string name="stats_empty_title">Belum ada sesi dikerjakan</string>
+    <string name="stats_empty_body">Mulai latihan atau simulasi Live Test agar grafik tren, akurasi per submateri, dan riwayat tersimpan di sini.</string>
+
+    <!-- Pengaturan -->
+    <string name="settings_header">Pengaturan Aplikasi</string>
+    <string name="settings_offline_badge">100% Offline • Tanpa Izin Internet</string>
+    <string name="settings_config_section">Konfigurasi SKD Aktif</string>
+    <string name="settings_regulation_label">Acuan: %1$s</string>
+    <string name="settings_version_label">Versi aplikasi: %1$s</string>
 </resources>
