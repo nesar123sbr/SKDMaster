@@ -11,7 +11,30 @@ import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.domain.pack.ImportReportSummary
+import id.projectLatihan.skdmaster.domain.selector.QuestionSourceFilter
 import kotlinx.coroutines.flow.Flow
+
+data class PracticeAttemptRequest(
+    val title: String,
+    val mode: AttemptMode,
+    val profile: ThresholdProfile = ThresholdProfile.UMUM,
+    val category: TestCategory? = null,
+    val subCategories: Set<SubCategory> = emptySet(),
+    val packId: String? = null,
+    val questionCount: Int = 10,
+    val difficulties: Set<Int> = emptySet(),
+    val source: QuestionSourceFilter = QuestionSourceFilter.ALL,
+    val endsAtEpochMs: Long? = null,
+    val onlyReviewed: Boolean = false,
+    val boostWeakSubCategories: Boolean = true,
+)
+
+data class PackAttemptStats(
+    val packId: String,
+    val attemptCount: Int,
+    val bestScore: Int,
+    val lastFinishedAt: Long?,
+)
 
 interface QuestionRepository {
     suspend fun ensureBundledPacksLoaded()
@@ -60,6 +83,10 @@ interface AttemptRepository {
 
     suspend fun toggleFlag(itemId: String, flagged: Boolean)
     suspend fun updateCurrentPosition(attemptId: String, position: Int)
+    suspend fun createConfiguredPracticeAttempt(request: PracticeAttemptRequest): String
+    suspend fun createWrongRetryAttempt(sourceAttemptId: String): String
+    suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int
+    fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>>
     suspend fun finishAttempt(attemptId: String): AttemptRecord
     fun observeRecentAttempts(limit: Int = 20): Flow<List<AttemptRecord>>
 }

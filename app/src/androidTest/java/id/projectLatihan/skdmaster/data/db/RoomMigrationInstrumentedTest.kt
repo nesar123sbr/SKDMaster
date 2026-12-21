@@ -26,7 +26,13 @@ class RoomMigrationInstrumentedTest {
             close()
         }
 
-        val migrated = helper.runMigrationsAndValidate(TEST_DB, 2, true, SkdMigrations.MIGRATION_1_2)
+        val migrated = helper.runMigrationsAndValidate(
+            TEST_DB,
+            3,
+            true,
+            SkdMigrations.MIGRATION_1_2,
+            SkdMigrations.MIGRATION_2_3,
+        )
         migrated.query("SELECT packId FROM packs WHERE packId = 'p1'").use { cursor ->
             assert(cursor.moveToFirst())
             assert(cursor.getString(0) == "p1")

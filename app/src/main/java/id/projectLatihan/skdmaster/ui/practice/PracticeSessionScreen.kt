@@ -13,6 +13,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -22,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -83,6 +86,28 @@ fun PracticeSessionScreen(
                         )
                     }
                 },
+                actions = {
+                    state.remainingSeconds?.let { sec ->
+                        val mm = sec / 60
+                        val ss = sec % 60
+                        Text(
+                            text = "%02d:%02d".format(mm, ss),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (sec < 60) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(end = 4.dp),
+                        )
+                    }
+                    IconButton(onClick = viewModel::toggleBookmarkCurrent) {
+                        Icon(
+                            imageVector = if (state.isCurrentBookmarked) {
+                                Icons.Filled.Bookmark
+                            } else {
+                                Icons.Outlined.BookmarkBorder
+                            },
+                            contentDescription = stringResource(R.string.cd_toggle_bookmark),
+                        )
+                    }
+                },
             )
         },
         bottomBar = {
@@ -92,8 +117,34 @@ fun PracticeSessionScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        if (!state.isCurrentChecked) {
+                        if (state.isPackWorkbookMode) {
+                            OutlinedButton(
+                                onClick = viewModel::goPrevious,
+                                enabled = state.currentIndex > 0,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .defaultMinSize(minHeight = 48.dp),
+                            ) {
+                                Text(stringResource(R.string.session_prev_question))
+                            }
+                            Button(
+                                onClick = viewModel::nextOrFinish,
+                                enabled = !state.isFinishing,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .defaultMinSize(minHeight = 48.dp),
+                            ) {
+                                Text(
+                                    if (state.isLastQuestion) {
+                                        stringResource(R.string.session_submit_pack)
+                                    } else {
+                                        stringResource(R.string.session_next_question)
+                                    },
+                                )
+                            }
+                        } else if (!state.isCurrentChecked) {
                             Button(
                                 onClick = viewModel::checkAnswer,
                                 enabled = state.pendingOptionId != null,
@@ -193,26 +244,18 @@ fun PracticeSessionScreen(
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )
-                            Text(
-                                text = passage,
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
+                            Text(text = passage, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }
             }
 
             item {
-                Text(
-                    text = resolved.stem,
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                Text(text = resolved.stem, style = MaterialTheme.typography.bodyLarge)
             }
 
             resolved.figurePromptJson?.let { promptJson ->
-                item {
-                    FiguralPromptView(promptJson = promptJson)
-                }
+                item { FiguralPromptView(promptJson = promptJson) }
             }
 
             itemsIndexed(resolved.options, key = { _, opt -> opt.id }) { index, option ->
@@ -251,10 +294,7 @@ fun PracticeSessionScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(
-                            text = "$letter.",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
+                        Text(text = "$letter.", style = MaterialTheme.typography.titleMedium)
                         if (option.figureJson != null) {
                             FigureFromJsonTile(figureJson = option.figureJson, size = 64.dp)
                             Text(
@@ -305,18 +345,12 @@ fun PracticeSessionScreen(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            Text(
-                                text = bannerTitle,
-                                style = MaterialTheme.typography.titleMedium,
-                            )
+                            Text(text = bannerTitle, style = MaterialTheme.typography.titleMedium)
                             Text(
                                 text = stringResource(R.string.session_explanation_title),
                                 style = MaterialTheme.typography.labelLarge,
                             )
-                            Text(
-                                text = resolved.explanation,
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
+                            Text(text = resolved.explanation, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }

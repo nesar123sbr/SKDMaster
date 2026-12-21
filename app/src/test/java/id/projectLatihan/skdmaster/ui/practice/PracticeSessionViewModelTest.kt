@@ -13,20 +13,26 @@ import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
+import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
+import id.projectLatihan.skdmaster.domain.repo.PackAttemptStats
+import id.projectLatihan.skdmaster.domain.repo.PracticeAttemptRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -53,15 +59,21 @@ class PracticeSessionViewModelTest {
             override fun nowEpochMs(): Long = now
         }
         val fakeRepo = FakeAttemptRepository("att-test-1", itemCount = 2)
+        val fakeBookmarks = FakeBookmarkRepository()
         val vm = PracticeSessionViewModel(
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-test-1")),
             attemptRepository = fakeRepo,
+            bookmarkRepository = fakeBookmarks,
             clock = fakeClock,
         )
 
         advanceUntilIdle()
         assertEquals(0, vm.uiState.value.currentIndex)
         assertEquals(2, vm.uiState.value.items.size)
+
+        vm.toggleBookmarkCurrent()
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.isCurrentBookmarked)
 
         now = 5_000L
         vm.selectOption("a")
@@ -92,19 +104,88 @@ class PracticeSessionViewModelTest {
         assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-test-1")?.status)
         collectJob.cancel()
     }
+
+    @Test
+    fun workbookPackModeSavesWithoutImmediateFeedbackAndAllowsPrevNext() = runTest {
+        val fakeClock = object : AppClock {
+            override fun nowEpochMs(): Long = 10_000L
+        }
+        val fakeRepo = FakeAttemptRepository("att-pack-1", itemCount = 2, mode = AttemptMode.PRACTICE_PACK)
+        val vm = PracticeSessionViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-pack-1")),
+            attemptRepository = fakeRepo,
+            bookmarkRepository = FakeBookmarkRepository(),
+            clock = fakeClock,
+        )
+
+        advanceUntilIdle()
+        assertTrue(vm.uiState.value.isPackWorkbookMode)
+
+        vm.selectOption("a")
+        advanceUntilIdle()
+        assertFalse(vm.uiState.value.isCurrentChecked) // No immediate feedback in Pack mode!
+        assertEquals("a", vm.uiState.value.items[0].selectedOptionId)
+
+        vm.nextOrFinish()
+        advanceUntilIdle()
+        assertEquals(1, vm.uiState.value.currentIndex)
+        vm.goPrevious()
+        advanceUntilIdle()
+        assertEquals(0, vm.uiState.value.currentIndex)
+    }
+
+    @Test
+    fun optionalTimerAutoFinishesWhenFakeClockExpires() = runTest {
+        var now = 10_000L
+        val fakeClock = object : AppClock {
+            override fun nowEpochMs(): Long = now
+        }
+        val fakeRepo = FakeAttemptRepository(
+            attemptId = "att-timed",
+            itemCount = 2,
+            endsAtEpochMs = 12_000L, // 2 seconds left
+        )
+        val vm = PracticeSessionViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-timed")),
+            attemptRepository = fakeRepo,
+            bookmarkRepository = FakeBookmarkRepository(),
+            clock = fakeClock,
+        )
+
+        val finished = mutableListOf<String>()
+        val job = launch { finished.add(vm.finishedEvents.first()) }
+
+        now = 12_500L
+        advanceTimeBy(1_500L)
+        advanceUntilIdle()
+
+        assertEquals(listOf("att-timed"), finished)
+        assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-timed")?.status)
+        job.cancel()
+    }
+}
+
+private class FakeBookmarkRepository : BookmarkRepository {
+    private val sets = MutableStateFlow<Set<String>>(emptySet())
+    override fun observeBookmarkedIds(targetType: String): Flow<Set<String>> = sets
+    override suspend fun toggleBookmark(targetType: String, targetId: String) {
+        sets.value = if (targetId in sets.value) sets.value - targetId else sets.value + targetId
+    }
 }
 
 private class FakeAttemptRepository(
     attemptId: String,
     itemCount: Int,
+    mode: AttemptMode = AttemptMode.PRACTICE_TOPIC,
+    endsAtEpochMs: Long? = null,
 ) : AttemptRepository {
     private val attemptFlow = MutableStateFlow(
         AttemptRecord(
             id = attemptId,
-            mode = AttemptMode.PRACTICE_TOPIC,
+            mode = mode,
             title = "Latihan Tes",
             startedAt = 1_000L,
-            endsAtEpochMs = null,
+            endsAtEpochMs = endsAtEpochMs,
             finishedAt = null,
             status = AttemptStatus.IN_PROGRESS,
             profile = ThresholdProfile.UMUM,
@@ -159,6 +240,13 @@ private class FakeAttemptRepository(
         endsAtEpochMs: Long?,
         onlyReviewed: Boolean,
     ): String = attemptFlow.value.id
+
+    override suspend fun createConfiguredPracticeAttempt(request: PracticeAttemptRequest): String =
+        attemptFlow.value.id
+
+    override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = "retry-$sourceAttemptId"
+    override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = itemsFlow.value.size
+    override fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>> = flowOf(emptyMap())
 
     override fun observeAttempt(attemptId: String): Flow<AttemptRecord?> = attemptFlow
     override fun observeAttemptItems(attemptId: String): Flow<List<AttemptItemRecord>> = itemsFlow

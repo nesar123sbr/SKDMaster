@@ -11,10 +11,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -42,11 +46,18 @@ import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 @Composable
 fun ResultScreen(
     onDone: () -> Unit,
+    onStartRetryAttempt: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ResultViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val semantic = LocalSemanticColors.current
+
+    LaunchedEffect(viewModel) {
+        viewModel.retryAttemptEvents.collect { newId ->
+            onStartRetryAttempt(newId)
+        }
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -309,18 +320,52 @@ fun ResultScreen(
                             text = resolved.explanation,
                             style = MaterialTheme.typography.bodyMedium,
                         )
-                        TextButton(
-                            onClick = { viewModel.reportQuestionWrong(item.questionId) },
-                            enabled = !reported,
-                        ) {
-                            Text(
-                                text = if (reported) {
-                                    stringResource(R.string.result_reported_done)
-                                } else {
-                                    stringResource(R.string.result_report_wrong)
-                                },
-                            )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            val isBookmarked = item.questionId in state.bookmarkedQuestionIds
+                            TextButton(onClick = { viewModel.toggleBookmark(item.questionId) }) {
+                                Icon(
+                                    imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                    contentDescription = null,
+                                )
+                                Text(
+                                    text = if (isBookmarked) {
+                                        stringResource(R.string.result_bookmarked)
+                                    } else {
+                                        stringResource(R.string.result_bookmark_button)
+                                    },
+                                    modifier = Modifier.padding(start = 4.dp),
+                                )
+                            }
+                            TextButton(
+                                onClick = { viewModel.reportQuestionWrong(item.questionId) },
+                                enabled = !reported,
+                            ) {
+                                Text(
+                                    text = if (reported) {
+                                        stringResource(R.string.result_reported_done)
+                                    } else {
+                                        stringResource(R.string.result_report_wrong)
+                                    },
+                                )
+                            }
                         }
+                    }
+                }
+            }
+
+            if (state.wrongOrSuboptimalCount > 0) {
+                item {
+                    FilledTonalButton(
+                        onClick = viewModel::retryWrongQuestions,
+                        enabled = !state.isStartingRetry,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.result_retry_wrong_fmt,
+                                state.wrongOrSuboptimalCount,
+                            ),
+                        )
                     }
                 }
             }

@@ -6,10 +6,15 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.projectLatihan.skdmaster.core.AppClock
+import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
+import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
+import id.projectLatihan.skdmaster.domain.model.AttemptStatus
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
+import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.ui.nav.AppRoute
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -27,22 +32,34 @@ data class PracticeSessionUiState(
     val items: List<AttemptItemRecord> = emptyList(),
     val currentIndex: Int = 0,
     val pendingOptionId: String? = null,
+    val bookmarkedQuestionIds: Set<String> = emptySet(),
+    val remainingSeconds: Long? = null,
     val isFinishing: Boolean = false,
 ) {
     val currentItem: AttemptItemRecord?
         get() = items.getOrNull(currentIndex)
 
+    val isPackWorkbookMode: Boolean
+        get() = attempt?.mode == AttemptMode.PRACTICE_PACK
+
     val isCurrentChecked: Boolean
-        get() = currentItem?.selectedOptionId != null
+        get() = !isPackWorkbookMode && currentItem?.selectedOptionId != null
+
+    val isCurrentBookmarked: Boolean
+        get() = currentItem?.questionId?.let { it in bookmarkedQuestionIds } == true
 
     val isLastQuestion: Boolean
         get() = items.isNotEmpty() && currentIndex == items.lastIndex
+
+    val answeredCount: Int
+        get() = items.count { it.selectedOptionId != null }
 }
 
 @HiltViewModel
 class PracticeSessionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val attemptRepository: AttemptRepository,
+    private val bookmarkRepository: BookmarkRepository,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -57,15 +74,17 @@ class PracticeSessionViewModel @Inject constructor(
 
     private var questionEnteredAtMs: Long = clock.nowEpochMs()
     private var hasSyncedInitialPosition = false
+    private var timerStarted = false
 
     init {
         viewModelScope.launch {
             combine(
                 attemptRepository.observeAttempt(attemptId),
                 attemptRepository.observeAttemptItems(attemptId),
-            ) { attempt, items ->
-                attempt to items
-            }.collect { (attempt, items) ->
+                bookmarkRepository.observeBookmarkedIds(LessonRepositoryImpl.BOOKMARK_TYPE_QUESTION),
+            ) { attempt, items, bookmarks ->
+                Triple(attempt, items, bookmarks)
+            }.collect { (attempt, items, bookmarks) ->
                 _uiState.update { prev ->
                     val targetIdx = if (!hasSyncedInitialPosition && attempt != null && items.isNotEmpty()) {
                         hasSyncedInitialPosition = true
@@ -74,25 +93,65 @@ class PracticeSessionViewModel @Inject constructor(
                         prev.currentIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))
                     }
                     val activeItem = items.getOrNull(targetIdx)
+                    val remaining = attempt?.endsAtEpochMs?.let { endMs ->
+                        ((endMs - clock.nowEpochMs()) / 1_000L).coerceAtLeast(0L)
+                    }
                     prev.copy(
                         isLoading = false,
                         attempt = attempt,
                         items = items,
                         currentIndex = targetIdx,
                         pendingOptionId = activeItem?.selectedOptionId ?: prev.pendingOptionId,
+                        bookmarkedQuestionIds = bookmarks,
+                        remainingSeconds = remaining,
                     )
+                }
+                val endMs = attempt?.endsAtEpochMs
+                if (endMs != null && attempt.status == AttemptStatus.IN_PROGRESS && !timerStarted) {
+                    timerStarted = true
+                    startCountdownLoop(endMs)
                 }
             }
         }
     }
 
+    private fun startCountdownLoop(endsAtEpochMs: Long) {
+        viewModelScope.launch {
+            while (true) {
+                val remSec = ((endsAtEpochMs - clock.nowEpochMs()) / 1_000L).coerceAtLeast(0L)
+                _uiState.update { it.copy(remainingSeconds = remSec) }
+                if (remSec <= 0L) {
+                    finishSession()
+                    break
+                }
+                delay(1_000L)
+            }
+        }
+    }
+
     fun selectOption(optionId: String) {
-        if (_uiState.value.isCurrentChecked) return
+        val state = _uiState.value
+        if (state.isCurrentChecked) return
         _uiState.update { it.copy(pendingOptionId = optionId) }
+        if (state.isPackWorkbookMode) {
+            val item = state.currentItem ?: return
+            val elapsed = (clock.nowEpochMs() - questionEnteredAtMs).coerceAtLeast(0L)
+            questionEnteredAtMs = clock.nowEpochMs()
+            viewModelScope.launch {
+                attemptRepository.recordAnswer(
+                    attemptId = attemptId,
+                    itemId = item.id,
+                    selectedOptionId = optionId,
+                    timeSpentDeltaMs = elapsed,
+                    updateQuestionStat = false,
+                )
+            }
+        }
     }
 
     fun checkAnswer() {
         val state = _uiState.value
+        if (state.isPackWorkbookMode) return
         val item = state.currentItem ?: return
         val chosen = state.pendingOptionId ?: return
         if (item.selectedOptionId != null) return
@@ -109,29 +168,51 @@ class PracticeSessionViewModel @Inject constructor(
         }
     }
 
+    fun goPrevious() {
+        val state = _uiState.value
+        if (state.currentIndex <= 0) return
+        jumpTo(state.currentIndex - 1)
+    }
+
     fun nextOrFinish() {
         val state = _uiState.value
         if (state.items.isEmpty()) return
         if (state.isLastQuestion) {
-            if (state.isFinishing) return
-            _uiState.update { it.copy(isFinishing = true) }
-            viewModelScope.launch {
-                attemptRepository.finishAttempt(attemptId)
-                _finishedEvents.tryEmit(attemptId)
-            }
+            finishSession()
         } else {
-            val nextIdx = (state.currentIndex + 1).coerceAtMost(state.items.lastIndex)
-            val nextSelected = state.items.getOrNull(nextIdx)?.selectedOptionId
-            questionEnteredAtMs = clock.nowEpochMs()
-            _uiState.update {
-                it.copy(
-                    currentIndex = nextIdx,
-                    pendingOptionId = nextSelected,
-                )
-            }
-            viewModelScope.launch {
-                attemptRepository.updateCurrentPosition(attemptId, nextIdx)
-            }
+            jumpTo(state.currentIndex + 1)
+        }
+    }
+
+    fun finishSession() {
+        if (_uiState.value.isFinishing) return
+        _uiState.update { it.copy(isFinishing = true) }
+        viewModelScope.launch {
+            attemptRepository.finishAttempt(attemptId)
+            _finishedEvents.tryEmit(attemptId)
+        }
+    }
+
+    fun toggleBookmarkCurrent() {
+        val qid = _uiState.value.currentItem?.questionId ?: return
+        viewModelScope.launch {
+            bookmarkRepository.toggleBookmark(LessonRepositoryImpl.BOOKMARK_TYPE_QUESTION, qid)
+        }
+    }
+
+    private fun jumpTo(index: Int) {
+        val state = _uiState.value
+        val clamped = index.coerceIn(0, state.items.lastIndex)
+        val nextSelected = state.items.getOrNull(clamped)?.selectedOptionId
+        questionEnteredAtMs = clock.nowEpochMs()
+        _uiState.update {
+            it.copy(
+                currentIndex = clamped,
+                pendingOptionId = nextSelected,
+            )
+        }
+        viewModelScope.launch {
+            attemptRepository.updateCurrentPosition(attemptId, clamped)
         }
     }
 }

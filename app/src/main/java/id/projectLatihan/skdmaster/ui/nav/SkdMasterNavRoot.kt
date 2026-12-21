@@ -148,6 +148,9 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
             composable<AppRoute.AttemptResult> {
                 ResultScreen(
                     onDone = { navController.popBackStack() },
+                    onStartRetryAttempt = { retryAttemptId ->
+                        navController.navigate(AppRoute.PracticeSession(retryAttemptId))
+                    },
                 )
             }
             composable<AppRoute.LiveTest> {

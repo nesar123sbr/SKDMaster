@@ -15,7 +15,7 @@ import androidx.room.RoomDatabase
         QuestionStatEntity::class,
         ImportReportEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class SkdDatabase : RoomDatabase() {

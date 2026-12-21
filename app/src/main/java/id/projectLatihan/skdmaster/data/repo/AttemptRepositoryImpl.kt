@@ -18,13 +18,20 @@ import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptStatus
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
+import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
+import id.projectLatihan.skdmaster.domain.repo.PackAttemptStats
+import id.projectLatihan.skdmaster.domain.repo.PracticeAttemptRequest
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.domain.scoring.SkdScorer
+import id.projectLatihan.skdmaster.domain.selector.QuestionStatSnapshot
+import id.projectLatihan.skdmaster.domain.selector.SelectionCriteria
+import id.projectLatihan.skdmaster.domain.selector.WeightedQuestionSelector
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -53,66 +60,91 @@ class AttemptRepositoryImpl @Inject constructor(
         questionCount: Int,
         endsAtEpochMs: Long?,
         onlyReviewed: Boolean,
-    ): String = withContext(dispatchers.io) {
-        questionRepository.ensureBundledPacksLoaded()
-        val eligible = questionRepository.getEligibleQuestions(
+    ): String = createConfiguredPracticeAttempt(
+        PracticeAttemptRequest(
+            title = title,
+            mode = mode,
+            profile = profile,
             category = category,
             subCategories = subCategories,
             packId = packId,
+            questionCount = questionCount,
+            endsAtEpochMs = endsAtEpochMs,
             onlyReviewed = onlyReviewed,
+            boostWeakSubCategories = mode == AttemptMode.PRACTICE_TOPIC,
+        ),
+    )
+
+    override suspend fun createConfiguredPracticeAttempt(
+        request: PracticeAttemptRequest,
+    ): String = withContext(dispatchers.io) {
+        questionRepository.ensureBundledPacksLoaded()
+        val eligible = questionRepository.getEligibleQuestions(
+            category = request.category,
+            subCategories = request.subCategories,
+            packId = request.packId,
+            onlyReviewed = request.onlyReviewed,
         )
         require(eligible.isNotEmpty()) { "Belum ada soal yang tersedia untuk filter ini." }
 
+        val statsById = loadStatSnapshots()
+        val bookmarkedIds = database.bookmarkDao()
+            .observeTargetIds(LessonRepositoryImpl.BOOKMARK_TYPE_QUESTION)
+            .first()
+            .toSet()
+
         val now = clock.nowEpochMs()
-        val sessionSeed = randomProvider.nextSessionSeed(now, title)
-        val attemptId = "att-${now}-${sessionSeed.toULong().toString(16)}"
+        val sessionSeed = randomProvider.nextSessionSeed(now, request.title)
+        val attemptId = "att-$now-${sessionSeed.toULong().toString(16)}"
         val rng = randomProvider.create(sessionSeed)
 
-        val candidates = eligible.shuffled(rng)
-        val seenRenderedStems = mutableSetOf<String>()
-        val items = mutableListOf<AttemptItemEntity>()
-
-        for (candidate in candidates) {
-            if (items.size >= questionCount) break
-            val position = items.size
-            val qSeed = StableSeed.questionSeed(candidate.id, attemptId, position)
-            val resolved = resolutionService.resolve(
-                question = candidate,
-                seed = qSeed,
-                context = ResolveContext(isLiveTest = mode == AttemptMode.LIVE_TEST),
-            ) ?: continue
-            val stemKey = resolved.renderedDedupKey()
-            if (!seenRenderedStems.add(stemKey)) continue
-
-            val resolvedJson = json.encodeToString(ResolvedQuestion.serializer(), resolved)
-            items.add(
-                AttemptItemEntity(
-                    id = "$attemptId#$position",
-                    attemptId = attemptId,
-                    position = position,
-                    questionId = candidate.id,
-                    seed = qSeed,
-                    resolvedJson = resolvedJson,
-                    selectedOptionId = null,
-                    scoreEarned = 0,
-                    flagged = false,
-                    timeSpentMs = 0L,
-                    answeredAt = null,
-                ),
-            )
+        val weaknessMap = if (request.boostWeakSubCategories) {
+            WeightedQuestionSelector.computeSubCategoryWeakness(eligible, statsById)
+        } else {
+            emptyMap()
         }
+
+        val ordered = WeightedQuestionSelector.selectOrdered(
+            candidates = eligible,
+            statsById = statsById,
+            bookmarkedIds = bookmarkedIds,
+            criteria = SelectionCriteria(
+                source = request.source,
+                difficulties = request.difficulties,
+                onlyReviewed = request.onlyReviewed,
+                boostWeakSubCategories = request.boostWeakSubCategories,
+            ),
+            nowEpochMs = now,
+            subCategoryWeakness = weaknessMap,
+            maxCount = eligible.size,
+            rng = rng,
+        )
+        require(ordered.isNotEmpty()) { "Tidak ada soal yang cocok dengan filter sumber/tingkat ini." }
+
+        val targetLimit = if (request.mode == AttemptMode.PRACTICE_PACK) {
+            ordered.size
+        } else {
+            request.questionCount.coerceAtMost(ordered.size)
+        }
+
+        val items = resolveUniqueItems(
+            candidates = ordered,
+            attemptId = attemptId,
+            limit = targetLimit,
+            isLiveTest = request.mode == AttemptMode.LIVE_TEST,
+        )
         require(items.isNotEmpty()) { "Tidak ada soal valid yang dapat disiapkan." }
 
-        val threshold = skdConfig.thresholdFor(profile)
+        val threshold = skdConfig.thresholdFor(request.profile)
         val attemptEntity = AttemptEntity(
             id = attemptId,
-            mode = mode.name,
-            title = title,
+            mode = request.mode.name,
+            title = request.title,
             startedAt = now,
-            endsAtEpochMs = endsAtEpochMs,
+            endsAtEpochMs = request.endsAtEpochMs,
             finishedAt = null,
             status = AttemptStatus.IN_PROGRESS.name,
-            profile = profile.name,
+            profile = request.profile.name,
             thresholdsJson = json.encodeToString(ThresholdRule.serializer(), threshold),
             scoreTwk = 0,
             scoreTiu = 0,
@@ -120,6 +152,7 @@ class AttemptRepositoryImpl @Inject constructor(
             total = 0,
             passed = false,
             currentPosition = 0,
+            packId = request.packId,
         )
 
         database.withTransaction {
@@ -128,6 +161,98 @@ class AttemptRepositoryImpl @Inject constructor(
         }
         attemptId
     }
+
+    override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = withContext(dispatchers.io) {
+        val sourceItems = getAttemptItems(sourceAttemptId)
+        val wrongIds = sourceItems
+            .filter { item ->
+                val earned = item.resolved.scoreForOption(item.selectedOptionId)
+                item.selectedOptionId == null || earned < item.resolved.maxOptionScore
+            }
+            .map { it.questionId }
+            .distinct()
+        require(wrongIds.isNotEmpty()) { "Semua soal pada sesi sebelumnya sudah optimal." }
+
+        val allEligible = questionRepository.getEligibleQuestions()
+        val byId = allEligible.associateBy { it.id }
+        val candidates = wrongIds.mapNotNull { byId[it] }
+        require(candidates.isNotEmpty()) { "Soal yang salah sudah tidak aktif atau dilaporkan salah." }
+
+        val now = clock.nowEpochMs()
+        val sessionSeed = randomProvider.nextSessionSeed(now, "retry-$sourceAttemptId")
+        val attemptId = "att-$now-${sessionSeed.toULong().toString(16)}"
+        val rng = randomProvider.create(sessionSeed)
+
+        val items = resolveUniqueItems(
+            candidates = candidates.shuffled(rng),
+            attemptId = attemptId,
+            limit = candidates.size,
+            isLiveTest = false,
+        )
+        require(items.isNotEmpty()) { "Gagal menyiapkan ulang soal yang salah." }
+
+        val threshold = skdConfig.thresholdFor(ThresholdProfile.UMUM)
+        val attemptEntity = AttemptEntity(
+            id = attemptId,
+            mode = AttemptMode.PRACTICE_TOPIC.name,
+            title = "Ulangi yang Salah (${items.size} Soal)",
+            startedAt = now,
+            endsAtEpochMs = null,
+            finishedAt = null,
+            status = AttemptStatus.IN_PROGRESS.name,
+            profile = ThresholdProfile.UMUM.name,
+            thresholdsJson = json.encodeToString(ThresholdRule.serializer(), threshold),
+            scoreTwk = 0,
+            scoreTiu = 0,
+            scoreTkp = 0,
+            total = 0,
+            passed = false,
+            currentPosition = 0,
+            packId = null,
+        )
+        database.withTransaction {
+            database.attemptDao().insertAttempt(attemptEntity)
+            database.attemptDao().insertItems(items)
+        }
+        attemptId
+    }
+
+    override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = withContext(dispatchers.io) {
+        val eligible = questionRepository.getEligibleQuestions(
+            category = request.category,
+            subCategories = request.subCategories,
+            packId = request.packId,
+            onlyReviewed = request.onlyReviewed,
+        )
+        val statsById = loadStatSnapshots()
+        val bookmarkedIds = database.bookmarkDao()
+            .observeTargetIds(LessonRepositoryImpl.BOOKMARK_TYPE_QUESTION)
+            .first()
+            .toSet()
+        WeightedQuestionSelector.filterEligible(
+            candidates = eligible,
+            statsById = statsById,
+            bookmarkedIds = bookmarkedIds,
+            criteria = SelectionCriteria(
+                source = request.source,
+                difficulties = request.difficulties,
+                onlyReviewed = request.onlyReviewed,
+                boostWeakSubCategories = false,
+            ),
+        ).size
+    }
+
+    override fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>> =
+        database.attemptDao().observePackStats().map { rows ->
+            rows.associate { row ->
+                row.packId to PackAttemptStats(
+                    packId = row.packId,
+                    attemptCount = row.attemptCount,
+                    bestScore = row.bestScore,
+                    lastFinishedAt = row.lastFinishedAt,
+                )
+            }
+        }
 
     override fun observeAttempt(attemptId: String): Flow<AttemptRecord?> =
         database.attemptDao().observeAttempt(attemptId).map { it?.toDomain() }
@@ -189,7 +314,6 @@ class AttemptRepositoryImpl @Inject constructor(
         val threshold = json.decodeFromString(ThresholdRule.serializer(), entity.thresholdsJson)
         val summary = SkdScorer.scoreAttempt(items, threshold)
         val now = clock.nowEpochMs()
-
         val mode = AttemptMode.valueOf(entity.mode)
         val shouldCommitStatsAtFinish = mode == AttemptMode.LIVE_TEST || mode == AttemptMode.PRACTICE_PACK
 
@@ -218,6 +342,52 @@ class AttemptRepositoryImpl @Inject constructor(
 
     override fun observeRecentAttempts(limit: Int): Flow<List<AttemptRecord>> =
         database.attemptDao().observeRecentAttempts(limit).map { list -> list.map { it.toDomain() } }
+
+    private fun resolveUniqueItems(
+        candidates: List<StoredQuestion>,
+        attemptId: String,
+        limit: Int,
+        isLiveTest: Boolean,
+    ): List<AttemptItemEntity> {
+        val seenRendered = HashSet<String>()
+        val items = mutableListOf<AttemptItemEntity>()
+        val ctx = ResolveContext(isLiveTest = isLiveTest)
+        for (candidate in candidates) {
+            if (items.size >= limit) break
+            val position = items.size
+            val qSeed = StableSeed.questionSeed(candidate.id, attemptId, position)
+            val resolved = resolutionService.resolve(candidate, qSeed, ctx) ?: continue
+            if (!seenRendered.add(resolved.renderedDedupKey())) continue
+
+            items.add(
+                AttemptItemEntity(
+                    id = "$attemptId#$position",
+                    attemptId = attemptId,
+                    position = position,
+                    questionId = candidate.id,
+                    seed = qSeed,
+                    resolvedJson = json.encodeToString(ResolvedQuestion.serializer(), resolved),
+                    selectedOptionId = null,
+                    scoreEarned = 0,
+                    flagged = false,
+                    timeSpentMs = 0L,
+                    answeredAt = null,
+                ),
+            )
+        }
+        return items
+    }
+
+    private suspend fun loadStatSnapshots(): Map<String, QuestionStatSnapshot> =
+        database.questionStatDao().getAll().associate { s ->
+            s.questionId to QuestionStatSnapshot(
+                questionId = s.questionId,
+                timesSeen = s.timesSeen,
+                timesBest = s.timesBest,
+                lastSeenAt = s.lastSeenAt,
+                lastWasWrong = s.lastWasWrong,
+            )
+        }
 
     private suspend fun upsertStatForItem(
         questionId: String,

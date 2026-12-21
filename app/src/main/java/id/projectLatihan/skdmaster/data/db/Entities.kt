@@ -82,6 +82,7 @@ data class AttemptEntity(
     val total: Int,
     val passed: Boolean,
     val currentPosition: Int,
+    val packId: String? = null,
 )
 
 @Entity(

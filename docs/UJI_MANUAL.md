@@ -62,3 +62,9 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Ketuk **A+** dan **A-** di pojok kanan atas untuk mengubah ukuran huruf bacaan; ketuk ikon **Bookmark** dan pastikan muncul di filter Bookmark.
 - [ ] Pada kartu contoh dinamis, ketuk **Lihat Jawaban** lalu **Contoh lain**; pastikan angka/gambar berubah otomatis.
 - [ ] Ketuk **Mulai Mini-Kuis (3 Soal)** dan selesaikan sampai layar hasil; kembali ke materi dan ketuk **Tandai Materi Selesai**, lalu pastikan progres di tab Belajar naik menjadi `1 dari 21`.
+
+### Fase 8 — Latihan Penuh (Topik | Paket, Selector & Ulangi yang Salah)
+- [ ] Buka tab **Latihan**; uji segmen **Topik**: pilih kategori (mis. `TIU`), pilih submateri tertentu, ubah jumlah soal, tingkat kesulitan, sumber (`Semua`/`Belum Pernah`/`Pernah Salah`/`Bookmark`), dan timer opsional (`10 Menit`), lalu periksa angka **Soal cocok tersedia** yang tampil jujur tanpa penggandaan.
+- [ ] Mulai latihan, uji tombol **Bookmark** di pojok kanan atas, dan selesaikan sampai layar **Hasil & Pembahasan**.
+- [ ] Pada layar Hasil, jika ada soal salah/kurang optimal, ketuk **Ulangi yang Salah** dan pastikan sesi baru hanya berisi soal-soal tersebut dengan acakan baru.
+- [ ] Pindah ke segmen **Paket**; kerjakan salah satu paket hingga akhir (tanpa umpan balik per soal, bisa bolak-balik **Sebelumnya/Berikutnya**, lalu **Kumpulkan Paket**). Pastikan status paket berubah menjadi `Sudah dikerjakan 1× • Skor terbaik: ...` dan tombol berubah menjadi **Ulangi (Acakan Baru)**.

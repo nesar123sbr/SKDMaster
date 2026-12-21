@@ -25,6 +25,9 @@ object SkdMigrations {
     const val CREATE_IMPORT_REPORTS_INDEX_SQL =
         "CREATE INDEX IF NOT EXISTS `index_import_reports_importedAt` ON `import_reports` (`importedAt`)"
 
+    const val ADD_ATTEMPTS_PACK_ID_SQL =
+        "ALTER TABLE `attempts` ADD COLUMN `packId` TEXT DEFAULT NULL"
+
     val MIGRATION_1_2: Migration = object : Migration(1, 2) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(CREATE_IMPORT_REPORTS_SQL)
@@ -32,5 +35,11 @@ object SkdMigrations {
         }
     }
 
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2)
+    val MIGRATION_2_3: Migration = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(ADD_ATTEMPTS_PACK_ID_SQL)
+        }
+    }
+
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
 }

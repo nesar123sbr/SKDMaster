@@ -158,7 +158,20 @@ interface AttemptDao {
 
     @Query("SELECT * FROM attempts WHERE status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
     fun observeLatestInProgress(): Flow<AttemptEntity?>
+
+    @Query(
+        "SELECT packId, COUNT(*) AS attemptCount, MAX(total) AS bestScore, MAX(finishedAt) AS lastFinishedAt " +
+            "FROM attempts WHERE packId IS NOT NULL AND status = 'COMPLETED' GROUP BY packId",
+    )
+    fun observePackStats(): Flow<List<PackAttemptStatRow>>
 }
+
+data class PackAttemptStatRow(
+    val packId: String,
+    val attemptCount: Int,
+    val bestScore: Int,
+    val lastFinishedAt: Long?,
+)
 
 @Dao
 interface QuestionStatDao {

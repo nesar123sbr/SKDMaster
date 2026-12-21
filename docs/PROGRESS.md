@@ -200,4 +200,29 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Seluruh 21 materi awal ditandai `reviewed: false` sesuai spesifikasi Fase 7 dan menampilkan catatan halus bahwa materi adalah draf awal.
 
 ### Langkah Berikutnya
-- **Fase 8 — Latihan Penuh**: Membangun `WeightedQuestionSelector` (prioritas belum pernah dilihat > pernah salah > lama tidak muncul, pengurangan bobot yang dilihat <7 hari, penambahan bobot submateri lemah khusus Latihan, pengecualian `reportedWrong`, filter opsional `onlyReviewed`), layar Latihan bersegmen **Topik | Paket** (wizard materi/submateri, jumlah soal, tingkat kesulitan 1–3, sumber: semua/baru/pernah salah/bookmark, timer opsional; daftar paket + status + skor terbaik + ulangi dengan acakan baru), tombol **"Ulangi yang salah"** di akhir sesi, tombol bookmark soal, paket TKP lengkap agar bank memadai, serta unit test selector & alur penuh.
+- **Fase 8 — Latihan Penuh**: Selesai (lihat bagian di bawah).
+
+---
+
+## Fase 8 — Latihan Penuh (SELESAI)
+
+### Yang Dikerjakan
+- Membangun `WeightedQuestionSelector` murni Kotlin (`domain/selector/`): bobot prioritas belum pernah dilihat (10) > pernah salah (4–7) > lama tidak muncul (2–5) > dilihat <7 hari (0,5); peningkatan porsi submateri lemah khusus Latihan (tidak aktif di Live Test); selalu mengecualikan `reportedWrong` dan soal nonaktif; mendukung filter sumber (`ALL`, `UNSEEN`, `WRONG_BEFORE`, `BOOKMARKED`), tingkat kesulitan (1–3), serta `onlyReviewed`; tidak pernah menggandakan soal saat bank kurang.
+- Menaikkan skema Room v2 → v3 (`SkdMigrations.MIGRATION_2_3`, schema `3.json` terekspor) menambahkan kolom `packId` pada tabel `attempts` untuk pelacakan status & skor terbaik tiap paket soal.
+- Menambahkan `app/src/main/assets/packs/pack_tkp_lengkap_2026.json` berisi 24 soal TKP terverifikasi tambahan (4 per submateri TKP) sehingga total bank TKP mencapai 48 soal (memenuhi kuota penuh 45 soal Live Test: 8/7/7/7/8/8).
+- Membangun layar Latihan bersegmen **Topik | Paket** (`PracticeScreen`, `PracticeWizardTabs`, `PracticeHubViewModel`):
+  - **Topik**: wizard pilih materi utama, submateri, jumlah soal (5/10/15/20/30), tingkat kesulitan, sumber soal, timer opsional, dan tampilan transparan jumlah soal cocok tersedia.
+  - **Paket**: daftar paket aktif beserta status pengerjaan & skor terbaik, mode buku soal (umpan balik di akhir, bebas bolak-balik soal), dan tombol **Ulangi (Acakan Baru)**.
+- Melengkapi `PracticeSessionScreen` & `ResultScreen` dengan timer hitung mundur opsional (auto-submit saat habis), tombol bookmark soal, serta tombol **"Ulangi yang Salah (N Soal)"** di akhir sesi.
+- Menambahkan `WeightedQuestionSelectorTest`, memperluas `PracticeSessionViewModelTest` (mode buku soal Paket + auto-submit timer dengan jam palsu), serta memperluas `RoomSchemaAndMigrationTest` & `RoomMigrationInstrumentedTest` untuk migrasi v1→v2→v3.
+
+### Bukti Gerbang
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (0 warning kompilasi, seluruh unit test lulus, lint debug lulus, schema Room v3 terekspor).
+- Pemeriksaan arsitektur: `domain/` dan `core/` bebas `android.*`.
+- Status perangkat: `BELUM DIUJI DI PERANGKAT` (langkah uji Fase 8 ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Asumsi Tercatat
+- Pada mode Paket (`PRACTICE_PACK`), pengguna bebas berpindah soal dan mengubah jawaban tanpa umpan balik langsung; seluruh skor, statistik, dan pembahasan ditampilkan setelah menekan **Kumpulkan Paket**.
+
+### Langkah Berikutnya
+- **Fase 9 — Live Test**: Membangun `LiveTestComposer` (menyusun simulasi penuh 30 TWK + 35 TIU + 45 TKP = 110 soal atau per kategori dengan durasi proporsional, tanpa duplikat hasil render, mengecualikan fakta `verified:false`, dan penanganan transparan saat bank kurang dengan tawaran **Simulasi Mini Proporsional**), layar pra-tes Live Test (pilih penuh/TWK/TIU/TKP, profil ambang batas, durasi 100/130 menit, keterangan kuota asumsi, tombol "Lanjutkan" bila ada sesi aktif), ruang ujian CAT (`LiveTestSessionScreen` + `LiveTestSessionViewModel`: timer tetap terlihat dari `endsAtEpochMs`, tahan rotasi & process death, auto-submit termasuk bila waktu habis saat app tertutup, grid nomor belum/dijawab/ragu/aktif, tombol ragu-ragu, layar tetap menyala `FLAG_KEEP_SCREEN_ON`, konfirmasi tombol Back & konfirmasi Kumpul menampilkan jumlah kosong & ragu), ekspor daftar soal dilaporkan salah, serta unit test composer & ViewModel Live Test dengan jam palsu.
