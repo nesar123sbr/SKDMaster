@@ -1,0 +1,48 @@
+{
+  "syllogismTriples": [
+    {"a": "peserta pelatihan", "b": "arsiparis", "c": "pemegang sertifikat kearsipan"},
+    {"a": "pegawai loket", "b": "petugas informasi", "c": "lulusan pelatihan komunikasi"},
+    {"a": "anggota tim audit", "b": "analis data", "c": "pengguna perangkat statistik"},
+    {"a": "kendaraan operasional", "b": "armada dinas", "c": "kendaraan wajib uji emisi"},
+    {"a": "dokumen kontrak", "b": "arsip penting", "c": "berkas tersimpan di lemari tahan api"},
+    {"a": "relawan tanggap darurat", "b": "petugas lapangan", "c": "pemilik perlengkapan keselamatan"},
+    {"a": "pengelola perpustakaan", "b": "pustakawan", "c": "anggota forum literasi"},
+    {"a": "peneliti kebijakan", "b": "penyusun kajian", "c": "peserta seminar evaluasi"},
+    {"a": "pengembang aplikasi", "b": "pranata komputer", "c": "pengguna sistem kendali versi"},
+    {"a": "pengawas mutu", "b": "pemeriksa standar", "c": "pemegang kartu inspeksi"},
+    {"a": "peserta lokakarya", "b": "pembina koperasi", "c": "anggota jejaring pendamping"},
+    {"a": "koordinator acara", "b": "panitia inti", "c": "penerima panduan protokol"}
+  ],
+  "analyticalScenarios": [
+    {
+      "unitLabel": "urutan antrean loket",
+      "slotNames": ["urutan ke-1", "urutan ke-2", "urutan ke-3", "urutan ke-4", "urutan ke-5"],
+      "beforeVerb": "berada di depan",
+      "adjacentBeforeVerb": "berada tepat di depan",
+      "atVerb": "berada di",
+      "notAtVerb": "tidak berada di"
+    },
+    {
+      "unitLabel": "jadwal presentasi harian",
+      "slotNames": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"],
+      "beforeVerb": "tampil lebih awal dari",
+      "adjacentBeforeVerb": "tampil tepat sehari sebelum",
+      "atVerb": "dijadwalkan pada",
+      "notAtVerb": "tidak dijadwalkan pada"
+    },
+    {
+      "unitLabel": "deretan kursi ruang rapat dari kiri ke kanan",
+      "slotNames": ["kursi ke-1", "kursi ke-2", "kursi ke-3", "kursi ke-4", "kursi ke-5"],
+      "beforeVerb": "duduk di sebelah kiri",
+      "adjacentBeforeVerb": "duduk tepat di sebelah kiri",
+      "atVerb": "menempati",
+      "notAtVerb": "tidak menempati"
+    }
+  ],
+  "inductiveScenarios": [
+    {"context": "tarif parkir kendaraan", "xUnit": "jam", "yPrefix": "Rp", "ySuffix": "", "scaleY": 1000},
+    {"context": "biaya sewa ruang baca", "xUnit": "jam", "yPrefix": "Rp", "ySuffix": "", "scaleY": 5000},
+    {"context": "jumlah arsip yang dipindai", "xUnit": "sesi", "yPrefix": "", "ySuffix": " berkas", "scaleY": 10},
+    {"context": "konsumsi energi perangkat uji", "xUnit": "tahap", "yPrefix": "", "ySuffix": " watt", "scaleY": 50}
+  ]
+}

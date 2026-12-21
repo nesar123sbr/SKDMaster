@@ -12,6 +12,7 @@ import id.projectLatihan.skdmaster.data.db.AttemptItemEntity
 import id.projectLatihan.skdmaster.data.db.QuestionStatEntity
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.domain.engine.QuestionResolutionService
+import id.projectLatihan.skdmaster.domain.engine.generator.ResolveContext
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
@@ -75,7 +76,11 @@ class AttemptRepositoryImpl @Inject constructor(
             if (items.size >= questionCount) break
             val position = items.size
             val qSeed = StableSeed.questionSeed(candidate.id, attemptId, position)
-            val resolved = resolutionService.resolve(candidate, qSeed) ?: continue
+            val resolved = resolutionService.resolve(
+                question = candidate,
+                seed = qSeed,
+                context = ResolveContext(isLiveTest = mode == AttemptMode.LIVE_TEST),
+            ) ?: continue
             val stemKey = resolved.stem.trim().lowercase()
             if (!seenRenderedStems.add(stemKey)) continue
 

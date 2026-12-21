@@ -3,9 +3,17 @@ package id.projectLatihan.skdmaster.domain.engine.generator
 import id.projectLatihan.skdmaster.domain.model.RawQuestionJson
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 
+data class ResolveContext(
+    val isLiveTest: Boolean = false,
+)
+
 interface QuestionGenerator {
     val name: String
-    fun generate(raw: RawQuestionJson, seed: Long): ResolvedQuestion?
+    fun generate(
+        raw: RawQuestionJson,
+        seed: Long,
+        context: ResolveContext = ResolveContext(),
+    ): ResolvedQuestion?
 }
 
 class GeneratorRegistry(

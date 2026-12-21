@@ -1,0 +1,124 @@
+{
+  "bakuPairs": [
+    {"baku": "apotek", "tidakBaku": "apotik"},
+    {"baku": "risiko", "tidakBaku": "resiko"},
+    {"baku": "praktik", "tidakBaku": "praktek"},
+    {"baku": "analisis", "tidakBaku": "analisa"},
+    {"baku": "sistem", "tidakBaku": "sistim"},
+    {"baku": "izin", "tidakBaku": "ijin"},
+    {"baku": "karier", "tidakBaku": "karir"},
+    {"baku": "jadwal", "tidakBaku": "jadual"},
+    {"baku": "teknik", "tidakBaku": "tehnik"},
+    {"baku": "nasihat", "tidakBaku": "nasehat"},
+    {"baku": "aktivitas", "tidakBaku": "aktifitas"},
+    {"baku": "objek", "tidakBaku": "obyek"},
+    {"baku": "subjek", "tidakBaku": "subyek"},
+    {"baku": "kualitas", "tidakBaku": "kwalitas"},
+    {"baku": "metode", "tidakBaku": "metoda"},
+    {"baku": "konkret", "tidakBaku": "kongkrit"},
+    {"baku": "frekuensi", "tidakBaku": "frekwensi"},
+    {"baku": "hierarki", "tidakBaku": "hirarki"},
+    {"baku": "antre", "tidakBaku": "antri"},
+    {"baku": "atlet", "tidakBaku": "atlit"},
+    {"baku": "cenderamata", "tidakBaku": "cinderamata"},
+    {"baku": "diagnosis", "tidakBaku": "diagnosa"},
+    {"baku": "efektif", "tidakBaku": "efektip"},
+    {"baku": "kreativitas", "tidakBaku": "kreatifitas"}
+  ],
+  "affixItems": [
+    {
+      "base": "pengaruh",
+      "prefix": "meN- + -i",
+      "correct": "memengaruhi",
+      "wrong": ["mempengaruhi", "mepengaruhi", "mengpengaruh", "menpengaruhi"],
+      "reason": "Fonem awal /p/ pada kata dasar 'pengaruh' luluh ketika bertemu awalan meN-, sehingga menjadi 'memengaruhi'."
+    },
+    {
+      "base": "terjemah",
+      "prefix": "meN- + -kan",
+      "correct": "menerjemahkan",
+      "wrong": ["menterjemahkan", "meterjemahkan", "mengterjemahkan", "memterjemahkan"],
+      "reason": "Fonem awal /t/ pada kata dasar 'terjemah' luluh ketika bertemu awalan meN-, sehingga menjadi 'menerjemahkan'."
+    },
+    {
+      "base": "ubah",
+      "prefix": "meN-",
+      "correct": "mengubah",
+      "wrong": ["merubah", "menggubah", "menubah", "meubah"],
+      "reason": "Kata dasar 'ubah' dengan awalan meN- menjadi 'mengubah', bukan 'merubah' (yang berasal dari 'rubah')."
+    },
+    {
+      "base": "pesona",
+      "prefix": "meN-",
+      "correct": "memesona",
+      "wrong": ["mempesona", "menpesona", "mengpesona", "mepesona"],
+      "reason": "Fonem awal /p/ pada kata dasar 'pesona' luluh saat diberi awalan meN-, menghasilkan bentuk baku 'memesona'."
+    },
+    {
+      "base": "konsumsi",
+      "prefix": "meN-",
+      "correct": "mengonsumsi",
+      "wrong": ["mengkonsumsi", "menkonsumsi", "mekonsumsi", "memkonsumsi"],
+      "reason": "Fonem awal /k/ pada kata dasar 'konsumsi' luluh ketika bertemu awalan meN-, sehingga bentuk bakunya 'mengonsumsi'."
+    },
+    {
+      "base": "sukses",
+      "prefix": "meN- + -kan",
+      "correct": "menyukseskan",
+      "wrong": ["mensukseskan", "mesukseskan", "mengsukseskan", "memsukseskan"],
+      "reason": "Fonem awal /s/ pada kata dasar 'sukses' luluh saat bertemu awalan meN-, sehingga menjadi 'menyukseskan'."
+    }
+  ],
+  "effectiveSentences": [
+    {
+      "effective": "Hadirin dimohon segera memasuki ruang pertemuan.",
+      "ineffective": [
+        "Para hadirin sekalian dimohon agar supaya segera memasuki ruang pertemuan.",
+        "Semua para hadirin dimohon segera masuk ke dalam ruang pertemuan.",
+        "Hadirin sekalian dimohon untuk supaya segera memasuki ruang pertemuan.",
+        "Kepada para hadirin sekalian dimohon agar segera memasuki ruang pertemuan."
+      ],
+      "reason": "Kata 'hadirin' sudah bermakna jamak sehingga tidak perlu 'para' maupun 'sekalian', serta hindari kata ganda 'agar supaya'."
+    },
+    {
+      "effective": "Petugas bekerja sama menyelesaikan laporan tahunan tepat waktu.",
+      "ineffective": [
+        "Petugas saling bekerja sama satu sama lain menyelesaikan laporan tahunan tepat waktu.",
+        "Para petugas saling tolong-menolong bersama-sama menyelesaikan laporan tahunan tepat waktu.",
+        "Petugas bekerja sama demi untuk menyelesaikan laporan tahunan secara tepat waktu.",
+        "Seluruh semua petugas saling bekerja sama menyelesaikan laporan tahunan tepat waktu."
+      ],
+      "reason": "Kalimat efektif menghindari pengulangan makna yang sama seperti 'saling ... satu sama lain', 'demi untuk', dan 'seluruh semua'."
+    },
+    {
+      "effective": "Pemohon cukup melampirkan fotokopi kartu identitas yang masih berlaku.",
+      "ineffective": [
+        "Pemohon hanya cukup melampirkan fotokopi kartu identitas yang masih berlaku saja.",
+        "Bagi para pemohon hanya cukup melampirkan fotokopi kartu identitas saja.",
+        "Pemohon cukup hanya melampirkan berkas fotokopi kartu identitas yang masih berlaku saja.",
+        "Untuk pemohon hanya cukup melampirkan fotokopi kartu identitas saja."
+      ],
+      "reason": "Penggunaan 'hanya', 'cukup', dan 'saja' secara bersamaan merupakan pemborosan kata (pleonasme)."
+    },
+    {
+      "effective": "Layanan loket dibuka sejak pukul 08.00 hingga pukul 15.00.",
+      "ineffective": [
+        "Layanan loket dibuka mulai sejak dari pukul 08.00 hingga sampai pukul 15.00.",
+        "Layanan loket telah mulai dibuka sejak dari pagi pukul 08.00 sampai dengan hingga 15.00.",
+        "Layanan loket dibuka sejak dari pukul 08.00 sampai dengan pukul 15.00 siang hari.",
+        "Layanan loket mulai dari sejak pukul 08.00 hingga sampai pukul 15.00."
+      ],
+      "reason": "Hindari gabungan preposisi bermakna sama seperti 'sejak dari', 'mulai sejak', atau 'hingga sampai'."
+    },
+    {
+      "effective": "Rapat evaluasi membahas peningkatan mutu pelayanan publik.",
+      "ineffective": [
+        "Di dalam rapat evaluasi tersebut membahas tentang peningkatan mutu pelayanan publik.",
+        "Dalam rapat evaluasi membahas mengenai soal peningkatan mutu pelayanan publik.",
+        "Rapat evaluasi itu membicarakan membahas tentang peningkatan mutu pelayanan publik.",
+        "Pada rapat evaluasi membahas mengenai peningkatan mutu pelayanan publik."
+      ],
+      "reason": "Subjek kalimat tidak boleh didahului preposisi ('di dalam', 'pada') yang membuat kalimat kehilangan subjek, dan 'membahas' tidak memerlukan 'tentang/mengenai'."
+    }
+  ]
+}

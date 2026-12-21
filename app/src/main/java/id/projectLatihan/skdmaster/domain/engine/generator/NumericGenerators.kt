@@ -24,7 +24,7 @@ class ArithmeticGenerator(
 ) : QuestionGenerator {
     override val name: String = "numeric.arithmetic"
 
-    override fun generate(raw: RawQuestionJson, seed: Long): ResolvedQuestion? {
+    override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
         repeat(60) {
             val variant = rng.nextInt(4)
@@ -209,7 +209,7 @@ class NumberSeriesGenerator(
 ) : QuestionGenerator {
     override val name: String = "numeric.series"
 
-    override fun generate(raw: RawQuestionJson, seed: Long): ResolvedQuestion? {
+    override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
         repeat(80) {
             val family = rng.nextInt(6)
@@ -359,7 +359,7 @@ class QuantCompareGenerator(
 ) : QuestionGenerator {
     override val name: String = "numeric.quant_compare"
 
-    override fun generate(raw: RawQuestionJson, seed: Long): ResolvedQuestion? {
+    override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
         repeat(60) {
             val variant = rng.nextInt(5)
@@ -499,7 +499,7 @@ class WordProblemGenerator(
 ) : QuestionGenerator {
     override val name: String = "numeric.word_problem"
 
-    override fun generate(raw: RawQuestionJson, seed: Long): ResolvedQuestion? {
+    override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
         val names = poolProvider.getPool("names").ifEmpty { listOf("Adi", "Bima", "Citra", "Dina") }
         val items = poolProvider.getPool("items").ifEmpty { listOf("buku catatan", "map arsip") }

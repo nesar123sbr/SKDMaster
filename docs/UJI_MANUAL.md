@@ -43,3 +43,8 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 ### Fase 4 — Mesin Soal Numerik Dinamis
 - [ ] Buka tab **Latihan** → **Latihan TIU (10 Soal)** sebanyak 2 kali berturut-turut; pastikan soal numerik dinamis (berhitung, deret angka, perbandingan kuantitatif, soal cerita berpapasan/diskon/kerja sama) memunculkan angka, nama, dan urutan opsi yang berbeda pada sesi kedua.
 - [ ] Pastikan hasil latihan sebelumnya di layar hasil tidak berubah angka maupun opsinya (membaca snapshot).
+
+### Fase 5 — Mesin Logika & Teks Dinamis
+- [ ] Uji **Latihan TWK (10 Soal)**; pastikan muncul variasi soal fakta (langsung, dibalik, "yang BUKAN") dan soal Bahasa Indonesia (kata baku KBBI, peluluhan imbuhan meN-, kalimat efektif).
+- [ ] Uji **Latihan TIU (10 Soal)**; pastikan soal silogisme, penalaran analitis (urutan/jadwal/kursi), dan penalaran induktif berubah nama/pola antar sesi dan pembahasannya konsisten.
+- [ ] Uji **Latihan TKP (10 Soal)**; pastikan soal dengan variasi `slots` dan `stemVariants` menampilkan kalimat alami tanpa tanda kurung `{...}` yang tertinggal.

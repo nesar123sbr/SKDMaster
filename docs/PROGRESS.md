@@ -124,4 +124,32 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Warning kecil Kotlin `@ConsistentCopyVisibility` pada `Rational` akan dibersihkan pada awal Fase 5.
 
 ### Langkah Berikutnya
-- **Fase 5 — Logika & Teks**: Membangun generator + pemeriksa independen untuk `SILOGISME` (enumerasi penuh 256 model diagram Venn 3 term, menolak soal yang bergantung pada asumsi himpunan tak kosong), `ANALITIS` (brute-force seluruh permutasi agar tepat satu opsi konsisten), `INDUKTIF` (pola data terstruktur tanpa aturan ambigu lain), tabel fakta TWK (`assets/facts/*.json` dengan `sourceNote` & `verified`, mengecualikan `verified:false` dari Live Test), Bahasa Indonesia (kata baku/imbuhan/kalimat efektif dari tabel JSON), TKP `slots` & `stemVariants`, serta uji fuzz 1.000 seed.
+- **Fase 5 — Logika & Teks**: Selesai (lihat bagian di bawah).
+
+---
+
+## Fase 5 — Logika & Teks (SELESAI)
+
+### Yang Dikerjakan
+- Membangun pemeriksa independen logika (`LogicVerifiers.kt`):
+  - `SyllogismVerifier`: enumerasi penuh **256 model diagram Venn 3-term** (`0..255`) tanpa asumsi himpunan tidak kosong; membuang silogisme yang bergantung pada asumsi eksistensial (diuji secara eksplisit) dan memastikan tepat satu opsi berlaku di seluruh model sah.
+  - `AnalyticalVerifier`: enumerasi brute-force seluruh permutasi (`N!`) untuk membuktikan tepat satu opsi konsisten di seluruh susunan yang memenuhi syarat.
+  - `InductiveVerifier`: mengecek seluruh pustaka aturan pola linier/kuadratik & kode alfanumerik agar tidak ada aturan lain yang membenarkan distraktor.
+- Membangun generator logika & teks yang membaca data sepenuhnya dari JSON (`assets/facts/`):
+  - `logic.syllogism`, `logic.analytical`, `logic.inductive` (dari `assets/facts/logic_pools.json` + `pools.json`).
+  - `twk.fact_table` (dari `assets/facts/twk_facts.json` dengan `sourceNote` & `verified`): membangkitkan bentuk langsung, dibalik, dan "yang BUKAN", serta mengecualikan fakta `verified:false` dari mode Live Test (`ResolveContext(isLiveTest = true)`).
+  - `twk.bahasa_indonesia` (dari `assets/facts/bahasa_indonesia.json`): kata baku KBBI, peluluhan imbuhan `meN-`, dan kalimat efektif.
+- Menambahkan `app/src/main/assets/packs/pack_dinamis_logika_teks_2026.json` mencakup generator logika/TWK dan 6 soal TKP baru dengan variasi `slots` & `stemVariants` tanpa mengubah peringkat skor 1–5.
+- Membersihkan warning `@ConsistentCopyVisibility` pada `Rational`.
+- Menambahkan `LogicAndTextFuzzTest`: fuzz 1.000 seed untuk seluruh 8 jalur generator logika & teks, bukti penolakan asumsi himpunan tidak kosong pada silogisme, bukti penolakan soal analitis ambigu, bukti pengecualian fakta `verified:false` pada Live Test, dan uji TKP `slots` + `stemVariants`.
+
+### Bukti Gerbang
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (0 compiler warnings, seluruh unit test termasuk fuzz 16.000+ seed & validasi seluruh pack assets lulus, lint debug lulus).
+- Pemeriksaan arsitektur: `domain/` dan `core/` bebas `android.*`; tidak ada teks fakta/soal ditaruh di Kotlin.
+- Status perangkat: `BELUM DIUJI DI PERANGKAT` (langkah uji Fase 5 ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Asumsi Tercatat
+- Tabel fakta TWK hanya memuat fakta dasar mapan (sila & lambang Pancasila, tonggak sejarah kebangsaan utama, 5 nilai bela negara, 9 nilai integritas KPK) serta 1 baris draf `verified:false` (`TODO_VERIFY`) yang otomatis hanya boleh muncul di latihan biasa dan tidak pernah di Live Test.
+
+### Langkah Berikutnya
+- **Fase 6 — Figural**: Membangun model data `Figure` murni Kotlin, transformasi geometris, perbandingan bentuk kanonik dengan kesetaraan simetri rotasi/cermin (memastikan tidak ada dua opsi tampak identik!), generator + verifier `figural.serial` (`FIGURAL_SERIAL`), `figural.analogy` (`FIGURAL_ANALOGI`), `figural.matrix` (`FIGURAL_MATRIKS`), renderer Jetpack Compose Canvas kontras terang/gelap dengan isian berpola (bukan hanya warna) + `contentDescription`, paket figural, integrasi tampil di sesi & hasil, layar galeri debug figural untuk inspeksi visual, serta fuzz test 1.000 seed.

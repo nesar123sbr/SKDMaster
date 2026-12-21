@@ -11,17 +11,24 @@ import dagger.hilt.components.SingletonComponent
 import id.projectLatihan.skdmaster.core.RandomProvider
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.data.db.SkdMigrations
+import id.projectLatihan.skdmaster.data.pack.AssetFactDataProvider
 import id.projectLatihan.skdmaster.data.pack.AssetPoolProvider
 import id.projectLatihan.skdmaster.data.repo.AttemptRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.QuestionRepositoryImpl
 import id.projectLatihan.skdmaster.domain.engine.DefaultQuestionResolutionService
+import id.projectLatihan.skdmaster.domain.engine.FactDataProvider
 import id.projectLatihan.skdmaster.domain.engine.PoolProvider
 import id.projectLatihan.skdmaster.domain.engine.QuestionResolutionService
 import id.projectLatihan.skdmaster.domain.engine.StaticQuestionResolver
+import id.projectLatihan.skdmaster.domain.engine.generator.AnalyticalGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.ArithmeticGenerator
+import id.projectLatihan.skdmaster.domain.engine.generator.BahasaIndonesiaGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.GeneratorRegistry
+import id.projectLatihan.skdmaster.domain.engine.generator.InductiveGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.NumberSeriesGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.QuantCompareGenerator
+import id.projectLatihan.skdmaster.domain.engine.generator.SyllogismGenerator
+import id.projectLatihan.skdmaster.domain.engine.generator.TwkFactGenerator
 import id.projectLatihan.skdmaster.domain.engine.generator.WordProblemGenerator
 import id.projectLatihan.skdmaster.domain.engine.template.TemplateEngine
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
@@ -61,12 +68,18 @@ object DatabaseModule {
     fun provideGeneratorRegistry(
         randomProvider: RandomProvider,
         poolProvider: PoolProvider,
+        factDataProvider: FactDataProvider,
     ): GeneratorRegistry = GeneratorRegistry(
         listOf(
             ArithmeticGenerator(randomProvider),
             NumberSeriesGenerator(randomProvider),
             QuantCompareGenerator(randomProvider),
             WordProblemGenerator(randomProvider, poolProvider),
+            SyllogismGenerator(randomProvider, factDataProvider),
+            AnalyticalGenerator(randomProvider, poolProvider, factDataProvider),
+            InductiveGenerator(randomProvider, factDataProvider),
+            TwkFactGenerator(randomProvider, factDataProvider),
+            BahasaIndonesiaGenerator(randomProvider, factDataProvider),
         ),
     )
 
@@ -92,6 +105,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindPoolProvider(impl: AssetPoolProvider): PoolProvider
+
+    @Binds
+    @Singleton
+    abstract fun bindFactDataProvider(impl: AssetFactDataProvider): FactDataProvider
 
     @Binds
     @Singleton

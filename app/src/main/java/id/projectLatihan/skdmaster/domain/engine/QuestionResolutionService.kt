@@ -1,6 +1,7 @@
 package id.projectLatihan.skdmaster.domain.engine
 
 import id.projectLatihan.skdmaster.domain.engine.generator.GeneratorRegistry
+import id.projectLatihan.skdmaster.domain.engine.generator.ResolveContext
 import id.projectLatihan.skdmaster.domain.engine.template.TemplateEngine
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
 import id.projectLatihan.skdmaster.domain.model.RawQuestionJson
@@ -9,7 +10,11 @@ import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import kotlinx.serialization.json.Json
 
 interface QuestionResolutionService {
-    fun resolve(question: StoredQuestion, seed: Long): ResolvedQuestion?
+    fun resolve(
+        question: StoredQuestion,
+        seed: Long,
+        context: ResolveContext = ResolveContext(),
+    ): ResolvedQuestion?
 }
 
 class DefaultQuestionResolutionService(
@@ -19,7 +24,11 @@ class DefaultQuestionResolutionService(
     private val generatorRegistry: GeneratorRegistry,
 ) : QuestionResolutionService {
 
-    override fun resolve(question: StoredQuestion, seed: Long): ResolvedQuestion? {
+    override fun resolve(
+        question: StoredQuestion,
+        seed: Long,
+        context: ResolveContext,
+    ): ResolvedQuestion? {
         return runCatching {
             val raw = json.decodeFromString(RawQuestionJson.serializer(), question.payloadJson)
             when (question.kind) {
@@ -27,7 +36,7 @@ class DefaultQuestionResolutionService(
                 QuestionKind.TEMPLATE -> templateEngine.resolve(raw, seed)
                 QuestionKind.GENERATOR -> {
                     val genName = raw.generator ?: return null
-                    generatorRegistry.get(genName)?.generate(raw, seed)
+                    generatorRegistry.get(genName)?.generate(raw, seed, context)
                 }
             }
         }.getOrNull()

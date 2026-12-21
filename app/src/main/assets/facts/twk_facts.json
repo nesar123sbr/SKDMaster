@@ -1,0 +1,307 @@
+{
+  "facts": [
+    {
+      "id": "fact-pancasila-1",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "sila_pancasila",
+      "groupLabel": "Sila-sila Pancasila",
+      "subject": "Sila Pertama Pancasila",
+      "attribute": "bunyi sila",
+      "value": "Ketuhanan Yang Maha Esa",
+      "sourceNote": "Pembukaan UUD 1945 Alinea IV",
+      "verified": true
+    },
+    {
+      "id": "fact-pancasila-2",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "sila_pancasila",
+      "groupLabel": "Sila-sila Pancasila",
+      "subject": "Sila Kedua Pancasila",
+      "attribute": "bunyi sila",
+      "value": "Kemanusiaan yang Adil dan Beradab",
+      "sourceNote": "Pembukaan UUD 1945 Alinea IV",
+      "verified": true
+    },
+    {
+      "id": "fact-pancasila-3",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "sila_pancasila",
+      "groupLabel": "Sila-sila Pancasila",
+      "subject": "Sila Ketiga Pancasila",
+      "attribute": "bunyi sila",
+      "value": "Persatuan Indonesia",
+      "sourceNote": "Pembukaan UUD 1945 Alinea IV",
+      "verified": true
+    },
+    {
+      "id": "fact-pancasila-4",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "sila_pancasila",
+      "groupLabel": "Sila-sila Pancasila",
+      "subject": "Sila Keempat Pancasila",
+      "attribute": "bunyi sila",
+      "value": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+      "sourceNote": "Pembukaan UUD 1945 Alinea IV",
+      "verified": true
+    },
+    {
+      "id": "fact-pancasila-5",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "sila_pancasila",
+      "groupLabel": "Sila-sila Pancasila",
+      "subject": "Sila Kelima Pancasila",
+      "attribute": "bunyi sila",
+      "value": "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+      "sourceNote": "Pembukaan UUD 1945 Alinea IV",
+      "verified": true
+    },
+    {
+      "id": "fact-lambang-1",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "lambang_pancasila",
+      "groupLabel": "Lambang Sila pada Perisai Garuda Pancasila",
+      "subject": "Sila Pertama Pancasila",
+      "attribute": "lambang pada perisai Garuda",
+      "value": "Bintang bersudut lima",
+      "sourceNote": "Lambang Negara Garuda Pancasila",
+      "verified": true
+    },
+    {
+      "id": "fact-lambang-2",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "lambang_pancasila",
+      "groupLabel": "Lambang Sila pada Perisai Garuda Pancasila",
+      "subject": "Sila Kedua Pancasila",
+      "attribute": "lambang pada perisai Garuda",
+      "value": "Rantai emas",
+      "sourceNote": "Lambang Negara Garuda Pancasila",
+      "verified": true
+    },
+    {
+      "id": "fact-lambang-3",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "lambang_pancasila",
+      "groupLabel": "Lambang Sila pada Perisai Garuda Pancasila",
+      "subject": "Sila Ketiga Pancasila",
+      "attribute": "lambang pada perisai Garuda",
+      "value": "Pohon beringin",
+      "sourceNote": "Lambang Negara Garuda Pancasila",
+      "verified": true
+    },
+    {
+      "id": "fact-lambang-4",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "lambang_pancasila",
+      "groupLabel": "Lambang Sila pada Perisai Garuda Pancasila",
+      "subject": "Sila Keempat Pancasila",
+      "attribute": "lambang pada perisai Garuda",
+      "value": "Kepala banteng",
+      "sourceNote": "Lambang Negara Garuda Pancasila",
+      "verified": true
+    },
+    {
+      "id": "fact-lambang-5",
+      "subCategory": "EMPAT_KONSENSUS",
+      "groupId": "lambang_pancasila",
+      "groupLabel": "Lambang Sila pada Perisai Garuda Pancasila",
+      "subject": "Sila Kelima Pancasila",
+      "attribute": "lambang pada perisai Garuda",
+      "value": "Padi dan kapas",
+      "sourceNote": "Lambang Negara Garuda Pancasila",
+      "verified": true
+    },
+    {
+      "id": "fact-nas-1",
+      "subCategory": "NASIONALISME",
+      "groupId": "hari_kebangsaan",
+      "groupLabel": "Tonggak Sejarah Kebangsaan Indonesia",
+      "subject": "Proklamasi Kemerdekaan Indonesia",
+      "attribute": "tanggal peristiwa",
+      "value": "17 Agustus 1945",
+      "sourceNote": "Sejarah Nasional Indonesia",
+      "verified": true
+    },
+    {
+      "id": "fact-nas-2",
+      "subCategory": "NASIONALISME",
+      "groupId": "hari_kebangsaan",
+      "groupLabel": "Tonggak Sejarah Kebangsaan Indonesia",
+      "subject": "Sumpah Pemuda",
+      "attribute": "tanggal ikrar",
+      "value": "28 Oktober 1928",
+      "sourceNote": "Sejarah Nasional Indonesia",
+      "verified": true
+    },
+    {
+      "id": "fact-nas-3",
+      "subCategory": "NASIONALISME",
+      "groupId": "hari_kebangsaan",
+      "groupLabel": "Tonggak Sejarah Kebangsaan Indonesia",
+      "subject": "Hari Kebangkitan Nasional (berdirinya Budi Utomo)",
+      "attribute": "tanggal peristiwa",
+      "value": "20 Mei 1908",
+      "sourceNote": "Sejarah Nasional Indonesia",
+      "verified": true
+    },
+    {
+      "id": "fact-nas-4",
+      "subCategory": "NASIONALISME",
+      "groupId": "hari_kebangsaan",
+      "groupLabel": "Tonggak Sejarah Kebangsaan Indonesia",
+      "subject": "Hari Lahir Pancasila",
+      "attribute": "tanggal peringatan",
+      "value": "1 Juni 1945",
+      "sourceNote": "Keputusan Presiden tentang Hari Lahir Pancasila",
+      "verified": true
+    },
+    {
+      "id": "fact-nas-5",
+      "subCategory": "NASIONALISME",
+      "groupId": "hari_kebangsaan",
+      "groupLabel": "Tonggak Sejarah Kebangsaan Indonesia",
+      "subject": "Hari Pahlawan (pertempuran Surabaya)",
+      "attribute": "tanggal peringatan",
+      "value": "10 November 1945",
+      "sourceNote": "Sejarah Nasional Indonesia",
+      "verified": true
+    },
+    {
+      "id": "fact-bn-1",
+      "subCategory": "BELA_NEGARA",
+      "groupId": "nilai_bela_negara",
+      "groupLabel": "Nilai Dasar Bela Negara",
+      "subject": "Cinta Tanah Air",
+      "attribute": "wujud pengamalan utama",
+      "value": "Menjaga kelestarian lingkungan dan bangga menggunakan karya anak bangsa",
+      "sourceNote": "Modul Bela Negara",
+      "verified": true
+    },
+    {
+      "id": "fact-bn-2",
+      "subCategory": "BELA_NEGARA",
+      "groupId": "nilai_bela_negara",
+      "groupLabel": "Nilai Dasar Bela Negara",
+      "subject": "Sadar Berbangsa dan Bernegara",
+      "attribute": "wujud pengamalan utama",
+      "value": "Menaati hukum serta melaksanakan hak dan kewajiban sebagai warga negara",
+      "sourceNote": "Modul Bela Negara",
+      "verified": true
+    },
+    {
+      "id": "fact-bn-3",
+      "subCategory": "BELA_NEGARA",
+      "groupId": "nilai_bela_negara",
+      "groupLabel": "Nilai Dasar Bela Negara",
+      "subject": "Setia pada Pancasila sebagai Ideologi Negara",
+      "attribute": "wujud pengamalan utama",
+      "value": "Mengamalkan nilai-nilai Pancasila dalam kehidupan bermasyarakat dan bernegara",
+      "sourceNote": "Modul Bela Negara",
+      "verified": true
+    },
+    {
+      "id": "fact-bn-4",
+      "subCategory": "BELA_NEGARA",
+      "groupId": "nilai_bela_negara",
+      "groupLabel": "Nilai Dasar Bela Negara",
+      "subject": "Rela Berkorban untuk Bangsa dan Negara",
+      "attribute": "wujud pengamalan utama",
+      "value": "Mendahulukan kepentingan umum dan bangsa di atas kepentingan pribadi",
+      "sourceNote": "Modul Bela Negara",
+      "verified": true
+    },
+    {
+      "id": "fact-bn-5",
+      "subCategory": "BELA_NEGARA",
+      "groupId": "nilai_bela_negara",
+      "groupLabel": "Nilai Dasar Bela Negara",
+      "subject": "Kemampuan Awal Bela Negara",
+      "attribute": "wujud pengamalan utama",
+      "value": "Menjaga kesehatan jasmani, rohani, serta meningkatkan kompetensi profesi",
+      "sourceNote": "Modul Bela Negara",
+      "verified": true
+    },
+    {
+      "id": "fact-int-1",
+      "subCategory": "INTEGRITAS",
+      "groupId": "nilai_integritas",
+      "groupLabel": "Nilai Integritas Antikorupsi",
+      "subject": "Kejujuran",
+      "attribute": "penerapan di lingkungan kerja",
+      "value": "Menyampaikan laporan dan data sesuai fakta tanpa manipulasi",
+      "sourceNote": "Nilai Integritas KPK (9 Nilai Antikorupsi)",
+      "verified": true
+    },
+    {
+      "id": "fact-int-2",
+      "subCategory": "INTEGRITAS",
+      "groupId": "nilai_integritas",
+      "groupLabel": "Nilai Integritas Antikorupsi",
+      "subject": "Tanggung Jawab",
+      "attribute": "penerapan di lingkungan kerja",
+      "value": "Menyelesaikan amanah tugas tuntas dan berani menanggung konsekuensi keputusan",
+      "sourceNote": "Nilai Integritas KPK (9 Nilai Antikorupsi)",
+      "verified": true
+    },
+    {
+      "id": "fact-int-3",
+      "subCategory": "INTEGRITAS",
+      "groupId": "nilai_integritas",
+      "groupLabel": "Nilai Integritas Antikorupsi",
+      "subject": "Kedisiplinan",
+      "attribute": "penerapan di lingkungan kerja",
+      "value": "Mematuhi tata tertib, jam kerja, dan prosedur resmi secara konsisten",
+      "sourceNote": "Nilai Integritas KPK (9 Nilai Antikorupsi)",
+      "verified": true
+    },
+    {
+      "id": "fact-int-4",
+      "subCategory": "INTEGRITAS",
+      "groupId": "nilai_integritas",
+      "groupLabel": "Nilai Integritas Antikorupsi",
+      "subject": "Kemandirian",
+      "attribute": "penerapan di lingkungan kerja",
+      "value": "Tidak bergantung pada pemberian atau tekanan pihak luar dalam mengambil keputusan",
+      "sourceNote": "Nilai Integritas KPK (9 Nilai Antikorupsi)",
+      "verified": true
+    },
+    {
+      "id": "fact-int-5",
+      "subCategory": "INTEGRITAS",
+      "groupId": "nilai_integritas",
+      "groupLabel": "Nilai Integritas Antikorupsi",
+      "subject": "Keadilan",
+      "attribute": "penerapan di lingkungan kerja",
+      "value": "Memberikan layanan dan penilaian setara tanpa memihak kerabat atau golongan",
+      "sourceNote": "Nilai Integritas KPK (9 Nilai Antikorupsi)",
+      "verified": true
+    },
+    {
+      "id": "fact-draft-unverified",
+      "subCategory": "INTEGRITAS",
+      "groupId": "nilai_integritas",
+      "groupLabel": "Nilai Integritas Antikorupsi",
+      "subject": "Kesederhanaan",
+      "attribute": "penerapan di lingkungan kerja",
+      "value": "Menghindari gaya hidup berlebihan yang melampaui kepatutan etika aparatur",
+      "sourceNote": "TODO_VERIFY: draf latihan belum ditinjau untuk Live Test",
+      "verified": false
+    }
+  ],
+  "notBelongingDistractors": {
+    "sila_pancasila": [
+      "Keunggulan Golongan di Atas Kepentingan Bersama",
+      "Penyeragaman Adat dan Budaya Daerah",
+      "Kewenangan Mutlak Tanpa Musyawarah"
+    ],
+    "nilai_bela_negara": [
+      "Mengutamakan keuntungan pribadi di atas kepentingan masyarakat",
+      "Menyebarkan berita tanpa memeriksa kebenaran sumbernya",
+      "Menolak seluruh bentuk keberagaman budaya di Indonesia"
+    ],
+    "nilai_integritas": [
+      "Menerima pemberian rekanan untuk mempercepat persetujuan berkas",
+      "Menutupi kesalahan laporan agar kinerja terlihat selalu sempurna",
+      "Memberikan perlakuan khusus bagi kerabat dekat di luar antrean"
+    ]
+  }
+}

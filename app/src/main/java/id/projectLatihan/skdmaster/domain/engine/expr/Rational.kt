@@ -8,6 +8,7 @@ class ExprException(message: String) : IllegalArgumentException(message)
  * Exact arbitrary-precision rational number backed by BigInteger (never Double).
  * Always stored in canonical reduced form with denominator > 0.
  */
+@ConsistentCopyVisibility
 data class Rational private constructor(
     val num: BigInteger,
     val den: BigInteger,
