@@ -27,4 +27,7 @@ sealed interface AppRoute {
 
     @Serializable
     data class AttemptResult(val attemptId: String) : AppRoute
+
+    @Serializable
+    data object QuestionBank : AppRoute
 }

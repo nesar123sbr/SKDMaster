@@ -132,3 +132,22 @@ data class QuestionStatEntity(
     val lastSeenAt: Long,
     val lastWasWrong: Boolean,
 )
+
+@Entity(
+    tableName = "import_reports",
+    indices = [Index(value = ["importedAt"])],
+)
+data class ImportReportEntity(
+    @PrimaryKey val id: String,
+    val packId: String,
+    val packTitle: String,
+    val source: String,
+    val importedAt: Long,
+    val totalRead: Int,
+    val insertedCount: Int,
+    val updatedCount: Int,
+    val unchangedCount: Int,
+    val skippedCount: Int,
+    val warningCount: Int,
+    val issuesJson: String,
+)

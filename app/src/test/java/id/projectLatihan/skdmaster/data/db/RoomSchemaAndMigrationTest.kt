@@ -1,0 +1,56 @@
+package id.projectLatihan.skdmaster.data.db
+
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class RoomSchemaAndMigrationTest {
+
+    private fun schemaFile(version: Int): File {
+        val candidates = listOf(
+            File("schemas/id.projectLatihan.skdmaster.data.db.SkdDatabase/$version.json"),
+            File("app/schemas/id.projectLatihan.skdmaster.data.db.SkdDatabase/$version.json"),
+        )
+        return candidates.firstOrNull { it.exists() }
+            ?: error("Room schema $version.json not found from ${File(".").absolutePath}")
+    }
+
+    @Test
+    fun exportedSchemasV1AndV2MatchMigration1To2() {
+        val v1Json = Json.parseToJsonElement(schemaFile(1).readText()).jsonObject
+        val v2Json = Json.parseToJsonElement(schemaFile(2).readText()).jsonObject
+
+        val v1Tables = v1Json["database"]!!.jsonObject["entities"]!!.jsonArray
+            .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
+            .toSet()
+        val v2Entities = v2Json["database"]!!.jsonObject["entities"]!!.jsonArray
+        val v2Tables = v2Entities
+            .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
+            .toSet()
+
+        assertEquals(setOf("import_reports"), v2Tables - v1Tables)
+        assertTrue(SkdMigrations.MIGRATION_1_2.startVersion == 1)
+        assertTrue(SkdMigrations.MIGRATION_1_2.endVersion == 2)
+
+        val importReportsEntity = v2Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "import_reports"
+        }.jsonObject
+        val columns = importReportsEntity["fields"]!!.jsonArray
+            .map { it.jsonObject["columnName"]!!.jsonPrimitive.content }
+
+        for (col in columns) {
+            assertTrue(
+                "MIGRATION_1_2 SQL missing column `$col`",
+                SkdMigrations.CREATE_IMPORT_REPORTS_SQL.contains("`$col`"),
+            )
+        }
+        assertTrue(
+            SkdMigrations.CREATE_IMPORT_REPORTS_INDEX_SQL.contains("index_import_reports_importedAt"),
+        )
+    }
+}

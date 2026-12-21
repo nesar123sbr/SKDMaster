@@ -32,3 +32,10 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Putar layar saat berada di tengah sesi latihan; pastikan posisi soal dan jawaban yang sudah diperiksa tidak hilang.
 - [ ] Selesaikan sampai soal ke-10 dan ketuk **Lihat Hasil**; pastikan total skor, rincian TWK/TIU/TKP, rincian submateri, dan ulasan soal tampil sesuai snapshot jawaban.
 - [ ] Coba filter ulasan (`Semua` / `Perlu Diperbaiki` / `Optimal`) dan tombol **Laporkan soal salah** pada salah satu soal; pastikan jumlah soal aktif berkurang 1.
+
+### Fase 3 — Bank Soal, Impor SAF, Paging 3 & Laporan
+- [ ] Buka **Pengaturan** → **Kelola Bank Soal & Impor**; pastikan `Paket Dasar SKD 2026` tampil di tab **Paket**.
+- [ ] Pindah ke tab **Daftar Soal**; uji pencarian (misal ketik `SILOGISME` atau `tkp-pel`) dan filter kategori `TWK/TIU/TKP`, gulir daftar dengan mulus.
+- [ ] Jika ada soal yang pernah dilaporkan salah, pastikan tombol **Aktifkan Lagi** dapat mengembalikannya ke bank soal aktif.
+- [ ] Siapkan berkas JSON pack yang sengaja berisi 1 soal valid dan 1 soal rusak di penyimpanan HP, lalu tekan **Impor Paket JSON dari Penyimpanan** (SAF); pastikan aplikasi tidak crash, soal valid masuk, dan tab **Laporan** menampilkan ID soal rusak beserta alasannya.
+- [ ] Uji menonaktifkan/mengaktifkan sakelar paket dan menghapus paket hasil impor.

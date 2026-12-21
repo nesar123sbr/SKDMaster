@@ -104,4 +104,28 @@
     <string name="settings_config_section">Konfigurasi SKD Aktif</string>
     <string name="settings_regulation_label">Acuan: %1$s</string>
     <string name="settings_version_label">Versi aplikasi: %1$s</string>
+    <string name="settings_bank_desc">Impor paket soal JSON dari penyimpanan, tinjau daftar soal, dan lihat laporan validasi impor.</string>
+    <string name="settings_open_bank_button">Kelola Bank Soal &amp; Impor</string>
+
+    <!-- Bank Soal -->
+    <string name="bank_title">Bank Soal &amp; Impor</string>
+    <string name="bank_import_saf_button">Impor Paket JSON dari Penyimpanan</string>
+    <string name="bank_importing_progress_fmt">Memproses impor… (%1$d soal dibaca)</string>
+    <string name="bank_tab_packs">Paket</string>
+    <string name="bank_tab_questions">Daftar Soal</string>
+    <string name="bank_tab_reports">Laporan</string>
+    <string name="bank_empty_packs">Belum ada paket soal terdaftar.</string>
+    <string name="bank_empty_reports">Belum ada riwayat laporan impor.</string>
+    <string name="bank_pack_meta_fmt">ID: %1$s • v%2$d • %3$d soal</string>
+    <string name="bank_source_asset">Paket Bawaan</string>
+    <string name="bank_source_imported">Paket Impor</string>
+    <string name="bank_delete_pack">Hapus Paket</string>
+    <string name="bank_search_hint">Cari ID soal, submateri, atau tag</string>
+    <string name="bank_status_reported">Dilaporkan salah (disembunyikan)</string>
+    <string name="bank_status_inactive">Nonaktif</string>
+    <string name="bank_status_reviewed">Sudah ditinjau</string>
+    <string name="bank_status_unreviewed">Belum ditinjau</string>
+    <string name="bank_restore_question">Aktifkan Lagi</string>
+    <string name="bank_report_counts_fmt">Dibaca: %1$d • Baru: %2$d • Diperbarui: %3$d • Dilewati: %4$d • Peringatan: %5$d</string>
+    <string name="action_close">Tutup</string>
 </resources>

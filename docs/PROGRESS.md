@@ -71,4 +71,28 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Pada mode Latihan Topik / Mini-Kuis, statistik `QuestionStat` diperbarui saat pengguna menekan "Periksa Jawaban", sedangkan pada mode Live Test & Paket Soal akan diperbarui saat sesi dikumpulkan agar tidak terjadi penghitungan ganda.
 
 ### Langkah Berikutnya
-- **Fase 3 — Bank Soal**: Membangun validator soal penuh (error vs peringatan lint: pembahasan menyebut huruf opsi, opsi terbaik terpanjang >40%, kemiripan trigram nyaris duplikat, `reviewed:false`), importer streaming latar belakang dengan batas ukuran & keamanan path gambar/base64, impor SAF, laporan impor detail (id + alasan), daftar soal dengan Paging 3, serta migrasi Room v1→v2 + tes migrasi & tes importer.
+- **Fase 3 — Bank Soal**: Selesai (lihat bagian di bawah).
+
+---
+
+## Fase 3 — Bank Soal (SELESAI)
+
+### Yang Dikerjakan
+- Membangun validator soal murni Kotlin (`QuestionValidator`): menolak ID kosong/duplikat, submateri tidak dikenal (termasuk kisi lama `ANALOGI_KATA`/`KETIDAKSAMAAN_GAMBAR`), skor TWK/TIU/TKP tidak sesuai aturan, teks opsi duplikat, placeholder `{slot}` tanpa sumber, serta validasi keamanan gambar (menolak path traversal `..`/`/`/`\`/URI eksternal dan mewajibkan base64 dengan batas aman pada impor eksternal).
+- Membangun linter soal (`QuestionLinter`): mendeteksi peringatan `UNREVIEWED`, pembahasan menyebut huruf opsi (`EXPLANATION_MENTIONS_LETTER`), soal nyaris duplikat dengan normalisasi teks + kemiripan trigram Jaccard ≥ 80% (`NEAR_DUPLICATE`), serta bias opsi terbaik terpanjang > 40% (`LONGEST_OPTION_BIAS`).
+- Membangun `StreamingPackReader` & `PackImportProcessor` + `PackImporterService`: membaca berkas JSON secara streaming per objek soal dengan batas aman 25 MB, transaksi batch per 500 soal, upsert hanya bila `contentHash` berubah, mempertahankan `reportedWrong`, `active`, serta `QuestionStat`, dan mencatat laporan detail ke tabel `import_reports`.
+- Menaikkan skema Room v1 → v2 (`SkdMigrations.MIGRATION_1_2`, schema `2.json` terekspor) dengan tabel `import_reports` dan query `QuestionDao.pagingBrowse` berbasis Paging 3 (proyeksi metadata ringan tanpa memuat `payloadJson`).
+- Membangun layar **Bank Soal & Impor** (`QuestionBankScreen` + `QuestionBankViewModel`) dapat diakses dari Pengaturan: tombol impor JSON via Storage Access Framework (`OpenDocument`), tab Paket (aktif/nonaktif & hapus paket impor), tab Daftar Soal (Paging 3 + pencarian & filter kategori + pulihkan soal dilaporkan salah), dan tab Laporan Impor (ID soal + alasan error/peringatan).
+- Menambahkan unit test: `QuestionValidatorAndLinterTest`, `PackImportProcessorTest` (korupsi sebagian, upsert hash, 1.120 soal dalam batch 500/500/120, batas ukuran), `RoomSchemaAndMigrationTest`, serta `RoomMigrationInstrumentedTest`.
+
+### Bukti Gerbang
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (seluruh unit test Fase 1–3 lulus, lint debug lulus, 0 warning kompilasi, schema Room v2 terekspor).
+- Pemeriksaan arsitektur: `domain/` dan `core/` bebas `android.*`; seluruh impor dan query dijalankan di `Dispatchers.IO`.
+- Status perangkat: `BELUM DIUJI DI PERANGKAT` (langkah uji Fase 3 ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Asumsi Tercatat
+- Batas ukuran berkas impor SAF ditetapkan 25 MB (cukup untuk >25.000 soal JSON teks sambil mencegah kehabisan memori), dan batas gambar base64 per item ditetapkan ~1 MB.
+- Laporan impor menyimpan hingga 300 detail isu pertama per sesi impor agar ukuran tabel laporan tetap terkendali pada berkas ribuan soal yang seluruhnya rusak.
+
+### Langkah Berikutnya
+- **Fase 4 — Numerik**: Membangun evaluator ekspresi Pratt berbasis bilangan rasional (`BigInteger`, tanpa `Double` untuk jawaban), mesin `TEMPLATE` (resample maks 200x, pengganti distraktor otomatis, pool nama/kota/benda), generator + verifier independen untuk `BERHITUNG`, `DERET_ANGKA`, `PERBANDINGAN_KUANTITATIF`, `SOAL_CERITA`, paket soal dinamis numerik, serta tes parser (termasuk input jahat) dan fuzz 1.000 seed tiap template/generator.

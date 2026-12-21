@@ -1,6 +1,8 @@
 package id.projectLatihan.skdmaster.data.repo
 
+import androidx.room.withTransaction
 import id.projectLatihan.skdmaster.core.AppDispatchers
+import id.projectLatihan.skdmaster.data.db.ImportReportEntity
 import id.projectLatihan.skdmaster.data.db.PackEntity
 import id.projectLatihan.skdmaster.data.db.QuestionEntity
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
@@ -10,6 +12,8 @@ import id.projectLatihan.skdmaster.domain.model.QuestionKind
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.domain.pack.ImportIssue
+import id.projectLatihan.skdmaster.domain.pack.ImportReportSummary
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -50,6 +54,9 @@ class QuestionRepositoryImpl @Inject constructor(
     override fun observePacks(): Flow<List<PackSummary>> =
         database.packDao().observeAll().map { list -> list.map { it.toDomain() } }
 
+    override fun observeImportReports(): Flow<List<ImportReportSummary>> =
+        database.importReportDao().observeRecent().map { list -> list.map { it.toDomain(json) } }
+
     override suspend fun getEligibleQuestions(
         category: TestCategory?,
         subCategories: Set<SubCategory>,
@@ -69,10 +76,38 @@ class QuestionRepositoryImpl @Inject constructor(
             }
     }
 
+    override suspend fun setPackActive(packId: String, active: Boolean) {
+        withContext(dispatchers.io) {
+            database.withTransaction {
+                database.packDao().setActive(packId, active)
+                database.questionDao().setPackQuestionsActive(packId, active)
+            }
+        }
+    }
+
+    override suspend fun deletePack(packId: String) {
+        withContext(dispatchers.io) {
+            database.withTransaction {
+                database.questionDao().deleteByPack(packId)
+                database.packDao().delete(packId)
+            }
+        }
+    }
+
     override suspend fun markQuestionReportedWrong(questionId: String) {
         withContext(dispatchers.io) {
             database.questionDao().markReportedWrong(questionId)
         }
+    }
+
+    override suspend fun clearQuestionReportedWrong(questionId: String) {
+        withContext(dispatchers.io) {
+            database.questionDao().clearReportedWrong(questionId)
+        }
+    }
+
+    override suspend fun getReportedWrongIds(): List<String> = withContext(dispatchers.io) {
+        database.questionDao().getReportedWrongIds()
     }
 }
 
@@ -85,6 +120,26 @@ private fun PackEntity.toDomain(): PackSummary = PackSummary(
     importedAt = importedAt,
     active = active,
 )
+
+private fun ImportReportEntity.toDomain(json: Json): ImportReportSummary {
+    val parsedIssues = runCatching {
+        json.decodeFromString(ListSerializer(ImportIssue.serializer()), issuesJson)
+    }.getOrDefault(emptyList())
+    return ImportReportSummary(
+        id = id,
+        packId = packId,
+        packTitle = packTitle,
+        source = source,
+        importedAt = importedAt,
+        totalRead = totalRead,
+        insertedCount = insertedCount,
+        updatedCount = updatedCount,
+        unchangedCount = unchangedCount,
+        skippedCount = skippedCount,
+        warningCount = warningCount,
+        issues = parsedIssues,
+    )
+}
 
 private fun QuestionEntity.toDomain(json: Json): StoredQuestion? {
     val kindEnum = runCatching { QuestionKind.valueOf(kind) }.getOrNull() ?: return null

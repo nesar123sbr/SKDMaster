@@ -27,6 +27,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import id.projectLatihan.skdmaster.R
+import id.projectLatihan.skdmaster.ui.bank.QuestionBankScreen
 import id.projectLatihan.skdmaster.ui.home.HomeScreen
 import id.projectLatihan.skdmaster.ui.learn.LearnScreen
 import id.projectLatihan.skdmaster.ui.livetest.LiveTestScreen
@@ -142,7 +143,15 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
                 StatsScreen()
             }
             composable<AppRoute.Settings> {
-                SettingsScreen(onBack = { navController.popBackStack() })
+                SettingsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenQuestionBank = { navController.navigate(AppRoute.QuestionBank) },
+                )
+            }
+            composable<AppRoute.QuestionBank> {
+                QuestionBankScreen(
+                    onBack = { navController.popBackStack() },
+                )
             }
         }
     }

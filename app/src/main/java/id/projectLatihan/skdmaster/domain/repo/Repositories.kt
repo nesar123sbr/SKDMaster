@@ -8,6 +8,7 @@ import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
+import id.projectLatihan.skdmaster.domain.pack.ImportReportSummary
 import kotlinx.coroutines.flow.Flow
 
 interface QuestionRepository {
@@ -15,13 +16,18 @@ interface QuestionRepository {
     fun observeActiveQuestionCount(): Flow<Int>
     fun observeCategoryCounts(): Flow<Map<TestCategory, Int>>
     fun observePacks(): Flow<List<PackSummary>>
+    fun observeImportReports(): Flow<List<ImportReportSummary>>
     suspend fun getEligibleQuestions(
         category: TestCategory? = null,
         subCategories: Set<SubCategory> = emptySet(),
         packId: String? = null,
         onlyReviewed: Boolean = false,
     ): List<StoredQuestion>
+    suspend fun setPackActive(packId: String, active: Boolean)
+    suspend fun deletePack(packId: String)
     suspend fun markQuestionReportedWrong(questionId: String)
+    suspend fun clearQuestionReportedWrong(questionId: String)
+    suspend fun getReportedWrongIds(): List<String>
 }
 
 interface AttemptRepository {

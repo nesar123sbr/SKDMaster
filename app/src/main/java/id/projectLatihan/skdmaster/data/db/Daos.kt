@@ -36,11 +36,26 @@ interface QuestionDao {
     @Query("SELECT * FROM questions WHERE active = 1 ORDER BY category, subCategory, id")
     fun pagingAllActive(): PagingSource<Int, QuestionEntity>
 
+    @Query(
+        "SELECT id, packId, kind, category, subCategory, difficulty, reviewed, active, reportedWrong " +
+            "FROM questions " +
+            "WHERE (:category IS NULL OR category = :category) " +
+            "AND (:query = '' OR id LIKE '%' || :query || '%' OR subCategory LIKE '%' || :query || '%' OR tagsJson LIKE '%' || :query || '%') " +
+            "ORDER BY category ASC, subCategory ASC, id ASC",
+    )
+    fun pagingBrowse(category: String?, query: String): PagingSource<Int, QuestionBrowseRow>
+
     @Upsert
     suspend fun upsertAll(questions: List<QuestionEntity>)
 
     @Query("UPDATE questions SET reportedWrong = 1 WHERE id = :questionId")
     suspend fun markReportedWrong(questionId: String)
+
+    @Query("UPDATE questions SET reportedWrong = 0 WHERE id = :questionId")
+    suspend fun clearReportedWrong(questionId: String)
+
+    @Query("SELECT id FROM questions WHERE reportedWrong = 1 ORDER BY id ASC")
+    suspend fun getReportedWrongIds(): List<String>
 
     @Query("UPDATE questions SET active = :active WHERE packId = :packId")
     suspend fun setPackQuestionsActive(packId: String, active: Boolean)
@@ -48,6 +63,18 @@ interface QuestionDao {
     @Query("DELETE FROM questions WHERE packId = :packId")
     suspend fun deleteByPack(packId: String)
 }
+
+data class QuestionBrowseRow(
+    val id: String,
+    val packId: String,
+    val kind: String,
+    val category: String,
+    val subCategory: String,
+    val difficulty: Int,
+    val reviewed: Boolean,
+    val active: Boolean,
+    val reportedWrong: Boolean,
+)
 
 @Dao
 interface PackDao {
@@ -170,4 +197,16 @@ interface LessonDao {
 
     @Upsert
     suspend fun upsertProgress(progress: LessonProgressEntity)
+}
+
+@Dao
+interface ImportReportDao {
+    @Query("SELECT * FROM import_reports ORDER BY importedAt DESC LIMIT :limit")
+    fun observeRecent(limit: Int = 30): Flow<List<ImportReportEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(report: ImportReportEntity)
+
+    @Query("DELETE FROM import_reports")
+    suspend fun clearAll()
 }

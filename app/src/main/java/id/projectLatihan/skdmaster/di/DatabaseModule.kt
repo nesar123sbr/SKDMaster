@@ -10,6 +10,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import id.projectLatihan.skdmaster.core.RandomProvider
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
+import id.projectLatihan.skdmaster.data.db.SkdMigrations
 import id.projectLatihan.skdmaster.data.repo.AttemptRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.QuestionRepositoryImpl
 import id.projectLatihan.skdmaster.domain.engine.DefaultQuestionResolutionService
@@ -32,7 +33,7 @@ object DatabaseModule {
         context,
         SkdDatabase::class.java,
         SkdDatabase.DB_NAME,
-    ).build()
+    ).addMigrations(*SkdMigrations.ALL).build()
 
     @Provides
     @Singleton
