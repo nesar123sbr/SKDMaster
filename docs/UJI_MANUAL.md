@@ -39,3 +39,7 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Jika ada soal yang pernah dilaporkan salah, pastikan tombol **Aktifkan Lagi** dapat mengembalikannya ke bank soal aktif.
 - [ ] Siapkan berkas JSON pack yang sengaja berisi 1 soal valid dan 1 soal rusak di penyimpanan HP, lalu tekan **Impor Paket JSON dari Penyimpanan** (SAF); pastikan aplikasi tidak crash, soal valid masuk, dan tab **Laporan** menampilkan ID soal rusak beserta alasannya.
 - [ ] Uji menonaktifkan/mengaktifkan sakelar paket dan menghapus paket hasil impor.
+
+### Fase 4 — Mesin Soal Numerik Dinamis
+- [ ] Buka tab **Latihan** → **Latihan TIU (10 Soal)** sebanyak 2 kali berturut-turut; pastikan soal numerik dinamis (berhitung, deret angka, perbandingan kuantitatif, soal cerita berpapasan/diskon/kerja sama) memunculkan angka, nama, dan urutan opsi yang berbeda pada sesi kedua.
+- [ ] Pastikan hasil latihan sebelumnya di layar hasil tidak berubah angka maupun opsinya (membaca snapshot).

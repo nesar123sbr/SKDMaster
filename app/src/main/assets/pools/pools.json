@@ -1,0 +1,18 @@
+{
+  "names": [
+    "Adi", "Bima", "Citra", "Dina", "Eka", "Fajar", "Gita", "Hadi",
+    "Indra", "Joko", "Kartika", "Laras", "Mahesa", "Nadia", "Oka",
+    "Putri", "Raka", "Sinta", "Tama", "Utami", "Vina", "Wawan", "Yuni", "Zaki"
+  ],
+  "cities": [
+    "Kota P", "Kota Q", "Kota R", "Kota S", "Kota M", "Kota N", "Kota K", "Kota L"
+  ],
+  "items": [
+    "buku catatan", "map arsip", "paket alat tulis", "kotak kertas", "tas kerja",
+    "lampu meja", "kalkulator", "botol minum", "kursi lipat", "meja belajar"
+  ],
+  "tasks": [
+    "renovasi ruang arsip", "pengecatan pagar kantor", "perbaikan jalur pejalan kaki",
+    "penataan taman baca", "pemasangan rak dokumen", "pemeliharaan gedung serbaguna"
+  ]
+}

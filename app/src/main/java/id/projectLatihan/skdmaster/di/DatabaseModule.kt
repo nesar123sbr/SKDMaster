@@ -11,11 +11,19 @@ import dagger.hilt.components.SingletonComponent
 import id.projectLatihan.skdmaster.core.RandomProvider
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.data.db.SkdMigrations
+import id.projectLatihan.skdmaster.data.pack.AssetPoolProvider
 import id.projectLatihan.skdmaster.data.repo.AttemptRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.QuestionRepositoryImpl
 import id.projectLatihan.skdmaster.domain.engine.DefaultQuestionResolutionService
+import id.projectLatihan.skdmaster.domain.engine.PoolProvider
 import id.projectLatihan.skdmaster.domain.engine.QuestionResolutionService
 import id.projectLatihan.skdmaster.domain.engine.StaticQuestionResolver
+import id.projectLatihan.skdmaster.domain.engine.generator.ArithmeticGenerator
+import id.projectLatihan.skdmaster.domain.engine.generator.GeneratorRegistry
+import id.projectLatihan.skdmaster.domain.engine.generator.NumberSeriesGenerator
+import id.projectLatihan.skdmaster.domain.engine.generator.QuantCompareGenerator
+import id.projectLatihan.skdmaster.domain.engine.generator.WordProblemGenerator
+import id.projectLatihan.skdmaster.domain.engine.template.TemplateEngine
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import kotlinx.serialization.json.Json
@@ -43,18 +51,47 @@ object DatabaseModule {
 
     @Provides
     @Singleton
+    fun provideTemplateEngine(
+        randomProvider: RandomProvider,
+        poolProvider: PoolProvider,
+    ): TemplateEngine = TemplateEngine(randomProvider, poolProvider)
+
+    @Provides
+    @Singleton
+    fun provideGeneratorRegistry(
+        randomProvider: RandomProvider,
+        poolProvider: PoolProvider,
+    ): GeneratorRegistry = GeneratorRegistry(
+        listOf(
+            ArithmeticGenerator(randomProvider),
+            NumberSeriesGenerator(randomProvider),
+            QuantCompareGenerator(randomProvider),
+            WordProblemGenerator(randomProvider, poolProvider),
+        ),
+    )
+
+    @Provides
+    @Singleton
     fun provideQuestionResolutionService(
         json: Json,
         staticResolver: StaticQuestionResolver,
+        templateEngine: TemplateEngine,
+        generatorRegistry: GeneratorRegistry,
     ): QuestionResolutionService = DefaultQuestionResolutionService(
         json = json,
         staticResolver = staticResolver,
+        templateEngine = templateEngine,
+        generatorRegistry = generatorRegistry,
     )
 }
 
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindPoolProvider(impl: AssetPoolProvider): PoolProvider
 
     @Binds
     @Singleton

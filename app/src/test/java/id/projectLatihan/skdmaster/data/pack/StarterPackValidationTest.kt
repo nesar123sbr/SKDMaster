@@ -3,6 +3,7 @@ package id.projectLatihan.skdmaster.data.pack
 import id.projectLatihan.skdmaster.domain.model.PackFileJson
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.domain.pack.QuestionValidator
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -41,16 +42,23 @@ class StarterPackValidationTest {
             val pack = json.decodeFromString(PackFileJson.serializer(), file.readText())
             assertEquals("2026", pack.syllabus)
             for (q in pack.questions) {
-                assertTrue("Duplicate id ${q.id}", seenIds.add(q.id))
+                val valErrors = QuestionValidator.validate(q, seenIds, isExternalImport = false)
+                assertTrue(
+                    "Validation errors on ${q.id}: ${valErrors.joinToString { "${it.code}:${it.message}" }}",
+                    valErrors.isEmpty(),
+                )
+                seenIds.add(q.id)
                 val cat = TestCategory.valueOf(q.category)
                 val sub = SubCategory.fromCodeOrNull(q.subCategory)
                 assertNotNull("Unknown subCategory ${q.subCategory} on ${q.id}", sub)
                 assertEquals("Category mismatch on ${q.id}", cat, sub!!.category)
-                assertTrue("Missing explanation on ${q.id}", q.explanation.isNotBlank())
-                assertFalse(
-                    "Explanation mentions option letter on ${q.id}: ${q.explanation}",
-                    optionLetterRegex.containsMatchIn(q.explanation),
-                )
+                if (q.kind != "GENERATOR") {
+                    assertTrue("Missing explanation on ${q.id}", q.explanation.isNotBlank())
+                    assertFalse(
+                        "Explanation mentions option letter on ${q.id}: ${q.explanation}",
+                        optionLetterRegex.containsMatchIn(q.explanation),
+                    )
+                }
 
                 subCounts[sub] = (subCounts[sub] ?: 0) + 1
 

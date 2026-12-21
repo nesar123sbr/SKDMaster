@@ -95,4 +95,33 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Laporan impor menyimpan hingga 300 detail isu pertama per sesi impor agar ukuran tabel laporan tetap terkendali pada berkas ribuan soal yang seluruhnya rusak.
 
 ### Langkah Berikutnya
-- **Fase 4 — Numerik**: Membangun evaluator ekspresi Pratt berbasis bilangan rasional (`BigInteger`, tanpa `Double` untuk jawaban), mesin `TEMPLATE` (resample maks 200x, pengganti distraktor otomatis, pool nama/kota/benda), generator + verifier independen untuk `BERHITUNG`, `DERET_ANGKA`, `PERBANDINGAN_KUANTITATIF`, `SOAL_CERITA`, paket soal dinamis numerik, serta tes parser (termasuk input jahat) dan fuzz 1.000 seed tiap template/generator.
+- **Fase 4 — Numerik**: Selesai (lihat bagian di bawah).
+
+---
+
+## Fase 4 — Numerik (SELESAI)
+
+### Yang Dikerjakan
+- Membangun aritmetika rasional eksak berbasis `BigInteger` (`Rational`, tanpa `Double` untuk kunci jawaban) dengan batas aman pangkat dan panjang bit agar tahan input jahat.
+- Membangun parser ekspresi Pratt buatan sendiri (`ExprParser`, `ExprEvaluator`, `ValueFormatter`) tanpa `eval`/scripting: mendukung operator `+ - * / % ^` (right-associative), perbandingan, `&& || !`, fungsi `abs round floor ceil sqrt min max pow gcd lcm mod`, serta format `int`, `decimal:N`, `rupiah`, `percent`, `fraction`, `clock`, `text`, lengkap dengan proteksi panjang ekspresi, jumlah token, dan kedalaman AST.
+- Menyediakan pool netral `app/src/main/assets/pools/pools.json` (nama orang netral, kota generik, benda, pekerjaan — tanpa tokoh nyata/SARA) serta `AssetPoolProvider`.
+- Membangun `TemplateEngine` deterministik (FNV-1a seed): sampling ulang hingga 200 kali bila constraint atau format gagal, pembuangan & penggantian otomatis distraktor cacat/kembar tanpa membuang soal, serta verifikasi independen terhadap opsi akhir.
+- Membangun generator + pemeriksa independen dual-path untuk seluruh TIU Numerik:
+  - `numeric.arithmetic` (`BERHITUNG`) + `ArithmeticVerifier` (mem-parse ekspresi yang tampak langsung dari soal).
+  - `numeric.series` (`DERET_ANGKA`) + `NumberSeriesVerifier` (≥5 suku tampak, mengecek seluruh pustaka aturan agar tidak ada aturan lain yang membenarkan distraktor).
+  - `numeric.quant_compare` (`PERBANDINGAN_KUANTITATIF`, 2 dan 3 data, 4 opsi tetap) + `QuantCompareVerifier` (mengevaluasi titik domain rasional sebelum menyimpulkan hubungan).
+  - `numeric.word_problem` (`SOAL_CERITA`) dengan verifikasi hitung ulang independen.
+- Menambahkan paket `app/src/main/assets/packs/pack_dinamis_numerik_2026.json` berisi soal `TEMPLATE` (termasuk berpapasan, diskon, kerja sama, persen) dan `GENERATOR` yang langsung terhubung ke `DefaultQuestionResolutionService`.
+- Menambahkan unit test `ExprEvaluatorTest` (presedensi, rasional eksak, seluruh fungsi/format, 15 input jahat) dan `NumericFuzzTest` (1.000 seed untuk tiap template & generator + uji determinisme & spot-check manual).
+
+### Bukti Gerbang
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (seluruh unit test termasuk fuzz 8.000+ seed & validasi seluruh pack assets lulus, lint debug lulus).
+- Pemeriksaan arsitektur: `domain/` dan `core/` bebas `android.*`.
+- Status perangkat: `BELUM DIUJI DI PERANGKAT` (langkah uji Fase 4 ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Asumsi Tercatat
+- Format `percent` pada `ValueFormatter` mengonversi nilai rasional ke persen (mis. `1/4` → `25%`, `1/8` → `12,5%`), dan format `decimal:N` menggunakan koma desimal sesuai konvensi Bahasa Indonesia (`1,50`).
+- Warning kecil Kotlin `@ConsistentCopyVisibility` pada `Rational` akan dibersihkan pada awal Fase 5.
+
+### Langkah Berikutnya
+- **Fase 5 — Logika & Teks**: Membangun generator + pemeriksa independen untuk `SILOGISME` (enumerasi penuh 256 model diagram Venn 3 term, menolak soal yang bergantung pada asumsi himpunan tak kosong), `ANALITIS` (brute-force seluruh permutasi agar tepat satu opsi konsisten), `INDUKTIF` (pola data terstruktur tanpa aturan ambigu lain), tabel fakta TWK (`assets/facts/*.json` dengan `sourceNote` & `verified`, mengecualikan `verified:false` dari Live Test), Bahasa Indonesia (kata baku/imbuhan/kalimat efektif dari tabel JSON), TKP `slots` & `stemVariants`, serta uji fuzz 1.000 seed.

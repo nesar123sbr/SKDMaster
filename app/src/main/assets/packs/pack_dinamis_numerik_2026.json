@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_dinamis_numerik_2026",
+  "title": "Paket Dinamis TIU Numerik 2026",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tiu-cerita-tpl-berpapasan-01",
+      "kind": "TEMPLATE",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["kecepatan", "berpapasan"],
+      "difficulty": 2,
+      "params": {
+        "v1": {"type": "int", "min": 30, "max": 60, "step": 5},
+        "v2": {"type": "int", "min": 30, "max": 60, "step": 5},
+        "t": {"type": "int", "min": 2, "max": 4},
+        "h0": {"type": "int", "min": 6, "max": 9},
+        "n1": {"type": "choice", "pool": "names"},
+        "n2": {"type": "choice", "pool": "names", "distinctFrom": ["n1"]}
+      },
+      "derived": {
+        "d": "(v1+v2)*t",
+        "tiba": "h0*60+t*60"
+      },
+      "constraints": ["v1 != v2", "d <= 400"],
+      "stem": "Jarak Kota P ke Kota Q adalah {d} km. Pukul {clock(h0*60)}, {n1} berangkat dari Kota P dengan kecepatan {v1} km/jam dan pada saat yang sama {n2} berangkat dari Kota Q menuju Kota P dengan kecepatan {v2} km/jam. Pukul berapa mereka berpapasan?",
+      "answer": {"value": "tiba", "format": "clock"},
+      "distractors": [
+        {"value": "tiba+30", "format": "clock"},
+        {"value": "tiba-30", "format": "clock"},
+        {"value": "tiba+60", "format": "clock"},
+        {"value": "h0*60+round(d*60/max(v1,v2))", "format": "clock"}
+      ],
+      "explanation": "Waktu berpapasan = {d} / ({v1} + {v2}) = {t} jam. Berangkat pukul {clock(h0*60)}, sehingga mereka berpapasan pukul {clock(tiba)}.",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cerita-tpl-diskon-01",
+      "kind": "TEMPLATE",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["diskon", "rupiah"],
+      "difficulty": 1,
+      "params": {
+        "harga": {"type": "int", "min": 50000, "max": 200000, "step": 10000},
+        "persen": {"type": "int", "min": 10, "max": 40, "step": 5},
+        "barang": {"type": "choice", "pool": "items"}
+      },
+      "derived": {
+        "potongan": "harga*persen/100",
+        "bayar": "harga-potongan"
+      },
+      "constraints": ["bayar > 0"],
+      "stem": "Harga sebuah {barang} adalah {rupiah(harga)} dan mendapat potongan harga {persen}%. Berapakah jumlah yang harus dibayar?",
+      "answer": {"value": "bayar", "format": "rupiah"},
+      "distractors": [
+        {"value": "bayar+5000", "format": "rupiah"},
+        {"value": "bayar-5000", "format": "rupiah"},
+        {"value": "potongan", "format": "rupiah"},
+        {"value": "bayar+10000", "format": "rupiah"}
+      ],
+      "explanation": "Potongan harga = {persen}% × {rupiah(harga)} = {rupiah(potongan)}. Harga bayar = {rupiah(harga)} - {rupiah(potongan)} = {rupiah(bayar)}.",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cerita-tpl-kerjasama-01",
+      "kind": "TEMPLATE",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["kecepatan_kerja", "pecahan"],
+      "difficulty": 3,
+      "params": {
+        "a": {"type": "int", "min": 3, "max": 12, "step": 1},
+        "b": {"type": "int", "min": 3, "max": 12, "step": 1},
+        "n1": {"type": "choice", "pool": "names"},
+        "n2": {"type": "choice", "pool": "names", "distinctFrom": ["n1"]}
+      },
+      "derived": {
+        "bersama": "(a*b)/(a+b)"
+      },
+      "constraints": ["a != b", "(a*b) % (a+b) == 0"],
+      "stem": "{n1} dapat menyelesaikan penataan arsip dalam {a} hari, sedangkan {n2} menyelesaikannya dalam {b} hari. Jika keduanya bekerja bersama, berapa hari pekerjaan tersebut selesai?",
+      "answer": {"value": "bersama", "format": "int", "unit": "hari"},
+      "distractors": [
+        {"value": "bersama+1", "format": "int", "unit": "hari"},
+        {"value": "bersama+2", "format": "int", "unit": "hari"},
+        {"value": "round((a+b)/2)", "format": "int", "unit": "hari"},
+        {"value": "min(a,b)", "format": "int", "unit": "hari"}
+      ],
+      "explanation": "Laju gabungan = 1/{a} + 1/{b} = ({a}+{b})/({a}×{b}), sehingga waktu bersama = ({a}×{b})/({a}+{b}) = {bersama} hari.",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-hit-tpl-persen-01",
+      "kind": "TEMPLATE",
+      "category": "TIU",
+      "subCategory": "BERHITUNG",
+      "tags": ["persen", "operasi"],
+      "difficulty": 1,
+      "params": {
+        "p": {"type": "int", "min": 10, "max": 45, "step": 5},
+        "n": {"type": "int", "min": 80, "max": 320, "step": 40},
+        "k": {"type": "int", "min": 10, "max": 50, "step": 5}
+      },
+      "derived": {
+        "bagian": "p*n/100",
+        "hasil": "bagian+k"
+      },
+      "constraints": ["(p*n) % 100 == 0"],
+      "stem": "Hasil dari {p}% dari {n} ditambah {k} adalah...",
+      "answer": {"value": "hasil", "format": "int"},
+      "distractors": [
+        {"value": "hasil+5", "format": "int"},
+        {"value": "hasil-5", "format": "int"},
+        {"value": "hasil+10", "format": "int"},
+        {"value": "bagian", "format": "int"}
+      ],
+      "explanation": "{p}% × {n} = {bagian}, kemudian {bagian} + {k} = {hasil}.",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-hit-gen-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "BERHITUNG",
+      "tags": ["dinamis", "berhitung"],
+      "difficulty": 1,
+      "generator": "numeric.arithmetic",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-hit-gen-02",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "BERHITUNG",
+      "tags": ["dinamis", "berhitung"],
+      "difficulty": 2,
+      "generator": "numeric.arithmetic",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-hit-gen-03",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "BERHITUNG",
+      "tags": ["dinamis", "berhitung"],
+      "difficulty": 2,
+      "generator": "numeric.arithmetic",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-der-gen-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "DERET_ANGKA",
+      "tags": ["dinamis", "deret"],
+      "difficulty": 1,
+      "generator": "numeric.series",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-der-gen-02",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "DERET_ANGKA",
+      "tags": ["dinamis", "deret"],
+      "difficulty": 2,
+      "generator": "numeric.series",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-der-gen-03",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "DERET_ANGKA",
+      "tags": ["dinamis", "deret"],
+      "difficulty": 2,
+      "generator": "numeric.series",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-der-gen-04",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "DERET_ANGKA",
+      "tags": ["dinamis", "deret"],
+      "difficulty": 3,
+      "generator": "numeric.series",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-pk-gen-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "PERBANDINGAN_KUANTITATIF",
+      "tags": ["dinamis", "kuantitatif"],
+      "difficulty": 1,
+      "generator": "numeric.quant_compare",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-pk-gen-02",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "PERBANDINGAN_KUANTITATIF",
+      "tags": ["dinamis", "kuantitatif"],
+      "difficulty": 2,
+      "generator": "numeric.quant_compare",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "cerita"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-02",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "cerita"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "reviewed": true
+    }
+  ]
+}
