@@ -247,8 +247,28 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Status perangkat: **BELUM DIUJI DI PERANGKAT** (akan dicek ulang pada gerbang berikutnya dan Penutup).
 
 ### Langkah Berikutnya
-- **V2 Tahap 1 — Tuntaskan Live Test (Fase 9 + TAMBAHAN)**:
-  1. Ubah navigasi ke Hasil di `LiveTestSessionViewModel` (dan `PracticeSessionViewModel`) menjadi state di `UiState` agar pindah layar terjadi tepat sekali + unit test.
-  2. Pada layar Latihan dan Live Test, opsi figural hanya menampilkan gambar Canvas (deskripsi cukup menjadi `contentDescription`).
-  3. "Laporkan soal salah" pada soal `GENERATOR`/`TEMPLATE` hanya memblokir variasi spesifik (sidik jari + snapshot di Room v4) tanpa menonaktifkan seluruh generator.
-  4. Bangun `app-debug.apk`, laporkan lokasi file dan cara pasangnya, lalu lanjut ke Tahap 2.
+- **V2 Tahap 1 — Tuntaskan Live Test (Fase 9 + TAMBAHAN)**: Selesai (lihat bagian di bawah).
+
+---
+
+## V2 Tahap 1 — Tuntaskan Live Test, Opsi Figural & Pelaporan Variasi (SELESAI)
+
+### Yang Dikerjakan
+- **Navigasi tunggal ke layar Hasil via `UiState`**: Mengganti `SharedFlow` `submittedEvents` / `finishedEvents` di `LiveTestSessionViewModel` & `PracticeSessionViewModel` menjadi `navigateToResultAttemptId: String?` di `UiState` dengan penjaga satu kali (`hasTriggeredResultNavigation`) serta `onResultNavigationHandled()`, sehingga transisi dari `submitExam()` dan emisi Room `AttemptStatus.COMPLETED` hanya terjadi tepat sekali.
+- **Opsi figural khusus gambar**: Memperbarui `PracticeSessionScreen`, `LiveTestSessionScreen`, `ResultScreen`, dan `FiguralCanvas` (`accessibilityDescription`) sehingga opsi soal figural hanya menampilkan huruf (`A.`–`E.`) dan gambar Canvas (tanpa teks deskripsi di samping gambar), sementara deskripsi digunakan sebagai `contentDescription` untuk TalkBack.
+- **Pelaporan soal salah berbasis variasi untuk `GENERATOR`/`TEMPLATE`**:
+  - Menambahkan `ResolvedQuestion.variationFingerprint()` (FNV-1a 64-bit dari `stem | passage | figurePromptJson | jawaban optimal` tanpa urutan opsi).
+  - Menaikkan skema Room v3 → **v4** (`SkdMigrations.MIGRATION_3_4`, schema `4.json` terekspor) menambahkan tabel `reported_variations` (`fingerprint`, `questionId`, `kind`, `subCategory`, `snapshotJson`, `reportedAt`).
+  - Saat pengguna menekan **Laporkan soal salah** pada `ResultScreen`, soal `STATIC` tetap menyembunyikan ID soal tersebut, sedangkan soal `TEMPLATE`/`GENERATOR` hanya memblokir sidik jari variasi tersebut + menyimpan snapshot untuk diekspor (generator tetap aktif dan mencoba seed variasi lain di `LiveTestComposer` dan `AttemptRepositoryImpl`).
+- **Penyempurnaan layar Hasil & Live Test**: Menampilkan perbandingan skor vs ambang batas dan total waktu pengerjaan pada `ResultScreen`, menampilkan pesan error bila gagal memulai di `LiveTestScreen`, serta mengekspor baik `reportedWrongQuestionIds` maupun `reportedWrongVariations` (beserta snapshot) ke file JSON.
+- **Unit test baru**: `submitExamAndCompletedRoomEmissionsTriggerResultNavigationStrictlyOnce`, `blockedVariationFingerprintSkipsOnlyThatVariationAndKeepsGeneratorActive`, `ResultViewModelTest` (2 tes), serta pembaruan `RoomSchemaAndMigrationTest` & `RoomMigrationInstrumentedTest` hingga v4.
+- **Build APK Debug**: `C:\Users\user\Documents\SKDMaster\app\build\outputs\apk\debug\app-debug.apk` (67,92 MB).
+
+### Bukti Gerbang
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 4m 44s`
+- Jumlah tes: **51 unit test** (19 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus; 0 import `android.*` di `domain/` & `core/`.
+- Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji tambahan dicatat di `docs/UJI_MANUAL.md`).
+
+### Langkah Berikutnya
+- **V2 Tahap 2 — Statistik Lengkap (+ waktu rata-rata per soal & ringkasan Beranda)**: Migrasi Room v4→v5 menambahkan kolom `category`, `subCategory`, `maxScore` di `attempt_items` beserta backfill data lama, query agregasi SQL (TWK/TIU benar/salah/kosong/akurasi/waktu rata-rata; TKP distribusi skor 5/3–4/1–2/kosong/waktu rata-rata; nilai per sesi terbaik/rata-rata/terakhir/jumlah semua poin; per submateri & 3 terlemah; grafik tren Canvas dengan garis ambang; riwayat dapat diketuk ke Hasil), serta ringkasan benar/salah & Live Test terakhir di Beranda.
