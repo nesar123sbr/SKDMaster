@@ -152,6 +152,7 @@ fun FigureFromJsonTile(
     figureJson: String,
     size: Dp = 64.dp,
     modifier: Modifier = Modifier,
+    accessibilityDescription: String? = null,
 ) {
     val figure = remember(figureJson) {
         runCatching { FiguralJson.decodeFromString(Figure.serializer(), figureJson) }.getOrNull()
@@ -159,6 +160,7 @@ fun FigureFromJsonTile(
     FigureTile(
         figure = figure,
         modifier = modifier.size(size),
+        accessibilityDescription = accessibilityDescription,
     )
 }
 
@@ -169,8 +171,11 @@ fun FigureTile(
     tileBackground: Color = MaterialTheme.colorScheme.surface,
     inkColor: Color = MaterialTheme.colorScheme.onSurface,
     borderColor: Color = MaterialTheme.colorScheme.outline,
+    accessibilityDescription: String? = null,
 ) {
-    val description = remember(figure) { FigureCanonicalizer.describeFigure(figure) }
+    val description = remember(figure, accessibilityDescription) {
+        accessibilityDescription?.takeIf { it.isNotBlank() } ?: FigureCanonicalizer.describeFigure(figure)
+    }
     val shape = RoundedCornerShape(8.dp)
     Box(
         modifier = modifier

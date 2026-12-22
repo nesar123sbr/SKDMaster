@@ -1,14 +1,18 @@
 package id.projectLatihan.skdmaster.data.repo
 
 import androidx.room.withTransaction
+import id.projectLatihan.skdmaster.core.AppClock
 import id.projectLatihan.skdmaster.core.AppDispatchers
 import id.projectLatihan.skdmaster.data.db.ImportReportEntity
 import id.projectLatihan.skdmaster.data.db.PackEntity
 import id.projectLatihan.skdmaster.data.db.QuestionEntity
+import id.projectLatihan.skdmaster.data.db.ReportedVariationEntity
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.data.pack.AssetPackBootstrap
 import id.projectLatihan.skdmaster.domain.model.PackSummary
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
+import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
+import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
@@ -28,6 +32,7 @@ import javax.inject.Singleton
 class QuestionRepositoryImpl @Inject constructor(
     private val database: SkdDatabase,
     private val bootstrap: AssetPackBootstrap,
+    private val clock: AppClock,
     private val json: Json,
     private val dispatchers: AppDispatchers,
 ) : QuestionRepository {
@@ -108,6 +113,47 @@ class QuestionRepositoryImpl @Inject constructor(
 
     override suspend fun getReportedWrongIds(): List<String> = withContext(dispatchers.io) {
         database.questionDao().getReportedWrongIds()
+    }
+
+    override suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String) {
+        withContext(dispatchers.io) {
+            val fingerprint = resolved.variationFingerprint()
+            database.reportedVariationDao().upsert(
+                ReportedVariationEntity(
+                    fingerprint = fingerprint,
+                    questionId = resolved.questionId,
+                    kind = resolved.kind.name,
+                    subCategory = resolved.subCategory.name,
+                    snapshotJson = snapshotJson,
+                    reportedAt = clock.nowEpochMs(),
+                ),
+            )
+        }
+    }
+
+    override suspend fun getReportedVariationFingerprints(): Set<String> = withContext(dispatchers.io) {
+        database.reportedVariationDao().getAllFingerprints().toSet()
+    }
+
+    override suspend fun getReportedVariations(): List<ReportedVariationRecord> = withContext(dispatchers.io) {
+        database.reportedVariationDao().getAll().mapNotNull { row ->
+            val kind = runCatching { QuestionKind.valueOf(row.kind) }.getOrNull() ?: return@mapNotNull null
+            val sub = SubCategory.fromCodeOrNull(row.subCategory) ?: return@mapNotNull null
+            ReportedVariationRecord(
+                fingerprint = row.fingerprint,
+                questionId = row.questionId,
+                kind = kind,
+                subCategory = sub,
+                snapshotJson = row.snapshotJson,
+                reportedAt = row.reportedAt,
+            )
+        }
+    }
+
+    override suspend fun clearReportedVariation(fingerprint: String) {
+        withContext(dispatchers.io) {
+            database.reportedVariationDao().deleteByFingerprint(fingerprint)
+        }
     }
 }
 

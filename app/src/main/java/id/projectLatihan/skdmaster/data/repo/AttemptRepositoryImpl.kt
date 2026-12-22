@@ -17,6 +17,7 @@ import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptStatus
+import id.projectLatihan.skdmaster.domain.model.QuestionKind
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
@@ -132,11 +133,13 @@ class AttemptRepositoryImpl @Inject constructor(
             request.questionCount.coerceAtMost(ordered.size)
         }
 
+        val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
         val items = resolveUniqueItems(
             candidates = ordered,
             attemptId = attemptId,
             limit = targetLimit,
             isLiveTest = request.mode == AttemptMode.LIVE_TEST,
+            blockedVariationFingerprints = blockedFingerprints,
         )
         require(items.isNotEmpty()) { "Tidak ada soal valid yang dapat disiapkan." }
 
@@ -188,11 +191,13 @@ class AttemptRepositoryImpl @Inject constructor(
         val attemptId = "att-$now-${sessionSeed.toULong().toString(16)}"
         val rng = randomProvider.create(sessionSeed)
 
+        val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
         val items = resolveUniqueItems(
             candidates = candidates.shuffled(rng),
             attemptId = attemptId,
             limit = candidates.size,
             isLiveTest = false,
+            blockedVariationFingerprints = blockedFingerprints,
         )
         require(items.isNotEmpty()) { "Gagal menyiapkan ulang soal yang salah." }
 
@@ -289,6 +294,7 @@ class AttemptRepositoryImpl @Inject constructor(
         val attemptId = "lt-$now-${sessionSeed.toULong().toString(16)}"
         val rng = randomProvider.create(sessionSeed)
 
+        val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
         val result = LiveTestComposer.compose(
             config = skdConfig,
             scope = scope,
@@ -299,6 +305,7 @@ class AttemptRepositoryImpl @Inject constructor(
             useVisualImpairmentDuration = useVisualImpairmentDuration,
             allowMiniProportional = allowMiniProportional,
             rng = rng,
+            blockedVariationFingerprints = blockedFingerprints,
             resolve = { q, seed ->
                 resolutionService.resolve(q, seed, ResolveContext(isLiveTest = true))
             },
@@ -469,6 +476,7 @@ class AttemptRepositoryImpl @Inject constructor(
         attemptId: String,
         limit: Int,
         isLiveTest: Boolean,
+        blockedVariationFingerprints: Set<String> = emptySet(),
     ): List<AttemptItemEntity> {
         val seenRendered = HashSet<String>()
         val items = mutableListOf<AttemptItemEntity>()
@@ -476,9 +484,22 @@ class AttemptRepositoryImpl @Inject constructor(
         for (candidate in candidates) {
             if (items.size >= limit) break
             val position = items.size
-            val qSeed = StableSeed.questionSeed(candidate.id, attemptId, position)
-            val resolved = resolutionService.resolve(candidate, qSeed, ctx) ?: continue
-            if (!seenRendered.add(resolved.renderedDedupKey())) continue
+            val maxTries = if (candidate.kind == QuestionKind.STATIC) 1 else 24
+            var chosen: Pair<Long, ResolvedQuestion>? = null
+            for (retry in 0 until maxTries) {
+                val qSeed = if (retry == 0) {
+                    StableSeed.questionSeed(candidate.id, attemptId, position)
+                } else {
+                    StableSeed.fnv1a64("${candidate.id}|$attemptId|$position|v$retry")
+                }
+                val resolved = resolutionService.resolve(candidate, qSeed, ctx) ?: continue
+                if (resolved.variationFingerprint() in blockedVariationFingerprints) continue
+                if (resolved.renderedDedupKey() in seenRendered) continue
+                chosen = qSeed to resolved
+                break
+            }
+            val (qSeed, resolved) = chosen ?: continue
+            seenRendered.add(resolved.renderedDedupKey())
 
             items.add(
                 AttemptItemEntity(

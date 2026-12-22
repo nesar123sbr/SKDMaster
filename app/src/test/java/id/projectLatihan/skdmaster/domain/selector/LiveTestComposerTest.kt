@@ -220,4 +220,49 @@ class LiveTestComposerTest {
         assertEquals(14, miniReady.items.count { it.resolved.category == TestCategory.TIU })
         assertEquals(18, miniReady.items.count { it.resolved.category == TestCategory.TKP })
     }
+
+    @Test
+    fun blockedVariationFingerprintSkipsOnlyThatVariationAndKeepsGeneratorActive() {
+        val config = loadConfig()
+        val questions = loadAllBundledQuestions()
+        val resolver = buildResolutionService()
+
+        val first = LiveTestComposer.compose(
+            config = config,
+            scope = LiveTestScope.TIU_ONLY,
+            eligibleQuestions = questions,
+            statsById = emptyMap(),
+            nowEpochMs = 2_000_000L,
+            attemptId = "lt-var-block",
+            useVisualImpairmentDuration = false,
+            allowMiniProportional = false,
+            rng = rngProvider.create(777L),
+            resolve = { q, seed -> resolver.resolve(q, seed, ResolveContext(isLiveTest = true)) },
+        ) as LiveTestCompositionResult.Ready
+
+        val genItem = first.items.first { it.resolved.kind == QuestionKind.GENERATOR }
+        val blockedFp = genItem.resolved.variationFingerprint()
+
+        val second = LiveTestComposer.compose(
+            config = config,
+            scope = LiveTestScope.TIU_ONLY,
+            eligibleQuestions = questions,
+            statsById = emptyMap(),
+            nowEpochMs = 2_000_000L,
+            attemptId = "lt-var-block",
+            useVisualImpairmentDuration = false,
+            allowMiniProportional = false,
+            rng = rngProvider.create(777L),
+            blockedVariationFingerprints = setOf(blockedFp),
+            resolve = { q, seed -> resolver.resolve(q, seed, ResolveContext(isLiveTest = true)) },
+        ) as LiveTestCompositionResult.Ready
+
+        assertEquals(35, second.items.size)
+        // Blocked variation fingerprint must not appear
+        assertTrue(second.items.none { it.resolved.variationFingerprint() == blockedFp })
+        // Generator question ID itself stays active and produced a different valid variation!
+        val replacement = second.items.firstOrNull { it.questionId == genItem.questionId }
+        assertTrue("Expected generator ${genItem.questionId} to remain active", replacement != null)
+        assertTrue(replacement!!.resolved.variationFingerprint() != blockedFp)
+    }
 }

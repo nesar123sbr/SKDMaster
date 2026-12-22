@@ -162,7 +162,30 @@ fun ResultScreen(
                                 },
                                 style = MaterialTheme.typography.titleMedium,
                             )
+                            state.thresholdRule?.let { rule ->
+                                val targetText = if (rule.minTotal != null) {
+                                    stringResource(R.string.skd_threshold_total_fmt, rule.minTotal, rule.minTiu ?: 0)
+                                } else {
+                                    stringResource(
+                                        R.string.skd_threshold_umum_fmt,
+                                        rule.minTwk ?: 0,
+                                        rule.minTiu ?: 0,
+                                        rule.minTkp ?: 0,
+                                    )
+                                }
+                                Text(
+                                    text = "${stringResource(R.string.skd_threshold_label, attempt.profile.displayTitle)}: $targetText",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
                         }
+                        val totalSec = (state.totalDurationMs / 1_000L).coerceAtLeast(0L)
+                        val durMin = totalSec / 60
+                        val durSec = totalSec % 60
+                        Text(
+                            text = stringResource(R.string.result_duration_fmt, durMin, durSec),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                     }
                 }
             }
@@ -279,10 +302,15 @@ fun ResultScreen(
 
             items(state.filteredItems, key = { it.id }) { item ->
                 val resolved = item.resolved
-                val selectedOpt = resolved.options.firstOrNull { it.id == item.selectedOptionId }
-                val bestOpt = resolved.options.maxByOrNull { it.score }
+                val selectedIdx = resolved.options.indexOfFirst { it.id == item.selectedOptionId }
+                val selectedOpt = selectedIdx.takeIf { it >= 0 }?.let { resolved.options[it] }
+                val bestIdx = resolved.options.indices.maxByOrNull { resolved.options[it].score } ?: -1
+                val bestOpt = bestIdx.takeIf { it >= 0 }?.let { resolved.options[it] }
                 val earned = resolved.scoreForOption(item.selectedOptionId)
-                val reported = item.questionId in state.reportedQuestionIds
+                val isReportedStatic = item.id in state.reportedItemIds
+                val isReportedVariation = item.id in state.reportedVariationItemIds
+                val isReported = isReportedStatic || isReportedVariation
+                val isFiguralOptions = resolved.options.any { it.figureJson != null }
 
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(
@@ -296,41 +324,55 @@ fun ResultScreen(
                         )
                         Text(text = resolved.stem, style = MaterialTheme.typography.bodyLarge)
                         resolved.figurePromptJson?.let { FiguralPromptView(promptJson = it) }
-                        if (selectedOpt?.figureJson != null || bestOpt?.figureJson != null) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                selectedOpt?.figureJson?.let { fig ->
-                                    Column {
-                                        Text(
-                                            text = stringResource(R.string.result_your_figural_label),
-                                            style = MaterialTheme.typography.labelMedium,
+                        if (isFiguralOptions) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    val userLetter = selectedIdx.takeIf { it >= 0 }?.let { ('A' + it).toString() }
+                                    Text(
+                                        text = if (userLetter != null) {
+                                            "${stringResource(R.string.result_your_figural_label)} ($userLetter)"
+                                        } else {
+                                            stringResource(R.string.result_not_answered)
+                                        },
+                                        style = MaterialTheme.typography.labelMedium,
+                                    )
+                                    selectedOpt?.figureJson?.let { fig ->
+                                        FigureFromJsonTile(
+                                            figureJson = fig,
+                                            size = 64.dp,
+                                            accessibilityDescription = selectedOpt.text,
                                         )
-                                        FigureFromJsonTile(figureJson = fig, size = 56.dp)
                                     }
                                 }
                                 bestOpt?.figureJson?.let { fig ->
-                                    Column {
+                                    val bestLetter = ('A' + bestIdx).toString()
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(
-                                            text = stringResource(R.string.result_best_figural_label),
+                                            text = "${stringResource(R.string.result_best_figural_label)} ($bestLetter)",
                                             style = MaterialTheme.typography.labelMedium,
                                             color = semantic.success,
                                         )
-                                        FigureFromJsonTile(figureJson = fig, size = 56.dp)
+                                        FigureFromJsonTile(
+                                            figureJson = fig,
+                                            size = 64.dp,
+                                            accessibilityDescription = bestOpt.text,
+                                        )
                                     }
                                 }
                             }
-                        }
-
-                        val userAnswerText = selectedOpt?.text ?: stringResource(R.string.result_not_answered)
-                        Text(
-                            text = stringResource(R.string.result_your_answer_fmt, userAnswerText),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        if (bestOpt != null) {
+                        } else {
+                            val userAnswerText = selectedOpt?.text ?: stringResource(R.string.result_not_answered)
                             Text(
-                                text = stringResource(R.string.result_best_answer_fmt, bestOpt.text),
+                                text = stringResource(R.string.result_your_answer_fmt, userAnswerText),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = semantic.success,
                             )
+                            if (bestOpt != null) {
+                                Text(
+                                    text = stringResource(R.string.result_best_answer_fmt, bestOpt.text),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = semantic.success,
+                                )
+                            }
                         }
                         if (resolved.category == TestCategory.TKP) {
                             resolved.options.forEachIndexed { idx, opt ->
@@ -363,14 +405,14 @@ fun ResultScreen(
                                 )
                             }
                             TextButton(
-                                onClick = { viewModel.reportQuestionWrong(item.questionId) },
-                                enabled = !reported,
+                                onClick = { viewModel.reportItemWrong(item) },
+                                enabled = !isReported,
                             ) {
                                 Text(
-                                    text = if (reported) {
-                                        stringResource(R.string.result_reported_done)
-                                    } else {
-                                        stringResource(R.string.result_report_wrong)
+                                    text = when {
+                                        isReportedVariation -> stringResource(R.string.result_reported_variation_done)
+                                        isReportedStatic -> stringResource(R.string.result_reported_done)
+                                        else -> stringResource(R.string.result_report_wrong)
                                     },
                                 )
                             }
@@ -396,7 +438,7 @@ fun ResultScreen(
                 }
             }
 
-            if (state.reportedQuestionIds.isNotEmpty()) {
+            if (state.hasAnyReportedWrong) {
                 item {
                     OutlinedButton(
                         onClick = { exportReportedLauncher.launch("skd_reported_wrong.json") },

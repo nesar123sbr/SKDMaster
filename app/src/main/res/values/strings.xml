@@ -140,6 +140,8 @@
     <string name="result_best_answer_fmt">Jawaban Terbaik: %1$s</string>
     <string name="result_report_wrong">Laporkan soal salah</string>
     <string name="result_reported_done">Dilaporkan &amp; disembunyikan</string>
+    <string name="result_reported_variation_done">Variasi dilaporkan &amp; diblokir</string>
+    <string name="result_duration_fmt">Waktu pengerjaan: %1$d menit %2$02d detik</string>
     <string name="result_done_button">Selesai</string>
 
     <!-- Live Test -->

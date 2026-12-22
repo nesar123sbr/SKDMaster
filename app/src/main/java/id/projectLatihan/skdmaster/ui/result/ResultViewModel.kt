@@ -9,6 +9,10 @@ import id.projectLatihan.skdmaster.core.ThresholdRule
 import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
+import id.projectLatihan.skdmaster.domain.model.QuestionKind
+import id.projectLatihan.skdmaster.domain.model.ReportedVariationExportItem
+import id.projectLatihan.skdmaster.domain.model.ReportedWrongExportPayload
+import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
@@ -40,11 +44,21 @@ data class ResultUiState(
     val summary: AttemptScoreSummary? = null,
     val thresholdRule: ThresholdRule? = null,
     val filter: ReviewFilter = ReviewFilter.ALL,
-    val reportedQuestionIds: Set<String> = emptySet(),
+    val reportedItemIds: Set<String> = emptySet(),
+    val reportedVariationItemIds: Set<String> = emptySet(),
+    val hasAnyReportedWrong: Boolean = false,
     val bookmarkedQuestionIds: Set<String> = emptySet(),
     val isStartingRetry: Boolean = false,
     val exportMessage: String? = null,
 ) {
+    val totalDurationMs: Long
+        get() {
+            val att = attempt
+            if (att != null && att.finishedAt != null && att.finishedAt >= att.startedAt) {
+                return att.finishedAt - att.startedAt
+            }
+            return items.sumOf { it.timeSpentMs }
+        }
     val wrongOrSuboptimalCount: Int
         get() = items.count {
             val earned = it.resolved.scoreForOption(it.selectedOptionId)
@@ -100,19 +114,38 @@ class ResultViewModel @Inject constructor(
                     json.decodeFromString(ThresholdRule.serializer(), attempt.thresholdsJson)
                 }.getOrNull()
                 val summary = rule?.let { SkdScorer.scoreAttempt(items, it) }
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        attempt = attempt,
-                        items = items,
-                        summary = summary,
-                        thresholdRule = rule,
-                        bookmarkedQuestionIds = bookmarks,
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            attempt = attempt,
+                            items = items,
+                            summary = summary,
+                            thresholdRule = rule,
+                            bookmarkedQuestionIds = bookmarks,
+                        )
+                    }
+                }
+            }
+            viewModelScope.launch {
+                val reportedIds = questionRepository.getReportedWrongIds().toSet()
+                val reportedFps = questionRepository.getReportedVariationFingerprints()
+                _uiState.update { state ->
+                    val staticMarked = state.items
+                        .filter { it.resolved.kind == QuestionKind.STATIC && it.questionId in reportedIds }
+                        .map { it.id }
+                        .toSet()
+                    val variationMarked = state.items
+                        .filter { it.resolved.kind != QuestionKind.STATIC && it.resolved.variationFingerprint() in reportedFps }
+                        .map { it.id }
+                        .toSet()
+                    state.copy(
+                        reportedItemIds = state.reportedItemIds + staticMarked,
+                        reportedVariationItemIds = state.reportedVariationItemIds + variationMarked,
+                        hasAnyReportedWrong = reportedIds.isNotEmpty() || reportedFps.isNotEmpty(),
                     )
                 }
             }
         }
-    }
 
     fun setFilter(filter: ReviewFilter) {
         _uiState.update { it.copy(filter = filter) }
@@ -124,17 +157,51 @@ class ResultViewModel @Inject constructor(
         }
     }
 
-    fun reportQuestionWrong(questionId: String) {
+    fun reportItemWrong(item: AttemptItemRecord) {
         viewModelScope.launch {
-            questionRepository.markQuestionReportedWrong(questionId)
-            _uiState.update { it.copy(reportedQuestionIds = it.reportedQuestionIds + questionId) }
+            if (item.resolved.kind == QuestionKind.STATIC) {
+                questionRepository.markQuestionReportedWrong(item.questionId)
+                _uiState.update {
+                    it.copy(
+                        reportedItemIds = it.reportedItemIds + item.id,
+                        hasAnyReportedWrong = true,
+                    )
+                }
+            } else {
+                val snapshotJson = json.encodeToString(ResolvedQuestion.serializer(), item.resolved)
+                questionRepository.reportVariationWrong(item.resolved, snapshotJson)
+                _uiState.update {
+                    it.copy(
+                        reportedVariationItemIds = it.reportedVariationItemIds + item.id,
+                        hasAnyReportedWrong = true,
+                    )
+                }
+            }
         }
     }
 
     suspend fun buildReportedWrongExportJson(): String {
         val ids = questionRepository.getReportedWrongIds()
-        val quoted = ids.joinToString(",") { "\"${it.replace("\"", "\\\"")}\"" }
-        return """{"reportedWrongQuestionIds":[$quoted]}"""
+        val variations = questionRepository.getReportedVariations().map { v ->
+            val snapshot = runCatching {
+                json.decodeFromString(ResolvedQuestion.serializer(), v.snapshotJson)
+            }.getOrNull()
+            ReportedVariationExportItem(
+                fingerprint = v.fingerprint,
+                questionId = v.questionId,
+                kind = v.kind.name,
+                subCategory = v.subCategory.name,
+                reportedAt = v.reportedAt,
+                snapshot = snapshot,
+            )
+        }
+        return json.encodeToString(
+            ReportedWrongExportPayload.serializer(),
+            ReportedWrongExportPayload(
+                reportedWrongQuestionIds = ids,
+                reportedWrongVariations = variations,
+            ),
+        )
     }
 
     fun setExportMessage(msg: String?) {

@@ -14,12 +14,10 @@ import id.projectLatihan.skdmaster.domain.model.AttemptStatus
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.ui.nav.AppRoute
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
@@ -35,6 +33,7 @@ data class PracticeSessionUiState(
     val bookmarkedQuestionIds: Set<String> = emptySet(),
     val remainingSeconds: Long? = null,
     val isFinishing: Boolean = false,
+    val navigateToResultAttemptId: String? = null,
 ) {
     val currentItem: AttemptItemRecord?
         get() = items.getOrNull(currentIndex)
@@ -69,12 +68,11 @@ class PracticeSessionViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(PracticeSessionUiState())
     val uiState: StateFlow<PracticeSessionUiState> = _uiState.asStateFlow()
 
-    private val _finishedEvents = MutableSharedFlow<String>(extraBufferCapacity = 1)
-    val finishedEvents: SharedFlow<String> = _finishedEvents.asSharedFlow()
-
     private var questionEnteredAtMs: Long = clock.nowEpochMs()
     private var hasSyncedInitialPosition = false
     private var timerStarted = false
+    private var hasTriggeredResultNavigation = false
+    private var timerJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -85,6 +83,11 @@ class PracticeSessionViewModel @Inject constructor(
             ) { attempt, items, bookmarks ->
                 Triple(attempt, items, bookmarks)
             }.collect { (attempt, items, bookmarks) ->
+                if (attempt != null && attempt.status == AttemptStatus.COMPLETED) {
+                    _uiState.update { it.copy(isLoading = false, attempt = attempt, items = items) }
+                    triggerResultNavigationOnce()
+                    return@collect
+                }
                 _uiState.update { prev ->
                     val targetIdx = if (!hasSyncedInitialPosition && attempt != null && items.isNotEmpty()) {
                         hasSyncedInitialPosition = true
@@ -116,7 +119,8 @@ class PracticeSessionViewModel @Inject constructor(
     }
 
     private fun startCountdownLoop(endsAtEpochMs: Long) {
-        viewModelScope.launch {
+        timerJob?.cancel()
+        timerJob = viewModelScope.launch {
             while (true) {
                 val remSec = ((endsAtEpochMs - clock.nowEpochMs()) / 1_000L).coerceAtLeast(0L)
                 _uiState.update { it.copy(remainingSeconds = remSec) }
@@ -185,12 +189,24 @@ class PracticeSessionViewModel @Inject constructor(
     }
 
     fun finishSession() {
-        if (_uiState.value.isFinishing) return
+        if (_uiState.value.isFinishing || hasTriggeredResultNavigation) return
+        timerJob?.cancel()
         _uiState.update { it.copy(isFinishing = true) }
         viewModelScope.launch {
             attemptRepository.finishAttempt(attemptId)
-            _finishedEvents.tryEmit(attemptId)
+            triggerResultNavigationOnce()
         }
+    }
+
+    fun onResultNavigationHandled() {
+        _uiState.update { it.copy(navigateToResultAttemptId = null) }
+    }
+
+    private fun triggerResultNavigationOnce() {
+        if (hasTriggeredResultNavigation) return
+        hasTriggeredResultNavigation = true
+        timerJob?.cancel()
+        _uiState.update { it.copy(navigateToResultAttemptId = attemptId) }
     }
 
     fun toggleBookmarkCurrent() {

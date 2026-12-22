@@ -56,9 +56,11 @@ fun PracticeSessionScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val semantic = LocalSemanticColors.current
 
-    LaunchedEffect(viewModel) {
-        viewModel.finishedEvents.collect { id ->
-            onFinished(id)
+    LaunchedEffect(state.navigateToResultAttemptId) {
+        val finishedId = state.navigateToResultAttemptId
+        if (finishedId != null) {
+            viewModel.onResultNavigationHandled()
+            onFinished(finishedId)
         }
     }
 
@@ -296,12 +298,10 @@ fun PracticeSessionScreen(
                     ) {
                         Text(text = "$letter.", style = MaterialTheme.typography.titleMedium)
                         if (option.figureJson != null) {
-                            FigureFromJsonTile(figureJson = option.figureJson, size = 64.dp)
-                            Text(
-                                text = option.text,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(1f),
+                            FigureFromJsonTile(
+                                figureJson = option.figureJson,
+                                size = 76.dp,
+                                accessibilityDescription = option.text,
                             )
                         } else {
                             Text(

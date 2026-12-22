@@ -5,6 +5,7 @@ import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.PackSummary
+import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
@@ -60,6 +61,10 @@ interface QuestionRepository {
     suspend fun markQuestionReportedWrong(questionId: String)
     suspend fun clearQuestionReportedWrong(questionId: String)
     suspend fun getReportedWrongIds(): List<String>
+    suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String)
+    suspend fun getReportedVariationFingerprints(): Set<String>
+    suspend fun getReportedVariations(): List<ReportedVariationRecord>
+    suspend fun clearReportedVariation(fingerprint: String)
 }
 
 interface AttemptRepository {

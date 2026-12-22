@@ -28,6 +28,24 @@ object SkdMigrations {
     const val ADD_ATTEMPTS_PACK_ID_SQL =
         "ALTER TABLE `attempts` ADD COLUMN `packId` TEXT DEFAULT NULL"
 
+    const val CREATE_REPORTED_VARIATIONS_SQL = """
+        CREATE TABLE IF NOT EXISTS `reported_variations` (
+            `fingerprint` TEXT NOT NULL,
+            `questionId` TEXT NOT NULL,
+            `kind` TEXT NOT NULL,
+            `subCategory` TEXT NOT NULL,
+            `snapshotJson` TEXT NOT NULL,
+            `reportedAt` INTEGER NOT NULL,
+            PRIMARY KEY(`fingerprint`)
+        )
+    """
+
+    const val CREATE_REPORTED_VARIATIONS_QID_INDEX_SQL =
+        "CREATE INDEX IF NOT EXISTS `index_reported_variations_questionId` ON `reported_variations` (`questionId`)"
+
+    const val CREATE_REPORTED_VARIATIONS_TIME_INDEX_SQL =
+        "CREATE INDEX IF NOT EXISTS `index_reported_variations_reportedAt` ON `reported_variations` (`reportedAt`)"
+
     val MIGRATION_1_2: Migration = object : Migration(1, 2) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(CREATE_IMPORT_REPORTS_SQL)
@@ -41,5 +59,13 @@ object SkdMigrations {
         }
     }
 
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
+    val MIGRATION_3_4: Migration = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(CREATE_REPORTED_VARIATIONS_SQL)
+            db.execSQL(CREATE_REPORTED_VARIATIONS_QID_INDEX_SQL)
+            db.execSQL(CREATE_REPORTED_VARIATIONS_TIME_INDEX_SQL)
+        }
+    }
+
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
 }

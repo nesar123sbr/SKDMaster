@@ -247,3 +247,24 @@ interface ImportReportDao {
     @Query("DELETE FROM import_reports")
     suspend fun clearAll()
 }
+
+@Dao
+interface ReportedVariationDao {
+    @Upsert
+    suspend fun upsert(entity: ReportedVariationEntity)
+
+    @Query("SELECT fingerprint FROM reported_variations")
+    suspend fun getAllFingerprints(): List<String>
+
+    @Query("SELECT * FROM reported_variations ORDER BY reportedAt DESC")
+    suspend fun getAll(): List<ReportedVariationEntity>
+
+    @Query("SELECT * FROM reported_variations ORDER BY reportedAt DESC")
+    fun observeAll(): Flow<List<ReportedVariationEntity>>
+
+    @Query("DELETE FROM reported_variations WHERE fingerprint = :fingerprint")
+    suspend fun deleteByFingerprint(fingerprint: String)
+
+    @Query("DELETE FROM reported_variations")
+    suspend fun clearAll()
+}

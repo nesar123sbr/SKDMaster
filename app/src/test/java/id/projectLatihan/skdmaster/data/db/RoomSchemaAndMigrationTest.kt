@@ -21,10 +21,11 @@ class RoomSchemaAndMigrationTest {
     }
 
     @Test
-    fun exportedSchemasV1V2V3MatchMigrations() {
+    fun exportedSchemasV1ToV4MatchMigrations() {
         val v1Json = Json.parseToJsonElement(schemaFile(1).readText()).jsonObject
         val v2Json = Json.parseToJsonElement(schemaFile(2).readText()).jsonObject
         val v3Json = Json.parseToJsonElement(schemaFile(3).readText()).jsonObject
+        val v4Json = Json.parseToJsonElement(schemaFile(4).readText()).jsonObject
 
         val v1Tables = v1Json["database"]!!.jsonObject["entities"]!!.jsonArray
             .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
@@ -34,10 +35,19 @@ class RoomSchemaAndMigrationTest {
             .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
             .toSet()
         val v3Entities = v3Json["database"]!!.jsonObject["entities"]!!.jsonArray
+        val v3Tables = v3Entities
+            .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
+            .toSet()
+        val v4Entities = v4Json["database"]!!.jsonObject["entities"]!!.jsonArray
+        val v4Tables = v4Entities
+            .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
+            .toSet()
 
         assertEquals(setOf("import_reports"), v2Tables - v1Tables)
+        assertEquals(setOf("reported_variations"), v4Tables - v3Tables)
         assertTrue(SkdMigrations.MIGRATION_1_2.startVersion == 1 && SkdMigrations.MIGRATION_1_2.endVersion == 2)
         assertTrue(SkdMigrations.MIGRATION_2_3.startVersion == 2 && SkdMigrations.MIGRATION_2_3.endVersion == 3)
+        assertTrue(SkdMigrations.MIGRATION_3_4.startVersion == 3 && SkdMigrations.MIGRATION_3_4.endVersion == 4)
 
         val importReportsEntity = v2Entities.first {
             it.jsonObject["tableName"]!!.jsonPrimitive.content == "import_reports"
@@ -61,5 +71,18 @@ class RoomSchemaAndMigrationTest {
 
         assertEquals(setOf("packId"), v3AttemptCols - v2AttemptCols)
         assertTrue(SkdMigrations.ADD_ATTEMPTS_PACK_ID_SQL.contains("`packId`"))
+
+        // Verify v3 -> v4 created `reported_variations` with all schema columns
+        val reportedVarEntity = v4Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "reported_variations"
+        }.jsonObject
+        val rvCols = reportedVarEntity["fields"]!!.jsonArray
+            .map { it.jsonObject["columnName"]!!.jsonPrimitive.content }
+        for (col in rvCols) {
+            assertTrue(
+                "MIGRATION_3_4 SQL missing column `$col`",
+                SkdMigrations.CREATE_REPORTED_VARIATIONS_SQL.contains("`$col`"),
+            )
+        }
     }
 }

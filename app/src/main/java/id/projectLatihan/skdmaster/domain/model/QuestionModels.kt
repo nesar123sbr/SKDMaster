@@ -1,5 +1,6 @@
 package id.projectLatihan.skdmaster.domain.model
 
+import id.projectLatihan.skdmaster.core.StableSeed
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -114,7 +115,56 @@ data class ResolvedQuestion(
         append('|')
         append(options.map { "${it.text.trim().lowercase()}:${it.figureJson.orEmpty()}" }.sorted().joinToString("||"))
     }
+
+    /**
+     * Stable FNV-1a 64-bit fingerprint of a resolved variation based on stem, passage,
+     * figure prompt, and optimal answer(s), intentionally ignoring option ordering.
+     */
+    fun variationFingerprint(): String {
+        val maxScore = maxOptionScore
+        val bestCanonical = options
+            .filter { it.score == maxScore }
+            .map { "${it.text.trim().lowercase()}:${it.figureJson.orEmpty()}" }
+            .sorted()
+            .joinToString("||")
+        val raw = buildString {
+            append(stem.trim().lowercase())
+            append('|')
+            append(passage.orEmpty().trim().lowercase())
+            append('|')
+            append(figurePromptJson.orEmpty())
+            append('|')
+            append(bestCanonical)
+        }
+        return StableSeed.fnv1a64(raw).toULong().toString(16).padStart(16, '0')
+    }
 }
+
+@Serializable
+data class ReportedVariationRecord(
+    val fingerprint: String,
+    val questionId: String,
+    val kind: QuestionKind,
+    val subCategory: SubCategory,
+    val snapshotJson: String,
+    val reportedAt: Long,
+)
+
+@Serializable
+data class ReportedVariationExportItem(
+    val fingerprint: String,
+    val questionId: String,
+    val kind: String,
+    val subCategory: String,
+    val reportedAt: Long,
+    val snapshot: ResolvedQuestion? = null,
+)
+
+@Serializable
+data class ReportedWrongExportPayload(
+    val reportedWrongQuestionIds: List<String>,
+    val reportedWrongVariations: List<ReportedVariationExportItem> = emptyList(),
+)
 
 data class StoredQuestion(
     val id: String,

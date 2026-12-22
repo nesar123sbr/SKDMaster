@@ -91,9 +91,11 @@ fun LiveTestSessionScreen(
         showBackConfirmDialog = true
     }
 
-    LaunchedEffect(viewModel) {
-        viewModel.submittedEvents.collect { id ->
-            onSubmitted(id)
+    LaunchedEffect(state.navigateToResultAttemptId) {
+        val finishedId = state.navigateToResultAttemptId
+        if (finishedId != null) {
+            viewModel.onResultNavigationHandled()
+            onSubmitted(finishedId)
         }
     }
 
@@ -400,12 +402,10 @@ fun LiveTestSessionScreen(
                     ) {
                         Text(text = "$letter.", style = MaterialTheme.typography.titleMedium)
                         if (option.figureJson != null) {
-                            FigureFromJsonTile(figureJson = option.figureJson, size = 64.dp)
-                            Text(
-                                text = option.text,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(1f),
+                            FigureFromJsonTile(
+                                figureJson = option.figureJson,
+                                size = 76.dp,
+                                accessibilityDescription = option.text,
                             )
                         } else {
                             Text(

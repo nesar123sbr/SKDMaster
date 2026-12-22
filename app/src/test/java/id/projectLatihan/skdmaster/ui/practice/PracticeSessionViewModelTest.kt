@@ -25,12 +25,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
@@ -39,6 +36,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -66,10 +64,6 @@ class PracticeSessionViewModelTest {
             bookmarkRepository = fakeBookmarks,
             clock = fakeClock,
         )
-        val finishedEvents = mutableListOf<String>()
-        val collectJob = launch(UnconfinedTestDispatcher(testScheduler)) {
-            finishedEvents.add(vm.finishedEvents.first())
-        }
         try {
             runCurrent()
             assertEquals(0, vm.uiState.value.currentIndex)
@@ -99,10 +93,11 @@ class PracticeSessionViewModelTest {
             vm.nextOrFinish()
             runCurrent()
 
-            assertEquals(listOf("att-test-1"), finishedEvents)
+            assertEquals("att-test-1", vm.uiState.value.navigateToResultAttemptId)
             assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-test-1")?.status)
+            vm.onResultNavigationHandled()
+            assertNull(vm.uiState.value.navigateToResultAttemptId)
         } finally {
-            collectJob.cancel()
             vm.viewModelScope.cancel()
         }
     }
@@ -161,19 +156,14 @@ class PracticeSessionViewModelTest {
             bookmarkRepository = FakeBookmarkRepository(),
             clock = fakeClock,
         )
-        val finished = mutableListOf<String>()
-        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
-            finished.add(vm.finishedEvents.first())
-        }
         try {
             runCurrent()
             advanceTimeBy(2_500L)
             runCurrent()
 
-            assertEquals(listOf("att-timed"), finished)
+            assertEquals("att-timed", vm.uiState.value.navigateToResultAttemptId)
             assertEquals(AttemptStatus.COMPLETED, fakeRepo.getAttempt("att-timed")?.status)
         } finally {
-            job.cancel()
             vm.viewModelScope.cancel()
         }
     }

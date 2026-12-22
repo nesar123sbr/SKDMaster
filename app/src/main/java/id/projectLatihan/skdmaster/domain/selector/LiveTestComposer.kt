@@ -2,6 +2,7 @@ package id.projectLatihan.skdmaster.domain.selector
 
 import id.projectLatihan.skdmaster.core.SkdConfig
 import id.projectLatihan.skdmaster.core.StableSeed
+import id.projectLatihan.skdmaster.domain.model.QuestionKind
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
@@ -145,6 +146,7 @@ object LiveTestComposer {
         useVisualImpairmentDuration: Boolean,
         allowMiniProportional: Boolean,
         rng: Random,
+        blockedVariationFingerprints: Set<String> = emptySet(),
         resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
     ): LiveTestCompositionResult {
         val availability = inspectAvailability(
@@ -197,14 +199,19 @@ object LiveTestComposer {
                 var takenForSub = 0
                 for (cand in ordered) {
                     if (takenForSub >= subQuota || catSelected.size >= catTarget) break
+                    if (cand.id in usedIds) continue
                     val pos = composed.size + catSelected.size
-                    val seed = StableSeed.questionSeed(cand.id, attemptId, pos)
-                    val resolved = resolve(cand, seed) ?: continue
-                    val dedupKey = resolved.renderedDedupKey()
-                    if (cand.id in usedIds || dedupKey in seenRendered) continue
+                    val picked = resolveAvoidingBlocked(
+                        candidate = cand,
+                        attemptId = attemptId,
+                        position = pos,
+                        seenRendered = seenRendered,
+                        blockedVariationFingerprints = blockedVariationFingerprints,
+                        resolve = resolve,
+                    ) ?: continue
                     usedIds.add(cand.id)
-                    seenRendered.add(dedupKey)
-                    catSelected.add(ComposedLiveTestItem(pos, cand.id, seed, resolved))
+                    seenRendered.add(picked.second.renderedDedupKey())
+                    catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
                     takenForSub++
                 }
             }
@@ -223,14 +230,19 @@ object LiveTestComposer {
                 )
                 for (cand in ordered) {
                     if (catSelected.size >= catTarget) break
+                    if (cand.id in usedIds) continue
                     val pos = composed.size + catSelected.size
-                    val seed = StableSeed.questionSeed(cand.id, attemptId, pos)
-                    val resolved = resolve(cand, seed) ?: continue
-                    val dedupKey = resolved.renderedDedupKey()
-                    if (cand.id in usedIds || dedupKey in seenRendered) continue
+                    val picked = resolveAvoidingBlocked(
+                        candidate = cand,
+                        attemptId = attemptId,
+                        position = pos,
+                        seenRendered = seenRendered,
+                        blockedVariationFingerprints = blockedVariationFingerprints,
+                        resolve = resolve,
+                    ) ?: continue
                     usedIds.add(cand.id)
-                    seenRendered.add(dedupKey)
-                    catSelected.add(ComposedLiveTestItem(pos, cand.id, seed, resolved))
+                    seenRendered.add(picked.second.renderedDedupKey())
+                    catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
                 }
             }
 
@@ -249,5 +261,30 @@ object LiveTestComposer {
             durationMinutes = durationMin,
             isMiniProportional = isMini,
         )
+    }
+
+    private const val MAX_VARIATION_ATTEMPTS = 24
+
+    private fun resolveAvoidingBlocked(
+        candidate: StoredQuestion,
+        attemptId: String,
+        position: Int,
+        seenRendered: Set<String>,
+        blockedVariationFingerprints: Set<String>,
+        resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
+    ): Pair<Long, ResolvedQuestion>? {
+        val maxTries = if (candidate.kind == QuestionKind.STATIC) 1 else MAX_VARIATION_ATTEMPTS
+        for (retry in 0 until maxTries) {
+            val seed = if (retry == 0) {
+                StableSeed.questionSeed(candidate.id, attemptId, position)
+            } else {
+                StableSeed.fnv1a64("${candidate.id}|$attemptId|$position|v$retry")
+            }
+            val resolved = resolve(candidate, seed) ?: continue
+            if (resolved.variationFingerprint() in blockedVariationFingerprints) continue
+            if (resolved.renderedDedupKey() in seenRendered) continue
+            return seed to resolved
+        }
+        return null
     }
 }

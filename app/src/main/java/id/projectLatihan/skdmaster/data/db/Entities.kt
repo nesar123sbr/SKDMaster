@@ -152,3 +152,19 @@ data class ImportReportEntity(
     val warningCount: Int,
     val issuesJson: String,
 )
+
+@Entity(
+    tableName = "reported_variations",
+    indices = [
+        Index(value = ["questionId"]),
+        Index(value = ["reportedAt"]),
+    ],
+)
+data class ReportedVariationEntity(
+    @PrimaryKey val fingerprint: String,
+    val questionId: String,
+    val kind: String,
+    val subCategory: String,
+    val snapshotJson: String,
+    val reportedAt: Long,
+)

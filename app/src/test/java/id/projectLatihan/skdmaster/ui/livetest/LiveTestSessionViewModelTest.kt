@@ -24,12 +24,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
@@ -37,6 +34,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -118,16 +116,11 @@ class LiveTestSessionViewModelTest {
             attemptRepository = repo,
             clock = fakeClock,
         )
-        val events = mutableListOf<String>()
-        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
-            events.add(vm.submittedEvents.first())
-        }
         try {
             runCurrent()
-            assertEquals(listOf("lt-expired"), events)
+            assertEquals("lt-expired", vm.uiState.value.navigateToResultAttemptId)
             assertEquals(AttemptStatus.COMPLETED, repo.getAttempt("lt-expired")?.status)
         } finally {
-            job.cancel()
             vm.viewModelScope.cancel()
         }
     }
@@ -150,19 +143,56 @@ class LiveTestSessionViewModelTest {
             attemptRepository = repo,
             clock = fakeClock,
         )
-        val events = mutableListOf<String>()
-        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
-            events.add(vm.submittedEvents.first())
-        }
         try {
             runCurrent()
+            assertNull(vm.uiState.value.navigateToResultAttemptId)
             advanceTimeBy(3_500L)
             runCurrent()
 
-            assertEquals(listOf("lt-tick"), events)
+            assertEquals("lt-tick", vm.uiState.value.navigateToResultAttemptId)
             assertEquals(AttemptStatus.COMPLETED, repo.getAttempt("lt-tick")?.status)
         } finally {
-            job.cancel()
+            vm.viewModelScope.cancel()
+        }
+    }
+
+    @Test
+    fun submitExamAndCompletedRoomEmissionsTriggerResultNavigationStrictlyOnce() = runTest {
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 100_000L
+        val fakeClock = object : AppClock {
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
+        }
+        val repo = InMemoryLiveTestRepo(
+            attemptId = "lt-once",
+            endsAtEpochMs = startTime + 600_000L,
+            itemCount = 3,
+        )
+        val vm = LiveTestSessionViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-once")),
+            attemptRepository = repo,
+            clock = fakeClock,
+        )
+        try {
+            runCurrent()
+            assertNull(vm.uiState.value.navigateToResultAttemptId)
+
+            // Manual submit updates Room to COMPLETED AND triggers navigation once
+            vm.submitExam()
+            runCurrent()
+            assertEquals("lt-once", vm.uiState.value.navigateToResultAttemptId)
+
+            // UI handles navigation once
+            vm.onResultNavigationHandled()
+            assertNull(vm.uiState.value.navigateToResultAttemptId)
+
+            // Subsequent Room emissions or duplicate submit calls must NEVER re-trigger navigation
+            repo.reEmitCompleted()
+            vm.submitExam()
+            runCurrent()
+            assertNull(vm.uiState.value.navigateToResultAttemptId)
+        } finally {
             vm.viewModelScope.cancel()
         }
     }
@@ -281,6 +311,13 @@ private class InMemoryLiveTestRepo(
         val done = attemptFlow.value.copy(status = AttemptStatus.COMPLETED, finishedAt = 500_000L)
         attemptFlow.value = done
         return done
+    }
+
+    fun reEmitCompleted() {
+        attemptFlow.value = attemptFlow.value.copy(
+            status = AttemptStatus.COMPLETED,
+            finishedAt = (attemptFlow.value.finishedAt ?: 500_000L) + 1L,
+        )
     }
 
     override fun observeRecentAttempts(limit: Int): Flow<List<AttemptRecord>> = attemptFlow.map { listOf(it) }

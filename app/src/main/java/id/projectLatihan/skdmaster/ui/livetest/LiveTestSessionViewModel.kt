@@ -13,11 +13,8 @@ import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.ui.nav.AppRoute
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
@@ -31,6 +28,7 @@ data class LiveTestSessionUiState(
     val currentIndex: Int = 0,
     val remainingSeconds: Long = 0L,
     val isSubmitting: Boolean = false,
+    val navigateToResultAttemptId: String? = null,
 ) {
     val currentItem: AttemptItemRecord?
         get() = items.getOrNull(currentIndex)
@@ -58,11 +56,9 @@ class LiveTestSessionViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(LiveTestSessionUiState())
     val uiState: StateFlow<LiveTestSessionUiState> = _uiState.asStateFlow()
 
-    private val _submittedEvents = MutableSharedFlow<String>(extraBufferCapacity = 1)
-    val submittedEvents: SharedFlow<String> = _submittedEvents.asSharedFlow()
-
     private var hasSyncedPosition = false
     private var timerStarted = false
+    private var hasTriggeredResultNavigation = false
     private var timerJob: Job? = null
     private var enteredQuestionAtMs = clock.nowEpochMs()
 
@@ -75,7 +71,8 @@ class LiveTestSessionViewModel @Inject constructor(
                 attempt to items
             }.collect { (attempt, items) ->
                 if (attempt != null && attempt.status == AttemptStatus.COMPLETED) {
-                    _submittedEvents.tryEmit(attemptId)
+                    _uiState.update { it.copy(isLoading = false, attempt = attempt, items = items) }
+                    triggerResultNavigationOnce()
                     return@collect
                 }
                 val endMs = attempt?.endsAtEpochMs
@@ -168,12 +165,23 @@ class LiveTestSessionViewModel @Inject constructor(
     }
 
     fun submitExam() {
-        if (_uiState.value.isSubmitting) return
+        if (_uiState.value.isSubmitting || hasTriggeredResultNavigation) return
         timerJob?.cancel()
         _uiState.update { it.copy(isSubmitting = true) }
         viewModelScope.launch {
             attemptRepository.finishAttempt(attemptId)
-            _submittedEvents.tryEmit(attemptId)
+            triggerResultNavigationOnce()
         }
+    }
+
+    fun onResultNavigationHandled() {
+        _uiState.update { it.copy(navigateToResultAttemptId = null) }
+    }
+
+    private fun triggerResultNavigationOnce() {
+        if (hasTriggeredResultNavigation) return
+        hasTriggeredResultNavigation = true
+        timerJob?.cancel()
+        _uiState.update { it.copy(navigateToResultAttemptId = attemptId) }
     }
 }
