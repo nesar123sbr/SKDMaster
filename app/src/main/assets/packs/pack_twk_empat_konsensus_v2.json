@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_twk_empat_konsensus_v2",
+  "title": "Paket TWK V2 — Empat Konsensus Kebangsaan",
+  "version": 1,
+  "questions": [
+    {
+      "id": "twk-v2-ek-01",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "sila_1"],
+      "difficulty": 1,
+      "stem": "Menjamin kebebasan warga menjalankan ibadah sesuai agama dan kepercayaannya serta menolak pemaksaan keyakinan merupakan pengamalan Pancasila terutama...",
+      "options": [
+        {"id": "a", "text": "Sila pertama tentang ketuhanan dan saling menghormati kebebasan beribadah.", "score": 5},
+        {"id": "b", "text": "Penyeragaman tata cara ibadah agar tidak ada perbedaan antarwarga.", "score": 0},
+        {"id": "c", "text": "Pengabaian nilai keagamaan dari kehidupan bermasyarakat dan bernegara.", "score": 0},
+        {"id": "d", "text": "Pemberian hak istimewa beribadah hanya kepada satu kelompok tertentu saja.", "score": 0},
+        {"id": "e", "text": "Pelarangan dialog kerukunan antarumat beragama di lingkungan pemerintahan.", "score": 0}
+      ],
+      "explanation": "Sila pertama menumbuhkan sikap saling menghormati kebebasan menjalankan ibadah tanpa pemaksaan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-02",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "sila_2"],
+      "difficulty": 1,
+      "stem": "Mengakui persamaan derajat manusia, menjunjung hak asasi, dan berani membela kebenaran tanpa membedakan ras atau status sosial mencerminkan...",
+      "options": [
+        {"id": "a", "text": "Nilai Kemanusiaan yang Adil dan Beradab pada sila kedua Pancasila.", "score": 5},
+        {"id": "b", "text": "Prinsip pengelompokan sosial berdasarkan kekayaan dan keturunan keluarga.", "score": 0},
+        {"id": "c", "text": "Sikap membiarkan perlakuan sewenang-wenang demi menghindari perselisihan.", "score": 0},
+        {"id": "d", "text": "Pembedaan hak hukum warga berdasarkan tingkat pendidikan formalnya.", "score": 0},
+        {"id": "e", "text": "Pemusatan kepedulian sosial hanya bagi kerabat di lingkungan sendiri.", "score": 0}
+      ],
+      "explanation": "Sila kedua menempatkan martabat manusia secara setara dan menolak segala bentuk perlakuan sewenang-wenang.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-03",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "sila_3"],
+      "difficulty": 1,
+      "stem": "Menempatkan persatuan, kesatuan, serta keselamatan bangsa dan negara di atas kepentingan pribadi atau golongan merupakan pengamalan utama...",
+      "options": [
+        {"id": "a", "text": "Sila ketiga Pancasila, yaitu Persatuan Indonesia.", "score": 5},
+        {"id": "b", "text": "Semangat persaingan bebas antardaerah tanpa batas solidaritas nasional.", "score": 0},
+        {"id": "c", "text": "Pengutamaan kepentingan kelompok tertentu di atas kepentingan masyarakat luas.", "score": 0},
+        {"id": "d", "text": "Pemisahan wilayah administratif menjadi negara bagian yang berdiri sendiri.", "score": 0},
+        {"id": "e", "text": "Penghapusan kekhasan adat istiadat daerah demi keseragaman penampilan.", "score": 0}
+      ],
+      "explanation": "Sila ketiga mengikat keberagaman Indonesia dalam persatuan dan kesediaan mendahulukan kepentingan bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-04",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "sila_4"],
+      "difficulty": 2,
+      "stem": "Ketika musyawarah mufakat dalam rapat organisasi telah menghasilkan keputusan sah yang berbeda dengan pendapat pribadi Anda, sikap sesuai sila keempat Pancasila adalah...",
+      "options": [
+        {"id": "a", "text": "Menerima dan melaksanakan keputusan bersama dengan itikad baik penuh tanggung jawab.", "score": 5},
+        {"id": "b", "text": "Menolak melaksanakan keputusan itu karena usulan pribadi tidak terpilih.", "score": 0},
+        {"id": "c", "text": "Mengajak anggota lain menghambat pelaksanaan hasil musyawarah secara diam-diam.", "score": 0},
+        {"id": "d", "text": "Keluar dari forum rapat sebelum keputusan resmi dibacakan oleh pimpinan.", "score": 0},
+        {"id": "e", "text": "Memaksakan pemungutan suara ulang terus-menerus hingga pendapat sendiri menang.", "score": 0}
+      ],
+      "explanation": "Demokrasi Pancasila menjunjung musyawarah serta kedewasaan menghormati dan menjalankan keputusan bersama.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-05",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "sila_5"],
+      "difficulty": 1,
+      "stem": "Menjaga keseimbangan antara hak dan kewajiban, menghindari gaya hidup boros, serta menghargai hasil karya orang lain merupakan cerminan...",
+      "options": [
+        {"id": "a", "text": "Sila kelima Pancasila, yaitu Keadilan Sosial bagi Seluruh Rakyat Indonesia.", "score": 5},
+        {"id": "b", "text": "Kebebasan tanpa batas yang mengabaikan dampak sosial bagi warga sekitar.", "score": 0},
+        {"id": "c", "text": "Penguasaan sumber daya bersama oleh pihak yang paling kuat secara modal.", "score": 0},
+        {"id": "d", "text": "Penghapusan penghargaan terhadap kreativitas serta kerja keras perseorangan.", "score": 0},
+        {"id": "e", "text": "Kewajiban menuntut hak penuh dahulu tanpa perlu menjalankan tanggung jawab.", "score": 0}
+      ],
+      "explanation": "Sila kelima menuntut keadilan proporsional, keseimbangan hak-kewajiban, hemat, dan menghargai karya sesama.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-06",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "ideologi_terbuka"],
+      "difficulty": 2,
+      "stem": "Pancasila disebut sebagai ideologi terbuka. Hal tersebut berarti nilai-nilai dasarnya tetap teguh, sedangkan...",
+      "options": [
+        {"id": "a", "text": "Penjabaran operasionalnya mampu menyesuaikan perkembangan zaman secara dinamis.", "score": 5},
+        {"id": "b", "text": "Kelima silanya boleh diganti sewaktu-waktu mengikuti tren politik sesaat.", "score": 0},
+        {"id": "c", "text": "Seluruh nilai asing bebas diterima tanpa penyaringan terhadap jati diri bangsa.", "score": 0},
+        {"id": "d", "text": "Aturan pelaksanaannya tidak lagi perlu berpedoman pada Pembukaan UUD 1945.", "score": 0},
+        {"id": "e", "text": "Penafsirannya diserahkan pada kepentingan pribadi masing-masing tanpa batas.", "score": 0}
+      ],
+      "explanation": "Sebagai ideologi terbuka, nilai dasar Pancasila bersifat tetap sementara nilai instrumental dan praksisnya adaptif.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-07",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "sumber_hukum"],
+      "difficulty": 2,
+      "stem": "Kedudukan Pancasila sebagai sumber dari segala sumber hukum negara mengandung makna bahwa...",
+      "options": [
+        {"id": "a", "text": "Setiap peraturan perundang-undangan tidak boleh bertentangan dengan nilai Pancasila.", "score": 5},
+        {"id": "b", "text": "Peraturan daerah dapat mengesampingkan nilai dasar Pancasila sesuai selera lokal.", "score": 0},
+        {"id": "c", "text": "Undang-undang tidak lagi dibutuhkan karena Pancasila sudah menggantikan semua aturan.", "score": 0},
+        {"id": "d", "text": "Hanya peraturan tingkat pusat yang perlu selaras dengan dasar negara tersebut.", "score": 0},
+        {"id": "e", "text": "Keputusan pengadilan boleh menyimpang dari keadilan selama sesuai adat setempat.", "score": 0}
+      ],
+      "explanation": "Pancasila menjadi tolok ukur tertinggi agar seluruh produk hukum nasional maupun daerah selaras dengan cita bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-08",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["uud_1945", "konstitusi"],
+      "difficulty": 2,
+      "stem": "Fungsi utama Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 sebagai hukum dasar tertinggi dalam negara hukum adalah...",
+      "options": [
+        {"id": "a", "text": "Membatasi kekuasaan lembaga negara serta menjamin hak konstitusional warga negara.", "score": 5},
+        {"id": "b", "text": "Memberikan kekuasaan mutlak tanpa pengawasan kepada satu lembaga pemerintahan.", "score": 0},
+        {"id": "c", "text": "Mengatur secara rinci seluruh tata tertib teknis di setiap kantor kecamatan.", "score": 0},
+        {"id": "d", "text": "Menghapus kewenangan pengujian peraturan yang diduga melanggar hak warga.", "score": 0},
+        {"id": "e", "text": "Memisahkan tanggung jawab negara dari upaya menyejahterakan rakyatnya.", "score": 0}
+      ],
+      "explanation": "Konstitusi mengatur pembagian serta pembatasan kekuasaan negara dan menjadi pelindung hak-hak dasar warga.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-09",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["uud_1945", "pembukaan"],
+      "difficulty": 2,
+      "stem": "Alinea pertama Pembukaan UUD 1945 menegaskan penolakan bangsa Indonesia terhadap segala bentuk penjajahan di atas dunia karena...",
+      "options": [
+        {"id": "a", "text": "Penjajahan tidak sesuai dengan perikemanusiaan dan perikeadilan.", "score": 5},
+        {"id": "b", "text": "Kemerdekaan hanya berlaku bagi negara besar dengan kekuatan militer kuat.", "score": 0},
+        {"id": "c", "text": "Indonesia menutup diri dari hubungan diplomatik dengan seluruh negara asing.", "score": 0},
+        {"id": "d", "text": "Kerja sama antarbangsa selalu bertentangan dengan prinsip kedaulatan nasional.", "score": 0},
+        {"id": "e", "text": "Keadilan internasional semata ditentukan oleh perjanjian ekonomi negara maju.", "score": 0}
+      ],
+      "explanation": "Pembukaan UUD 1945 menegaskan kemerdekaan adalah hak segala bangsa karena penjajahan melanggar perikemanusiaan dan perikeadilan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-10",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["uud_1945", "checks_balances"],
+      "difficulty": 3,
+      "stem": "Prinsip saling mengawasi dan mengimbangi (checks and balances) antarlembaga negara dalam sistem ketatanegaraan Indonesia bertujuan untuk...",
+      "options": [
+        {"id": "a", "text": "Mencegah pemusatan kekuasaan absolut dan menjamin pemerintahan berjalan akuntabel.", "score": 5},
+        {"id": "b", "text": "Membuat antarlembaga negara saling menghambat pelayanan dasar bagi masyarakat.", "score": 0},
+        {"id": "c", "text": "Menempatkan satu cabang kekuasaan di atas hukum dan bebas dari evaluasi publik.", "score": 0},
+        {"id": "d", "text": "Menghilangkan kemandirian kekuasaan kehakiman dalam memeriksa perkara hukum.", "score": 0},
+        {"id": "e", "text": "Menyatukan fungsi pembuatan hukum dan peradilan di tangan satu pejabat saja.", "score": 0}
+      ],
+      "explanation": "Mekanisme checks and balances menjaga keseimbangan cabang eksekutif, legislatif, dan yudikatif agar tidak sewenang-wenang.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-11",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["uud_1945", "negara_hukum"],
+      "difficulty": 2,
+      "stem": "Konsekuensi utama Indonesia sebagai negara hukum (bukan negara kekuasaan belaka) dalam pelayanan pemerintahan adalah...",
+      "options": [
+        {"id": "a", "text": "Setiap tindakan pejabat dan warga harus berdasar hukum yang adil dan setara.", "score": 5},
+        {"id": "b", "text": "Pejabat tinggi negara berwenang mengabaikan peraturan jika dianggap terlalu lambat.", "score": 0},
+        {"id": "c", "text": "Hukum hanya ditegakkan tegas terhadap warga biasa tetapi longgar bagi pejabat.", "score": 0},
+        {"id": "d", "text": "Penyelesaian sengketa warga cukup menggunakan kekuatan massa di lapangan.", "score": 0},
+        {"id": "e", "text": "Aturan tertulis dapat diubah sepihak secara lisan tanpa prosedur perundang-undangan.", "score": 0}
+      ],
+      "explanation": "Negara hukum menjunjung supremasi hukum, persamaan di hadapan hukum, dan peradilan yang merdeka.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-12",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["uud_1945", "kedaulatan_rakyat"],
+      "difficulty": 2,
+      "stem": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar. Makna prinsip tersebut dalam praktik bernegara adalah...",
+      "options": [
+        {"id": "a", "text": "Kekuasaan berasal dari rakyat dan dijalankan melalui mekanisme konstitusional sah.", "score": 5},
+        {"id": "b", "text": "Rakyat dapat memaksakan kehendak melalui kekerasan di luar jalur hukum resmi.", "score": 0},
+        {"id": "c", "text": "Pemerintah tidak perlu mempertanggungjawabkan kebijakannya kepada publik.", "score": 0},
+        {"id": "d", "text": "Hak pilih warga negara dibatasi hanya bagi kelompok berpendidikan tinggi saja.", "score": 0},
+        {"id": "e", "text": "Konstitusi dapat dikesampingkan kapan pun atas nama pendapat sekelompok orang.", "score": 0}
+      ],
+      "explanation": "Kedaulatan rakyat dijalankan secara demokratis dan tertib berdasarkan aturan konstitusi (demokrasi konstitusional).",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-13",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["nkri", "otonomi_daerah"],
+      "difficulty": 2,
+      "stem": "Dalam bingkai Negara Kesatuan Republik Indonesia (NKRI), penyelenggaraan otonomi daerah diberikan dengan tujuan utama...",
+      "options": [
+        {"id": "a", "text": "Mempercepat pelayanan publik dan kesejahteraan daerah tanpa memecah kesatuan negara.", "score": 5},
+        {"id": "b", "text": "Memungkinkan tiap daerah membentuk kedaulatan terpisah dari pemerintah pusat.", "score": 0},
+        {"id": "c", "text": "Menjadikan daerah bebas membuat aturan yang bertentangan dengan hukum nasional.", "score": 0},
+        {"id": "d", "text": "Menghapus tanggung jawab pemerintah pusat dalam menjaga pemerataan pembangunan.", "score": 0},
+        {"id": "e", "text": "Membatasi perpindahan dan kesempatan kerja warga dari provinsi lain.", "score": 0}
+      ],
+      "explanation": "Otonomi daerah dalam NKRI memperdekat layanan dan pembangunan sesuai kekhasan lokal dalam satu negara kesatuan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-14",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["nkri", "bentuk_negara"],
+      "difficulty": 1,
+      "stem": "Mengapa keutuhan bentuk Negara Kesatuan Republik Indonesia disepakati sebagai salah satu konsensus dasar yang tidak dapat diubah?",
+      "options": [
+        {"id": "a", "text": "Untuk menjaga persatuan wilayah kepulauan majemuk dan pemerataan keadilan nasional.", "score": 5},
+        {"id": "b", "text": "Agar seluruh keputusan lokal wajib menunggu persetujuan langsung dari ibu kota.", "score": 0},
+        {"id": "c", "text": "Supaya seluruh bahasa dan pakaian adat daerah diseragamkan menjadi satu ragam.", "score": 0},
+        {"id": "d", "text": "Untuk menghapus peran partisipasi masyarakat daerah dalam musyawarah pembangunan.", "score": 0},
+        {"id": "e", "text": "Karena negara kesatuan tidak mengenal pembagian kewenangan pemerintah daerah.", "score": 0}
+      ],
+      "explanation": "NKRI menjaga soliditas bangsa kepulauan sekaligus tetap memberi ruang otonomi daerah yang selaras.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-15",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["bhinneka", "prinsip"],
+      "difficulty": 1,
+      "stem": "Semboyan Bhinneka Tunggal Ika yang berarti berbeda-beda tetapi tetap satu jua menuntut setiap warga negara untuk...",
+      "options": [
+        {"id": "a", "text": "Menghargai keragaman suku, agama, bahasa, dan budaya sebagai kekuatan pemersatu.", "score": 5},
+        {"id": "b", "text": "Menghilangkan identitas budaya lokal agar semua daerah tampak identik.", "score": 0},
+        {"id": "c", "text": "Membentuk komunitas eksklusif yang menolak berinteraksi dengan kelompok berbeda.", "score": 0},
+        {"id": "d", "text": "Menganggap perbedaan pandangan selalu sebagai ancaman yang harus dilarang.", "score": 0},
+        {"id": "e", "text": "Menuntut kelompok minoritas melepas seluruh tradisinya demi mayoritas.", "score": 0}
+      ],
+      "explanation": "Bhinneka Tunggal Ika menghormati keunikan setiap unsur bangsa sambil merajut persatuan Indonesia.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-16",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["bhinneka", "pelayanan"],
+      "difficulty": 2,
+      "stem": "Penerapan nilai Bhinneka Tunggal Ika dalam tata kelola kantor pelayanan pemerintah yang memiliki pegawai dari berbagai latar belakang adalah...",
+      "options": [
+        {"id": "a", "text": "Menciptakan ruang kerja inklusif dengan penilaian kinerja murni berdasarkan prestasi.", "score": 5},
+        {"id": "b", "text": "Mengelompokkan ruangan kerja pegawai berdasarkan kesamaan asal daerah masing-masing.", "score": 0},
+        {"id": "c", "text": "Menyusun jadwal tugas khusus yang mengistimewakan kelompok mayoritas di kantor.", "score": 0},
+        {"id": "d", "text": "Membiarkan candaan stereotip antarsuku agar suasana kantor dianggap lebih akrab.", "score": 0},
+        {"id": "e", "text": "Menghindari pembahasan kerja sama lintas kelompok supaya tidak timbul perbedaan.", "score": 0}
+      ],
+      "explanation": "Lingkungan kerja inklusif dan meritokratis mengubah keberagaman menjadi kekuatan kolaborasi organisasi.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-17",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "kesatuan_sila"],
+      "difficulty": 3,
+      "stem": "Kelima sila Pancasila merupakan satu kesatuan organis yang saling menjiwai. Artinya dalam merumuskan kebijakan publik...",
+      "options": [
+        {"id": "a", "text": "Pengamalan satu sila tidak boleh mengorbankan nilai-nilai pada keempat sila lainnya.", "score": 5},
+        {"id": "b", "text": "Instansi cukup memilih satu sila saja yang dianggap paling mudah diterapkan.", "score": 0},
+        {"id": "c", "text": "Sila pertama hingga kelima berdiri terpisah tanpa keterkaitan satu sama lain.", "score": 0},
+        {"id": "d", "text": "Keadilan sosial dapat dicapai meski mengabaikan kemanusiaan dan musyawarah.", "score": 0},
+        {"id": "e", "text": "Persatuan dapat dipaksakan dengan menghilangkan kebebasan beribadah warga.", "score": 0}
+      ],
+      "explanation": "Kelima sila bersifat utuh dan hierarkis-piramidal, saling menjiwai sehingga tidak dapat dipisahkan sebagian.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-18",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["uud_1945", "hak_kewajiban"],
+      "difficulty": 2,
+      "stem": "Dalam kehidupan berkonstitusi, kebebasan setiap warga negara menyampaikan pendapat di muka umum memiliki batas konstitusional yaitu...",
+      "options": [
+        {"id": "a", "text": "Wajib menghormati hak orang lain, ketertiban umum, moral, dan peraturan hukum.", "score": 5},
+        {"id": "b", "text": "Bebas menyebarkan fitnah serta merusak fasilitas umum selama mengatasnamakan kritik.", "score": 0},
+        {"id": "c", "text": "Hanya boleh dilakukan oleh kelompok yang mendukung kebijakan pemerintah saja.", "score": 0},
+        {"id": "d", "text": "Tidak memerlukan tanggung jawab hukum apa pun atas dampak hasutan kekerasan.", "score": 0},
+        {"id": "e", "text": "Dilarang sepenuhnya di ruang publik agar suasana masyarakat selalu tenang.", "score": 0}
+      ],
+      "explanation": "Hak asasi setiap warga negara berjalan beriringan dengan kewajiban menghormati hak orang lain dan ketertiban hukum.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-19",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["uud_1945", "tujuan_negara"],
+      "difficulty": 1,
+      "stem": "Program beasiswa pendidikan bagi siswa kurang mampu serta peningkatan layanan perpustakaan daerah merupakan wujud nyata tujuan negara dalam Pembukaan UUD 1945 yaitu...",
+      "options": [
+        {"id": "a", "text": "Mencerdaskan kehidupan bangsa dan memajukan kesejahteraan umum.", "score": 5},
+        {"id": "b", "text": "Membatasi akses pendidikan tinggi hanya bagi keluarga berada di kota besar.", "score": 0},
+        {"id": "c", "text": "Menyerahkan seluruh pembiayaan pendidikan dasar pada mekanisme pasar bebas.", "score": 0},
+        {"id": "d", "text": "Mengurangi peran sekolah negeri agar beban anggaran negara semakin ringan.", "score": 0},
+        {"id": "e", "text": "Mewajibkan seluruh pelajar memilih satu jurusan keahlian yang sama persis.", "score": 0}
+      ],
+      "explanation": "Pembukaan UUD 1945 Alinea IV menetapkan mencerdaskan kehidupan bangsa sebagai salah satu tujuan utama negara.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-20",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["politik_luar_negeri", "ketertiban_dunia"],
+      "difficulty": 2,
+      "stem": "Keikutsertaan Indonesia dalam misi pasukan pemelihara perdamaian PBB dan bantuan kemanusiaan internasional sejalan dengan amanat Pembukaan UUD 1945 yaitu...",
+      "options": [
+        {"id": "a", "text": "Ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian, dan keadilan.", "score": 5},
+        {"id": "b", "text": "Ikut campur dalam urusan dalam negeri negara lain demi memperluas kekuasaan.", "score": 0},
+        {"id": "c", "text": "Mengikatkan diri pada pakta militer permanen salah satu blok kekuatan besar.", "score": 0},
+        {"id": "d", "text": "Mengabaikan kebutuhan dalam negeri demi mengejar pengakuan simbolis semata.", "score": 0},
+        {"id": "e", "text": "Menutup kerja sama multilateral apabila tidak mendatangkan keuntungan dagang langsung.", "score": 0}
+      ],
+      "explanation": "Politik luar negeri bebas aktif Indonesia berlandaskan amanat ikut menjaga perdamaian abadi dan keadilan sosial dunia.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-21",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["pancasila", "ekonomi_kerakyatan"],
+      "difficulty": 2,
+      "stem": "Pengembangan koperasi desa dan usaha bersama yang berlandaskan asas kekeluargaan dan keadilan mencerminkan penerapan nilai Pancasila di bidang ekonomi karena...",
+      "options": [
+        {"id": "a", "text": "Mengutamakan kemakmuran bersama serta mencegah penguasaan monopoli segelintir pihak.", "score": 5},
+        {"id": "b", "text": "Menghapus hak kepemilikan pribadi atas seluruh hasil kerja keras warga negara.", "score": 0},
+        {"id": "c", "text": "Melarang pelaku usaha swasta berkontribusi dalam membuka lapangan pekerjaan.", "score": 0},
+        {"id": "d", "text": "Menetapkan keuntungan koperasi hanya boleh dinikmati oleh pengurus harian saja.", "score": 0},
+        {"id": "e", "text": "Mengabaikan tata kelola keuangan transparan atas nama asas kekeluargaan.", "score": 0}
+      ],
+      "explanation": "Demokrasi ekonomi berasas kekeluargaan mendorong kesejahteraan merata dan mencegah ketimpangan ekstrem.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-ek-22",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": ["empat_konsensus", "keterkaitan"],
+      "difficulty": 3,
+      "stem": "Keterkaitan antara empat konsensus kebangsaan (Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika) paling tepat digambarkan sebagai...",
+      "options": [
+        {"id": "a", "text": "Pancasila dasar ideologi, UUD 1945 konstitusi, NKRI bentuk negara, dan Bhinneka semboyan pemersatu.", "score": 5},
+        {"id": "b", "text": "Empat aturan terpisah yang hanya berlaku pada bidang tugas kementerian berbeda-beda.", "score": 0},
+        {"id": "c", "text": "Pilihan konsep bernegara yang dapat digunakan bergantian sesuai situasi politik.", "score": 0},
+        {"id": "d", "text": "Dokumen sejarah masa kemerdekaan yang tidak lagi mengikat kebijakan daerah modern.", "score": 0},
+        {"id": "e", "text": "Slogan seremonial yang kedudukannya berada di bawah peraturan pemerintah daerah.", "score": 0}
+      ],
+      "explanation": "Keempat konsensus saling melengkapi menjadi fondasi ideologis, konstitusional, struktural, dan kultural Indonesia.",
+      "reviewed": false
+    }
+  ]
+}
