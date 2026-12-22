@@ -82,3 +82,8 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Kerjakan 1 Latihan Topik lalu tinggalkan di tengah jalan setelah memeriksa 2 soal; buka tab **Statistik** dan pastikan 2 soal yang sudah diperiksa masuk ke hitungan soal, tetapi sesi yang belum selesai tidak masuk daftar nilai maupun riwayat.
 - [ ] Selesaikan minimal 1 simulasi **Live Test**; buka tab **Statistik** dan pastikan tampil: ringkasan TWK & TIU (benar/salah/kosong/akurasi/waktu rata-rata per soal), TKP (skor 5 / 3–4 / 1–2 / kosong / rata-rata / waktu rata-rata per soal), tabel nilai Terbaik/Rata-rata/Terakhir + Jumlah Semua Poin, **3 Submateri Terlemah**, **Grafik Tren Live Test** dengan garis ambang batas, rincian per submateri, dan **Riwayat**.
 - [ ] Ketuk salah satu item pada **Riwayat Sesi Selesai** di Statistik serta kartu **Hasil Live Test Terakhir** di **Beranda**; pastikan langsung membuka layar Hasil & Pembahasan sesi tersebut.
+
+### V2 Tahap 3 — Mesin Soal "Semi-AI", Keragaman & Memori Soal
+- [ ] Jalankan **Latihan Topik TIU → Soal Cerita** dengan tingkat `Mudah (1)` lalu `Sulit (3)`; pastikan muncul beragam jenis soal baru (saling susul, campuran, untung-rugi, bunga tunggal, rata-rata gabungan, peluang, himpunan, pipa/kran) dengan angka berbeda dan tingkat kerumitan berbeda.
+- [ ] Jalankan **Latihan Topik TIU → Perbandingan Kuantitatif**; pastikan soal dengan syarat `x < 0` maupun `x²` tidak lagi memiliki jawaban yang sama terus-menerus.
+- [ ] Jalankan **Latihan Topik TKP** 2 sesi berturut-turut; pastikan soal tulis tangan tidak berulang sebelum semua soal lain pada submateri tersebut muncul, sedangkan pada mode **Paket** dan filter **Bookmark / Pernah Salah** semua soal yang sesuai tetap muncul.

@@ -300,9 +300,39 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji Statistik ditambahkan ke `docs/UJI_MANUAL.md`).
 
 ### Langkah Berikutnya
-- **V2 Tahap 3 — Mesin Soal "Semi-AI" Offline (+ TAMBAHAN)**:
-  1. Ingatan soal: sistem tumpukan kartu untuk soal tulis tangan (tidak berlaku untuk Paket, Ulangi yang Salah, filter Pernah Salah/Bookmark) + memori sidik jari variasi 10 sesi terakhir untuk generator/template + pengulangan berjarak 1/3/7 hari untuk soal salah di Latihan.
-  2. Tingkat kesulitan nyata (`difficulty 1..3`) memengaruhi rentang angka, jumlah langkah, dan jumlah syarat.
-  3. Perbaikan `QuantCompareGenerator` + `QuantCompareVerifier` agar jawaban tidak dapat ditebak dari pola (`x < 0` & `x² vs kx`).
-  4. Audit semua template/generator numerik (termasuk `tiu-cerita-tpl-kerjasama-01`) + tambah 8 jenis soal cerita baru + generator analitis berkonstruksi syarat acak tersaring brute-force.
-  5. Tes keragaman wajib: tiap generator/template numerik menghasilkan `>= 50` variasi angka unik dari 500 seed (nama orang diabaikan) dan seluruhnya lulus pemeriksa independen.
+- **V2 Tahap 3 — Mesin Soal "Semi-AI" Offline (+ TAMBAHAN)**: Selesai (lihat bagian di bawah).
+
+---
+
+## V2 Tahap 3 — Mesin Soal "Semi-AI" Offline, Keragaman & Memori Soal (SELESAI)
+
+### Yang Dikerjakan
+- **Ingatan Soal & Spaced Repetition (Room v5 → v6, `6.json` terekspor)**:
+  - Menambahkan tabel `question_deck_seen` (sistem tumpukan kartu soal tulis tangan per submateri — tidak mengulang sebelum seluruh soal statis lain di submateri itu muncul, otomatis reset saat siklus tuntas; **dikecualikan** untuk mode `Paket`, `Ulangi yang Salah`, serta filter `Pernah Salah` dan `Bookmark`).
+  - Menambahkan tabel `seen_variations` & `VariationMemoryResolver`: menghindari sidik jari variasi generator/template yang muncul pada **10 sesi terakhir**; bila seluruh percobaan seed tertolak, otomatis memilih variasi yang paling lama tidak muncul.
+  - Menambahkan kolom `reviewStage` pada `question_stats` & logika pengulangan berjarak di `WeightedQuestionSelector`: di mode Latihan, soal yang dijawab salah dimunculkan kembali setelah **1 hari, 3 hari, dan 7 hari** (dengan seed/angka baru otomatis untuk soal generator/template).
+- **Tingkat Kesulitan Nyata (`difficulty 1..3`)**:
+  - Memperbarui seluruh generator (`ArithmeticGenerator`, `NumberSeriesGenerator`, `QuantCompareGenerator`, `WordProblemGenerator`, `SyllogismGenerator`, `AnalyticalGenerator`, `InductiveGenerator`, serta `FiguralSerial/Analogy/Matrix`) sehingga tingkat 1, 2, dan 3 benar-benar mengendalikan rentang angka, jumlah langkah/aturan, pola kuadratik, elemen ganda figural, dan jumlah syarat.
+- **Anti-Tebak Pola pada `QuantCompareGenerator` + `QuantCompareVerifier`**:
+  - Mengubah `QuantDomain` menjadi domain berparameter (`XGreaterThan(k)`, `XLessThan(k)`, `XBetween(lo, hi)`, `AGtBGtZero`, `ALtBLtZero`, `AGtZeroGtB`, dll.).
+  - Varian `x < 0` dan `x² vs kx` kini menghasilkan keempat kemungkinan (`P > Q`, `P < Q`, `P = Q`, dan `tidak dapat ditentukan`) secara acak & terverifikasi rasional eksak.
+- **Audit Template/Generator & 8 Jenis Soal Cerita Baru + Analitis Acak**:
+  - Memperbaiki `tiu-cerita-tpl-kerjasama-01` dengan identitas harmonik bilangan bulat (`a = k·r·(r+s)`, `b = k·s·(r+s)`) serta memperluas rentang seluruh template dan mengganti pasangan tetap di `buildInverseWorkers` menjadi parametrik.
+  - Menambahkan **8 jenis soal cerita baru** pada `WordProblemGenerator` & `pack_dinamis_numerik_2026.json` (seluruhnya diverifikasi rasional eksak lewat `ExprEvaluator`): **saling susul**, **campuran**, **untung-rugi**, **bunga tunggal**, **rata-rata gabungan**, **peluang**, **himpunan**, dan **pipa/kran**.
+  - Memperbarui `AnalyticalGenerator` agar menyusun syarat secara acak, menyaring lewat brute-force `AnalyticalVerifier`, memangkas syarat berlebih, dan memverifikasi jawaban tunggal.
+- **Unit test baru (`EngineV2DiversityAndMemoryTest`, 6 tes)** + pembaruan migrasi Room v1→v6:
+  - Membuktikan seluruh **24** template & generator numerik menghasilkan **≥ 50 variasi angka unik dari 500 seed** (nama orang/kata pool diabaikan) dan seluruhnya lolos pemeriksa independen.
+  - Membuktikan variasi jawaban `x < 0` dan `x²` di `QuantCompare`, perbedaan nyata tingkat kesulitan 1 vs 3, tumpukan kartu + pengecualiannya, memori 10 sesi + fallback terlama, serta pengulangan berjarak 1/3/7 hari.
+
+### Bukti Gerbang
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 4m 14s`
+- Jumlah tes: **59 unit test** (21 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus; 0 import `android.*` di `domain/` & `core/`.
+- Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Langkah Berikutnya
+- **V2 Tahap 4 — Perbanyak Bank Soal & Perdalam 21 Materi Belajar (+ TAMBAHAN)**:
+  1. Hindari impor ulang pack bawaan saat aplikasi dibuka bila isi file asset tidak berubah (simpan hash konten file).
+  2. Perbanyak TKP (≥ 24 skenario berbeda per submateri = ≥ 144 soal TKP), TWK (≥ 30 butir berbeda per submateri), Bahasa Indonesia (≥ 80 kata baku, ≥ 30 kalimat efektif, ≥ 15 soal bacaan) per batch ~20 soal tervalidasi; patuhi aturan ketat `verified:true` hanya jika sumber resmi dibuka & URL dicatat di `sourceNote`.
+  3. Perdalam 21 materi Belajar (penjelasan, contoh langkah demi langkah, jebakan umum) dan buat tombol "Contoh lain" bergilir ke soal lain di submateri yang sama.
+  4. Buktikan dengan unit test: 3 Live Test penuh berturut-turut dari data asli, tiap dua tes berbagi maksimal 20% soal (`≤ 22 / 110`).
