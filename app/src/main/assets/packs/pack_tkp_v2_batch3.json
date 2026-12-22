@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_tkp_v2_batch3",
+  "title": "Paket TKP Lengkap V2 — Bagian 3 (Adaptasi TIK & Profesionalisme)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tkp-v2-tik-01",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["verifikasi_dua_langkah", "keamanan"],
+      "difficulty": 1,
+      "stem": "Tim teknologi kantor mewajibkan pengaktifan autentikasi dua langkah (2FA) pada akun surel dinas, tetapi sebagian rekan merasa langkah masuk jadi lebih lama. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Segera mengaktifkan 2FA dan membantu rekan memasangnya agar akun aman.", "score": 5},
+        {"id": "b", "text": "Mengaktifkan 2FA di perangkat Anda dan menjelaskan pentingnya proteksi akun.", "score": 4},
+        {"id": "c", "text": "Mengikuti aturan tersebut tepat sebelum batas waktu yang ditetapkan kantor.", "score": 3},
+        {"id": "d", "text": "Menanyakan kepada tim TI apakah 2FA boleh dinonaktifkan di komputer kantor.", "score": 2},
+        {"id": "e", "text": "Menunda pemasangan selama akun surel dinas masih bisa dibuka tanpa kode OTP.", "score": 1}
+      ],
+      "explanation": "Kepatuhan cepat terhadap autentikasi dua langkah melindungi data instansi dari peretasan akun.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-02",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["tanda_tangan_elektronik", "digitalisasi"],
+      "difficulty": 2,
+      "stem": "Instansi mulai beralih dari tanda tangan basah ke tanda tangan elektronik (TTE) tersertifikasi, namun alur penomoran surat digital masih membingungkan staf lama. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Mempelajari panduan TTE, membuat ringkasan visual, dan mendampingi rekan.", "score": 5},
+        {"id": "b", "text": "Menguasai proses TTE terlebih dahulu lalu menawarkan bantuan saat rekan kesulitan.", "score": 4},
+        {"id": "c", "text": "Menggunakan TTE untuk surat yang Anda buat sambil menunggu sosialisasi lanjutan.", "score": 3},
+        {"id": "d", "text": "Tetap mencetak surat basah sebagai cadangan agar tidak terjadi kekeliruan nomor.", "score": 2},
+        {"id": "e", "text": "Meminta staf administrasi saja yang mengurus seluruh proses tanda tangan digital.", "score": 1}
+      ],
+      "explanation": "Menguasai layanan digital sekaligus berbagi panduan ringkas mempercepat transformasi kerja tim.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-03",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["wifi_publik", "keamanan_data"],
+      "difficulty": 2,
+      "stem": "Saat dinas luar di kedai kopi, Anda perlu mengirim draf laporan sensitif kantor sementara hanya tersedia jaringan Wi-Fi terbuka tanpa kata sandi. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Memakai tethering seluler pribadi dan VPN resmi kantor sebelum mengakses data.", "score": 5},
+        {"id": "b", "text": "Menggunakan jaringan data seluler pribadi agar tidak terhubung Wi-Fi terbuka.", "score": 4},
+        {"id": "c", "text": "Menunda pengiriman hingga tiba di hotel yang jaringannya memakai kata sandi.", "score": 3},
+        {"id": "d", "text": "Tetap memakai Wi-Fi terbuka tetapi langsung keluar akun setelah berkas terkirim.", "score": 2},
+        {"id": "e", "text": "Mengirim berkas lewat Wi-Fi kedai kopi karena durasi unggahnya sangat singkat.", "score": 1}
+      ],
+      "explanation": "Koneksi seluler pribadi dan VPN resmi mencegah penyadapan data dinas pada jaringan publik.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-04",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["kolaborasi_cloud", "versi_dokumen"],
+      "difficulty": 1,
+      "stem": "Tim Anda kerap kebingungan menentukan versi terbaru laporan karena file dikirim bolak-balik lewat pesan instan dengan nama berbeda-beda. Inisiatif Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Mengusulkan penyimpanan dokumen terpusat resmi dengan aturan penamaan versi.", "score": 5},
+        {"id": "b", "text": "Membuat folder bersama dan memberi nomor tanggal di setiap pembaruan file.", "score": 4},
+        {"id": "c", "text": "Menawarkan diri menjadi satu pintu pengumpul file revisi dari seluruh anggota.", "score": 3},
+        {"id": "d", "text": "Mengecek tanggal unggahan pesan paling akhir tiap kali akan mengedit berkas.", "score": 2},
+        {"id": "e", "text": "Menyimpan salinan pribadi di komputer sendiri agar tidak tertimpa revisi rekan.", "score": 1}
+      ],
+      "explanation": "Dokumen terpusat resmi dengan kontrol versi mencegah konflik penyuntingan dan kehilangan data.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-05",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["usb_asing", "malware"],
+      "difficulty": 2,
+      "stem": "Seorang tamu menyerahkan flashdisk pribadinya agar Anda mencetak dokumen lampiran langsung dari komputer utama layanan yang terhubung jaringan kantor. Respons Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menolak colok langsung, meminta kirim lewat kanal resmi, dan memindai berkas.", "score": 5},
+        {"id": "b", "text": "Meminta tamu mengirim file melalui surel layanan atau kanal unggah yang aman.", "score": 4},
+        {"id": "c", "text": "Mengecek flashdisk tersebut terlebih dahulu di komputer khusus tanpa jaringan.", "score": 3},
+        {"id": "d", "text": "Memasukkan flashdisk sambil mengandalkan antivirus bawaan komputer menyaring.", "score": 2},
+        {"id": "e", "text": "Langsung membuka dan mencetak berkas agar tamu tidak menunggu terlalu lama.", "score": 1}
+      ],
+      "explanation": "Menghindari media USB asing pada komputer jaringan mencegah penyebaran malware dan kebocoran data.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-06",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["dasbor_data", "efisiensi"],
+      "difficulty": 2,
+      "stem": "Pimpinan sering meminta rekap harian capaian layanan secara mendadak, padahal data harian masih tersebar di beberapa lembar kerja terpisah. Usulan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Merancang dasbor ringkas terhubung otomatis agar data selalu siap dicek cepat.", "score": 5},
+        {"id": "b", "text": "Menyatukan seluruh lembar kerja menjadi satu file induk dengan rumus rekap.", "score": 4},
+        {"id": "c", "text": "Menjadwalkan rekap manual setiap sore agar siap bila besok pagi diminta pimpinan.", "score": 3},
+        {"id": "d", "text": "Menunjuk satu pegawai khusus bertugas merangkum file setiap kali diminta.", "score": 2},
+        {"id": "e", "text": "Menyampaikan bahwa data perlu waktu satu hari untuk dikumpulkan secara manual.", "score": 1}
+      ],
+      "explanation": "Otomatisasi dasbor memotong waktu rekap berulang sekaligus menekan risiko kesalahan salin-tempel.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-07",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["pembaruan_sistem", "perangkat"],
+      "difficulty": 1,
+      "stem": "Komputer kerja Anda terus menampilkan notifikasi pembaruan keamanan sistem operasi, sementara Anda masih mengerjakan draf surat rutin. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menyimpan berkas dan menjadwalkan pembaruan segera saat jeda agar sistem aman.", "score": 5},
+        {"id": "b", "text": "Menjalankan pembaruan keamanan tersebut pada akhir jam kerja di hari yang sama.", "score": 4},
+        {"id": "c", "text": "Menanyakan ke teknisi TI apakah pembaruan itu wajib dipasang pekan ini.", "score": 3},
+        {"id": "d", "text": "Menunda notifikasi sampai beberapa minggu hingga komputer memuat ulang sendiri.", "score": 2},
+        {"id": "e", "text": "Mematikan fitur pembaruan otomatis karena mengganggu konsentrasi saat mengetik.", "score": 1}
+      ],
+      "explanation": "Pembaruan keamanan tepat waktu menutup celah kerentanan perangkat tanpa mengganggu produktivitas.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-08",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["ai_etika", "verifikasi"],
+      "difficulty": 3,
+      "stem": "Seorang rekan memakai alat bantu kecerdasan buatan publik untuk meringkas dokumen internal yang memuat data pribadi warga dan langsung menyalin hasilnya ke laporan. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Mengingatkan risiko privasi data, larangan unggah rahasia, dan perlunya cek fakta.", "score": 5},
+        {"id": "b", "text": "Menyarankan menghapus data pribadi sebelum memakai alat bantu serta cek ulang isi.", "score": 4},
+        {"id": "c", "text": "Memeriksa ulang akurasi angka pada ringkasan laporan sebelum diserahkan atasan.", "score": 3},
+        {"id": "d", "text": "Membiarkan caranya selama hasil ringkasan terlihat rapi dan menghemat waktu.", "score": 2},
+        {"id": "e", "text": "Ikut mengunggah seluruh dokumen rahasia kantor ke layanan publik agar cepat beres.", "score": 1}
+      ],
+      "explanation": "Pemanfaatan teknologi modern wajib mematuhi kerahasiaan data dan verifikasi akurasi manusia.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-09",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["pelatihan_mandiri", "literasi"],
+      "difficulty": 1,
+      "stem": "Unit kerja berencana menggunakan perangkat pengolah statistik baru bulan depan, namun jadwal pelatihan resmi baru tersedia untuk sebagian pegawai. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Belajar mandiri dari dokumentasi resmi dan berdiskusi dengan peserta pelatihan.", "score": 5},
+        {"id": "b", "text": "Mempelajari fungsi dasar perangkat tersebut lewat video tutorial di waktu luang.", "score": 4},
+        {"id": "c", "text": "Meminta salinan materi pelatihan dari rekan yang mendapat giliran lebih dulu.", "score": 3},
+        {"id": "d", "text": "Menunggu jadwal pelatihan gelombang kedua dari bagian kepegawaian kantor.", "score": 2},
+        {"id": "e", "text": "Tetap memakai program lama selama belum ada sanksi atas pemakaian sistem lama.", "score": 1}
+      ],
+      "explanation": "Inisiatif belajar mandiri membuat pegawai siap menghadapi transisi teknologi tanpa bergantung penuh.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-10",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["layar_terbuka", "privasi"],
+      "difficulty": 1,
+      "stem": "Anda hendak meninggalkan meja kerja sebentar untuk rapat di ruang sebelah, sementara layar komputer masih menampilkan basis data kependudukan. Kebiasaan terbaik adalah...",
+      "options": [
+        {"id": "a", "text": "Mengunci layar komputer setiap kali meninggalkan meja walau hanya sebentar.", "score": 5},
+        {"id": "b", "text": "Menutup jendela basis data dan mengaktifkan kunci layar otomatis singkat.", "score": 4},
+        {"id": "c", "text": "Memperkecil tampilan aplikasi basis data ke bilah bawah sebelum pergi.", "score": 3},
+        {"id": "d", "text": "Meminta rekan meja sebelah mengawasi komputer Anda selama rapat berlangsung.", "score": 2},
+        {"id": "e", "text": "Membiarkannya menyala karena ruangan hanya dimasuki pegawai di unit yang sama.", "score": 1}
+      ],
+      "explanation": "Kebiasaan mengunci layar perangkat adalah langkah dasar disiplin keamanan informasi di ruang kerja.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-11",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["arsip_digital", "indeks"],
+      "difficulty": 2,
+      "stem": "Ribuan berkas surat lama di unit Anda sudah dipindai ke format PDF, tetapi sulit dicari kembali karena seluruh file masih bernama angka acak dari mesin pemindai. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menyusun standar penamaan folder, indeks pencarian, dan mencicil penataan tim.", "score": 5},
+        {"id": "b", "text": "Mulai menamai ulang berkas terbaru dengan format tanggal dan nomor surat rapi.", "score": 4},
+        {"id": "c", "text": "Membuat daftar isi sederhana di lembar kerja untuk berkas yang sering dipakai.", "score": 3},
+        {"id": "d", "text": "Membuka berkas satu per satu setiap kali ada pimpinan meminta arsip lama.", "score": 2},
+        {"id": "e", "text": "Kembali memakai arsip map kertas saja karena berkas digitalnya sulit ditemukan.", "score": 1}
+      ],
+      "explanation": "Digitalisasi efektif membutuhkan tata kelola penamaan dan indeks agar arsip mudah ditemukan kembali.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-12",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["gangguan_server", "kontinuitas"],
+      "difficulty": 2,
+      "stem": "Aplikasi pelaporan kinerja nasional mengalami kepadatan akses tepat pada hari terakhir tenggat sehingga halaman sering gagal dimuat. Antisipasi terbaik Anda ke depan adalah...",
+      "options": [
+        {"id": "a", "text": "Menjadwalkan pengisian jauh sebelum tenggat dan menyimpan bukti cadangan lokal.", "score": 5},
+        {"id": "b", "text": "Mencoba unggah di jam lengang sambil mencatat tangkapan layar kendala teknis.", "score": 4},
+        {"id": "c", "text": "Menginformasikan kendala akses kepada atasan agar mendapat perpanjangan internal.", "score": 3},
+        {"id": "d", "text": "Menunggu hingga pengumuman perbaikan dari pengelola server pusat selesai.", "score": 2},
+        {"id": "e", "text": "Mengeluhkan buruknya server nasional di media sosial pribadi agar cepat viral.", "score": 1}
+      ],
+      "explanation": "Perencanaan unggah lebih awal dan dokumentasi cadangan mengantisipasi lonjakan trafik akhir tenggat.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-13",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["tautan_palsu", "phishing"],
+      "difficulty": 2,
+      "stem": "Beredar pesan di grup pegawai berisi tautan formulir pemutakhiran data kepegawaian yang alamat situsnya tidak memakai domain resmi pemerintah. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Memverifikasi ke bagian kepegawaian dan memperingatkan grup agar tidak mengeklik.", "score": 5},
+        {"id": "b", "text": "Tidak membuka tautan tersebut dan mengecek pengumuman pada portal resmi instansi.", "score": 4},
+        {"id": "c", "text": "Menanyakan di grup siapa pengirim asli pesan tersebut sebelum membuka tautan.", "score": 3},
+        {"id": "d", "text": "Membuka tautannya sekadar melihat tampilannya tanpa mengisi kata sandi akun.", "score": 2},
+        {"id": "e", "text": "Segera mengisi data kepegawaian dan meneruskannya ke grup lain supaya membantu.", "score": 1}
+      ],
+      "explanation": "Memeriksa keaslian domain dan memberi peringatan dini melindungi pegawai dari serangan phishing.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-14",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["perangkat_lunak_resmi", "lisensi"],
+      "difficulty": 2,
+      "stem": "Untuk membuat infografis publikasi layanan, seorang rekan menawarkan memasang aplikasi desain bajakan di komputer kantor agar fiturnya lengkap. Respons Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menolak aplikasi bajakan dan memakai perangkat legal berlisensi atau sumber terbuka.", "score": 5},
+        {"id": "b", "text": "Mengusulkan pengadaan lisensi resmi atau memakai alat desain gratis yang legal.", "score": 4},
+        {"id": "c", "text": "Menggunakan aplikasi presentasi bawaan kantor saja meski fiturnya sederhana.", "score": 3},
+        {"id": "d", "text": "Meminta izin memasangnya di laptop pribadi saja bukan di komputer inventaris.", "score": 2},
+        {"id": "e", "text": "Menerima tawaran rekan karena hasil desainnya tampak jauh lebih menarik.", "score": 1}
+      ],
+      "explanation": "Menggunakan perangkat lunak resmi atau sumber terbuka mencegah risiko malware dan pelanggaran hukum.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-15",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["formulir_daring", "inovasi"],
+      "difficulty": 1,
+      "stem": "Pendaftaran peserta sosialisasi rutin masih dilakukan dengan mencatat manual nama dan nomor telepon di kertas sehingga rawan salah ketik. Gagasan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menyediakan pendaftaran kode QR daring sambil tetap menyediakan bantuan manual.", "score": 5},
+        {"id": "b", "text": "Membuat formulir pendaftaran daring resmi agar rekap data langsung tersusun.", "score": 4},
+        {"id": "c", "text": "Mengetik ulang daftar kertas ke komputer pada hari yang sama agar rapi.", "score": 3},
+        {"id": "d", "text": "Meminta peserta menulis nama memakai huruf kapital agar lebih mudah dibaca.", "score": 2},
+        {"id": "e", "text": "Mempertahankan pencatatan kertas karena tidak perlu menyiapkan perangkat tambahan.", "score": 1}
+      ],
+      "explanation": "Digitalisasi formulir yang tetap ramah bagi warga non-digital meningkatkan akurasi sekaligus inklusi.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-tik-16",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": ["presentasi_hybrid", "teknis"],
+      "difficulty": 3,
+      "stem": "Anda menjadi operator rapat hibrida penting antarprovinsi yang diikuti peserta luring dan daring bersamaan. Langkah persiapan paling tepat adalah...",
+      "options": [
+        {"id": "a", "text": "Menguji audio-video, menyiapkan koneksi cadangan, dan membuka ruang lebih awal.", "score": 5},
+        {"id": "b", "text": "Melakukan uji coba proyektor dan tautan rapat satu jam sebelum acara mulai.", "score": 4},
+        {"id": "c", "text": "Memastikan berkas bahan tayang sudah tersimpan di komputer ruang rapat.", "score": 3},
+        {"id": "d", "text": "Menyiapkan perangkat tepat lima belas menit sebelum pimpinan memasuki ruangan.", "score": 2},
+        {"id": "e", "text": "Mengandalkan sambungan standar ruang rapat dan memperbaiki bila nanti bermasalah.", "score": 1}
+      ],
+      "explanation": "Uji teknis menyeluruh dan rencana cadangan mencegah gangguan pada agenda koordinasi penting.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-01",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["netralitas", "politik"],
+      "difficulty": 2,
+      "stem": "Menjelang pemilihan kepala daerah, seorang teman lama mengajak Anda ikut berfoto bersama salah satu pasangan calon sambil mengenakan atribut kampanye di acara warga. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menolak sopan dengan menjelaskan kewajiban menjaga netralitas aparatur negara.", "score": 5},
+        {"id": "b", "text": "Menghindar secara halus dari sesi foto tersebut agar tidak menimbulkan persepsi.", "score": 4},
+        {"id": "c", "text": "Tetap hadir di acara warga tetapi tidak mengenakan atribut kampanye apa pun.", "score": 3},
+        {"id": "d", "text": "Ikut berfoto sebentar asalkan tidak memakai seragam dinas dan tidak diunggah.", "score": 2},
+        {"id": "e", "text": "Ikut berfoto secara terbuka karena acara berlangsung di luar jam kerja kantor.", "score": 1}
+      ],
+      "explanation": "Netralitas ASN berlaku baik di dalam maupun di luar jam kerja demi menjaga integritas pelayanan.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-02",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["perintah_keliru", "integritas"],
+      "difficulty": 3,
+      "stem": "Atasan langsung meminta Anda meloloskan berkas proyek yang jelas belum memenuhi satu syarat wajib administratif agar serapan anggaran cepat tercapai. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menjelaskan celah aturan sopan dan menawarkan solusi percepatan kelengkapan resmi.", "score": 5},
+        {"id": "b", "text": "Menyampaikan catatan kekurangan syarat secara tertulis sesuai prosedur pemeriksaan.", "score": 4},
+        {"id": "c", "text": "Meminta arahan tertulis resmi dari atasan sebelum mengambil langkah lanjutan.", "score": 3},
+        {"id": "d", "text": "Meloloskannya sementara dengan janji syarat menyusul pekan depan tanpa catatan.", "score": 2},
+        {"id": "e", "text": "Langsung meloloskan berkas tersebut demi mematuhi perintah pimpinan secepatnya.", "score": 1}
+      ],
+      "explanation": "Profesionalisme memadukan keteguhan pada aturan hukum dengan komunikasi santun dan solusi legal.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-03",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["disiplin_waktu", "rapat"],
+      "difficulty": 1,
+      "stem": "Kebiasaan rapat internal di unit Anda sering molor dua puluh menit dari jadwal undangan sehingga waktu kerja efektif banyak terbuang. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Selalu hadir tepat waktu dan mengusulkan agenda singkat dengan batas waktu jelas.", "score": 5},
+        {"id": "b", "text": "Datang tepat waktu dan memanfaatkan waktu tunggu untuk menyiapkan bahan rapat.", "score": 4},
+        {"id": "c", "text": "Mengingatkan rekan kerja di ruang sebelah lima menit sebelum rapat dimulai.", "score": 3},
+        {"id": "d", "text": "Menyesuaikan kehadiran sepuluh menit lebih lambat supaya tidak menunggu lama.", "score": 2},
+        {"id": "e", "text": "Mengerjakan hal lain dulu lalu baru masuk ruang rapat setelah semua berkumpul.", "score": 1}
+      ],
+      "explanation": "Keteladanan tepat waktu dan perbaikan tata kelola rapat membangun budaya disiplin profesional.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-04",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["aset_kantor", "disiplin"],
+      "difficulty": 1,
+      "stem": "Pada akhir pekan, seorang kerabat meminjam kendaraan dinas yang berada dalam tanggung jawab pemeliharaan Anda untuk keperluan acara keluarga. Respons Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menolak sopan bahwa kendaraan dinas khusus tugas negara dan bantu cari opsi lain.", "score": 5},
+        {"id": "b", "text": "Menjelaskan tegas bahwa aset kantor dilarang dipakai untuk kepentingan pribadi.", "score": 4},
+        {"id": "c", "text": "Menawarkan mengantar mereka memakai kendaraan pribadi Anda bila memungkinkan.", "score": 3},
+        {"id": "d", "text": "Meminjamkannya sebentar dengan syarat bahan bakar diisi penuh oleh kerabat.", "score": 2},
+        {"id": "e", "text": "Membolehkan pemakaian asal pelat dinasnya tidak menarik perhatian di jalan.", "score": 1}
+      ],
+      "explanation": "Menjaga peruntukan aset negara secara disiplin mencegah penyalahgunaan wewenang dan fasilitas.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-05",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["rahasia_jabatan", "kerahasiaan"],
+      "difficulty": 2,
+      "stem": "Teman kuliah Anda yang bekerja di perusahaan konsultan menanyakan bocoran nilai perkiraan pengadaan sebelum pengumuman resmi dibuka kepada publik. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menolak tegas membuka data tertutup dan mengarahkannya menunggu pengumuman resmi.", "score": 5},
+        {"id": "b", "text": "Menyampaikan bahwa informasi pengadaan bersifat rahasia sampai dipublikasikan.", "score": 4},
+        {"id": "c", "text": "Mengalihkan pembicaraan ke topik lain agar tidak merusak pertemanan lama.", "score": 3},
+        {"id": "d", "text": "Memberi kisaran angka kasar saja tanpa mengirim salinan dokumen resmi kantor.", "score": 2},
+        {"id": "e", "text": "Membagikan rincian awal tersebut asal ia berjanji tidak menyebut sumbernya.", "score": 1}
+      ],
+      "explanation": "Menjaga rahasia jabatan menjamin persaingan sehat dan integritas proses pengadaan pemerintah.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-06",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["emosi_pribadi", "kualitas_kerja"],
+      "difficulty": 2,
+      "stem": "Pagi ini Anda sedang menghadapi persoalan pribadi yang cukup menguras pikiran, padahal jadwal kerja hari itu penuh dengan sesi verifikasi penting. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menenangkan diri sejenak, fokus menyelesaikan tugas teliti, dan atur jeda bijak.", "score": 5},
+        {"id": "b", "text": "Membuat daftar periksa agar verifikasi tetap akurat meski pikiran sedang berat.", "score": 4},
+        {"id": "c", "text": "Bercerita singkat ke atasan untuk meminta bantuan pemeriksaan silang hasil kerja.", "score": 3},
+        {"id": "d", "text": "Mengerjakan berkas ringan dulu dan menunda seluruh verifikasi ke hari berikutnya.", "score": 2},
+        {"id": "e", "text": "Tetap bekerja sambil meluapkan kekesalan ketika ada rekan bertanya soal pekerjaan.", "score": 1}
+      ],
+      "explanation": "Pengendalian emosi dan penggunaan daftar periksa menjaga mutu pekerjaan tetap profesional.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-07",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["tugas_rutin", "ketelitian"],
+      "difficulty": 1,
+      "stem": "Pekerjaan input dan pemeriksaan ratusan baris data rutin terasa monoton sehingga rawan menimbulkan kelalaian menjelang sore hari. Cara kerja terbaik Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Membagi target per sesi singkat dengan pemeriksaan silang agar akurasi terjaga.", "score": 5},
+        {"id": "b", "text": "Memanfaatkan rumus validasi otomatis sambil menyelingi peregangan singkat.", "score": 4},
+        {"id": "c", "text": "Menyelesaikan seluruh input dulu lalu memeriksa ulang secara acak di akhir hari.", "score": 3},
+        {"id": "d", "text": "Mempercepat pengetikan agar cepat selesai meskipun beberapa kolom kurang dicek.", "score": 2},
+        {"id": "e", "text": "Meminta pindah tugas ke pekerjaan lain karena tidak menyukai pekerjaan rutin.", "score": 1}
+      ],
+      "explanation": "Manajemen ritme kerja dan kontrol mutu menjaga ketelitian tinggi bahkan pada tugas repetitif.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-08",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["peraturan_baru", "kompetensi"],
+      "difficulty": 2,
+      "stem": "Terbit pedoman teknis terbaru yang mengubah sebagian besar standar pemeriksaan dokumen di bidang Anda mulai bulan depan. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Mempelajari menyeluruh, merangkum perubahannya, dan berdiskusi dengan tim.", "score": 5},
+        {"id": "b", "text": "Membaca pedoman baru secara tuntas dan memperbarui daftar periksa kerja Anda.", "score": 4},
+        {"id": "c", "text": "Meminta bagian hukum menjelaskan bagian mana saja yang berubah dari aturan lama.", "score": 3},
+        {"id": "d", "text": "Mulai membacanya pada awal bulan depan tepat ketika aturan baru resmi berlaku.", "score": 2},
+        {"id": "e", "text": "Tetap memakai kebiasaan lama selama belum ada temuan audit terhadap berkas Anda.", "score": 1}
+      ],
+      "explanation": "Kesiapan mempelajari regulasi baru lebih awal mencerminkan tanggung jawab menjaga kompetensi profesi.",
+      "reviewed": false
+    }
+  ]
+}
