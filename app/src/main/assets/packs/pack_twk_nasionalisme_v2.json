@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_twk_nasionalisme_v2",
+  "title": "Paket TWK V2 — Nasionalisme",
+  "version": 1,
+  "questions": [
+    {
+      "id": "twk-v2-nas-01",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["identitas_bangsa", "budaya"],
+      "difficulty": 1,
+      "stem": "Penggunaan bahasa Indonesia yang baik di ruang publik nasional sambil tetap melestarikan bahasa daerah di lingkungan lokal mencerminkan prinsip...",
+      "options": [
+        {"id": "a", "text": "Nasionalisme inklusif yang menyatukan tanpa menghapus keragaman budaya lokal.", "score": 5},
+        {"id": "b", "text": "Penyeragaman seluruh bahasa daerah agar komunikasi nasional menjadi tunggal.", "score": 0},
+        {"id": "c", "text": "Prioritas penuh pada bahasa asing sebagai ukuran kemajuan peradaban modern.", "score": 0},
+        {"id": "d", "text": "Pemisahan ketat antara identitas daerah dan keanggotaan sebagai warga negara.", "score": 0},
+        {"id": "e", "text": "Penggantian bahasa persatuan dengan dialek lokal di setiap forum resmi negara.", "score": 0}
+      ],
+      "explanation": "Bahasa Indonesia menjadi pemersatu nasional sekaligus hidup berdampingan harmonis dengan bahasa daerah sebagai kekayaan bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-02",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["produk_lokal", "ekonomi"],
+      "difficulty": 1,
+      "stem": "Kebijakan instansi pemerintah mengutamakan pembelian produk usaha mikro dalam negeri yang memenuhi mutu standar pada pengadaan kantor merupakan wujud nasionalisme di bidang...",
+      "options": [
+        {"id": "a", "text": "Kemandirian ekonomi untuk memperkuat daya saing produsen lokal nasional.", "score": 5},
+        {"id": "b", "text": "Penutupan total terhadap seluruh bentuk kerja sama perdagangan internasional.", "score": 0},
+        {"id": "c", "text": "Penghapusan standar mutu demi memenangkan pelaku usaha tanpa seleksi.", "score": 0},
+        {"id": "d", "text": "Pembatasan kebebasan warga memilih kebutuhan sehari-hari di pasar terbuka.", "score": 0},
+        {"id": "e", "text": "Pengalihan anggaran layanan publik sepenuhnya menjadi bantuan modal pribadi.", "score": 0}
+      ],
+      "explanation": "Memilih produk dalam negeri bermutu mendorong perputaran ekonomi rakyat dan kemandirian bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-03",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["asn_pemersatu", "pelayanan"],
+      "difficulty": 2,
+      "stem": "Sebagai perekat dan pemersatu bangsa, sikap paling tepat seorang ASN ketika ditugaskan melayani masyarakat di luar provinsi asalnya adalah...",
+      "options": [
+        {"id": "a", "text": "Melayani seluruh warga dengan setara sambil menghormati adat dan budaya setempat.", "score": 5},
+        {"id": "b", "text": "Memprioritaskan warga yang berasal dari daerah sama agar komunikasi cepat lancar.", "score": 0},
+        {"id": "c", "text": "Menjaga jarak sosial dari warga lokal supaya tetap dianggap bersikap netral.", "score": 0},
+        {"id": "d", "text": "Mendorong masyarakat setempat meniru kebiasaan daerah asal ASN tersebut.", "score": 0},
+        {"id": "e", "text": "Mengajukan pindah tugas secepat mungkin ke daerah asal sebelum masa kerja selesai.", "score": 0}
+      ],
+      "explanation": "ASN berperan menyatukan bangsa melalui layanan adil tanpa membedakan suku, daerah asal, maupun golongan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-04",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["etnosentrisme", "persatuan"],
+      "difficulty": 2,
+      "stem": "Sikap menilai budaya suku sendiri paling unggul dan merendahkan tradisi kelompok lain dalam masyarakat majemuk dikenal sebagai hambatan nasionalisme berupa...",
+      "options": [
+        {"id": "a", "text": "Etnosentrisme sempit yang mengancam keharmonisan antargolongan.", "score": 5},
+        {"id": "b", "text": "Patriotisme konstitusional yang berlandaskan cinta pada seluruh rakyat.", "score": 0},
+        {"id": "c", "text": "Pluralisme sosial yang mengakui keberagaman sebagai kekuatan bangsa.", "score": 0},
+        {"id": "d", "text": "Solidaritas kebangsaan yang menjunjung persamaan derajat antarsuku.", "score": 0},
+        {"id": "e", "text": "Asimilasi terbuka yang menumbuhkan dialog setara antarbudaya daerah.", "score": 0}
+      ],
+      "explanation": "Etnosentrisme memicu sikap eksklusif dan prasangka yang melemahkan persatuan bangsa majemuk.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-05",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["primordialisme", "rekrutmen"],
+      "difficulty": 2,
+      "stem": "Dalam seleksi pengisian jabatan publik, praktik mengutamakan calon karena kesamaan ikatan kedaerahan alih-alih kompetensi objektif bertentangan dengan nilai nasionalisme karena menumbuhkan...",
+      "options": [
+        {"id": "a", "text": "Primordialisme yang merusak rasa keadilan dan persatuan nasional.", "score": 5},
+        {"id": "b", "text": "Meritokrasi yang menempatkan prestasi kerja sebagai ukuran utama seleksi.", "score": 0},
+        {"id": "c", "text": "Profesionalisme aparatur yang melayani masyarakat tanpa pilih kasih.", "score": 0},
+        {"id": "d", "text": "Desentralisasi layanan yang mendekatkan akses pemerintahan ke daerah.", "score": 0},
+        {"id": "e", "text": "Akuntabilitas publik yang terbuka untuk diawasi seluruh warga negara.", "score": 0}
+      ],
+      "explanation": "Primordialisme dalam birokrasi menciptakan ketidakadilan dan meruntuhkan kepercayaan publik terhadap negara.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-06",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["globalisasi", "budaya"],
+      "difficulty": 2,
+      "stem": "Di tengah derasnya arus budaya global melalui media digital, wujud nasionalisme generasi muda yang paling konstruktif adalah...",
+      "options": [
+        {"id": "a", "text": "Menyaring pengaruh luar secara kritis sambil mempromosikan karya budaya Nusantara.", "score": 5},
+        {"id": "b", "text": "Menolak seluruh teknologi dan pengetahuan asing agar jati diri tetap murni.", "score": 0},
+        {"id": "c", "text": "Meninggalkan seluruh tradisi lokal karena dianggap tertinggal dari tren dunia.", "score": 0},
+        {"id": "d", "text": "Mengejek budaya negara lain di media sosial demi membuktikan cinta tanah air.", "score": 0},
+        {"id": "e", "text": "Memisahkan pergaulan dari komunitas internasional agar tidak terpengaruh nilai baru.", "score": 0}
+      ],
+      "explanation": "Nasionalisme terbuka menyerap ilmu pengetahuan global tanpa kehilangan akar nilai dan jati diri bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-07",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["kepentingan_nasional", "konflik"],
+      "difficulty": 2,
+      "stem": "Ketika terjadi perbedaan kepentingan pembangunan antara dua daerah bertetangga mengenai pengelolaan aliran sungai lintas batas, sikap nasionalis yang tepat adalah...",
+      "options": [
+        {"id": "a", "text": "Mengutamakan musyawarah terpadu demi kemaslahatan warga di kedua wilayah.", "score": 5},
+        {"id": "b", "text": "Memanfaatkan air sungai sepenuhnya di wilayah hulu tanpa koordinasi hilir.", "score": 0},
+        {"id": "c", "text": "Menghentikan seluruh kerja sama antardaerah sampai pihak lain mau mengalah.", "score": 0},
+        {"id": "d", "text": "Mengutamakan keuntungan jangka pendek daerah sendiri di atas dampak lingkungan.", "score": 0},
+        {"id": "e", "text": "Membiarkan warga di perbatasan menyelesaikan sendiri sengketa sumber air itu.", "score": 0}
+      ],
+      "explanation": "Nasionalisme menempatkan kepentingan bersama seluruh bangsa di atas ego sektoral maupun kedaerahan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-08",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["nasionalisme_kewarganegaraan", "konsep"],
+      "difficulty": 3,
+      "stem": "Nasionalisme Indonesia bersifat kewarganegaraan (civic nationalism) dan bukan semata berdasarkan kesamaan etnis. Konsekuensi utama prinsip tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Setiap warga negara memiliki hak dan kewajiban setara tanpa memandang suku asal.", "score": 5},
+        {"id": "b", "text": "Kelompok etnis terbesar berhak menentukan aturan sepihak bagi kelompok lain.", "score": 0},
+        {"id": "c", "text": "Keanggotaan bangsa hanya berlaku bagi keturunan satu latar budaya tertentu.", "score": 0},
+        {"id": "d", "text": "Tradisi daerah wajib dihapus agar hanya tersisa satu adat tunggal di Indonesia.", "score": 0},
+        {"id": "e", "text": "Kesetiaan warga negara cukup ditujukan kepada pemerintah daerah masing-masing.", "score": 0}
+      ],
+      "explanation": "Nasionalisme kewarganegaraan menyatukan seluruh warga melalui konstitusi, hak setara, dan komitmen bersama.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-09",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["kebangkitan_nasional", "makna"],
+      "difficulty": 1,
+      "stem": "Perubahan utama strategi perjuangan bangsa sejak era pergerakan nasional awal abad ke-20 dibandingkan perlawanan sebelumnya adalah...",
+      "options": [
+        {"id": "a", "text": "Beralih dari perlawanan kedaerahan terpisah menuju organisasi modern bervisi nasional.", "score": 5},
+        {"id": "b", "text": "Mengutamakan perjuangan bersenjata di tiap kerajaan tanpa koordinasi antarwilayah.", "score": 0},
+        {"id": "c", "text": "Menutup seluruh jalur pendidikan modern bagi kaum terpelajar pribumi.", "score": 0},
+        {"id": "d", "text": "Menghapus peran pers dan perkumpulan pemuda dari gerakan kemerdekaan.", "score": 0},
+        {"id": "e", "text": "Membatasi perjuangan hanya pada bidang perdagangan di pelabuhan utama saja.", "score": 0}
+      ],
+      "explanation": "Pergerakan nasional memadukan kesadaran persatuan lintas daerah melalui pendidikan, pers, dan organisasi modern.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-10",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["warisan_budaya", "pelestarian"],
+      "difficulty": 1,
+      "stem": "Upaya generasi masa kini mendokumentasikan cerita rakyat, tenun, dan kuliner tradisional dalam arsip digital terbuka merupakan contoh nyata...",
+      "options": [
+        {"id": "a", "text": "Pelestarian identitas budaya nasional agar dikenal lintas generasi dan dunia.", "score": 5},
+        {"id": "b", "text": "Penggantian seluruh aktivitas adat tatap muka menjadi tontonan komersial semata.", "score": 0},
+        {"id": "c", "text": "Penguasaan sepihak warisan bersama oleh segelintir pihak demi keuntungan pribadi.", "score": 0},
+        {"id": "d", "text": "Pembatasan akses masyarakat daerah lain mempelajari budaya nusantara.", "score": 0},
+        {"id": "e", "text": "Penghapusan peran komunitas adat sebagai penjaga tradisi di daerah asalnya.", "score": 0}
+      ],
+      "explanation": "Dokumentasi budaya menjaga kekayaan bangsa tetap lestari dan memperkuat kebanggaan kolektif.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-11",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["persatuan_digital", "media_sosial"],
+      "difficulty": 2,
+      "stem": "Menjelang agenda politik nasional, media sosial sering dipenuhi sebutan merendahkan antarpendukung yang memicu polarisasi tajam. Sikap mencerminkan semangat nasionalisme adalah...",
+      "options": [
+        {"id": "a", "text": "Menjaga diskusi santun berbasis gagasan dan menolak narasi pemecah belah warga.", "score": 5},
+        {"id": "b", "text": "Menyerang pendukung pilihan berbeda supaya kelompok sendiri tampak paling kuat.", "score": 0},
+        {"id": "c", "text": "Memutus hubungan bertetangga dengan warga yang berbeda pandangan politik.", "score": 0},
+        {"id": "d", "text": "Membagikan potongan informasi provokatif demi meningkatkan keterlibatan akun.", "score": 0},
+        {"id": "e", "text": "Menganggap perpecahan warga sebagai hal biasa yang tidak perlu dicegah.", "score": 0}
+      ],
+      "explanation": "Nasionalisme menempatkan keutuhan persaudaraan sesama warga di atas perbedaan pilihan politik sementara.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-12",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["wawasan_nusantara", "wilayah"],
+      "difficulty": 2,
+      "stem": "Cara pandang bangsa Indonesia bahwa wilayah darat, laut, dan udara Nusantara merupakan satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan disebut...",
+      "options": [
+        {"id": "a", "text": "Wawasan Nusantara yang memandang laut sebagai penghubung antarwilayah.", "score": 5},
+        {"id": "b", "text": "Otonomi tertutup yang memisahkan kepentingan ekonomi antarpulau utama.", "score": 0},
+        {"id": "c", "text": "Sentralisme wilayah yang mengabaikan karakteristik geografis daerah kepulauan.", "score": 0},
+        {"id": "d", "text": "Regionalisme sempit yang hanya memprioritaskan pembangunan pulau padat penduduk.", "score": 0},
+        {"id": "e", "text": "Isolasionisme maritim yang membatasi pelayaran antarprovinsi di dalam negeri.", "score": 0}
+      ],
+      "explanation": "Wawasan Nusantara menegaskan Indonesia sebagai negara kepulauan utuh di mana laut mempersatukan, bukan memisahkan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-13",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["pemerataan", "wilayah_3t"],
+      "difficulty": 2,
+      "stem": "Kesediaan tenaga kesehatan dan pendidik muda bertugas di wilayah terdepan, terluar, dan tertinggal (3T) merupakan ekspresi nasionalisme karena...",
+      "options": [
+        {"id": "a", "text": "Memastikan seluruh warga negara di pelosok merasakan kehadiran dan layanan negara.", "score": 5},
+        {"id": "b", "text": "Menghindari persaingan karier di kota besar yang jumlah pelamarnya lebih ramai.", "score": 0},
+        {"id": "c", "text": "Memindahkan seluruh kewenangan layanan dasar dari pemerintah pusat ke warga.", "score": 0},
+        {"id": "d", "text": "Membatasi standar pelayanan wilayah terpencil agar berbeda dari wilayah perkotaan.", "score": 0},
+        {"id": "e", "text": "Menjadikan daerah terpencil sekadar tempat singgah singkat tanpa program nyata.", "score": 0}
+      ],
+      "explanation": "Pengabdian di wilayah 3T mewujudkan keadilan sosial dan memperkuat ikatan kebangsaan di seluruh penjuru negeri.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-14",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["prestasi_internasional", "sportivitas"],
+      "difficulty": 1,
+      "stem": "Ketika atlet Indonesia bertanding di ajang internasional, sikap nasionalisme penonton yang dewasa dan bermartabat ditunjukkan dengan...",
+      "options": [
+        {"id": "a", "text": "Mendukung penuh dengan sportif serta tetap menghormati atlet dan penonton negara lain.", "score": 5},
+        {"id": "b", "text": "Menyerang akun media sosial wasit maupun atlet lawan saat tim Indonesia kalah.", "score": 0},
+        {"id": "c", "text": "Mencemooh lagu kebangsaan negara lawan ketika pertandingan baru akan dimulai.", "score": 0},
+        {"id": "d", "text": "Menolak mengakui kemenangan lawan walaupun pertandingan berlangsung jujur.", "score": 0},
+        {"id": "e", "text": "Hanya menghargai atlet jika menang dan menghina mereka ketika gagal meraih medali.", "score": 0}
+      ],
+      "explanation": "Nasionalisme sehat menjunjung sportivitas dan menjaga kehormatan nama baik bangsa di mata dunia.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-15",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["simbol_negara", "kehormatan"],
+      "difficulty": 1,
+      "stem": "Menjaga kebersihan dan kelayakan Bendera Merah Putih saat dikibarkan di halaman kantor pemerintah mencerminkan...",
+      "options": [
+        {"id": "a", "text": "Penghormatan terhadap lambang kedaulatan dan perjuangan pendiri bangsa.", "score": 5},
+        {"id": "b", "text": "Kewajiban seremonial semata yang hanya perlu diperhatikan menjelang Agustus.", "score": 0},
+        {"id": "c", "text": "Tugas eksklusif petugas keamanan sehingga pegawai lain tidak perlu peduli.", "score": 0},
+        {"id": "d", "text": "Sikap fanatisme berlebihan terhadap benda fisik tanpa memperhatikan pelayanan.", "score": 0},
+        {"id": "e", "text": "Tradisi masa lalu yang kurang relevan dengan budaya birokrasi modern.", "score": 0}
+      ],
+      "explanation": "Merawat simbol negara menunjukkan penghargaan tulus pada kedaulatan serta identitas bersama bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-16",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["chauvinisme", "kemanusiaan"],
+      "difficulty": 2,
+      "stem": "Nasionalisme Indonesia menurut pemikiran para pendiri bangsa tidak boleh terjerumus ke chauvinisme, melainkan harus berjalan seiring dengan...",
+      "options": [
+        {"id": "a", "text": "Peri kemanusiaan dan penghormatan terhadap kesetaraan antarbangsa di dunia.", "score": 5},
+        {"id": "b", "text": "Dominasi penuh terhadap negara tetangga demi menunjukkan kebesaran nasional.", "score": 0},
+        {"id": "c", "text": "Pengabaian nilai hak asasi manusia demi kepentingan kelompok mayoritas.", "score": 0},
+        {"id": "d", "text": "Penolakan terhadap seluruh kerja sama perdamaian dan misi kemanusiaan global.", "score": 0},
+        {"id": "e", "text": "Penutupan ruang pertukaran ilmu pengetahuan antara akademisi lintas negara.", "score": 0}
+      ],
+      "explanation": "Nasionalisme Indonesia berakar pada kemanusiaan yang adil dan beradab serta ikut melaksanakan ketertiban dunia.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-17",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["fasilitas_publik", "tanggung_jawab"],
+      "difficulty": 1,
+      "stem": "Menjaga sarana transportasi umum, taman kota, dan fasilitas pelayanan negara dari vandalisme termasuk wujud nasionalisme sehari-hari karena...",
+      "options": [
+        {"id": "a", "text": "Fasilitas publik dibangun dari dana rakyat bersama untuk kemaslahatan seluruh warga.", "score": 5},
+        {"id": "b", "text": "Perawatan fasilitas umum hanya menguntungkan pengelola proyek pemeliharaan.", "score": 0},
+        {"id": "c", "text": "Kerusakan sarana negara tidak berdampak pada kualitas hidup masyarakat sekitar.", "score": 0},
+        {"id": "d", "text": "Penggunaan fasilitas umum dibatasi khusus bagi kelompok pembayar pajak tertentu.", "score": 0},
+        {"id": "e", "text": "Pemerintah dapat mengganti sarana rusak kapan saja tanpa mengurangi anggaran lain.", "score": 0}
+      ],
+      "explanation": "Merawat fasilitas umum menunjukkan rasa memiliki bersama terhadap aset bangsa dan kepedulian sosial.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-18",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["gotong_royong", "bencana_nasional"],
+      "difficulty": 1,
+      "stem": "Ketika sebuah provinsi dilanda bencana alam besar, solidaritas warga dari berbagai pulau yang serentak mengirim bantuan mencerminkan...",
+      "options": [
+        {"id": "a", "text": "Ikatan senasib sepenanggungan sebagai satu bangsa yang utuh dan peduli.", "score": 5},
+        {"id": "b", "text": "Kewajiban bantuan yang hanya berlaku antarwilayah dengan bahasa daerah sama.", "score": 0},
+        {"id": "c", "text": "Penggantian penuh tanggung jawab negara oleh sumbangan sukarela masyarakat.", "score": 0},
+        {"id": "d", "text": "Persaingan antarprovinsi untuk menunjukkan wilayah mana yang paling kaya.", "score": 0},
+        {"id": "e", "text": "Simpati sementara yang tidak berkaitan dengan nilai persatuan kebangsaan.", "score": 0}
+      ],
+      "explanation": "Rasa senasib sepenanggungan melampaui batas pulau, suku, dan agama merupakan fondasi kuat nasionalisme Indonesia.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-19",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["sumber_daya_alam", "lingkungan"],
+      "difficulty": 2,
+      "stem": "Mengelola kekayaan alam seperti hutan dan perairan secara berkelanjutan tanpa merusak ekosistem lokal mencerminkan cinta tanah air karena...",
+      "options": [
+        {"id": "a", "text": "Menjaga keberlangsungan ruang hidup bangsa bagi generasi sekarang dan mendatang.", "score": 5},
+        {"id": "b", "text": "Melarang seluruh pemanfaatan sumber daya alam bagi kesejahteraan ekonomi warga.", "score": 0},
+        {"id": "c", "text": "Mengeksploitasi alam secepat mungkin agar pendapatan daerah melonjak sesaat.", "score": 0},
+        {"id": "d", "text": "Menyerahkan pengawasan lingkungan sepenuhnya pada perusahaan tanpa aturan negara.", "score": 0},
+        {"id": "e", "text": "Mengabaikan kebutuhan masyarakat adat yang tinggal di sekitar kawasan hutan.", "score": 0}
+      ],
+      "explanation": "Pelestarian lingkungan merupakan bagian utuh dari menjaga kelangsungan tanah air untuk masa depan bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-20",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["sejarah", "belajar"],
+      "difficulty": 2,
+      "stem": "Tujuan utama mempelajari sejarah perjuangan bangsa dari berbagai daerah di Indonesia bagi generasi muda adalah...",
+      "options": [
+        {"id": "a", "text": "Meneladani semangat persatuan dan mengambil pelajaran untuk membangun masa depan.", "score": 5},
+        {"id": "b", "text": "Memelihara dendam berkepanjangan terhadap bangsa lain yang pernah menjajah.", "score": 0},
+        {"id": "c", "text": "Membandingkan daerah mana yang paling berjasa demi menuntut perlakuan khusus.", "score": 0},
+        {"id": "d", "text": "Menghafal daftar nama tokoh semata tanpa memahami nilai keteladanannya.", "score": 0},
+        {"id": "e", "text": "Menutup diri dari kritik dan perbaikan kebijakan pemerintahan masa kini.", "score": 0}
+      ],
+      "explanation": "Kesadaran sejarah menumbuhkan penghormatan atas kontribusi seluruh daerah dan menuntun pembangunan bangsa.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-21",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["inovasi_anak_bangsa", "iptek"],
+      "difficulty": 2,
+      "stem": "Kolaborasi peneliti, mahasiswa, dan instansi pemerintah menciptakan solusi teknologi tepat guna bagi petani lokal mencerminkan nasionalisme kontemporer berupa...",
+      "options": [
+        {"id": "a", "text": "Pengabdian ilmu pengetahuan untuk meningkatkan kemandirian dan kesejahteraan rakyat.", "score": 5},
+        {"id": "b", "text": "Penolakan terhadap seluruh standar ilmiah internasional dalam riset terapan.", "score": 0},
+        {"id": "c", "text": "Penerapan teknologi mahal yang sulit dirawat oleh petani di pedesaan.", "score": 0},
+        {"id": "d", "text": "Pemusatan hasil penelitian hanya untuk kepentingan publikasi tanpa manfaat nyata.", "score": 0},
+        {"id": "e", "text": "Penggantian tenaga kerja lokal sepenuhnya tanpa menyiapkan pelatihan baru.", "score": 0}
+      ],
+      "explanation": "Nasionalisme modern diwujudkan melalui kontribusi keahlian dan inovasi nyata bagi kemajuan masyarakat.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-nas-22",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": ["kritik_konstruktif", "demokrasi"],
+      "difficulty": 3,
+      "stem": "Dalam kehidupan bernegara yang demokratis, menyampaikan kritik berbasis data terhadap pelayanan publik disertai usulan perbaikan merupakan bentuk nasionalisme karena...",
+      "options": [
+        {"id": "a", "text": "Menunjukkan kepedulian agar negara berjalan lebih baik, adil, dan melayani rakyat.", "score": 5},
+        {"id": "b", "text": "Bertujuan melemahkan wibawa seluruh lembaga negara di hadapan masyarakat.", "score": 0},
+        {"id": "c", "text": "Mengganti mekanisme hukum resmi dengan tekanan opini tanpa dasar fakta.", "score": 0},
+        {"id": "d", "text": "Membuktikan ketidaksetiaan warga negara terhadap dasar konstitusi nasional.", "score": 0},
+        {"id": "e", "text": "Menuntut kesempurnaan instan tanpa kesediaan warga ikut berpartisipasi aktif.", "score": 0}
+      ],
+      "explanation": "Cinta tanah air tidak berarti diam terhadap kekurangan, melainkan ikut mendorong perbaikan secara tertib dan konstruktif.",
+      "reviewed": false
+    }
+  ]
+}
