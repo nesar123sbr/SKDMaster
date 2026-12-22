@@ -147,10 +147,24 @@ class LessonRepositoryImpl @Inject constructor(
     override suspend fun resolveDynamicExample(questionId: String, variantIndex: Int): ResolvedQuestion? =
         withContext(dispatchers.io) {
             packBootstrap.ensureLoaded()
-            val entity = database.questionDao().getById(questionId) ?: return@withContext null
-            val stored = entity.toStored(json) ?: return@withContext null
-            val seed = StableSeed.questionSeed(questionId, "lesson-example", variantIndex)
-            resolutionService.resolve(stored, seed)
+            val anchor = database.questionDao().getById(questionId) ?: return@withContext null
+            val siblings = database.questionDao()
+                .getActiveBySubCategory(anchor.subCategory)
+                .mapNotNull { it.toStored(json) }
+            val anchorStored = anchor.toStored(json) ?: return@withContext null
+            val ordered = buildList {
+                add(anchorStored)
+                siblings.filter { it.id != anchorStored.id }.forEach { add(it) }
+            }
+            if (ordered.isEmpty()) return@withContext null
+            val startIdx = ((variantIndex % ordered.size) + ordered.size) % ordered.size
+            for (offset in ordered.indices) {
+                val chosen = ordered[(startIdx + offset) % ordered.size]
+                val seed = StableSeed.questionSeed(chosen.id, "lesson-example", variantIndex + offset)
+                val resolved = resolutionService.resolve(chosen, seed)
+                if (resolved != null) return@withContext resolved
+            }
+            null
         }
 
     companion object {

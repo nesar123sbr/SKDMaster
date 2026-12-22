@@ -33,6 +33,9 @@ interface QuestionDao {
     @Query("SELECT * FROM questions WHERE active = 1 AND reportedWrong = 0 AND category = :category")
     suspend fun getActiveByCategory(category: String): List<QuestionEntity>
 
+    @Query("SELECT * FROM questions WHERE active = 1 AND reportedWrong = 0 AND subCategory = :subCategory ORDER BY id ASC")
+    suspend fun getActiveBySubCategory(subCategory: String): List<QuestionEntity>
+
     @Query("SELECT * FROM questions WHERE active = 1 AND reportedWrong = 0 AND packId = :packId")
     suspend fun getActiveByPack(packId: String): List<QuestionEntity>
 
