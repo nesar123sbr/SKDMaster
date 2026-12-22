@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_tkp_v2_batch4",
+  "title": "Paket TKP Lengkap V2 — Bagian 4 (Profesionalisme & Anti Radikalisme)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tkp-v2-pro-09",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["lembur", "kualitas"],
+      "difficulty": 2,
+      "stem": "Menjelang tenggat laporan tahunan, Anda diminta membantu merampungkan bab analisis tambahan yang membutuhkan waktu hingga sedikit melewati jam kerja normal. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menyelesaikan analisis dengan teliti sambil mengabari keluarga soal jadwal pulang.", "score": 5},
+        {"id": "b", "text": "Mengerjakan bagian prioritas utama dahulu lalu menuntaskan sisanya tepat waktu.", "score": 4},
+        {"id": "c", "text": "Menanyakan kepada pimpinan bagian mana saja yang wajib tuntas pada sore itu.", "score": 3},
+        {"id": "d", "text": "Mengerjakan secepat mungkin asal laporan terisi agar bisa pulang tepat pukul empat.", "score": 2},
+        {"id": "e", "text": "Menolak langsung karena merasa lembur mendadak di luar rencana pribadi Anda.", "score": 1}
+      ],
+      "explanation": "Komitmen menyelesaikan tugas strategis secara teliti menunjukkan dedikasi dan integritas profesi.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-10",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["keputusan_tidak_populer", "etika"],
+      "difficulty": 2,
+      "stem": "Pimpinan memutuskan perubahan alur kerja baru yang tidak sesuai dengan usulan Anda pada rapat sebelumnya, padahal Anda yakin usulan Anda juga baik. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Melaksanakan keputusan resmi penuh tanggung jawab sambil mencatat bahan evaluasi.", "score": 5},
+        {"id": "b", "text": "Mendukung penerapan alur baru tersebut agar transisi tim berjalan dengan lancar.", "score": 4},
+        {"id": "c", "text": "Menjalankan aturan baru sesuai porsi tugas Anda tanpa banyak berkomentar lagi.", "score": 3},
+        {"id": "d", "text": "Mengeluhkan keputusan pimpinan kepada beberapa rekan yang satu pendapat dengan Anda.", "score": 2},
+        {"id": "e", "text": "Tetap memakai cara lama secara diam-diam karena merasa lebih efektif di lapangan.", "score": 1}
+      ],
+      "explanation": "Kepatuhan profesional terhadap keputusan organisasi disertai evaluasi berbasis bukti menjaga soliditas.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-11",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["reimburse", "kejujuran"],
+      "difficulty": 2,
+      "stem": "Saat menyusun pertanggungjawaban perjalanan dinas, pemilik penginapan menawarkan menuliskan nominal kuitansi lebih tinggi dari tarif yang sebenarnya Anda bayar. Respons Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menolak tegas dan meminta kuitansi ditulis persis sesuai biaya nyata yang dibayar.", "score": 5},
+        {"id": "b", "text": "Memastikan seluruh bukti pengeluaran tercatat jujur apa adanya tanpa dilebihkan.", "score": 4},
+        {"id": "c", "text": "Menanyakan standar tarif maksimal ke bendahara sebelum menandatangani kuitansi.", "score": 3},
+        {"id": "d", "text": "Menerima kuitansi tersebut jika selisihnya kecil untuk menutup biaya makan pribadi.", "score": 2},
+        {"id": "e", "text": "Menyetujui tawaran penginapan asalkan nominalnya masih di bawah pagu perjalanan.", "score": 1}
+      ],
+      "explanation": "Pelaporan keuangan dinas sesuai bukti riil merupakan wujud integritas dan akuntabilitas anggaran.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-12",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["umpan_balik_negatif", "perbaikan"],
+      "difficulty": 1,
+      "stem": "Atasan memberi catatan cukup tajam bahwa surat dinas yang Anda konsep masih berbelit-belit dan kurang fokus pada inti masalah. Tanggapan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menerima masukan lapang dada, meminta contoh acuan, dan merevisi lebih ringkas.", "score": 5},
+        {"id": "b", "text": "Segera memperbaiki kalimat yang berbelit dan mempelajari pedoman tata naskah.", "score": 4},
+        {"id": "c", "text": "Meminta rekan senior memeriksa ulang hasil revisi sebelum diajukan kembali.", "score": 3},
+        {"id": "d", "text": "Menjelaskan bahwa konsep tersebut meniru format surat lama yang ada di arsip.", "score": 2},
+        {"id": "e", "text": "Merasa tersinggung karena atasan hanya menyoroti kekurangan tanpa melihat usaha.", "score": 1}
+      ],
+      "explanation": "Keterbukaan pada koreksi pimpinan mempercepat peningkatan mutu komunikasi kedinasan.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-13",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["tugas_luar_bidang", "adaptasi"],
+      "difficulty": 2,
+      "stem": "Anda diminta pimpinan sementara menggantikan tugas notulis pada rapat strategis karena petugas biasanya mendadak sakit, padahal Anda jarang memegang peran itu. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menyanggupi, mempelajari format notula cepat, dan mencatat keputusan seakurat mungkin.", "score": 5},
+        {"id": "b", "text": "Menerima penugasan tersebut dan memastikan poin penting dikonfirmasi di akhir rapat.", "score": 4},
+        {"id": "c", "text": "Menerima sambil meminta bantuan rekan lain ikut mengecek hasil catatan rapat.", "score": 3},
+        {"id": "d", "text": "Mengusulkan rekan lain terlebih dahulu dengan alasan Anda belum berpengalaman.", "score": 2},
+        {"id": "e", "text": "Menolak karena tugas pencatatan rapat tidak tercantum dalam uraian jabatan harian.", "score": 1}
+      ],
+      "explanation": "Kesigapan mengambil peran sementara demi kelancaran organisasi menunjukkan profesionalisme tinggi.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-14",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["konflik_kepentingan", "usaha_sampingan"],
+      "difficulty": 3,
+      "stem": "Saudara Anda membuka usaha penyedia alat tulis kantor dan meminta bantuan Anda agar dapat masuk daftar rekanan tetap di instansi tempat Anda bekerja. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menjelaskan mekanisme katalog resmi dan tidak ikut campur demi hindari benturan.", "score": 5},
+        {"id": "b", "text": "Mengarahkannya mengikuti prosedur pendaftaran pengadaan terbuka seperti umum.", "score": 4},
+        {"id": "c", "text": "Menyampaikan kepadanya bahwa urusan pengadaan ditangani unit lain yang terpisah.", "score": 3},
+        {"id": "d", "text": "Menitipkan brosur usahanya kepada panitia pengadaan tanpa memaksa untuk dipilih.", "score": 2},
+        {"id": "e", "text": "Merekomendasikan langsung ke pejabat pembuat komitmen agar usahanya diprioritaskan.", "score": 1}
+      ],
+      "explanation": "Menghindari konflik kepentingan menjaga objektivitas dan tata kelola pemerintahan yang bersih.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-15",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["prioritas", "delegasi"],
+      "difficulty": 2,
+      "stem": "Anda menjadi ketua tim kecil dengan tiga pekerjaan serentak, tetapi satu pekerjaan membutuhkan analisis mendalam sementara dua lainnya bersifat teknis rutin. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Memetakan prioritas, membagi tugas sesuai keahlian tim, dan memantau progresnya.", "score": 5},
+        {"id": "b", "text": "Menangani analisis utama sambil mendelegasikan tugas teknis dengan panduan jelas.", "score": 4},
+        {"id": "c", "text": "Mengajak tim mengerjakan pekerjaan yang tenggatnya paling dekat secara bersama.", "score": 3},
+        {"id": "d", "text": "Mengerjakan hampir semua bagian sendiri karena khawatir hasil anggota kurang rapi.", "score": 2},
+        {"id": "e", "text": "Membagi rata seluruh pekerjaan secara acak lalu baru mengeceknya saat hari tenggat.", "score": 1}
+      ],
+      "explanation": "Pembagian tugas berbasis kompetensi disertai pemantauan menghasilkan kinerja tim yang efektif.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-pro-16",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": ["media_sosial", "etika_asn"],
+      "difficulty": 1,
+      "stem": "Anda merasa lelah menghadapi prosedur administrasi internal yang panjang dan sempat terpikir menuliskan keluhan tentang kantor di akun media sosial pribadi. Sikap bijak adalah...",
+      "options": [
+        {"id": "a", "text": "Menyampaikan usulan penyederhanaan prosedur lewat forum evaluasi resmi internal.", "score": 5},
+        {"id": "b", "text": "Menahan diri dari unggahan publik dan mendiskusikan kendala kerja dengan atasan.", "score": 4},
+        {"id": "c", "text": "Mencatat keluhan tersebut di buku pribadi agar emosi mereda sebelum bertindak.", "score": 3},
+        {"id": "d", "text": "Mengunggah sindiran halus tanpa menyebut nama kantor atau rekan kerja tertentu.", "score": 2},
+        {"id": "e", "text": "Menceritakan keburukan prosedur kantor di media sosial sebagai bentuk keterbukaan.", "score": 1}
+      ],
+      "explanation": "Menyalurkan kritik melalui mekanisme internal menjaga etika profesi sekaligus mendorong perbaikan nyata.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-01",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["ujaran_kebencian", "medsos"],
+      "difficulty": 1,
+      "stem": "Seorang kenalan mengirim video potongan pidato provokatif yang menyudutkan kelompok agama lain disertai ajakan meneruskannya ke banyak grup. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Tidak meneruskan, mengecek konteks utuh, dan mengingatkan dampak adu dombanya.", "score": 5},
+        {"id": "b", "text": "Menghapus pesan tersebut dan menjelaskan secara santun alasan tidak membagikannya.", "score": 4},
+        {"id": "c", "text": "Mengabaikan pesan itu agar tidak ikut menyebarkan provokasi ke orang lain.", "score": 3},
+        {"id": "d", "text": "Menonton hingga selesai lalu mengirimnya ke teman dekat untuk menanyakan kebenaran.", "score": 2},
+        {"id": "e", "text": "Ikut meneruskannya ke grup lain sebagai peringatan agar orang lain waspada.", "score": 1}
+      ],
+      "explanation": "Memutus rantai sebaran konten provokatif dan memberi edukasi sejuk mencegah penyebaran intoleransi.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-02",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["konstitusi", "pancasila"],
+      "difficulty": 2,
+      "stem": "Dalam diskusi santai di ruang istirahat, seorang rekan menyatakan bahwa sistem negara berdasarkan Pancasila sudah tidak relevan dan perlu diganti dengan sistem eksklusif tertentu. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Berdialog tenang menegaskan Pancasila sebagai konsensus pemersatu seluruh bangsa.", "score": 5},
+        {"id": "b", "text": "Menyampaikan pandangan objektif bahwa nilai Pancasila melindungi semua warga setara.", "score": 4},
+        {"id": "c", "text": "Mengingatkan rekan bahwa sebagai aparatur kita terikat sumpah setia pada konstitusi.", "score": 3},
+        {"id": "d", "text": "Mengalihkan obrolan ke topik pekerjaan agar diskusi tidak semakin memanas.", "score": 2},
+        {"id": "e", "text": "Mengangguk setuju saja supaya tidak menimbulkan ketegangan di ruang istirahat.", "score": 1}
+      ],
+      "explanation": "Dialog persuasif yang kokoh pada konstitusi mempertahankan wawasan kebangsaan tanpa memicu permusuhan.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-03",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["penggalangan_dana", "verifikasi"],
+      "difficulty": 2,
+      "stem": "Muncul ajakan donasi kemanusiaan di grup lingkungan dengan rekening pribadi tanpa lembaga resmi jelas dan disertai narasi yang memicu kebencian terhadap pemerintah. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menyarankan berdonasi lewat lembaga resmi terverifikasi dan mewaspadai narasi hasutan.", "score": 5},
+        {"id": "b", "text": "Memeriksa legalitas penggalang dana terlebih dahulu sebelum menyalurkan bantuan.", "score": 4},
+        {"id": "c", "text": "Tidak berpartisipasi pada rekening pribadi itu dan memilih kanal resmi yang Anda kenal.", "score": 3},
+        {"id": "d", "text": "Menyumbang nominal kecil saja karena niat utamanya sekadar membantu sesama.", "score": 2},
+        {"id": "e", "text": "Ikut membagikan tautan rekening tersebut agar jumlah sumbangan cepat terkumpul.", "score": 1}
+      ],
+      "explanation": "Kewaspadaan terhadap aliran dana tidak jelas mencegah penyalahgunaan donasi untuk jaringan ekstremis.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-04",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["eksklusivisme", "kantor"],
+      "difficulty": 2,
+      "stem": "Seorang pegawai mulai menutup diri dari kegiatan sosial kantor, menolak bekerja sama dengan rekan berbeda keyakinan, dan kerap mengunggah kutipan keras tentang kekerasan. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Mengajaknya berdialog hangat terlebih dahulu dan berkoordinasi pembinaan dengan atasan.", "score": 5},
+        {"id": "b", "text": "Melaporkan indikasi awal secara objektif ke atasan agar dilakukan pendekatan persuasif.", "score": 4},
+        {"id": "c", "text": "Tetap melibatkannya pada kegiatan kerja lintas tim agar tidak semakin terisolasi.", "score": 3},
+        {"id": "d", "text": "Menghindari bekerja satu tim dengannya supaya suasana kerja tetap tenang.", "score": 2},
+        {"id": "e", "text": "Menuduhnya berpaham ekstrem secara terbuka di depan pegawai lain di kantor.", "score": 1}
+      ],
+      "explanation": "Deteksi dini yang humanis melalui dialog dan pelaporan terukur mencegah radikalisasi tanpa stigmatisasi.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-05",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["remaja", "literasi_digital"],
+      "difficulty": 2,
+      "stem": "Di lingkungan tempat tinggal, Anda mengetahui beberapa remaja aktif mengikuti kanal daring tertutup yang menyebarkan ajaran membenci perbedaan dan membenarkan kekerasan. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Berdiskusi bijak dengan orang tua serta pengurus lingkungan untuk literasi positif.", "score": 5},
+        {"id": "b", "text": "Mengajak remaja setempat terlibat kegiatan olahraga dan seni yang inklusif.", "score": 4},
+        {"id": "c", "text": "Menyampaikan kekhawatiran tersebut kepada ketua RT agar diadakan penyuluhan.", "score": 3},
+        {"id": "d", "text": "Menasihati remaja tersebut sambil lalu ketika bertemu di jalan kompleks.", "score": 2},
+        {"id": "e", "text": "Tidak ikut campur karena pengawasan internet merupakan urusan orang tua masing-masing.", "score": 1}
+      ],
+      "explanation": "Kolaborasi keluarga dan komunitas dalam literasi digital melindungi generasi muda dari paparan ekstremisme.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-06",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["kajian_kantor", "moderasi"],
+      "difficulty": 2,
+      "stem": "Anda menjadi panitia kegiatan pembinaan rohani di instansi dan mendapat usulan narasumber yang rekam jejak ceramahnya dikenal sering menyerang kelompok lain. Keputusan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Memilih narasumber berwawasan moderat dan menyampaikan kriteria panitia secara santun.", "score": 5},
+        {"id": "b", "text": "Menelusuri rekam jejak calon pembicara bersama atasan lalu memilih figur penyejuk.", "score": 4},
+        {"id": "c", "text": "Mengusulkan tema ceramah dibatasi ketat hanya pada etos kerja dan kejujuran.", "score": 3},
+        {"id": "d", "text": "Menyetujui usulan itu asal pembicara berjanji tidak menyinggung kelompok lain.", "score": 2},
+        {"id": "e", "text": "Mengundang narasumber tersebut demi menghargai usulan rekan senior di panitia.", "score": 1}
+      ],
+      "explanation": "Seleksi narasumber berwawasan moderat menjaga ruang pembinaan kantor tetap teduh dan inklusif.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-07",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["hoaks_konflik", "klarifikasi"],
+      "difficulty": 1,
+      "stem": "Beredar kabar viral di media sosial bahwa telah terjadi kerusuhan antarkelompok di daerah sebelah disertai foto lama yang sebenarnya berasal dari peristiwa berbeda. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Memeriksa rilis resmi aparat dan ikut membagikan klarifikasi fakta yang menenangkan.", "score": 5},
+        {"id": "b", "text": "Mengecek sumber berita kredibel dan mengingatkan keluarga agar tidak terpancing.", "score": 4},
+        {"id": "c", "text": "Menahan diri untuk tidak mengomentari maupun menyebarkan kabar yang belum jelas.", "score": 3},
+        {"id": "d", "text": "Menanyakan kebenaran kabar tersebut dengan meneruskan fotonya ke grup alumni.", "score": 2},
+        {"id": "e", "text": "Segera menyebarkannya ke status media sosial supaya warga berjaga-jaga lebih dulu.", "score": 1}
+      ],
+      "explanation": "Verifikasi sumber resmi dan distribusi klarifikasi memadamkan provokasi hoaks yang memicu konflik.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-08",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["pemilu", "demokrasi"],
+      "difficulty": 2,
+      "stem": "Seorang tetangga mengajak warga memboikot pemilihan umum dan merusak fasilitas pemungutan suara karena menganggap demokrasi tidak pernah membawa kebaikan. Respons Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menolak ajakan merusak, berdialog tenang soal saluran aspirasi sah, dan lapor bila perlu.", "score": 5},
+        {"id": "b", "text": "Menegaskan bahwa perbedaan pendapat wajar tetapi tindakan merusak melanggar hukum.", "score": 4},
+        {"id": "c", "text": "Menjelaskan bahwa pengawasan pemilu bisa dilakukan secara damai melalui kanal resmi.", "score": 3},
+        {"id": "d", "text": "Menghindar dari percakapan tersebut agar tidak berdebat soal politik dengan tetangga.", "score": 2},
+        {"id": "e", "text": "Memaklumi rencana perusakan tersebut sebagai bentuk kekecewaan warga biasa.", "score": 1}
+      ],
+      "explanation": "Menolak kekerasan dan mengarahkan kritik melalui jalur konstitusional menjaga ketertiban demokrasi.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-09",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["intoleransi_ibadah", "tetangga"],
+      "difficulty": 3,
+      "stem": "Sebagian kecil warga di kompleks perumahan menolak rencana renovasi rumah ibadah resmi kelompok minoritas padahal seluruh perizinan pemerintah telah lengkap. Sikap Anda sebagai warga adalah...",
+      "options": [
+        {"id": "a", "text": "Mendorong musyawarah berdasar aturan hukum resmi dan kebebasan beribadah yang setara.", "score": 5},
+        {"id": "b", "text": "Menyampaikan dukungan terhadap kepatuhan hukum serta kerukunan antarumat di forum RT.", "score": 4},
+        {"id": "c", "text": "Meminta pengurus lingkungan melibatkan tokoh lintas agama untuk berdialog bersama.", "score": 3},
+        {"id": "d", "text": "Tidak hadir dalam rapat warga supaya dianggap netral oleh semua tetangga.", "score": 2},
+        {"id": "e", "text": "Ikut menandatangani penolakan demi menjaga kekompakan dengan mayoritas warga blok.", "score": 1}
+      ],
+      "explanation": "Membela hak konstitusional beribadah yang telah berizin resmi menjaga toleransi dan supremasi hukum.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-10",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["main_hakim_sendiri", "hukum"],
+      "difficulty": 2,
+      "stem": "Di dekat kantor terjadi penangkapan pelaku pencurian ringan oleh warga, lalu beberapa orang mulai meneriakkan ajakan memukul pelaku bersama-sama sebelum polisi tiba. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Melerai kerumunan dengan tegas namun tenang sambil segera menghubungi aparat keamanan.", "score": 5},
+        {"id": "b", "text": "Mengingatkan warga agar tidak main hakim sendiri dan mengamankan pelaku hingga polisi datang.", "score": 4},
+        {"id": "c", "text": "Segera memanggil petugas keamanan kantor dan menghubungi kantor polisi terdekat.", "score": 3},
+        {"id": "d", "text": "Merekam kejadian dari kejauhan untuk dijadikan bukti apabila nanti diminta polisi.", "score": 2},
+        {"id": "e", "text": "Membiarkan kemarahan warga meluap agar pelaku mendapat efek jera seketika.", "score": 1}
+      ],
+      "explanation": "Menolak tindakan main hakim sendiri menegakkan prinsip negara hukum dan anti-kekerasan.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-11",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["buku_perpustakaan", "kurasi"],
+      "difficulty": 2,
+      "stem": "Saat menata sudut baca ruang tunggu kantor, Anda menemukan buku sumbangan anonim yang berisi seruan menolak bendera negara serta membenci kelompok warga tertentu. Langkah Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menarik buku tersebut dari rak, mencatat temuan, dan melaporkannya ke pimpinan unit.", "score": 5},
+        {"id": "b", "text": "Menyisihkan buku itu agar tidak dibaca pengunjung lalu memeriksa koleksi sumbangan lain.", "score": 4},
+        {"id": "c", "text": "Menanyakan kepada petugas piket sebelumnya siapa yang meletakkan buku tersebut.", "score": 3},
+        {"id": "d", "text": "Memindahkan buku ke rak paling bawah supaya tidak terlalu terlihat oleh pengunjung.", "score": 2},
+        {"id": "e", "text": "Membiarkannya di rak bacaan atas nama kebebasan membaca bagi setiap pengunjung.", "score": 1}
+      ],
+      "explanation": "Kurasi ruang publik instansi mencegah penyebaran materi intoleransi dan paham anti-NKRI.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-12",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["stigma", "reintegrasi"],
+      "difficulty": 3,
+      "stem": "Seorang warga yang pernah terlibat kasus hukum masa lalu namun telah menjalani pembinaan resmi dan kembali ke masyarakat datang mengurus izin usaha mikro di loket Anda. Sikap Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Melayaninya setara, ramah, dan profesional sesuai syarat izin tanpa prasangka.", "score": 5},
+        {"id": "b", "text": "Memproses berkasnya sesuai prosedur baku yang berlaku bagi semua pemohon usaha.", "score": 4},
+        {"id": "c", "text": "Memeriksa berkasnya lebih teliti lalu meminta rekan ikut memastikan kelengkapannya.", "score": 3},
+        {"id": "d", "text": "Melayani dengan sikap dingin dan cepat agar yang bersangkutan segera meninggalkan loket.", "score": 2},
+        {"id": "e", "text": "Menunda penerbitan izinnya karena khawatir masa lalunya berdampak buruk di wilayah.", "score": 1}
+      ],
+      "explanation": "Pelayanan setara tanpa stigma mendukung reintegrasi sosial yang sah dan mencegah keterasingan kembali.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-13",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["simbol_negara", "upacara"],
+      "difficulty": 1,
+      "stem": "Sebagian rekan menganggap kegiatan memperingati hari kemerdekaan dan menyanyikan lagu kebangsaan sekadar rutinitas seremonial yang tidak penting di era modern. Pandangan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menjelaskan maknanya sebagai penguat persatuan dan ikut terlibat aktif dengan tulus.", "score": 5},
+        {"id": "b", "text": "Menghadiri upacara dengan khidmat sambil mengajak rekan memaknai nilai perjuangan.", "score": 4},
+        {"id": "c", "text": "Tetap mengikuti upacara tepat waktu sebagai bentuk kepatuhan terhadap aturan kantor.", "score": 3},
+        {"id": "d", "text": "Hadir sekadar mengisi daftar presensi lalu segera kembali ke meja kerja setelahnya.", "score": 2},
+        {"id": "e", "text": "Sepakat dengan mereka bahwa simbol kebangsaan tidak lagi relevan bagi kinerja.", "score": 1}
+      ],
+      "explanation": "Penghormatan tulus terhadap simbol negara menumbuhkan kesadaran kebangsaan dan solidaritas nasional.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-14",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["konspirasi", "kritis"],
+      "difficulty": 2,
+      "stem": "Di grup keluarga besar muncul artikel teori konspirasi yang menuding program imunisasi nasional sebagai agenda jahat kelompok tertentu dan mengajak keluarga menolaknya. Respons Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Menanggapi santun dengan data resmi kesehatan serta sumber rujukan yang mudah dipahami.", "score": 5},
+        {"id": "b", "text": "Mengajak keluarga mengecek informasi di kanal resmi Kementerian Kesehatan bersama.", "score": 4},
+        {"id": "c", "text": "Menjelaskan pengalaman baik keluarga yang telah mengikuti program imunisasi resmi.", "score": 3},
+        {"id": "d", "text": "Membiarkan saja pesan itu berlalu karena takut dianggap menggurui anggota keluarga tua.", "score": 2},
+        {"id": "e", "text": "Memarahi pengirim pesan dengan kata-kata kasar karena dianggap menyebar kebodohan.", "score": 1}
+      ],
+      "explanation": "Klarifikasi berbasis bukti dengan bahasa santun menangkal disinformasi anti-kebijakan publik secara efektif.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-15",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["kolaborasi_lintas_iman", "harmoni"],
+      "difficulty": 1,
+      "stem": "Komunitas pemuda lintas agama di daerah Anda mengajak instansi berkolaborasi mengadakan bakti sosial pembersihan sungai bersama warga. Respons Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Mendukung penuh, memfasilitasi koordinasi resmi, dan ikut turun langsung bersama warga.", "score": 5},
+        {"id": "b", "text": "Menyambut baik usulan itu dan menyampaikannya kepada pimpinan untuk dukungan kegiatan.", "score": 4},
+        {"id": "c", "text": "Menyarankan mereka mengajukan surat proposal resmi agar bisa diproses bagian terkait.", "score": 3},
+        {"id": "d", "text": "Menyetujui kegiatan berlangsung namun menilai pegawai tidak perlu hadir di akhir pekan.", "score": 2},
+        {"id": "e", "text": "Menolak karena khawatir kegiatan lintas kelompok memicu komentar miring sebagian warga.", "score": 1}
+      ],
+      "explanation": "Kolaborasi sosial lintas iman memperkuat kohesi masyarakat dan menangkal sekat eksklusivisme.",
+      "reviewed": false
+    },
+    {
+      "id": "tkp-v2-rad-16",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": ["komentar_ekstrem", "akun_resmi"],
+      "difficulty": 2,
+      "stem": "Sebagai admin kanal informasi resmi kantor, Anda menemukan komentar bernada ancaman kekerasan dan hasutan kebencian terhadap kelompok masyarakat tertentu di unggahan layanan. Tindakan Anda adalah...",
+      "options": [
+        {"id": "a", "text": "Mendokumentasikan bukti, menyembunyikan sesuai aturan moderasi, dan lapor ke atasan.", "score": 5},
+        {"id": "b", "text": "Menghapus komentar hasutan tersebut sesuai pedoman etika kanal dan mencatat akunnya.", "score": 4},
+        {"id": "c", "text": "Menonaktifkan kolom komentar sementara waktu lalu meminta arahan pejabat humas.", "score": 3},
+        {"id": "d", "text": "Membalas komentar itu dengan perdebatan panjang agar publik tahu instansi tegas.", "score": 2},
+        {"id": "e", "text": "Membiarkannya terpampang di halaman resmi karena setiap warga bebas berpendapat.", "score": 1}
+      ],
+      "explanation": "Moderasi terukur dengan dokumentasi dan eskalasi melindungi ruang digital publik dari hasutan kekerasan.",
+      "reviewed": false
+    }
+  ]
+}
