@@ -111,6 +111,9 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
                     onOpenLearn = { navigateTopLevel(AppRoute.Learn) },
                     onOpenPractice = { navigateTopLevel(AppRoute.Practice) },
                     onOpenLiveTest = { navigateTopLevel(AppRoute.LiveTest) },
+                    onOpenResult = { attemptId ->
+                        navController.navigate(AppRoute.AttemptResult(attemptId))
+                    },
                     onOpenSettings = { navController.navigate(AppRoute.Settings) },
                 )
             }
@@ -175,7 +178,11 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
                 )
             }
             composable<AppRoute.Stats> {
-                StatsScreen()
+                StatsScreen(
+                    onOpenResult = { attemptId ->
+                        navController.navigate(AppRoute.AttemptResult(attemptId))
+                    },
+                )
             }
             composable<AppRoute.Settings> {
                 SettingsScreen(

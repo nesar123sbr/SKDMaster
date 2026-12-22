@@ -77,3 +77,8 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Uji tombol **Back** saat ujian (harus muncul dialog konfirmasi); uji **Kumpul** (dialog harus menampilkan jumlah terjawab, kosong, dan ragu-ragu).
 - [ ] Pada layar **Hasil**, pastikan status ambang batas sesuai profil, waktu pengerjaan tampil, dan laporkan 1 soal statis serta 1 soal generator/template (pastikan label berubah menjadi *Variasi dilaporkan & diblokir* tanpa menonaktifkan seluruh generatornya), lalu ketuk **Ekspor Daftar Soal Dilaporkan (JSON)** dan pastikan file JSON berisi daftar ID statis & snapshot variasi.
 - [ ] Pada soal **Figural** di **Latihan** maupun **Live Test**, pastikan opsi jawaban A–E hanya menampilkan gambar Canvas tanpa teks deskripsi di samping gambar (deskripsi tetap terbaca oleh TalkBack).
+
+### V2 Tahap 2 — Statistik Lengkap & Ringkasan Beranda
+- [ ] Kerjakan 1 Latihan Topik lalu tinggalkan di tengah jalan setelah memeriksa 2 soal; buka tab **Statistik** dan pastikan 2 soal yang sudah diperiksa masuk ke hitungan soal, tetapi sesi yang belum selesai tidak masuk daftar nilai maupun riwayat.
+- [ ] Selesaikan minimal 1 simulasi **Live Test**; buka tab **Statistik** dan pastikan tampil: ringkasan TWK & TIU (benar/salah/kosong/akurasi/waktu rata-rata per soal), TKP (skor 5 / 3–4 / 1–2 / kosong / rata-rata / waktu rata-rata per soal), tabel nilai Terbaik/Rata-rata/Terakhir + Jumlah Semua Poin, **3 Submateri Terlemah**, **Grafik Tren Live Test** dengan garis ambang batas, rincian per submateri, dan **Riwayat**.
+- [ ] Ketuk salah satu item pada **Riwayat Sesi Selesai** di Statistik serta kartu **Hasil Live Test Terakhir** di **Beranda**; pastikan langsung membuka layar Hasil & Pembahasan sesi tersebut.

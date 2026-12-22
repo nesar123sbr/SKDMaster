@@ -271,4 +271,38 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji tambahan dicatat di `docs/UJI_MANUAL.md`).
 
 ### Langkah Berikutnya
-- **V2 Tahap 2 — Statistik Lengkap (+ waktu rata-rata per soal & ringkasan Beranda)**: Migrasi Room v4→v5 menambahkan kolom `category`, `subCategory`, `maxScore` di `attempt_items` beserta backfill data lama, query agregasi SQL (TWK/TIU benar/salah/kosong/akurasi/waktu rata-rata; TKP distribusi skor 5/3–4/1–2/kosong/waktu rata-rata; nilai per sesi terbaik/rata-rata/terakhir/jumlah semua poin; per submateri & 3 terlemah; grafik tren Canvas dengan garis ambang; riwayat dapat diketuk ke Hasil), serta ringkasan benar/salah & Live Test terakhir di Beranda.
+- **V2 Tahap 2 — Statistik Lengkap (+ waktu rata-rata per soal & ringkasan Beranda)**: Selesai (lihat bagian di bawah).
+
+---
+
+## V2 Tahap 2 — Statistik Lengkap, Grafik Tren & Ringkasan Beranda (SELESAI)
+
+### Yang Dikerjakan
+- **Migrasi Room v4 → v5 + Backfill data lama**:
+  - Menambahkan kolom `category`, `subCategory`, `maxScore` serta indeks komposit `(category, subCategory)` pada tabel `attempt_items` (`5.json` terekspor).
+  - `SkdMigrations.MIGRATION_4_5` menambahkan kolom/indeks dan mengisi ulang seluruh baris lama dari `resolvedJson` secara aman via `StatsAggregator.extractItemMetadataFromResolvedJson`.
+  - `AttemptRepositoryImpl` otomatis mengisi `category`, `subCategory`, dan `maxScore` pada setiap item baru.
+- **Agregasi SQL (`StatsDao` & `StatsRepositoryImpl`) + `StatsAggregator` (domain murni)**:
+  - Aturan hitung persis: sesi `COMPLETED` dihitung penuh (termasuk kosong); pada `PRACTICE_TOPIC`/`MINI_QUIZ`, soal yang sudah diperiksa (`selectedOptionId IS NOT NULL`) ikut dihitung walau sesi belum selesai; sesi belum selesai tidak pernah masuk daftar nilai, grafik tren, atau riwayat.
+  - TWK & TIU: total dikerjakan, benar, salah, kosong, akurasi (%), serta **waktu rata-rata per soal**.
+  - TKP: distribusi skor `5`, `3–4`, `1–2`, `kosong`, rata-rata skor/5, dan **waktu rata-rata per soal** (tanpa benar/salah).
+  - Nilai sesi selesai: TWK, TIU, TKP, dan Total (**Terbaik**, **Rata-rata**, **Terakhir**), ditambah **Jumlah Semua Poin** lintas sesi.
+  - Rincian seluruh submateri (bisa difilter TWK/TIU/TKP) dan **3 submateri terlemah**.
+- **UI Statistik & Beranda**:
+  - `StatsScreen` + `StatsViewModel` + `StatsCharts` (grafik tren skor Live Test berbasis Jetpack Compose `Canvas` dengan garis putus-putus ambang batas dan `contentDescription`, tabel nilai sesi, 3 terlemah, rincian submateri, dan daftar riwayat yang dapat diketuk langsung ke layar Hasil).
+  - `HomeScreen` + `HomeViewModel`: menampilkan ringkasan benar/salah/kosong/akurasi & waktu rata-rata, kartu **Hasil Live Test Terakhir** yang dapat diketuk ke Hasil, serta **3 submateri terlemah**.
+- **Unit test baru**: `StatsAggregatorTest` (angka dihitung manual mencakup sesi selesai, latihan topik parsial, sesi aktif yang dikecualikan, distribusi TKP, waktu rata-rata/soal, serta parser backfill), ditambah pembaruan `RoomSchemaAndMigrationTest` & `RoomMigrationInstrumentedTest` v1→v5 (termasuk verifikasi backfill).
+
+### Bukti Gerbang
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 4m 32s`
+- Jumlah tes: **53 unit test** (20 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus; 0 import `android.*` di `domain/` & `core/`.
+- Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji Statistik ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Langkah Berikutnya
+- **V2 Tahap 3 — Mesin Soal "Semi-AI" Offline (+ TAMBAHAN)**:
+  1. Ingatan soal: sistem tumpukan kartu untuk soal tulis tangan (tidak berlaku untuk Paket, Ulangi yang Salah, filter Pernah Salah/Bookmark) + memori sidik jari variasi 10 sesi terakhir untuk generator/template + pengulangan berjarak 1/3/7 hari untuk soal salah di Latihan.
+  2. Tingkat kesulitan nyata (`difficulty 1..3`) memengaruhi rentang angka, jumlah langkah, dan jumlah syarat.
+  3. Perbaikan `QuantCompareGenerator` + `QuantCompareVerifier` agar jawaban tidak dapat ditebak dari pola (`x < 0` & `x² vs kx`).
+  4. Audit semua template/generator numerik (termasuk `tiu-cerita-tpl-kerjasama-01`) + tambah 8 jenis soal cerita baru + generator analitis berkonstruksi syarat acak tersaring brute-force.
+  5. Tes keragaman wajib: tiap generator/template numerik menghasilkan `>= 50` variasi angka unik dari 500 seed (nama orang diabaikan) dan seluruhnya lulus pemeriksa independen.

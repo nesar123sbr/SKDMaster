@@ -16,7 +16,7 @@ import androidx.room.RoomDatabase
         ImportReportEntity::class,
         ReportedVariationEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 abstract class SkdDatabase : RoomDatabase() {
@@ -28,6 +28,7 @@ abstract class SkdDatabase : RoomDatabase() {
     abstract fun lessonDao(): LessonDao
     abstract fun importReportDao(): ImportReportDao
     abstract fun reportedVariationDao(): ReportedVariationDao
+    abstract fun statsDao(): StatsDao
 
     companion object {
         const val DB_NAME = "skd_master.db"

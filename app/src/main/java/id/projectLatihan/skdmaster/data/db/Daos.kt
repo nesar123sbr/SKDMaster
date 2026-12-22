@@ -268,3 +268,120 @@ interface ReportedVariationDao {
     @Query("DELETE FROM reported_variations")
     suspend fun clearAll()
 }
+
+data class CategoryItemAggRow(
+    val category: String,
+    val totalCount: Int,
+    val answeredCount: Int,
+    val emptyCount: Int,
+    val correctCount: Int,
+    val wrongCount: Int,
+    val tkpScore5Count: Int,
+    val tkpScore3To4Count: Int,
+    val tkpScore1To2Count: Int,
+    val totalScoreEarned: Long,
+    val totalTimeSpentMs: Long,
+    val timedCount: Int,
+)
+
+data class SubCategoryItemAggRow(
+    val category: String,
+    val subCategory: String,
+    val totalCount: Int,
+    val answeredCount: Int,
+    val emptyCount: Int,
+    val optimalCount: Int,
+    val wrongCount: Int,
+    val totalScoreEarned: Int,
+    val totalMaxScore: Int,
+    val totalTimeSpentMs: Long,
+    val timedCount: Int,
+)
+
+data class SessionScoreAggRow(
+    val completedCount: Int,
+    val bestTwk: Int,
+    val avgTwk: Double,
+    val bestTiu: Int,
+    val avgTiu: Double,
+    val bestTkp: Int,
+    val avgTkp: Double,
+    val bestTotal: Int,
+    val avgTotal: Double,
+    val sumTotal: Long,
+)
+
+@Dao
+interface StatsDao {
+    @Query(
+        "SELECT ai.category AS category, " +
+            "COUNT(*) AS totalCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL THEN 1 ELSE 0 END), 0) AS answeredCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NULL THEN 1 ELSE 0 END), 0) AS emptyCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL AND ai.scoreEarned >= ai.maxScore AND ai.maxScore > 0 THEN 1 ELSE 0 END), 0) AS correctCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL AND ai.scoreEarned < ai.maxScore THEN 1 ELSE 0 END), 0) AS wrongCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL AND ai.scoreEarned = 5 THEN 1 ELSE 0 END), 0) AS tkpScore5Count, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL AND ai.scoreEarned IN (3, 4) THEN 1 ELSE 0 END), 0) AS tkpScore3To4Count, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL AND ai.scoreEarned IN (1, 2) THEN 1 ELSE 0 END), 0) AS tkpScore1To2Count, " +
+            "COALESCE(SUM(ai.scoreEarned), 0) AS totalScoreEarned, " +
+            "COALESCE(SUM(ai.timeSpentMs), 0) AS totalTimeSpentMs, " +
+            "COALESCE(SUM(CASE WHEN ai.timeSpentMs > 0 THEN 1 ELSE 0 END), 0) AS timedCount " +
+            "FROM attempt_items ai " +
+            "INNER JOIN attempts a ON a.id = ai.attemptId " +
+            "WHERE ai.category != '' AND (" +
+            "a.status = 'COMPLETED' OR " +
+            "(a.mode IN ('PRACTICE_TOPIC', 'MINI_QUIZ') AND ai.selectedOptionId IS NOT NULL)" +
+            ") " +
+            "GROUP BY ai.category",
+    )
+    fun observeCategoryItemAggregates(): Flow<List<CategoryItemAggRow>>
+
+    @Query(
+        "SELECT ai.category AS category, " +
+            "ai.subCategory AS subCategory, " +
+            "COUNT(*) AS totalCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL THEN 1 ELSE 0 END), 0) AS answeredCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NULL THEN 1 ELSE 0 END), 0) AS emptyCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL AND ai.scoreEarned >= ai.maxScore AND ai.maxScore > 0 THEN 1 ELSE 0 END), 0) AS optimalCount, " +
+            "COALESCE(SUM(CASE WHEN ai.selectedOptionId IS NOT NULL AND ai.scoreEarned < ai.maxScore THEN 1 ELSE 0 END), 0) AS wrongCount, " +
+            "COALESCE(SUM(ai.scoreEarned), 0) AS totalScoreEarned, " +
+            "COALESCE(SUM(ai.maxScore), 0) AS totalMaxScore, " +
+            "COALESCE(SUM(ai.timeSpentMs), 0) AS totalTimeSpentMs, " +
+            "COALESCE(SUM(CASE WHEN ai.timeSpentMs > 0 THEN 1 ELSE 0 END), 0) AS timedCount " +
+            "FROM attempt_items ai " +
+            "INNER JOIN attempts a ON a.id = ai.attemptId " +
+            "WHERE ai.category != '' AND ai.subCategory != '' AND (" +
+            "a.status = 'COMPLETED' OR " +
+            "(a.mode IN ('PRACTICE_TOPIC', 'MINI_QUIZ') AND ai.selectedOptionId IS NOT NULL)" +
+            ") " +
+            "GROUP BY ai.category, ai.subCategory",
+    )
+    fun observeSubCategoryItemAggregates(): Flow<List<SubCategoryItemAggRow>>
+
+    @Query(
+        "SELECT COUNT(*) AS completedCount, " +
+            "COALESCE(MAX(scoreTwk), 0) AS bestTwk, " +
+            "COALESCE(AVG(scoreTwk), 0.0) AS avgTwk, " +
+            "COALESCE(MAX(scoreTiu), 0) AS bestTiu, " +
+            "COALESCE(AVG(scoreTiu), 0.0) AS avgTiu, " +
+            "COALESCE(MAX(scoreTkp), 0) AS bestTkp, " +
+            "COALESCE(AVG(scoreTkp), 0.0) AS avgTkp, " +
+            "COALESCE(MAX(total), 0) AS bestTotal, " +
+            "COALESCE(AVG(total), 0.0) AS avgTotal, " +
+            "COALESCE(SUM(total), 0) AS sumTotal " +
+            "FROM attempts WHERE status = 'COMPLETED'",
+    )
+    fun observeCompletedSessionScoreAggregate(): Flow<SessionScoreAggRow>
+
+    @Query("SELECT * FROM attempts WHERE status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT 1")
+    fun observeLatestCompletedAttempt(): Flow<AttemptEntity?>
+
+    @Query("SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT 1")
+    fun observeLatestCompletedLiveTest(): Flow<AttemptEntity?>
+
+    @Query("SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) ASC")
+    fun observeCompletedLiveTestsAsc(): Flow<List<AttemptEntity>>
+
+    @Query("SELECT * FROM attempts WHERE status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT :limit")
+    fun observeCompletedHistory(limit: Int = 100): Flow<List<AttemptEntity>>
+}

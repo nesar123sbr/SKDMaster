@@ -357,6 +357,9 @@ class AttemptRepositoryImpl @Inject constructor(
                         flagged = false,
                         timeSpentMs = 0L,
                         answeredAt = null,
+                        category = item.resolved.category.name,
+                        subCategory = item.resolved.subCategory.name,
+                        maxScore = item.resolved.maxOptionScore,
                     )
                 }
                 database.withTransaction {
@@ -514,6 +517,9 @@ class AttemptRepositoryImpl @Inject constructor(
                     flagged = false,
                     timeSpentMs = 0L,
                     answeredAt = null,
+                    category = resolved.category.name,
+                    subCategory = resolved.subCategory.name,
+                    maxScore = resolved.maxOptionScore,
                 ),
             )
         }

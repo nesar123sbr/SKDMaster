@@ -2,6 +2,7 @@ package id.projectLatihan.skdmaster.data.db
 
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import id.projectLatihan.skdmaster.domain.scoring.StatsAggregator
 
 object SkdMigrations {
     const val CREATE_IMPORT_REPORTS_SQL = """
@@ -46,6 +47,18 @@ object SkdMigrations {
     const val CREATE_REPORTED_VARIATIONS_TIME_INDEX_SQL =
         "CREATE INDEX IF NOT EXISTS `index_reported_variations_reportedAt` ON `reported_variations` (`reportedAt`)"
 
+    const val ADD_ATTEMPT_ITEMS_CATEGORY_SQL =
+        "ALTER TABLE `attempt_items` ADD COLUMN `category` TEXT NOT NULL DEFAULT ''"
+
+    const val ADD_ATTEMPT_ITEMS_SUBCATEGORY_SQL =
+        "ALTER TABLE `attempt_items` ADD COLUMN `subCategory` TEXT NOT NULL DEFAULT ''"
+
+    const val ADD_ATTEMPT_ITEMS_MAXSCORE_SQL =
+        "ALTER TABLE `attempt_items` ADD COLUMN `maxScore` INTEGER NOT NULL DEFAULT 5"
+
+    const val CREATE_ATTEMPT_ITEMS_CAT_INDEX_SQL =
+        "CREATE INDEX IF NOT EXISTS `index_attempt_items_category_subCategory` ON `attempt_items` (`category`, `subCategory`)"
+
     val MIGRATION_1_2: Migration = object : Migration(1, 2) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(CREATE_IMPORT_REPORTS_SQL)
@@ -67,5 +80,32 @@ object SkdMigrations {
         }
     }
 
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+    val MIGRATION_4_5: Migration = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(ADD_ATTEMPT_ITEMS_CATEGORY_SQL)
+            db.execSQL(ADD_ATTEMPT_ITEMS_SUBCATEGORY_SQL)
+            db.execSQL(ADD_ATTEMPT_ITEMS_MAXSCORE_SQL)
+            db.execSQL(CREATE_ATTEMPT_ITEMS_CAT_INDEX_SQL)
+            // Backfill category, subCategory, and maxScore for any pre-existing attempt items
+            val updates = mutableListOf<Array<Any>>()
+            db.query("SELECT `id`, `resolvedJson` FROM `attempt_items`").use { cursor ->
+                while (cursor.moveToNext()) {
+                    val id = cursor.getString(0)
+                    val resolvedJson = cursor.getString(1)
+                    val meta = StatsAggregator.extractItemMetadataFromResolvedJson(resolvedJson)
+                    if (meta != null) {
+                        updates.add(arrayOf(meta.category, meta.subCategory, meta.maxScore, id))
+                    }
+                }
+            }
+            for (args in updates) {
+                db.execSQL(
+                    "UPDATE `attempt_items` SET `category` = ?, `subCategory` = ?, `maxScore` = ? WHERE `id` = ?",
+                    args,
+                )
+            }
+        }
+    }
+
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
 }

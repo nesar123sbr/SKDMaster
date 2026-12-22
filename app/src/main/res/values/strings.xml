@@ -187,6 +187,34 @@
     <string name="stats_header">Statistik &amp; Riwayat</string>
     <string name="stats_empty_title">Belum ada sesi dikerjakan</string>
     <string name="stats_empty_body">Mulai latihan atau simulasi Live Test agar grafik tren, akurasi per submateri, dan riwayat tersimpan di sini.</string>
+    <string name="stats_questions_summary_title">Ringkasan Pengerjaan Soal</string>
+    <string name="stats_overall_worked_time_fmt">Total %1$d soal dikerjakan • Rata-rata %2$.1f detik/soal</string>
+    <string name="stats_binary_row_fmt">%1$s (%2$d soal): Benar %3$d • Salah %4$d • Kosong %5$d • Akurasi %6$.1f%% • %7$.1f dtk/soal</string>
+    <string name="stats_tkp_header_fmt">TKP (%1$d soal): Rata-rata %2$.2f/5 • %3$.1f dtk/soal</string>
+    <string name="stats_session_scores_title">Ringkasan Nilai Sesi Selesai</string>
+    <string name="stats_col_metric">Komponen</string>
+    <string name="stats_col_best">Terbaik</string>
+    <string name="stats_col_avg">Rata-rata</string>
+    <string name="stats_col_last">Terakhir</string>
+    <string name="stats_row_total">Total</string>
+    <string name="stats_all_points_fmt">Jumlah semua poin: %1$d poin (%2$d sesi selesai)</string>
+    <string name="stats_weakest_title">3 Submateri Terlemah</string>
+    <string name="stats_weakest_row_fmt">%1$d. %2$s • %3$s — Capaian %4$.1f%% (%5$d soal)</string>
+    <string name="stats_trend_title">Tren Skor Live Test</string>
+    <string name="stats_trend_empty">Selesaikan minimal satu simulasi Live Test untuk melihat grafik tren skor dan garis ambang batas.</string>
+    <string name="stats_trend_cd_fmt">Grafik tren %1$d sesi Live Test, skor terakhir %2$d, garis ambang %3$d</string>
+    <string name="stats_trend_threshold_legend_fmt">Garis putus-putus: Ambang %1$d</string>
+    <string name="stats_trend_latest_fmt">Terakhir: %1$d / %2$d</string>
+    <string name="stats_subcategories_title">Rincian per Submateri</string>
+    <string name="stats_sub_detail_fmt">%1$d soal • Capaian %2$.1f%% (Skor %3$d/%4$d) • %5$.1f dtk/soal</string>
+    <string name="stats_history_title">Riwayat Sesi Selesai</string>
+    <string name="stats_history_score_fmt">Skor %1$d</string>
+    <string name="stats_history_breakdown_fmt">TWK %1$d • TIU %2$d • TKP %3$d • %4$s</string>
+    <string name="home_progress_summary_title">Ringkasan Progres Belajar</string>
+    <string name="home_binary_summary_fmt">TWK &amp; TIU: Benar %1$d • Salah %2$d • Kosong %3$d • Akurasi %4$.1f%%</string>
+    <string name="home_tkp_summary_fmt">TKP: Rata-rata %1$.2f/5 • Skor 5 sebanyak %2$d dari %3$d soal</string>
+    <string name="home_latest_livetest_title">Hasil Live Test Terakhir</string>
+    <string name="home_latest_livetest_scores_fmt">Total %1$d (TWK %2$d • TIU %3$d • TKP %4$d)</string>
 
     <!-- Pengaturan -->
     <string name="settings_header">Pengaturan Aplikasi</string>

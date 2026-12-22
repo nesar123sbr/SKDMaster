@@ -7,6 +7,7 @@ import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.PackSummary
 import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
+import id.projectLatihan.skdmaster.domain.model.StatsOverview
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
@@ -129,4 +130,8 @@ interface LessonRepository {
 interface BookmarkRepository {
     fun observeBookmarkedIds(targetType: String): Flow<Set<String>>
     suspend fun toggleBookmark(targetType: String, targetId: String)
+}
+
+interface StatsRepository {
+    fun observeStatsOverview(): Flow<StatsOverview>
 }

@@ -21,11 +21,12 @@ class RoomSchemaAndMigrationTest {
     }
 
     @Test
-    fun exportedSchemasV1ToV4MatchMigrations() {
+    fun exportedSchemasV1ToV5MatchMigrations() {
         val v1Json = Json.parseToJsonElement(schemaFile(1).readText()).jsonObject
         val v2Json = Json.parseToJsonElement(schemaFile(2).readText()).jsonObject
         val v3Json = Json.parseToJsonElement(schemaFile(3).readText()).jsonObject
         val v4Json = Json.parseToJsonElement(schemaFile(4).readText()).jsonObject
+        val v5Json = Json.parseToJsonElement(schemaFile(5).readText()).jsonObject
 
         val v1Tables = v1Json["database"]!!.jsonObject["entities"]!!.jsonArray
             .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
@@ -42,12 +43,14 @@ class RoomSchemaAndMigrationTest {
         val v4Tables = v4Entities
             .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
             .toSet()
+        val v5Entities = v5Json["database"]!!.jsonObject["entities"]!!.jsonArray
 
         assertEquals(setOf("import_reports"), v2Tables - v1Tables)
         assertEquals(setOf("reported_variations"), v4Tables - v3Tables)
         assertTrue(SkdMigrations.MIGRATION_1_2.startVersion == 1 && SkdMigrations.MIGRATION_1_2.endVersion == 2)
         assertTrue(SkdMigrations.MIGRATION_2_3.startVersion == 2 && SkdMigrations.MIGRATION_2_3.endVersion == 3)
         assertTrue(SkdMigrations.MIGRATION_3_4.startVersion == 3 && SkdMigrations.MIGRATION_3_4.endVersion == 4)
+        assertTrue(SkdMigrations.MIGRATION_4_5.startVersion == 4 && SkdMigrations.MIGRATION_4_5.endVersion == 5)
 
         val importReportsEntity = v2Entities.first {
             it.jsonObject["tableName"]!!.jsonPrimitive.content == "import_reports"
@@ -84,5 +87,17 @@ class RoomSchemaAndMigrationTest {
                 SkdMigrations.CREATE_REPORTED_VARIATIONS_SQL.contains("`$col`"),
             )
         }
+
+        // Verify v4 -> v5 added category, subCategory, maxScore on attempt_items
+        val v4ItemCols = v4Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "attempt_items"
+        }.jsonObject["fields"]!!.jsonArray.map { it.jsonObject["columnName"]!!.jsonPrimitive.content }.toSet()
+        val v5ItemCols = v5Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "attempt_items"
+        }.jsonObject["fields"]!!.jsonArray.map { it.jsonObject["columnName"]!!.jsonPrimitive.content }.toSet()
+        assertEquals(setOf("category", "subCategory", "maxScore"), v5ItemCols - v4ItemCols)
+        assertTrue(SkdMigrations.ADD_ATTEMPT_ITEMS_CATEGORY_SQL.contains("`category`"))
+        assertTrue(SkdMigrations.ADD_ATTEMPT_ITEMS_SUBCATEGORY_SQL.contains("`subCategory`"))
+        assertTrue(SkdMigrations.ADD_ATTEMPT_ITEMS_MAXSCORE_SQL.contains("`maxScore`"))
     }
 }

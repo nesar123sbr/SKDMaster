@@ -17,6 +17,7 @@ import id.projectLatihan.skdmaster.data.repo.AttemptRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.BookmarkRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.QuestionRepositoryImpl
+import id.projectLatihan.skdmaster.data.repo.StatsRepositoryImpl
 import id.projectLatihan.skdmaster.domain.engine.DefaultQuestionResolutionService
 import id.projectLatihan.skdmaster.domain.engine.FactDataProvider
 import id.projectLatihan.skdmaster.domain.engine.PoolProvider
@@ -40,6 +41,7 @@ import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.domain.repo.LessonRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
+import id.projectLatihan.skdmaster.domain.repo.StatsRepository
 import kotlinx.serialization.json.Json
 import javax.inject.Singleton
 
@@ -136,4 +138,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindBookmarkRepository(impl: BookmarkRepositoryImpl): BookmarkRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStatsRepository(impl: StatsRepositoryImpl): StatsRepository
 }

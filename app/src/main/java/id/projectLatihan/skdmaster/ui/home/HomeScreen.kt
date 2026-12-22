@@ -19,17 +19,20 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,12 +40,15 @@ fun HomeScreen(
     onOpenLearn: () -> Unit,
     onOpenPractice: () -> Unit,
     onOpenLiveTest: () -> Unit,
+    onOpenResult: (String) -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: FoundationViewModel = hiltViewModel(),
+    viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val config = state.config
+    val stats = state.stats
+    val semantic = LocalSemanticColors.current
 
     Column(modifier = modifier.fillMaxSize()) {
         TopAppBar(
@@ -97,6 +103,123 @@ fun HomeScreen(
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
+                    }
+                }
+            }
+
+            if (stats.hasAnyData) {
+                item {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.home_progress_summary_title),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.home_binary_summary_fmt,
+                                    stats.overallBinaryCorrect,
+                                    stats.overallBinaryWrong,
+                                    stats.overallBinaryEmpty,
+                                    stats.overallBinaryAccuracyPercent,
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            if (stats.tkp.total > 0) {
+                                Text(
+                                    text = stringResource(
+                                        R.string.home_tkp_summary_fmt,
+                                        stats.tkp.averageScore,
+                                        stats.tkp.score5Count,
+                                        stats.tkp.total,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                            Text(
+                                text = stringResource(
+                                    R.string.stats_overall_worked_time_fmt,
+                                    stats.totalQuestionsAttempted,
+                                    stats.overallAvgTimeSeconds,
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
+            stats.latestLiveTest?.let { latest ->
+                item {
+                    OutlinedCard(
+                        onClick = { onOpenResult(latest.id) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.home_latest_livetest_title),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.home_latest_livetest_scores_fmt,
+                                    latest.total,
+                                    latest.scoreTwk,
+                                    latest.scoreTiu,
+                                    latest.scoreTkp,
+                                ),
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                text = if (latest.passed) {
+                                    stringResource(R.string.result_status_passed)
+                                } else {
+                                    stringResource(R.string.result_status_failed)
+                                },
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (latest.passed) semantic.success else MaterialTheme.colorScheme.error,
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (stats.weakestSubCategories.isNotEmpty()) {
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = semantic.warningContainer),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.stats_weakest_title),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            stats.weakestSubCategories.forEachIndexed { idx, sub ->
+                                Text(
+                                    text = stringResource(
+                                        R.string.stats_weakest_row_fmt,
+                                        idx + 1,
+                                        sub.category.name,
+                                        sub.subCategory.displayTitle,
+                                        sub.scoreRatioPercent,
+                                        sub.totalCount,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                        }
                     }
                 }
             }

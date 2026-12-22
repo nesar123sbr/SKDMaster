@@ -1,5 +1,6 @@
 package id.projectLatihan.skdmaster.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -98,6 +99,7 @@ data class AttemptEntity(
     indices = [
         Index(value = ["attemptId", "position"], unique = true),
         Index(value = ["questionId"]),
+        Index(value = ["category", "subCategory"]),
     ],
 )
 data class AttemptItemEntity(
@@ -112,6 +114,9 @@ data class AttemptItemEntity(
     val flagged: Boolean,
     val timeSpentMs: Long,
     val answeredAt: Long?,
+    @ColumnInfo(defaultValue = "") val category: String = "",
+    @ColumnInfo(defaultValue = "") val subCategory: String = "",
+    @ColumnInfo(defaultValue = "5") val maxScore: Int = 5,
 )
 
 @Entity(
