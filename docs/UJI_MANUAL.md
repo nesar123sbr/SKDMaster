@@ -87,3 +87,8 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Jalankan **Latihan Topik TIU → Soal Cerita** dengan tingkat `Mudah (1)` lalu `Sulit (3)`; pastikan muncul beragam jenis soal baru (saling susul, campuran, untung-rugi, bunga tunggal, rata-rata gabungan, peluang, himpunan, pipa/kran) dengan angka berbeda dan tingkat kerumitan berbeda.
 - [ ] Jalankan **Latihan Topik TIU → Perbandingan Kuantitatif**; pastikan soal dengan syarat `x < 0` maupun `x²` tidak lagi memiliki jawaban yang sama terus-menerus.
 - [ ] Jalankan **Latihan Topik TKP** 2 sesi berturut-turut; pastikan soal tulis tangan tidak berulang sebelum semua soal lain pada submateri tersebut muncul, sedangkan pada mode **Paket** dan filter **Bookmark / Pernah Salah** semua soal yang sesuai tetap muncul.
+
+### V2 Tahap 4 — Bank Soal Diperbanyak & 21 Materi Mendalam
+- [ ] Tutup dan buka ulang aplikasi; pastikan startup cepat tanpa menumpuk laporan impor ulang untuk pack bawaan yang tidak berubah.
+- [ ] Buka tab **Belajar**, pilih beberapa materi (mis. Nasionalisme, Soal Cerita, Pelayanan Publik); pastikan tampil **Contoh Langkah demi Langkah** dan kotak **JEBAKAN**, lalu ketuk **Contoh lain** berkali-kali untuk memastikan contoh bergilir ke soal-soal berbeda dalam submateri yang sama.
+- [ ] Jalankan **Live Test Penuh (110 soal)** beberapa kali; pastikan ragam skenario TKP, bacaan Bahasa Indonesia, dan soal TWK sangat beragam.

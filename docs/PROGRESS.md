@@ -331,8 +331,32 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
 
 ### Langkah Berikutnya
-- **V2 Tahap 4 — Perbanyak Bank Soal & Perdalam 21 Materi Belajar (+ TAMBAHAN)**:
-  1. Hindari impor ulang pack bawaan saat aplikasi dibuka bila isi file asset tidak berubah (simpan hash konten file).
-  2. Perbanyak TKP (≥ 24 skenario berbeda per submateri = ≥ 144 soal TKP), TWK (≥ 30 butir berbeda per submateri), Bahasa Indonesia (≥ 80 kata baku, ≥ 30 kalimat efektif, ≥ 15 soal bacaan) per batch ~20 soal tervalidasi; patuhi aturan ketat `verified:true` hanya jika sumber resmi dibuka & URL dicatat di `sourceNote`.
-  3. Perdalam 21 materi Belajar (penjelasan, contoh langkah demi langkah, jebakan umum) dan buat tombol "Contoh lain" bergilir ke soal lain di submateri yang sama.
-  4. Buktikan dengan unit test: 3 Live Test penuh berturut-turut dari data asli, tiap dua tes berbagi maksimal 20% soal (`≤ 22 / 110`).
+- **V2 Tahap 4 — Perbanyak Bank Soal & Perdalam 21 Materi Belajar (+ TAMBAHAN)**: Selesai (lihat bagian di bawah).
+
+---
+
+## V2 Tahap 4 — Perbanyak Bank Soal, Perdalam 21 Materi & Skip Impor Aset Tetap (SELESAI)
+
+### Yang Dikerjakan
+- **Optimasi Startup (`AssetPackBootstrap` + `BundledAssetHashPolicy`)**: Menyimpan hash konten FNV-1a berkas pack bawaan di DataStore Preferences; pack bawaan yang isinya tidak berubah dan masih ada di Room kini dilewati otomatis saat aplikasi dibuka.
+- **Rotasi "Contoh lain" Belajar (`LessonRepositoryImpl`)**: Tombol **Contoh lain** kini bergilir lintas soal aktif lain di submateri yang sama (tidak lagi hanya mengacak ulang 1 ID soal).
+- **Perluasan Bank Soal per Batch Tervalidasi (~20–24 soal/batch, seluruh soal baru `reviewed:false`, tanpa fakta karangan)**:
+  - **TKP (Batch 1–4)**: +96 skenario kerja nyata berbeda → genap **144 soal TKP** (**24 skenario berbeda per submateri** × 6 submateri), bobot 1–5 seimbang, lolos batas bias panjang opsi ≤ 40%.
+  - **TWK (Batch 5–8)**: +88 soal konseptual/situasional baru → **NASIONALISME 30 butir** (25 statis + 5 fakta), **INTEGRITAS 31 butir** (25 statis + 6 fakta), **BELA_NEGARA 30 butir** (25 statis + 5 fakta), **EMPAT_KONSENSUS 35 butir** (25 statis + 10 fakta).
+  - **Bahasa Indonesia (Batch 9)**: memperluas `assets/facts/bahasa_indonesia.json` menjadi **108 pasangan kata baku KBBI** (dicek teliti sesuai KBBI), **12 soal imbuhan `meN-`**, **32 kalimat efektif**, serta +18 soal bacaan (`passage`) di `pack_twk_bahasa_v2.json` (total **19 soal bacaan** dan 173 butir berbeda).
+- **Pendalaman 21 Materi Belajar (Batch 10)**: Seluruh 21 materi di `assets/lessons/lessons_skd_2026.json` diperdalam dengan penjelasan utuh, **Contoh Langkah demi Langkah**, serta callout **Jebakan Umum (`JEBAKAN`)**, seluruhnya `reviewed:false`.
+- **Unit test baru (`Tahap4BankAndLiveTestDiversityTest`, 3 tes)**:
+  - Membuktikan **3 Live Test penuh (110 soal) berturut-turut** dari data aset asli dengan memori tumpukan kartu & variasi 10 sesi berbagi **≤ 20% soal** pada setiap pasangan tes.
+  - Membuktikan kuota minimal TKP (≥ 24/submateri), TWK (≥ 30/submateri), Bahasa Indonesia (≥ 80 baku, ≥ 30 kalimat efektif, ≥ 15 bacaan), 21 materi mendalam, serta logika skip impor aset.
+
+### Bukti Gerbang
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 3m 46s`
+- Jumlah tes: **62 unit test** (22 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus; 0 import `android.*` di `domain/` & `core/`.
+- Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Langkah Berikutnya
+- **V2 Tahap 5 — "Buat Soal dengan AI" Offline (+ TAMBAHAN)**:
+  1. Simpan template prompt di `assets/prompts/` (format JSON, aturan validator, daftar ringkas soal yang sudah ada di submateri terpilih).
+  2. Di layar Bank Soal: pilih submateri non-figural & jumlah soal → susun prompt dengan tombol **Salin**, lalu tempel hasil JSON dari AI mana pun (bersihkan pagar markdown ```` ```json ````), paksa ID soal & `packId` buatan app berawalan `ai-` (abaikan ID dari AI), paksa `reviewed:false`, hanya terima `STATIC` non-figural, lewatkan validator & linter, tampilkan laporan, dan impor.
+  3. Soal hasil impor AI (`packId` berawalan `ai-` & `reviewed=false`) tidak masuk Live Test sebelum pengguna memeriksa kunci & menekan **"Sudah kucek"**.
