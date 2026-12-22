@@ -23,7 +23,91 @@
     {"baku": "cenderamata", "tidakBaku": "cinderamata"},
     {"baku": "diagnosis", "tidakBaku": "diagnosa"},
     {"baku": "efektif", "tidakBaku": "efektip"},
-    {"baku": "kreativitas", "tidakBaku": "kreatifitas"}
+    {"baku": "kreativitas", "tidakBaku": "kreatifitas"},
+    {"baku": "abjad", "tidakBaku": "abjat"},
+    {"baku": "advokat", "tidakBaku": "adpokat"},
+    {"baku": "afdal", "tidakBaku": "afdol"},
+    {"baku": "aktif", "tidakBaku": "aktip"},
+    {"baku": "akuarium", "tidakBaku": "aquarium"},
+    {"baku": "alpa", "tidakBaku": "alfa"},
+    {"baku": "ambulans", "tidakBaku": "ambulan"},
+    {"baku": "andal", "tidakBaku": "handal"},
+    {"baku": "anggota", "tidakBaku": "anggauta"},
+    {"baku": "anugerah", "tidakBaku": "anugrah"},
+    {"baku": "asas", "tidakBaku": "azas"},
+    {"baku": "asasi", "tidakBaku": "azasi"},
+    {"baku": "atmosfer", "tidakBaku": "atmosfir"},
+    {"baku": "autentik", "tidakBaku": "otentik"},
+    {"baku": "autopsi", "tidakBaku": "otopsi"},
+    {"baku": "baterai", "tidakBaku": "batere"},
+    {"baku": "bazar", "tidakBaku": "bazaar"},
+    {"baku": "aksesori", "tidakBaku": "aksesoris"},
+    {"baku": "bujet", "tidakBaku": "budget"},
+    {"baku": "bus", "tidakBaku": "bis"},
+    {"baku": "cabai", "tidakBaku": "cabe"},
+    {"baku": "cedera", "tidakBaku": "cidera"},
+    {"baku": "cendekiawan", "tidakBaku": "cendikiawan"},
+    {"baku": "daftar", "tidakBaku": "daptar"},
+    {"baku": "amendemen", "tidakBaku": "amandemen"},
+    {"baku": "definisi", "tidakBaku": "difinisi"},
+    {"baku": "dekret", "tidakBaku": "dekrit"},
+    {"baku": "detail", "tidakBaku": "detil"},
+    {"baku": "detergen", "tidakBaku": "deterjen"},
+    {"baku": "dipersilakan", "tidakBaku": "dipersilahkan"},
+    {"baku": "ekosistem", "tidakBaku": "ekosistim"},
+    {"baku": "ekspor", "tidakBaku": "eksport"},
+    {"baku": "ekstrem", "tidakBaku": "ekstrim"},
+    {"baku": "elite", "tidakBaku": "elit"},
+    {"baku": "faksimile", "tidakBaku": "faksimili"},
+    {"baku": "filosofi", "tidakBaku": "pilosofi"},
+    {"baku": "fondasi", "tidakBaku": "pondasi"},
+    {"baku": "formal", "tidakBaku": "formil"},
+    {"baku": "foto", "tidakBaku": "photo"},
+    {"baku": "fotokopi", "tidakBaku": "fotocopy"},
+    {"baku": "frustrasi", "tidakBaku": "frustasi"},
+    {"baku": "gizi", "tidakBaku": "gisi"},
+    {"baku": "geladi", "tidakBaku": "gladi"},
+    {"baku": "gua", "tidakBaku": "goa"},
+    {"baku": "hafal", "tidakBaku": "hapal"},
+    {"baku": "hakikat", "tidakBaku": "hakekat"},
+    {"baku": "embus", "tidakBaku": "hembus"},
+    {"baku": "higiene", "tidakBaku": "hiegene"},
+    {"baku": "hipotesis", "tidakBaku": "hipotesa"},
+    {"baku": "ijazah", "tidakBaku": "ijasah"},
+    {"baku": "ikhlas", "tidakBaku": "iklas"},
+    {"baku": "impor", "tidakBaku": "import"},
+    {"baku": "indra", "tidakBaku": "indera"},
+    {"baku": "insaf", "tidakBaku": "insyaf"},
+    {"baku": "intelijen", "tidakBaku": "inteligen"},
+    {"baku": "interogasi", "tidakBaku": "interograsi"},
+    {"baku": "istri", "tidakBaku": "isteri"},
+    {"baku": "jenazah", "tidakBaku": "jenasah"},
+    {"baku": "jenderal", "tidakBaku": "jendral"},
+    {"baku": "kaidah", "tidakBaku": "kaedah"},
+    {"baku": "karena", "tidakBaku": "karna"},
+    {"baku": "kategori", "tidakBaku": "katagori"},
+    {"baku": "kompleks", "tidakBaku": "komplek"},
+    {"baku": "kuitansi", "tidakBaku": "kwitansi"},
+    {"baku": "lembap", "tidakBaku": "lembab"},
+    {"baku": "manajemen", "tidakBaku": "managemen"},
+    {"baku": "merek", "tidakBaku": "merk"},
+    {"baku": "meterai", "tidakBaku": "materai"},
+    {"baku": "museum", "tidakBaku": "musium"},
+    {"baku": "napas", "tidakBaku": "nafas"},
+    {"baku": "objektif", "tidakBaku": "obyektif"},
+    {"baku": "paham", "tidakBaku": "faham"},
+    {"baku": "paspor", "tidakBaku": "pasport"},
+    {"baku": "peduli", "tidakBaku": "perduli"},
+    {"baku": "persentase", "tidakBaku": "prosentase"},
+    {"baku": "provinsi", "tidakBaku": "propinsi"},
+    {"baku": "sekadar", "tidakBaku": "sekedar"},
+    {"baku": "sekretaris", "tidakBaku": "sekertaris"},
+    {"baku": "standar", "tidakBaku": "standard"},
+    {"baku": "standardisasi", "tidakBaku": "standarisasi"},
+    {"baku": "survei", "tidakBaku": "survey"},
+    {"baku": "teladan", "tidakBaku": "tauladan"},
+    {"baku": "utang", "tidakBaku": "hutang"},
+    {"baku": "zaman", "tidakBaku": "jaman"}
   ],
   "affixItems": [
     {
@@ -67,6 +151,48 @@
       "correct": "menyukseskan",
       "wrong": ["mensukseskan", "mesukseskan", "mengsukseskan", "memsukseskan"],
       "reason": "Fonem awal /s/ pada kata dasar 'sukses' luluh saat bertemu awalan meN-, sehingga menjadi 'menyukseskan'."
+    },
+    {
+      "base": "produksi",
+      "prefix": "meN-",
+      "correct": "memproduksi",
+      "wrong": ["memeroduksi", "meproduksi", "menproduksi", "mengproduksi"],
+      "reason": "Gugus konsonan awal /pr/ pada kata serapan 'produksi' tidak luluh saat bertemu awalan meN-, sehingga menjadi 'memproduksi'."
+    },
+    {
+      "base": "kritik",
+      "prefix": "meN-",
+      "correct": "mengkritik",
+      "wrong": ["mengeritik", "mengritik", "mekritik", "menkritik"],
+      "reason": "Gugus konsonan awal /kr/ pada 'kritik' tidak luluh saat diberi awalan meN-, menghasilkan bentuk baku 'mengkritik'."
+    },
+    {
+      "base": "koordinasi",
+      "prefix": "meN- + -kan",
+      "correct": "mengoordinasikan",
+      "wrong": ["mengkoordinasikan", "menkoordinasikan", "mekoordinasikan", "memkoordinasikan"],
+      "reason": "Fonem tunggal /k/ diikuti vokal pada 'koordinasi' luluh saat bertemu meN-, sehingga menjadi 'mengoordinasikan'."
+    },
+    {
+      "base": "taat",
+      "prefix": "meN- + -i",
+      "correct": "menaati",
+      "wrong": ["mentaati", "metaati", "mengtaati", "memtaati"],
+      "reason": "Fonem awal /t/ pada 'taat' luluh ketika bertemu awalan meN-, menghasilkan bentuk baku 'menaati'."
+    },
+    {
+      "base": "parkir",
+      "prefix": "meN-",
+      "correct": "memarkir",
+      "wrong": ["memparkir", "meparkir", "menparkir", "mengparkir"],
+      "reason": "Fonem awal /p/ tunggal yang diikuti vokal pada 'parkir' luluh saat bertemu meN-, menjadi 'memarkir'."
+    },
+    {
+      "base": "syukur",
+      "prefix": "meN- + -i",
+      "correct": "mensyukuri",
+      "wrong": ["menyukuri", "mesyukuri", "mengsyukuri", "memsyukuri"],
+      "reason": "Digraf konsonan /sy/ pada 'syukur' tidak luluh saat bertemu meN-, sehingga bentuk bakunya 'mensyukuri'."
     }
   ],
   "effectiveSentences": [
@@ -119,6 +245,276 @@
         "Pada rapat evaluasi membahas mengenai peningkatan mutu pelayanan publik."
       ],
       "reason": "Subjek kalimat tidak boleh didahului preposisi ('di dalam', 'pada') yang membuat kalimat kehilangan subjek, dan 'membahas' tidak memerlukan 'tentang/mengenai'."
+    },
+    {
+      "effective": "Peserta wajib mematuhi tata tertib selama ujian berlangsung.",
+      "ineffective": [
+        "Bagi seluruh para peserta diwajibkan harus mematuhi tata tertib selama ujian berlangsung.",
+        "Kepada setiap peserta wajib harus mematuhi semua tata tertib selama ujian berlangsung.",
+        "Untuk peserta wajib harus mematuhi tata tertib selama ujian berlangsung.",
+        "Bagi peserta wajib menaati dan mematuhi tata tertib selama ujian berlangsung."
+      ],
+      "reason": "Menghilangkan preposisi 'bagi/kepada/untuk' sebelum subjek serta tidak menggabungkan kata bermakna sama 'wajib harus'."
+    },
+    {
+      "effective": "Pemerintah daerah memperbaiki jembatan yang rusak akibat banjir.",
+      "ineffective": [
+        "Oleh pemerintah daerah memperbaiki jembatan yang rusak akibat daripada banjir.",
+        "Pemerintah daerah melakukan perbaikan memperbaiki jembatan yang rusak karena sebab banjir.",
+        "Dari pemerintah daerah memperbaiki jembatan yang rusak akibat banjir.",
+        "Pemerintah daerah memperbaiki daripada jembatan yang rusak akibat banjir."
+      ],
+      "reason": "Kalimat efektif memiliki subjek jelas tanpa kata depan 'oleh/dari' dan menghindari kata mubazir 'daripada' atau 'karena sebab'."
+    },
+    {
+      "effective": "Pelatihan ini bertujuan meningkatkan keterampilan pengolahan data pegawai.",
+      "ineffective": [
+        "Pelatihan ini bertujuan untuk agar supaya meningkatkan keterampilan pengolahan data pegawai.",
+        "Adapun tujuan daripada pelatihan ini adalah untuk meningkatkan keterampilan pengolahan data.",
+        "Pelatihan ini memiliki tujuan demi untuk meningkatkan keterampilan pengolahan data pegawai.",
+        "Dalam pelatihan ini bertujuan untuk meningkatkan keterampilan pengolahan data pegawai."
+      ],
+      "reason": "Kata kerja 'bertujuan' cukup diikuti langsung pelengkap tanpa menumpuk konjungsi 'untuk agar supaya' atau 'demi untuk'."
+    },
+    {
+      "effective": "Berkas lamaran harus diunggah sebelum batas waktu berakhir.",
+      "ineffective": [
+        "Berkas lamaran mesti wajib harus diunggah sebelum batas waktu berakhir.",
+        "Untuk berkas lamaran harus segera diunggah sebelum batas waktu berakhir.",
+        "Berkas lamaran harus diunggah terlebih dahulu sebelum batas waktu berakhir selesai.",
+        "Bagi berkas lamaran wajib harus diunggah sebelum batas waktu berakhir."
+      ],
+      "reason": "Kalimat hemat memilih satu kata modalitas ('harus') dan tidak membubuhkan preposisi di depan subjek."
+    },
+    {
+      "effective": "Kepala dinas menyampaikan sambutan pembukaan secara singkat.",
+      "ineffective": [
+        "Waktu dan tempat kami persilakan kepada kepala dinas untuk menyampaikan sambutan.",
+        "Kepada Bapak Kepala Dinas waktu dan tempat kami persilakan menyampaikan sambutan.",
+        "Kepala dinas memberikan menyampaikan kata sambutan pembukaan secara singkat.",
+        "Oleh kepala dinas menyampaikan sambutan pembukaan secara singkat sekali."
+      ],
+      "reason": "Yang dipersilakan berbicara adalah orangnya, bukan 'waktu dan tempat', serta hindari kata kerja ganda."
+    },
+    {
+      "effective": "Siswa baru berkumpul di halaman sekolah pukul tujuh pagi.",
+      "ineffective": [
+        "Para siswa-siswa baru berkumpul di halaman sekolah pada jam tujuh pagi hari.",
+        "Seluruh siswa-siswa baru saling berkumpul di halaman sekolah pukul tujuh pagi.",
+        "Banyak siswa-siswa baru berkumpul di halaman sekolah pukul tujuh pagi hari.",
+        "Semua para siswa baru berkumpul di halaman sekolah pukul tujuh pagi."
+      ],
+      "reason": "Hindari penjamakan ganda seperti 'para siswa-siswa', 'seluruh siswa-siswa', atau 'banyak siswa-siswa'."
+    },
+    {
+      "effective": "Meskipun hujan turun deras, peserta tetap mengikuti kegiatan sampai selesai.",
+      "ineffective": [
+        "Meskipun hujan turun deras, namun peserta tetap mengikuti kegiatan sampai selesai.",
+        "Walaupun hujan turun deras, tetapi peserta tetap mengikuti kegiatan sampai selesai.",
+        "Kendati hujan turun deras, akan tetapi peserta tetap mengikuti kegiatan sampai selesai.",
+        "Meskipun tetapi hujan turun deras, peserta tetap mengikuti kegiatan sampai selesai."
+      ],
+      "reason": "Konjungsi pertentangan 'meskipun/walaupun' tidak boleh dipasangkan lagi dengan 'namun/tetapi' dalam satu kalimat."
+    },
+    {
+      "effective": "Karena jalan utama sedang diperbaiki, arus kendaraan dialihkan ke jalur alternatif.",
+      "ineffective": [
+        "Karena jalan utama sedang diperbaiki, maka arus kendaraan dialihkan ke jalur alternatif.",
+        "Sebab karena jalan utama sedang diperbaiki, maka arus kendaraan dialihkan.",
+        "Oleh karena jalan utama sedang diperbaiki, sehingga arus kendaraan dialihkan.",
+        "Karena sebab jalan utama sedang diperbaiki, lalu maka arus kendaraan dialihkan."
+      ],
+      "reason": "Konjungsi sebab 'karena' tidak dipasangkan dengan 'maka' atau 'sehingga' dalam kalimat majemuk bertingkat baku."
+    },
+    {
+      "effective": "Buku pedoman itu sudah saya baca hingga halaman terakhir.",
+      "ineffective": [
+        "Buku pedoman itu saya sudah baca hingga halaman terakhir.",
+        "Buku pedoman itu telah saya sudah membacanya hingga halaman terakhir.",
+        "Buku pedoman itu sudah dibaca oleh saya hingga halaman terakhir.",
+        "Daripada buku pedoman itu sudah saya baca hingga halaman terakhir."
+      ],
+      "reason": "Pada konstruksi pasif persona pertama, aspek 'sudah' diletakkan sebelum pronomina 'saya', bukan disisipkan di antara pelaku dan kata kerja."
+    },
+    {
+      "effective": "Tim survei mencatat, mengolah, dan menyajikan data secara akurat.",
+      "ineffective": [
+        "Tim survei mencatat, pengolahan, dan menyajikan data secara akurat.",
+        "Tim survei pencatatan, mengolah, dan disajikan data secara akurat.",
+        "Tim survei mencatat, mengolah, dan penyajian data secara akurat.",
+        "Tim survei dicatat, mengolah, dan menyajikan data secara akurat."
+      ],
+      "reason": "Kalimat efektif menjaga kesejajaran bentuk kata (paralelisme): mencatat, mengolah, dan menyajikan sama-sama verba aktif meN-."
+    },
+    {
+      "effective": "Pengunjung perpustakaan diminta menjaga ketenangan ruang baca.",
+      "ineffective": [
+        "Bagi para pengunjung perpustakaan diminta agar supaya menjaga ketenangan ruang baca.",
+        "Kepada pengunjung perpustakaan dimohon untuk harap menjaga ketenangan ruang baca.",
+        "Pengunjung perpustakaan diminta harap agar menjaga ketenangan di dalam ruang baca.",
+        "Untuk pengunjung perpustakaan diminta menjaga ketenangan ruang baca."
+      ],
+      "reason": "Menghindari preposisi pembuka sebelum subjek dan pemborosan sinonim perintah seperti 'dimohon untuk harap'."
+    },
+    {
+      "effective": "Hasil penelitian ini membuktikan pentingnya literasi digital bagi masyarakat.",
+      "ineffective": [
+        "Dari hasil penelitian ini membuktikan tentang pentingnya literasi digital bagi masyarakat.",
+        "Pada hasil penelitian ini membuktikan bahwa pentingnya literasi digital bagi masyarakat.",
+        "Hasil daripada penelitian ini membuktikan mengenai pentingnya literasi digital.",
+        "Dalam hasil penelitian ini membuktikan pentingnya literasi digital bagi masyarakat."
+      ],
+      "reason": "Menghilangkan preposisi di depan subjek dan menghindari kata 'daripada/tentang' yang tidak diperlukan."
+    },
+    {
+      "effective": "Kami mengucapkan terima kasih atas perhatian dan kerja sama Bapak.",
+      "ineffective": [
+        "Atas perhatiannya dan kerja samanya Bapak, kami ucapkan banyak terima kasih.",
+        "Kami menghaturkan banyak-banyak terima kasih atas perhatian daripada Bapak.",
+        "Atas segala perhatiannya, maka kami mengucapkan terima kasih sebesar-besarnya.",
+        "Kami mengucapkan terima kasih atas perhatiannya Bapak selama ini."
+      ],
+      "reason": "Menggunakan sapaan langsung 'Bapak' tanpa klitika '-nya' yang merujuk orang ketiga serta menghindari pengulangan berlebihan."
+    },
+    {
+      "effective": "Harga bahan pangan di pasar tradisional mulai stabil pekan ini.",
+      "ineffective": [
+        "Harga daripada bahan pangan di pasar tradisional mulai stabil pekan ini.",
+        "Mengenai harga bahan pangan di pasar tradisional mulai stabil pada pekan ini.",
+        "Harga bahan pangan di pasar tradisional telah mulai stabil kembali lagi pekan ini.",
+        "Untuk harga bahan pangan di pasar tradisional mulai stabil pekan ini."
+      ],
+      "reason": "Subjek langsung 'Harga bahan pangan' tanpa preposisi dan tanpa kata mubazir 'kembali lagi'."
+    },
+    {
+      "effective": "Setiap pegawai berhak mengikuti pelatihan pengembangan kompetensi.",
+      "ineffective": [
+        "Setiap semua pegawai berhak untuk bisa mengikuti pelatihan pengembangan kompetensi.",
+        "Bagi setiap pegawai berhak mengikuti pelatihan pengembangan kompetensi.",
+        "Setiap para pegawai berhak mengikuti pelatihan pengembangan kompetensi.",
+        "Kepada setiap pegawai berhak mengikuti pelatihan pengembangan kompetensi."
+      ],
+      "reason": "Kata 'setiap' tidak digabung dengan 'semua/para' dan tidak diawali kata depan 'bagi/kepada'."
+    },
+    {
+      "effective": "Para peneliti memaparkan temuan lapangan di hadapan dewan penguji.",
+      "ineffective": [
+        "Para peneliti-peneliti memaparkan temuan lapangan di hadapan dewan penguji.",
+        "Oleh para peneliti memaparkan temuan lapangan di hadapan dewan penguji.",
+        "Para peneliti menjelaskan memaparkan temuan lapangan di depan hadapan penguji.",
+        "Semua para peneliti memaparkan temuan lapangan di hadapan dewan penguji."
+      ],
+      "reason": "Kalimat efektif menghindari bentuk jamak ganda ('para peneliti-peneliti', 'semua para') dan kata ganda ('depan hadapan')."
+    },
+    {
+      "effective": "Gedung pelayanan baru itu diresmikan bulan lalu.",
+      "ineffective": [
+        "Gedung pelayanan baru itu telah diresmikan pada bulan yang lalu kemarin.",
+        "Untuk gedung pelayanan baru itu diresmikan bulan lalu.",
+        "Daripada gedung pelayanan baru itu diresmikan pada bulan lalu.",
+        "Gedung pelayanan baru itu diresmikan sejak bulan lalu kemarin."
+      ],
+      "reason": "Keterangan waktu 'bulan lalu' sudah jelas tanpa perlu tambahan pleonasme 'kemarin' atau preposisi subjek."
+    },
+    {
+      "effective": "Masyarakat menyambut baik pembukaan jalur bus antarkota tersebut.",
+      "ineffective": [
+        "Masyarakat menyambut dengan sangat baik sekali pembukaan jalur bus antarkota tersebut.",
+        "Bagi masyarakat menyambut baik pembukaan jalur bus antarkota tersebut.",
+        "Masyarakat menerima menyambut baik pembukaan jalur bus antarkota tersebut.",
+        "Oleh masyarakat menyambut baik pembukaan jalur bus antarkota tersebut."
+      ],
+      "reason": "Menghindari penguat ganda 'sangat ... sekali' dan menjaga struktur subjek-predikat tetap lugas."
+    },
+    {
+      "effective": "Daftar nama penerima bantuan telah diumumkan di papan informasi desa.",
+      "ineffective": [
+        "Adapun daftar nama-nama penerima bantuan telah diumumkan di papan informasi desa.",
+        "Daftar nama penerima bantuan sudah telah diumumkan di papan informasi desa.",
+        "Untuk daftar nama penerima bantuan telah diumumkan di papan informasi desa.",
+        "Daftar sekalian nama-nama penerima bantuan telah diumumkan di papan informasi desa."
+      ],
+      "reason": "Menghindari kata aspek ganda 'sudah telah' serta penjamakan ganda 'daftar nama-nama'."
+    },
+    {
+      "effective": "Ia mengundurkan diri dari panitia karena harus melanjutkan studi.",
+      "ineffective": [
+        "Ia mundur ke belakang mengundurkan diri dari panitia karena harus studi.",
+        "Ia mengundurkan diri dari panitia disebabkan karena harus melanjutkan studi.",
+        "Ia mengundurkan diri keluar dari panitia sebab karena harus melanjutkan studi.",
+        "Dikarenakan ia harus melanjutkan studi, maka ia mengundurkan diri dari panitia."
+      ],
+      "reason": "Menghindari pleonasme 'mundur ke belakang' dan gabungan konjungsi ganda 'disebabkan karena'."
+    },
+    {
+      "effective": "Panitia menyediakan fasilitas ramah disabilitas di seluruh gedung layanan.",
+      "ineffective": [
+        "Dari pihak panitia menyediakan fasilitas ramah disabilitas di seluruh gedung layanan.",
+        "Panitia menyediakan memberikan fasilitas ramah disabilitas di seluruh gedung layanan.",
+        "Panitia menyediakan fasilitas ramah disabilitas di dalam seluruh gedung layanan semua.",
+        "Oleh panitia menyediakan fasilitas ramah disabilitas di seluruh gedung layanan."
+      ],
+      "reason": "Subjek 'Panitia' langsung diikuti satu predikat jelas 'menyediakan' tanpa preposisi pembuka."
+    },
+    {
+      "effective": "Surat permohonan tersebut perlu dilengkapi tanda tangan pemohon.",
+      "ineffective": [
+        "Surat permohonan tersebut perlu agar dilengkapi dengan tanda tangan pemohon.",
+        "Pada surat permohonan tersebut perlu dilengkapi tanda tangan pemohon.",
+        "Surat permohonan tersebut amat sangat perlu sekali dilengkapi tanda tangan pemohon.",
+        "Untuk surat permohonan tersebut perlu dilengkapi tanda tangan pemohon."
+      ],
+      "reason": "Kalimat hemat menghilangkan preposisi sebelum subjek dan penguat berlapis 'amat sangat ... sekali'."
+    },
+    {
+      "effective": "Warga membersihkan saluran air untuk mencegah genangan saat musim hujan.",
+      "ineffective": [
+        "Warga membersihkan saluran air demi untuk agar mencegah genangan saat musim hujan.",
+        "Para warga-warga membersihkan saluran air untuk mencegah genangan saat musim hujan.",
+        "Warga melakukan pembersihan membersihkan saluran air guna untuk mencegah genangan.",
+        "Oleh warga membersihkan saluran air untuk mencegah genangan saat musim hujan."
+      ],
+      "reason": "Menggunakan satu kata penghubung tujuan 'untuk' tanpa menumpuk 'demi untuk agar' maupun 'guna untuk'."
+    },
+    {
+      "effective": "Laporan keuangan triwulan ini memuat rincian penerimaan dan pengeluaran.",
+      "ineffective": [
+        "Di dalam laporan keuangan triwulan ini memuat rincian penerimaan dan pengeluaran.",
+        "Pada laporan keuangan triwulan ini berisi memuat rincian penerimaan dan pengeluaran.",
+        "Laporan keuangan triwulan ini memuat tentang rincian daripada penerimaan.",
+        "Dalam laporan keuangan triwulan ini memuat rincian penerimaan dan pengeluaran."
+      ],
+      "reason": "Menghapus preposisi 'di dalam/pada/dalam' sebelum subjek agar struktur kalimat lengkap dan jelas."
+    },
+    {
+      "effective": "Para petani memanen padi lebih awal karena cuaca sangat mendukung.",
+      "ineffective": [
+        "Para petani-petani memanen padi lebih awal karena cuaca sangat mendukung.",
+        "Karena cuaca sangat mendukung sekali, maka para petani memanen padi lebih awal.",
+        "Petani memanen padi lebih awal disebabkan oleh karena cuaca mendukung.",
+        "Semua para petani memanen padi lebih awal sebab karena cuaca mendukung."
+      ],
+      "reason": "Menghindari jamak ganda, penguat ganda 'sangat ... sekali', serta konjungsi rangkap 'karena ... maka'."
+    },
+    {
+      "effective": "Dokter menyarankan pasien memperbanyak minum air putih dan beristirahat cukup.",
+      "ineffective": [
+        "Dokter menyarankan kepada pasien agar supaya memperbanyak minum air putih.",
+        "Dokter memberi saran menyarankan pasien memperbanyak minum air putih.",
+        "Oleh dokter menyarankan pasien agar memperbanyak minum air putih dan istirahat.",
+        "Dokter menyarankan pasien untuk memperbanyak minum air putih saja cukup."
+      ],
+      "reason": "Kalimat efektif menggunakan satu predikat jelas 'menyarankan' tanpa kata mubazir."
+    },
+    {
+      "effective": "Program penghijauan kota memerlukan dukungan aktif seluruh lapisan masyarakat.",
+      "ineffective": [
+        "Program penghijauan kota sangat memerlukan sekali dukungan seluruh lapisan masyarakat.",
+        "Untuk program penghijauan kota memerlukan dukungan aktif seluruh lapisan masyarakat.",
+        "Program penghijauan kota membutuhkan memerlukan dukungan aktif masyarakat.",
+        "Bagi program penghijauan kota memerlukan dukungan aktif seluruh masyarakat."
+      ],
+      "reason": "Menghindari kata kerja sinonim ganda 'membutuhkan memerlukan' dan penguat ganda 'sangat ... sekali'."
     }
   ]
 }

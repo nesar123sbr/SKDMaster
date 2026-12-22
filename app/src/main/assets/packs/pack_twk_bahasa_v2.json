@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_twk_bahasa_v2",
+  "title": "Paket TWK V2 — Bahasa Indonesia (Bacaan & Evaluasi Teks)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "twk-v2-bi-01",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "gagasan_utama"],
+      "difficulty": 1,
+      "passage": "Digitalisasi arsip desa tidak hanya memindahkan dokumen kertas ke dalam komputer, tetapi juga menuntut perubahan kebiasaan kerja aparatur. Tanpa penamaan berkas yang seragam dan pencadangan rutin, berkas digital justru berisiko lebih sulit ditemukan dibandingkan map fisik. Oleh sebab itu, pelatihan tata kelola data menjadi langkah awal sebelum perangkat baru digunakan.",
+      "stem": "Gagasan utama paragraf bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Digitalisasi arsip desa menuntut tata kelola dan pelatihan kerja, bukan sekadar perangkat.", "score": 5},
+        {"id": "b", "text": "Map kertas fisik selalu lebih aman dan cepat diakses daripada komputer kantor.", "score": 0},
+        {"id": "c", "text": "Seluruh arsip kertas di desa sebaiknya dimusnahkan segera setelah dipindai.", "score": 0},
+        {"id": "d", "text": "Pengadaan komputer baru merupakan satu-satunya syarat keberhasilan arsip desa.", "score": 0},
+        {"id": "e", "text": "Aparatur desa tidak memerlukan pencadangan data jika memakai komputer modern.", "score": 0}
+      ],
+      "explanation": "Kalimat utama dan penutup menekankan bahwa digitalisasi arsip memerlukan perubahan kebiasaan kerja, tata kelola, dan pelatihan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-02",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "simpulan"],
+      "difficulty": 2,
+      "passage": "Dalam lima tahun terakhir, penggunaan angkutan umum di tiga kota menengah meningkat ketika jadwal keberangkatan dapat dipantau secara akurat dan halte penghubung dibuat teduh. Sebaliknya, penurunan tarif tanpa kepastian waktu tunggu tidak banyak menarik penumpang baru. Temuan ini menunjukkan bahwa keandalan layanan sering lebih menentukan pilihan warga daripada potongan harga semata.",
+      "stem": "Simpulan paling tepat yang sesuai dengan isi bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Kepastian jadwal dan kenyamanan halte lebih efektif menarik penumpang daripada sekadar diskon.", "score": 5},
+        {"id": "b", "text": "Tarif angkutan umum harus dinaikkan setinggi mungkin agar warga mau berpindah.", "score": 0},
+        {"id": "c", "text": "Masyarakat kota menengah menolak seluruh jenis angkutan umum walau jadwalnya tepat.", "score": 0},
+        {"id": "d", "text": "Penurunan tarif secara drastis merupakan satu-satunya faktor peningkatan penumpang.", "score": 0},
+        {"id": "e", "text": "Pembangunan halte teduh tidak memiliki pengaruh apa pun terhadap minat pengguna.", "score": 0}
+      ],
+      "explanation": "Bacaan membandingkan keandalan jadwal dan kenyamanan halte terhadap penurunan tarif, lalu menyimpulkan keandalan lebih menentukan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-03",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "informasi_tersurat"],
+      "difficulty": 1,
+      "passage": "Perpustakaan daerah mencatat lonjakan pengunjung remaja setelah membuka ruang diskusi bersama dan menambah koleksi buku keterampilan praktis. Sebelumnya, pengunjung didominasi pelajar yang hanya datang menjelang ujian semester. Pengelola kini menambahkan jadwal kelas literasi informasi tiap Sabtu pagi agar pengunjung mampu menyaring berita daring dengan kritis.",
+      "stem": "Pernyataan yang sesuai dengan informasi tersurat pada bacaan adalah...",
+      "options": [
+        {"id": "a", "text": "Ruang diskusi dan koleksi keterampilan praktis mendorong kenaikan pengunjung remaja.", "score": 5},
+        {"id": "b", "text": "Kelas literasi informasi diselenggarakan setiap hari kerja mulai pagi hingga sore.", "score": 0},
+        {"id": "c", "text": "Perpustakaan daerah menutup layanan peminjaman buku pelajaran bagi para pelajar.", "score": 0},
+        {"id": "d", "text": "Jumlah pengunjung remaja justru menurun drastis setelah ruang diskusi dibuka.", "score": 0},
+        {"id": "e", "text": "Pengunjung perpustakaan saat ini hanya berasal dari kalangan pelajar menjelang ujian.", "score": 0}
+      ],
+      "explanation": "Kalimat pertama secara eksplisit menyatakan lonjakan pengunjung remaja dipicu ruang diskusi dan koleksi keterampilan praktis.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-04",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "evaluasi_argumen"],
+      "difficulty": 3,
+      "passage": "Sebuah artikel berpendapat bahwa pengurangan sampah plastik di pasar tradisional cukup dilakukan dengan memasang papan larangan di pintu masuk. Namun, pengamatan di empat pasar menunjukkan banyak pedagang belum memiliki alternatif kemasan ramah lingkungan yang harganya terjangkau. Akibatnya, kantong plastik sekali pakai tetap dipakai secara sembunyi-sembunyi.",
+      "stem": "Kelemahan utama gagasan artikel yang dievaluasi dalam bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Hanya mengandalkan larangan tanpa menyediakan alternatif kemasan terjangkau bagi pedagang.", "score": 5},
+        {"id": "b", "text": "Terlalu banyak menyediakan subsidi kemasan kain sehingga pedagang menjadi bingung.", "score": 0},
+        {"id": "c", "text": "Memasang papan larangan terlalu jauh dari area parkir pengunjung pasar tradisional.", "score": 0},
+        {"id": "d", "text": "Tidak melibatkan pasar swalayan modern dalam pengamatan empat pasar tradisional.", "score": 0},
+        {"id": "e", "text": "Beranggapan bahwa kantong plastik tidak pernah digunakan oleh pedagang tradisional.", "score": 0}
+      ],
+      "explanation": "Bacaan menyoroti bahwa larangan semata tidak efektif bila pedagang tidak memiliki pengganti kemasan yang terjangkau.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-05",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "makna_istilah"],
+      "difficulty": 2,
+      "passage": "Koordinasi lintas instansi kerap terhambat oleh ego sektoral yang membuat tiap bagian hanya mengejar target dokumen internalnya sendiri. Padahal, masyarakat merasakan mutu layanan pemerintah sebagai satu kesatuan utuh. Sinergi data antarunit akan memangkas waktu tunggu warga secara signifikan.",
+      "stem": "Makna frasa 'ego sektoral' sesuai konteks bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Sikap mementingkan capaian unit sendiri tanpa peduli keterpaduan layanan bersama.", "score": 5},
+        {"id": "b", "text": "Semangat kerja sama terbuka antarbagian untuk mempercepat pelayanan masyarakat.", "score": 0},
+        {"id": "c", "text": "Pembagian wilayah tugas berdasarkan peta geografis kecamatan dan kabupaten.", "score": 0},
+        {"id": "d", "text": "Kewajiban setiap instansi melaporkan penggunaan anggaran secara transparan.", "score": 0},
+        {"id": "e", "text": "Ketelitian pegawai memeriksa kelengkapan berkas warga di loket penerimaan.", "score": 0}
+      ],
+      "explanation": "Konteks bacaan menjelaskan ego sektoral sebagai fokus sempit pada target unit sendiri sehingga menghambat sinergi layanan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-06",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "tujuan_penulis"],
+      "difficulty": 2,
+      "passage": "Banyak pembaca berita daring hanya membaca judul yang provokatif lalu segera membagikannya tanpa membuka isi artikel. Kebiasaan ini mempercepat penyebaran kesalahpahaman karena judul sering kali memotong konteks penting. Membaca teks secara utuh dan membandingkan minimal dua sumber tepercaya adalah kebiasaan sederhana yang sangat melindungi ruang publik.",
+      "stem": "Tujuan utama penulis menyampaikan bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Mengajak pembaca memeriksa isi berita secara utuh dan membandingkan sumber tepercaya.", "score": 5},
+        {"id": "b", "text": "Melarang masyarakat mengakses portal berita daring maupun media sosial setiap hari.", "score": 0},
+        {"id": "c", "text": "Mendorong redaksi berita menghapus judul pada seluruh artikel daring mereka.", "score": 0},
+        {"id": "d", "text": "Membuktikan bahwa seluruh berita cetak selalu bebas dari kesalahan penyuntingan.", "score": 0},
+        {"id": "e", "text": "Menghibur pembaca dengan kisah lucu seputar kesalahan menulis judul berita.", "score": 0}
+      ],
+      "explanation": "Paragraf berupaya mendorong pembaca menerapkan kebiasaan membaca utuh dan cek silang sumber sebelum menyebarkan berita.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-07",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "hubungan_kalimat"],
+      "difficulty": 2,
+      "passage": "Penghijauan di sepanjang sempadan sungai perkotaan mampu menurunkan suhu udara mikro sekaligus memperlambat limpasan air hujan. Selain itu, jalur hijau tersebut dimanfaatkan warga sebagai ruang olahraga pagi bersama keluarga. Namun, manfaat tersebut hanya bertahan jika masyarakat ikut menjaga kebersihan dan tidak membuang limbah ke sungai.",
+      "stem": "Hubungan antara kalimat terakhir dan dua kalimat sebelumnya pada paragraf tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Pertentangan bersyarat yang menekankan faktor penentu keberlanjutan manfaat penghijauan.", "score": 5},
+        {"id": "b", "text": "Penjabaran rincian jenis pohon peneduh yang ditanam di sepanjang sempadan sungai.", "score": 0},
+        {"id": "c", "text": "Penolakan total terhadap manfaat ekologis dan sosial dari ruang terbuka hijau kota.", "score": 0},
+        {"id": "d", "text": "Urutan kronologis pembangunan taman kota sejak masa perencanaan hingga peresmian.", "score": 0},
+        {"id": "e", "text": "Contoh jenis olahraga pagi yang paling digemari keluarga di kawasan perkotaan.", "score": 0}
+      ],
+      "explanation": "Konjungsi 'Namun' dan syarat 'jika' menunjukkan pembatasan kondisi agar manfaat yang disebut sebelumnya dapat bertahan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-08",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "kalimat_sumbang"],
+      "difficulty": 2,
+      "passage": "(1) Pelatihan penulisan naskah dinas bertujuan menyeragamkan bahasa surat agar mudah dipahami penerima. (2) Kalimat yang lugas menghindari multitafsir saat keputusan dijalankan di lapangan. (3) Sebagian peserta pelatihan datang menggunakan kereta api dari luar kota. (4) Oleh karena itu, penyuntingan istilah hukum yang terlalu berbelit perlu dibiasakan sejak tahap draf.",
+      "stem": "Kalimat yang tidak padu (sumbang) terhadap gagasan utama paragraf tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Kalimat ketiga mengenai moda transportasi yang digunakan sebagian peserta.", "score": 5},
+        {"id": "b", "text": "Kalimat pertama yang menjelaskan tujuan pelatihan penulisan naskah dinas.", "score": 0},
+        {"id": "c", "text": "Kalimat kedua yang menguraikan manfaat kalimat lugas bagi pelaksana lapangan.", "score": 0},
+        {"id": "d", "text": "Kalimat keempat yang menyimpulkan perlunya pembiasaan penyuntingan istilah.", "score": 0},
+        {"id": "e", "text": "Seluruh kalimat sudah padu karena membahas kegiatan yang sama persis.", "score": 0}
+      ],
+      "explanation": "Kalimat ketiga membahas cara kedatangan peserta naik kereta api, tidak mendukung gagasan utama tentang kejelasan bahasa naskah dinas.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-09",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "fakta_opini"],
+      "difficulty": 2,
+      "passage": "(1) Dinas Kearsipan memindai 12.400 berkas peta lama selama triwulan pertama tahun ini. (2) Proses pemindaian melibatkan enam petugas dengan dua mesin pemindai beresolusi tinggi. (3) Langkah tersebut merupakan kebijakan paling cemerlang sepanjang sejarah pemerintahan daerah. (4) Seluruh hasil pindaian disimpan pada server lokal dan cadangan luar jaringan.",
+      "stem": "Kalimat yang tergolong opini (pendapat subjektif) dalam paragraf tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Kalimat ketiga yang menilai kebijakan sebagai yang paling cemerlang sepanjang sejarah.", "score": 5},
+        {"id": "b", "text": "Kalimat pertama yang menyebutkan jumlah 12.400 berkas peta lama yang dipindai.", "score": 0},
+        {"id": "c", "text": "Kalimat kedua yang merinci jumlah enam petugas dan dua mesin pemindai.", "score": 0},
+        {"id": "d", "text": "Kalimat keempat yang menerangkan lokasi penyimpanan berkas hasil pindaian.", "score": 0},
+        {"id": "e", "text": "Kalimat pertama dan keempat karena keduanya berkaitan dengan pekerjaan arsip.", "score": 0}
+      ],
+      "explanation": "Ungkapan 'paling cemerlang sepanjang sejarah' bersifat penilaian subjektif (opini), sedangkan kalimat lain berupa fakta terukur.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-10",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "ringkasan"],
+      "difficulty": 2,
+      "passage": "Koperasi petani kopi di dataran tinggi mulai menerapkan pencatatan mutu panen sejak tahap petik buah merah. Hasilnya, kadar cacat biji menurun drastis sehingga harga jual di tingkat petani naik tanpa bergantung pada tengkulak. Kini koperasi tersebut juga melatih desa tetangga agar standar mutu kawasan tetap terjaga bersama.",
+      "stem": "Ringkasan paling tepat yang mewakili keseluruhan paragraf tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Pencatatan mutu panen koperasi menaikkan harga kopi petani dan kini ditularkan ke desa sekitar.", "score": 5},
+        {"id": "b", "text": "Petani kopi di dataran tinggi kesulitan menjual hasil panen karena kualitas biji menurun.", "score": 0},
+        {"id": "c", "text": "Koperasi desa tetangga menolak mengikuti pelatihan standar mutu petik buah merah.", "score": 0},
+        {"id": "d", "text": "Peran tengkulak semakin menguat setelah petani menerapkan pencatatan mutu kopi.", "score": 0},
+        {"id": "e", "text": "Harga jual kopi hanya ditentukan oleh ketinggian lahan tanpa dipengaruhi cara panen.", "score": 0}
+      ],
+      "explanation": "Ringkasan merangkum tiga unsur pokok paragraf: penerapan pencatatan mutu, kenaikan harga jual petani, dan pelatihan ke desa sekitar.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-11",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "judul_tepat"],
+      "difficulty": 1,
+      "passage": "Sistem antrean daring di puskesmas kecamatan berhasil memangkas waktu tunggu pasien lanjut usia hingga separuhnya. Pasien cukup mendaftar lewat ponsel keluarga dari rumah lalu datang lima belas menit sebelum giliran pemeriksaan. Bagi warga yang tidak memiliki ponsel pintar, loket pendaftaran langsung tetap dibuka dengan petugas pendamping.",
+      "stem": "Judul yang paling tepat dan mewakili isi bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Penerapan Antrean Daring Inklusif untuk Memangkas Waktu Tunggu Puskesmas", "score": 5},
+        {"id": "b", "text": "Penghapusan Seluruh Loket Pendaftaran Tatap Muka di Layanan Kesehatan", "score": 0},
+        {"id": "c", "text": "Kewajiban Membeli Ponsel Pintar bagi Seluruh Warga Lanjut Usia", "score": 0},
+        {"id": "d", "text": "Keluhan Petugas Puskesmas terhadap Perubahan Jam Kerja Pelayanan", "score": 0},
+        {"id": "e", "text": "Perbandingan Biaya Pengobatan Puskesmas dan Rumah Sakit Swasta", "score": 0}
+      ],
+      "explanation": "Judul terbaik mencakup pokok bahasan antrean daring, penurunan waktu tunggu, dan sifat inklusif tetap menyediakan loket manual.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-12",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "tersirat"],
+      "difficulty": 3,
+      "passage": "Setiap kali musim kemarau panjang tiba, beberapa kampung di lereng bukit harus menunggu truk tangki air bersih yang datang dua hari sekali. Sementara itu, di dua kampung lain pada lereng yang sama, sumur resapan dan tangki tadah hujan yang dirawat warga masih mencukupi kebutuhan dasar hingga hujan pertama turun.",
+      "stem": "Informasi tersirat yang paling kuat dapat ditarik dari bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Pengelolaan sumur resapan dan tadah hujan efektif mengurangi kerentanan kekeringan.", "score": 5},
+        {"id": "b", "text": "Dua kampung dengan sumur resapan tidak pernah mengalami musim kemarau panjang.", "score": 0},
+        {"id": "c", "text": "Truk tangki air bersih sudah tidak diperlukan lagi di seluruh wilayah Indonesia.", "score": 0},
+        {"id": "d", "text": "Kampung di lereng bukit sama sekali tidak mungkin menampung air saat musim hujan.", "score": 0},
+        {"id": "e", "text": "Kekeringan hanya disebabkan oleh keterlambatan jadwal truk tangki air pemerintah.", "score": 0}
+      ],
+      "explanation": "Perbandingan kampung pada lereng yang sama menyiratkan peran penting sumur resapan dan tadah hujan untuk ketahanan air.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-13",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "kohesi_rujukan"],
+      "difficulty": 2,
+      "passage": "Badan bahasa setempat menerbitkan kamus saku bergambar untuk anak sekolah dasar agar kosakata daerah tidak punah. Langkah tersebut mendapat dukungan orang tua yang selama ini kesulitan mencari bahan bacaan lokal. Mereka berharap kamus serupa segera tersedia juga dalam format audio interaktif.",
+      "stem": "Kata rujukan 'Mereka' pada kalimat terakhir paragraf tersebut mengacu pada...",
+      "options": [
+        {"id": "a", "text": "Para orang tua yang mendukung penerbitan kamus saku bergambar.", "score": 5},
+        {"id": "b", "text": "Seluruh petugas badan bahasa yang menyusun kamus saku daerah.", "score": 0},
+        {"id": "c", "text": "Bahan bacaan lokal yang selama ini sulit ditemukan di toko buku.", "score": 0},
+        {"id": "d", "text": "Kosakata bahasa daerah yang terancam punah di kalangan remaja.", "score": 0},
+        {"id": "e", "text": "Sekolah dasar yang menerima bantuan buku dari pemerintah pusat.", "score": 0}
+      ],
+      "explanation": "Pronomina 'Mereka' merujuk langsung pada subjek orang jamak terdekat di kalimat sebelumnya, yakni 'orang tua'.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-14",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "evaluasi_bukti"],
+      "difficulty": 3,
+      "passage": "Sebuah laporan singkat menyimpulkan bahwa pelatihan daring kurang efektif dibanding tatap muka semata-mata karena nilai rata-rata peserta di satu kabupaten lebih rendah 4 poin. Padahal, laporan itu tidak mencatat bahwa 60 persen peserta daring mengalami gangguan listrik selama ujian akhir berlangsung.",
+      "stem": "Mengapa kesimpulan laporan singkat tersebut patut dievaluasi ulang menurut bacaan?",
+      "options": [
+        {"id": "a", "text": "Laporan mengabaikan faktor gangguan listrik yang memengaruhi hasil ujian peserta daring.", "score": 5},
+        {"id": "b", "text": "Selisih 4 poin membuktikan pelatihan tatap muka pasti gagal meningkatkan keterampilan.", "score": 0},
+        {"id": "c", "text": "Peserta pelatihan daring seharusnya tidak diperbolehkan mengikuti ujian evaluasi akhir.", "score": 0},
+        {"id": "d", "text": "Semua kabupaten di Indonesia memiliki kestabilan listrik dan internet yang identik.", "score": 0},
+        {"id": "e", "text": "Nilai rata-rata tidak pernah boleh dipakai dalam menilai kegiatan pendidikan apa pun.", "score": 0}
+      ],
+      "explanation": "Evaluasi bukti menunjukkan adanya variabel pengganggu (gangguan listrik pada 60% peserta) yang belum diperhitungkan laporan.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-15",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "paragraf_deduktif"],
+      "difficulty": 1,
+      "passage": "Keselamatan pejalan kaki di pusat kota masih memerlukan perhatian serius. Di sejumlah persimpangan padat, marka penyeberangan sudah memudar dan lampu penyeberangan sering tidak menyala. Selain itu, sebagian trotoar masih terhalang parkir liar kendaraan bermotor sehingga warga terpaksa berjalan di bahu jalan raya.",
+      "stem": "Berdasarkan letak kalimat utamanya, jenis paragraf tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Paragraf deduktif karena gagasan utamanya berada pada kalimat pertama.", "score": 5},
+        {"id": "b", "text": "Paragraf induktif karena gagasan utamanya baru disimpulkan di kalimat akhir.", "score": 0},
+        {"id": "c", "text": "Paragraf naratif fiksi karena menceritakan kisah tokoh pejalan kaki.", "score": 0},
+        {"id": "d", "text": "Paragraf prosedural karena memuat urutan langkah mengurus izin parkir.", "score": 0},
+        {"id": "e", "text": "Paragraf analogis karena membandingkan trotoar dengan lintasan olahraga.", "score": 0}
+      ],
+      "explanation": "Kalimat pertama menyampaikan pernyataan umum, lalu kalimat berikutnya memberi bukti rincian pendukung (pola deduktif).",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-16",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "pola_pengembangan"],
+      "difficulty": 2,
+      "passage": "Penggunaan pupuk organik secara bertahap memang tidak langsung melonjakkan hasil panen pada musim tanam pertama. Akan tetapi, struktur tanah menjadi lebih gembur dan mampu menahan kelembapan lebih lama. Dalam tiga musim berikutnya, biaya pembelian pupuk kimia menurun sementara hasil panen justru lebih stabil.",
+      "stem": "Pola pengembangan gagasan yang dominan digunakan dalam paragraf tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Sebab-akibat dan perbandingan dampak jangka pendek terhadap manfaat jangka panjang.", "score": 5},
+        {"id": "b", "text": "Definisi kamus mengenai istilah unsur hara kimia di dalam laboratorium pertanian.", "score": 0},
+        {"id": "c", "text": "Biografi singkat tokoh penemu metode pembuatan kompos organik di pedesaan.", "score": 0},
+        {"id": "d", "text": "Daftar urutan harga jual berbagai merek pupuk kimia di toko pertanian.", "score": 0},
+        {"id": "e", "text": "Ajakan emosional tanpa penjelasan perubahan kondisi tanah dan biaya produksi.", "score": 0}
+      ],
+      "explanation": "Paragraf membandingkan efek awal vs jangka panjang serta menjelaskan hubungan sebab-akibat perbaikan tanah dan biaya.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-17",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "sikap_penulis"],
+      "difficulty": 2,
+      "passage": "Program kerja jarak jauh bagi sebagian tugas administratif terbukti membantu pegawai menghemat waktu tempuh dan menekan biaya operasional ruang kantor. Meski demikian, penerapannya tetap membutuhkan indikator capaian terukur serta jadwal rapat tatap muka berkala agar koordinasi tim tidak melemah.",
+      "stem": "Sikap penulis terhadap program kerja jarak jauh dalam bacaan tersebut adalah...",
+      "options": [
+        {"id": "a", "text": "Mendukung secara seimbang dengan syarat adanya ukuran kinerja dan koordinasi berkala.", "score": 5},
+        {"id": "b", "text": "Menolak sepenuhnya karena menganggap pegawai pasti malas jika bekerja dari rumah.", "score": 0},
+        {"id": "c", "text": "Mendukung tanpa syarat agar seluruh gedung pelayanan pemerintah segera ditutup.", "score": 0},
+        {"id": "d", "text": "Apatis karena menganggap efisiensi waktu tempuh tidak berdampak pada produktivitas.", "score": 0},
+        {"id": "e", "text": "Menyindir instansi yang masih mengadakan rapat tatap muka bersama rekan tim.", "score": 0}
+      ],
+      "explanation": "Penulis mengakui manfaat kerja jarak jauh sambil memberi catatan penyeimbang berupa indikator kinerja dan koordinasi rutin.",
+      "reviewed": false
+    },
+    {
+      "id": "twk-v2-bi-18",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": ["bacaan", "ejaan_bacaan"],
+      "difficulty": 2,
+      "passage": "Standarisasi layanan pengaduan warga memerlukan sistim pencatatan yang transparan agar setiap laporan dapat ditindaklanjuti tanpa resiko tertukar. Tim pelayanan juga perlu melakukan analisa berkala supaya mutu respon terus meningkat.",
+      "stem": "Perbaikan seluruh kata tidak baku yang terdapat pada paragraf bacaan tersebut sesuai KBBI adalah...",
+      "options": [
+        {"id": "a", "text": "Standardisasi, sistem, risiko, analisis, dan respons.", "score": 5},
+        {"id": "b", "text": "Standarisasi, sistim, resiko, analisa, dan respon.", "score": 0},
+        {"id": "c", "text": "Standardisasi, sistim, risiko, analisa, dan respons.", "score": 0},
+        {"id": "d", "text": "Standarisasi, sistem, resiko, analisis, dan respon.", "score": 0},
+        {"id": "e", "text": "Standardisasi, sistem, resiko, analisa, dan respons.", "score": 0}
+      ],
+      "explanation": "Bentuk baku sesuai KBBI adalah standardisasi, sistem, risiko, analisis, dan respons.",
+      "reviewed": false
+    }
+  ]
+}
