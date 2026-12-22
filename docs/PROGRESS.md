@@ -356,7 +356,35 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
 
 ### Langkah Berikutnya
-- **V2 Tahap 5 — "Buat Soal dengan AI" Offline (+ TAMBAHAN)**:
-  1. Simpan template prompt di `assets/prompts/` (format JSON, aturan validator, daftar ringkas soal yang sudah ada di submateri terpilih).
-  2. Di layar Bank Soal: pilih submateri non-figural & jumlah soal → susun prompt dengan tombol **Salin**, lalu tempel hasil JSON dari AI mana pun (bersihkan pagar markdown ```` ```json ````), paksa ID soal & `packId` buatan app berawalan `ai-` (abaikan ID dari AI), paksa `reviewed:false`, hanya terima `STATIC` non-figural, lewatkan validator & linter, tampilkan laporan, dan impor.
-  3. Soal hasil impor AI (`packId` berawalan `ai-` & `reviewed=false`) tidak masuk Live Test sebelum pengguna memeriksa kunci & menekan **"Sudah kucek"**.
+- **V2 Tahap 5 — "Buat Soal dengan AI" Offline (+ TAMBAHAN)**: Selesai (lihat bagian di bawah).
+
+---
+
+## V2 Tahap 5 — "Buat Soal dengan AI" Offline Tanpa Izin Internet (SELESAI)
+
+### Yang Dikerjakan
+- **Template Prompt di Assets**: Membuat `app/src/main/assets/prompts/ai_question_prompt_template.txt` berisi format JSON resmi SKD 2026, aturan validator & skoring (TWK/TIU/TKP), larangan fakta karangan, serta placeholder `{EXISTING_SUMMARY}` yang diisi ringkasan soal yang sudah ada pada submateri terpilih.
+- **Prosesor AI Murni Kotlin (`domain/pack/AiQuestionProcessor.kt`)**:
+  - `buildPrompt(...)`: menyusun teks prompt berdasarkan submateri non-figural, jumlah soal (5–20), aturan skor, dan hingga 25 ringkasan soal eksisting.
+  - `stripMarkdownCodeFences(...)`: membersihkan pagar markdown (```` ```json ... ``` ````) dan teks pengantar/penutup AI secara otomatis.
+  - `parseAndSanitize(...)`: hanya menerima soal `STATIC` non-figural tanpa gambar; mengabaikan ID & `packId` buatan AI lalu membuat ID baru berawalan `ai-` sendiri; **memaksa `reviewed = false`** walau AI mengisi `true`; menjalankan `QuestionValidator` serta `QuestionLinter` penuh dan menghasilkan laporan isu rinci.
+- **Gerbang Wajib "Sudah kucek" Sebelum Live Test (`LiveTestComposer`)**:
+  - Soal dengan `packId` berawalan `ai-` dan `reviewed == false` dikecualikan dari inspeksi ketersediaan maupun komposisi Live Test hingga pengguna membaca kunci & menekan tombol **"Sudah kucek"** (`markReviewed`).
+- **UI Bank Soal Tab `Buat AI` (`ui/bank/AiQuestionTabContent.kt`, `QuestionBankScreen.kt`, `QuestionBankViewModel.kt`)**:
+  - Langkah 1: pilih kategori, submateri non-figural, jumlah soal, pratinjau prompt, dan tombol **Salin Prompt** ke clipboard.
+  - Langkah 2: tempel JSON dari AI mana pun, tombol **Validasi & Impor Soal AI**, dan laporan rinci hasil validasi/lint langsung di layar.
+  - Langkah 3: daftar **Periksa Kunci Soal AI** lengkap dengan stem, bacaan, seluruh opsi beserta skornya, pembahasan, tombol **"Sudah kucek"** (mengaktifkan untuk Live Test), serta tombol **"Tolak"** (menandai `reportedWrong`).
+- **Unit test baru (`AiQuestionProcessorTest`, 4 tes)**:
+  - Pembersihan pagar kode markdown & teks sekitar; pemaksaan awalan `ai-`, pengabaian ID AI, pemaksaan `reviewed=false`, dan penolakan `GENERATOR`/`FIGURAL`; penyusunan prompt dari template aset; serta pembuktian pengecualian soal AI dari Live Test sampai ditandai `reviewed=true`.
+
+### Bukti Gerbang
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 6m 44s`
+- Jumlah tes: **66 unit test** (23 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus; 0 import `android.*` di `domain/` & `core/`.
+- Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Langkah Berikutnya
+- **V2 Tahap 6 (Baru — TAMBAHAN) — Backup/Restore JSON, Pengaturan Lengkap & Beranda Lengkap**:
+  1. Simpan preferensi pengguna di DataStore (`themeMode`, `fontScale`, `defaultThresholdProfile`, `dailyTargetQuestions`, `examDateEpochDay`, `onlyReviewedQuestions`) dan hubungkan ke `MainActivity`/`SKDMasterTheme`, `LiveTestHubViewModel`, dan `PracticeHubViewModel`.
+  2. Backup & restore seluruh progres belajar (riwayat sesi, progres materi, bookmark, statistik & memori soal, laporan variasi, dan preferensi) ke/dari file JSON via SAF tanpa menghapus bank soal, ditambah **Reset Progres dengan konfirmasi ganda**.
+  3. Lengkapi **Beranda** dengan hitung mundur ujian, progres target harian hari ini, streak harian, dan kartu/tombol **Lanjutkan** (Live Test aktif → Latihan aktif → Materi terakhir).

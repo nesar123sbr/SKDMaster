@@ -92,3 +92,10 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Tutup dan buka ulang aplikasi; pastikan startup cepat tanpa menumpuk laporan impor ulang untuk pack bawaan yang tidak berubah.
 - [ ] Buka tab **Belajar**, pilih beberapa materi (mis. Nasionalisme, Soal Cerita, Pelayanan Publik); pastikan tampil **Contoh Langkah demi Langkah** dan kotak **JEBAKAN**, lalu ketuk **Contoh lain** berkali-kali untuk memastikan contoh bergilir ke soal-soal berbeda dalam submateri yang sama.
 - [ ] Jalankan **Live Test Penuh (110 soal)** beberapa kali; pastikan ragam skenario TKP, bacaan Bahasa Indonesia, dan soal TWK sangat beragam.
+
+### V2 Tahap 5 — "Buat Soal dengan AI" Offline
+- [ ] Buka **Pengaturan** → **Kelola Bank Soal & Impor** → tab **Buat AI**.
+- [ ] Pilih submateri non-figural (mis. `PELAYANAN_PUBLIK`) dan jumlah `5 soal`; ketuk **Salin Prompt** lalu tempel di aplikasi AI eksternal mana pun.
+- [ ] Tempel kembali jawaban JSON dari AI (termasuk jika masih dibungkus pagar kode ```` ```json ... ``` ````) ke kotak tempel, lalu ketuk **Validasi & Impor Soal AI**; pastikan laporan validasi/lint muncul dan ID soal otomatis berawalan `ai-`.
+- [ ] Pastikan soal AI yang baru diimpor tampil di daftar **Periksa Kunci Soal AI** dan **belum** masuk hitungan ketersediaan Live Test sebelum pengguna membaca kunci/pembahasannya lalu menekan **"Sudah kucek"**.
+- [ ] Uji tombol **"Sudah kucek"** (soal hilang dari daftar belum dicek dan boleh masuk Live Test) serta tombol **"Tolak"** (soal ditandai bermasalah dan disembunyikan).

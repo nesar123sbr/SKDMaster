@@ -6,10 +6,14 @@ import androidx.room.withTransaction
 import dagger.hilt.android.qualifiers.ApplicationContext
 import id.projectLatihan.skdmaster.core.AppClock
 import id.projectLatihan.skdmaster.core.AppDispatchers
+import id.projectLatihan.skdmaster.core.StableSeed
 import id.projectLatihan.skdmaster.data.db.ImportReportEntity
 import id.projectLatihan.skdmaster.data.db.PackEntity
 import id.projectLatihan.skdmaster.data.db.QuestionEntity
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
+import id.projectLatihan.skdmaster.domain.model.RawQuestionJson
+import id.projectLatihan.skdmaster.domain.model.SubCategory
+import id.projectLatihan.skdmaster.domain.pack.AiQuestionProcessor
 import id.projectLatihan.skdmaster.domain.pack.ExistingQuestionMeta
 import id.projectLatihan.skdmaster.domain.pack.ImportIssue
 import id.projectLatihan.skdmaster.domain.pack.ImportIssueSeverity
@@ -19,6 +23,7 @@ import id.projectLatihan.skdmaster.domain.pack.PackStorageTarget
 import id.projectLatihan.skdmaster.domain.pack.PreparedQuestionWrite
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.io.InputStream
 import javax.inject.Inject
@@ -66,6 +71,71 @@ class PackImporterService @Inject constructor(
                 onProgress = onProgress,
             )
         }
+    }
+
+    suspend fun loadAiPromptTemplate(): String = withContext(dispatchers.io) {
+        context.assets.open("prompts/ai_question_prompt_template.txt")
+            .bufferedReader(Charsets.UTF_8)
+            .use { it.readText() }
+    }
+
+    suspend fun importAiPastedJson(
+        rawPastedText: String,
+        selectedSubCategory: SubCategory,
+    ): ImportReportSummary = withContext(dispatchers.io) {
+        val now = clock.nowEpochMs()
+        val parsed = AiQuestionProcessor.parseAndSanitize(
+            rawPastedText = rawPastedText,
+            selectedSubCategory = selectedSubCategory,
+            nowEpochMs = now,
+            json = json,
+        )
+        val storage = RoomPackStorageTarget()
+        if (parsed.validQuestions.isNotEmpty()) {
+            val batch = parsed.validQuestions.map { q ->
+                val payload = json.encodeToString(RawQuestionJson.serializer(), q)
+                val hash = StableSeed.fnv1a64(payload).toULong().toString(16).padStart(16, '0')
+                PreparedQuestionWrite(
+                    id = q.id,
+                    packId = parsed.packId,
+                    kind = q.kind,
+                    category = q.category,
+                    subCategory = q.subCategory,
+                    tagsJson = json.encodeToString(ListSerializer(String.serializer()), q.tags),
+                    difficulty = q.difficulty.coerceIn(1, 3),
+                    payloadJson = payload,
+                    contentHash = hash,
+                    reviewed = false, // Always forced false until user taps "Sudah kucek"
+                    active = true,
+                    reportedWrong = false,
+                )
+            }
+            storage.upsertQuestionBatch(batch)
+            storage.upsertPackMeta(
+                packId = parsed.packId,
+                title = parsed.packTitle,
+                version = 1,
+                source = "AI_PASTE",
+                questionCount = batch.size,
+                importedAt = now,
+            )
+        }
+        val report = ImportReportSummary(
+            id = "imp-ai-$now",
+            packId = parsed.packId,
+            packTitle = parsed.packTitle,
+            source = "AI_PASTE:${selectedSubCategory.name}",
+            importedAt = now,
+            totalRead = parsed.totalRead,
+            insertedCount = parsed.validQuestions.size,
+            updatedCount = 0,
+            unchangedCount = 0,
+            skippedCount = parsed.skippedCount,
+            warningCount = parsed.warningCount,
+            issues = parsed.issues.take(300),
+        )
+        storage.saveImportReport(report)
+        report
     }
 
     private suspend fun importStreamSafely(

@@ -1,0 +1,46 @@
+Buatkan {COUNT} soal latihan SKD CPNS 2026 dalam format JSON valid (tanpa teks tambahan di luar JSON bila memungkinkan).
+
+KETENTUAN SUBMATERI:
+- Kategori: {CATEGORY}
+- Kode submateri wajib persis: "{SUBCATEGORY_CODE}" ({SUBCATEGORY_TITLE})
+- Jenis soal wajib: "STATIC" (soal teks non-figural, tanpa gambar)
+- Bahasa: Bahasa Indonesia baku, natural, setara ujian CAT SKD CPNS 2026.
+
+ATURAN VALIDATOR & KUALITAS (WAJIB DIPATUHI):
+1. {SCORING_RULE}
+2. Semua 5 teks opsi wajib berbeda (tidak boleh kembar) dan panjang kalimat antaropsi dibuat mirip (jangan selalu membuat jawaban terbaik paling panjang).
+3. Setiap soal wajib memiliki "explanation" yang jelas dan TIDAK BOLEH menyebut huruf opsi (jangan menulis "Opsi A", "Pilihan B", "Jawaban C", dll. karena urutan opsi akan diacak otomatis).
+4. Jangan mengarang nomor pasal, tahun, atau fakta sejarah; bila ragu, fokuskan pada penalaran situasional, konseptual, atau pemahaman bacaan.
+5. Jangan mengulang skenario/topik yang mirip dengan daftar soal yang sudah ada di bawah ini.
+
+FORMAT JSON WAJIB:
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "ai-draft",
+  "title": "Latihan {SUBCATEGORY_TITLE}",
+  "version": 1,
+  "questions": [
+    {
+      "id": "draft-1",
+      "kind": "STATIC",
+      "category": "{CATEGORY}",
+      "subCategory": "{SUBCATEGORY_CODE}",
+      "tags": ["topik_singkat"],
+      "difficulty": 2,
+      "stem": "Tulis pokok soal lengkap di sini...",
+      "options": [
+        {"id": "a", "text": "Teks pilihan pertama", "score": 5},
+        {"id": "b", "text": "Teks pilihan kedua", "score": {SECOND_SCORE}},
+        {"id": "c", "text": "Teks pilihan ketiga", "score": {THIRD_SCORE}},
+        {"id": "d", "text": "Teks pilihan keempat", "score": {FOURTH_SCORE}},
+        {"id": "e", "text": "Teks pilihan kelima", "score": {FIFTH_SCORE}}
+      ],
+      "explanation": "Jelaskan alasan jawaban terbaik tanpa menyebut huruf A-E.",
+      "reviewed": false
+    }
+  ]
+}
+
+DAFTAR RINGKAS SOAL YANG SUDAH ADA (HINDARI DUPLIKAT TOPIK):
+{EXISTING_SUMMARY}

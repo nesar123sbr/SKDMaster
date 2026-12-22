@@ -11,6 +11,7 @@ import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.data.pack.AssetPackBootstrap
 import id.projectLatihan.skdmaster.domain.model.PackSummary
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
+import id.projectLatihan.skdmaster.domain.model.RawQuestionJson
 import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
@@ -155,6 +156,29 @@ class QuestionRepositoryImpl @Inject constructor(
             database.reportedVariationDao().deleteByFingerprint(fingerprint)
         }
     }
+
+    override fun observeUnreviewedAiQuestions(): Flow<List<StoredQuestion>> =
+        database.questionDao().observeUnreviewedAiQuestions().map { rows ->
+            rows.mapNotNull { it.toDomain(json) }
+        }
+
+    override suspend fun markQuestionReviewed(questionId: String) {
+        withContext(dispatchers.io) {
+            database.questionDao().markReviewed(questionId)
+        }
+    }
+
+    override suspend fun getExistingStemSnippets(subCategory: SubCategory, limit: Int): List<String> =
+        withContext(dispatchers.io) {
+            database.questionDao()
+                .getActiveBySubCategory(subCategory.name)
+                .take(limit)
+                .mapNotNull { entity ->
+                    runCatching {
+                        json.decodeFromString(RawQuestionJson.serializer(), entity.payloadJson).stem
+                    }.getOrNull()?.takeIf { it.isNotBlank() }
+                }
+        }
 }
 
 private fun PackEntity.toDomain(): PackSummary = PackSummary(

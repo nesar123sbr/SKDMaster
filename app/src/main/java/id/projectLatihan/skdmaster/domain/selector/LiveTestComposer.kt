@@ -7,6 +7,7 @@ import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.domain.pack.AiQuestionProcessor
 import kotlin.math.floor
 import kotlin.random.Random
 
@@ -73,6 +74,9 @@ sealed interface LiveTestCompositionResult {
  */
 object LiveTestComposer {
 
+    private fun isLiveTestEligible(q: StoredQuestion): Boolean =
+        q.active && !q.reportedWrong && !AiQuestionProcessor.isUnreviewedAiQuestion(q.packId, q.reviewed)
+
     fun inspectAvailability(
         config: SkdConfig,
         scope: LiveTestScope,
@@ -81,7 +85,7 @@ object LiveTestComposer {
     ): LiveTestAvailability {
         val targetCats = scope.targetCategories()
         val requiredByCat = targetCats.associateWith { config.categoryRule(it).questionCount }
-        val activePool = eligibleQuestions.filter { it.active && !it.reportedWrong }
+        val activePool = eligibleQuestions.filter(::isLiveTestEligible)
         val availableByCat = targetCats.associateWith { cat ->
             activePool.count { it.category == cat }
         }
@@ -168,7 +172,7 @@ object LiveTestComposer {
             return LiveTestCompositionResult.Shortage(availability)
         }
 
-        val activePool = eligibleQuestions.filter { it.active && !it.reportedWrong }
+        val activePool = eligibleQuestions.filter(::isLiveTestEligible)
         val usedIds = HashSet<String>()
         val seenRendered = HashSet<String>()
         val composed = mutableListOf<ComposedLiveTestItem>()

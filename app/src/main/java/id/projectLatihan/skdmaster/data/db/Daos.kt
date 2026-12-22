@@ -60,6 +60,12 @@ interface QuestionDao {
     @Query("UPDATE questions SET reportedWrong = 0 WHERE id = :questionId")
     suspend fun clearReportedWrong(questionId: String)
 
+    @Query("UPDATE questions SET reviewed = 1 WHERE id = :questionId")
+    suspend fun markReviewed(questionId: String)
+
+    @Query("SELECT * FROM questions WHERE packId LIKE 'ai-%' AND reviewed = 0 AND active = 1 AND reportedWrong = 0 ORDER BY id DESC")
+    fun observeUnreviewedAiQuestions(): Flow<List<QuestionEntity>>
+
     @Query("SELECT id FROM questions WHERE reportedWrong = 1 ORDER BY id ASC")
     suspend fun getReportedWrongIds(): List<String>
 

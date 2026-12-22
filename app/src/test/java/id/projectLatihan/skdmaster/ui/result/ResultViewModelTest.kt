@@ -215,6 +215,9 @@ private class FakeResultQuestionRepo : QuestionRepository {
     override suspend fun clearReportedVariation(fingerprint: String) {
         reportedVariations.removeAll { it.fingerprint == fingerprint }
     }
+    override fun observeUnreviewedAiQuestions(): Flow<List<StoredQuestion>> = flowOf(emptyList())
+    override suspend fun markQuestionReviewed(questionId: String) = Unit
+    override suspend fun getExistingStemSnippets(subCategory: SubCategory, limit: Int): List<String> = emptyList()
 }
 
 private class FakeResultAttemptRepo(

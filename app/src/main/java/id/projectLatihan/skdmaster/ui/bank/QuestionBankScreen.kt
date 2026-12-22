@@ -146,6 +146,11 @@ fun QuestionBankScreen(
                     text = { Text(stringResource(R.string.bank_tab_questions)) },
                 )
                 Tab(
+                    selected = state.selectedTab == BankTab.AI_CREATE,
+                    onClick = { viewModel.selectTab(BankTab.AI_CREATE) },
+                    text = { Text(stringResource(R.string.bank_tab_ai)) },
+                )
+                Tab(
                     selected = state.selectedTab == BankTab.REPORTS,
                     onClick = { viewModel.selectTab(BankTab.REPORTS) },
                     text = { Text(stringResource(R.string.bank_tab_reports)) },
@@ -165,6 +170,21 @@ fun QuestionBankScreen(
                     onSelectCategory = viewModel::setCategoryFilter,
                     onSearchChange = viewModel::setSearchQuery,
                     onRestoreReported = viewModel::restoreReportedQuestion,
+                )
+                BankTab.AI_CREATE -> AiQuestionTabContent(
+                    selectedSubCategory = state.selectedAiSubCategory,
+                    selectedCount = state.selectedAiCount,
+                    generatedPrompt = state.generatedAiPrompt,
+                    pastedJson = state.pastedAiJson,
+                    isImporting = state.isImporting,
+                    lastAiReport = state.lastAiImportReport,
+                    unreviewedAiQuestions = state.unreviewedAiQuestions,
+                    onSelectSubCategory = viewModel::selectAiSubCategory,
+                    onSelectCount = viewModel::selectAiCount,
+                    onPastedJsonChange = viewModel::updatePastedAiJson,
+                    onImportPastedJson = viewModel::importPastedAiJson,
+                    onConfirmReviewed = viewModel::confirmAiQuestionReviewed,
+                    onRejectQuestion = viewModel::rejectAiQuestion,
                 )
                 BankTab.REPORTS -> ImportReportsTabContent(reports = state.reports)
             }

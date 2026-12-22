@@ -66,6 +66,9 @@ interface QuestionRepository {
     suspend fun getReportedVariationFingerprints(): Set<String>
     suspend fun getReportedVariations(): List<ReportedVariationRecord>
     suspend fun clearReportedVariation(fingerprint: String)
+    fun observeUnreviewedAiQuestions(): Flow<List<StoredQuestion>>
+    suspend fun markQuestionReviewed(questionId: String)
+    suspend fun getExistingStemSnippets(subCategory: SubCategory, limit: Int = 25): List<String>
 }
 
 interface AttemptRepository {
