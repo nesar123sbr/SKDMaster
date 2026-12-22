@@ -3,6 +3,7 @@ package id.projectLatihan.skdmaster.data.repo
 import id.projectLatihan.skdmaster.core.SkdConfig
 import id.projectLatihan.skdmaster.data.db.AttemptEntity
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
+import id.projectLatihan.skdmaster.domain.model.ActivityTimestamps
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptStatus
@@ -98,6 +99,16 @@ class StatsRepositoryImpl @Inject constructor(
                 config = skdConfig,
             )
         }
+    }
+
+    override fun observeActivityTimestamps(): Flow<ActivityTimestamps> = combine(
+        database.statsDao().observeAnsweredTimestamps(),
+        database.lessonDao().observeCompletedTimestamps(),
+    ) { answered, lessons ->
+        ActivityTimestamps(
+            answeredEpochMs = answered,
+            lessonCompletedEpochMs = lessons,
+        )
     }
 }
 

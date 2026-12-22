@@ -13,9 +13,11 @@ import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.data.db.SkdMigrations
 import id.projectLatihan.skdmaster.data.pack.AssetFactDataProvider
 import id.projectLatihan.skdmaster.data.pack.AssetPoolProvider
+import id.projectLatihan.skdmaster.data.prefs.UserPreferencesRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.AttemptRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.BookmarkRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
+import id.projectLatihan.skdmaster.data.repo.ProgressBackupRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.QuestionRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.StatsRepositoryImpl
 import id.projectLatihan.skdmaster.domain.engine.DefaultQuestionResolutionService
@@ -40,8 +42,10 @@ import id.projectLatihan.skdmaster.domain.engine.template.TemplateEngine
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.domain.repo.LessonRepository
+import id.projectLatihan.skdmaster.domain.repo.ProgressBackupRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.domain.repo.StatsRepository
+import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import kotlinx.serialization.json.Json
 import javax.inject.Singleton
 
@@ -142,4 +146,16 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStatsRepository(impl: StatsRepositoryImpl): StatsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserPreferencesRepository(
+        impl: UserPreferencesRepositoryImpl,
+    ): UserPreferencesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindProgressBackupRepository(
+        impl: ProgressBackupRepositoryImpl,
+    ): ProgressBackupRepository
 }

@@ -433,6 +433,9 @@ class AttemptRepositoryImpl @Inject constructor(
     override fun observeLatestInProgressLiveTest(): Flow<AttemptRecord?> =
         database.attemptDao().observeLatestInProgressLiveTest().map { it?.toDomain() }
 
+    override fun observeLatestInProgressAttempt(): Flow<AttemptRecord?> =
+        database.attemptDao().observeLatestInProgress().map { it?.toDomain() }
+
     override suspend fun autoFinishExpiredLiveTests(): List<String> = withContext(dispatchers.io) {
         val now = clock.nowEpochMs()
         val expired = database.attemptDao().getExpiredInProgressAttempts(now)

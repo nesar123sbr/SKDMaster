@@ -269,4 +269,65 @@
     <string name="figural_gallery_open_button">Galeri Inspeksi Figural (Debug)</string>
     <string name="figural_gallery_resample">Acak Seed Baru</string>
     <string name="figural_gallery_seed_fmt">Seed galeri #%1$d • Ketuk ikon muat ulang untuk melihat pola baru</string>
+
+    <!-- Tahap 6: Pengaturan Lengkap, Backup/Restore & Beranda -->
+    <string name="settings_appearance_title">Tampilan</string>
+    <string name="settings_theme_label">Tema Aplikasi</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_font_size_label">Ukuran Huruf</string>
+    <string name="settings_font_small">Kecil</string>
+    <string name="settings_font_normal">Normal</string>
+    <string name="settings_font_large">Besar</string>
+    <string name="settings_font_xlarge">Sangat Besar</string>
+
+    <string name="settings_exam_section_title">Target &amp; Profil Ujian</string>
+    <string name="settings_profile_label">Profil Ambang Batas Bawaan</string>
+    <string name="settings_daily_target_label">Target Harian (Soal/Hari)</string>
+    <string name="settings_daily_target_chip_fmt">%1$d soal</string>
+    <string name="settings_exam_date_label">Tanggal Ujian SKD</string>
+    <string name="settings_exam_date_unset">Belum diatur</string>
+    <string name="settings_exam_date_pick">Pilih Tanggal</string>
+    <string name="settings_exam_date_clear">Hapus</string>
+    <string name="settings_only_reviewed_title">Hanya soal yang sudah ditinjau</string>
+    <string name="settings_only_reviewed_desc">Saring soal latihan dan Live Test agar hanya memakai soal berstatus reviewed: true.</string>
+
+    <string name="settings_backup_section_title">Cadangkan &amp; Pulihkan Progres</string>
+    <string name="settings_backup_desc">Simpan atau pulihkan seluruh riwayat tes, skor, progres belajar, bookmark, statistik, dan pengaturan dalam satu berkas JSON offline.</string>
+    <string name="settings_backup_export_button">Cadangkan Progres (JSON)</string>
+    <string name="settings_backup_restore_button">Pulihkan Progres (JSON)</string>
+    <string name="settings_backup_export_success">Cadangan progres berhasil disimpan ke berkas JSON.</string>
+    <string name="settings_backup_restore_success_fmt">Progres dipulihkan: %1$d sesi, %2$d jawaban, %3$d materi, %4$d bookmark, %5$d statistik soal.</string>
+
+    <string name="settings_reset_section_title">Reset Progres Belajar</string>
+    <string name="settings_reset_desc">Menghapus seluruh riwayat ujian, statistik, bookmark, dan progres materi. Bank soal bawaan maupun impor tetap aman.</string>
+    <string name="settings_reset_button">Reset Seluruh Progres</string>
+    <string name="settings_reset_step1_title">Hapus Seluruh Progres? (1/2)</string>
+    <string name="settings_reset_step1_body">Seluruh riwayat Live Test, Latihan, Statistik, Bookmark, dan progres Belajar akan dikosongkan. Bank soal Anda tidak akan dihapus.</string>
+    <string name="settings_reset_step1_next">Lanjut Konfirmasi</string>
+    <string name="settings_reset_step2_title">Konfirmasi Terakhir (2/2)</string>
+    <string name="settings_reset_step2_body">Tindakan ini tidak dapat dibatalkan. Jika masih ingin menyimpan data lama, cadangkan ke JSON terlebih dahulu. Yakin hapus permanen seluruh progres?</string>
+    <string name="settings_reset_step2_confirm">Ya, Hapus Permanen</string>
+    <string name="settings_reset_done">Seluruh progres belajar berhasil direset.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+
+    <!-- Beranda Tahap 6 -->
+    <string name="home_countdown_title">Hitung Mundur Ujian</string>
+    <string name="home_countdown_days_fmt">H-%1$d hari</string>
+    <string name="home_countdown_today">Hari Ujian! Tetap tenang dan fokus.</string>
+    <string name="home_countdown_past_fmt">Lewat %1$d hari</string>
+    <string name="home_countdown_unset">Atur tanggal ujian di Pengaturan</string>
+    <string name="home_daily_target_title">Target Harian</string>
+    <string name="home_daily_target_fmt">%1$d / %2$d soal hari ini</string>
+    <string name="home_daily_target_reached">Target hari ini tercapai!</string>
+    <string name="home_streak_title">Streak Belajar</string>
+    <string name="home_streak_days_fmt">%1$d hari beruntun</string>
+    <string name="home_streak_zero">Mulai 1 soal hari ini</string>
+    <string name="home_resume_card_title">Lanjutkan Terakhir</string>
+    <string name="home_resume_button">Lanjutkan</string>
+    <string name="home_resume_livetest_sub_fmt">Live Test aktif • Soal #%1$d</string>
+    <string name="home_resume_practice_sub_fmt">Latihan aktif • Soal #%1$d</string>
+    <string name="home_resume_lesson_sub">Materi sedang dipelajari</string>
 </resources>

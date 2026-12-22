@@ -60,6 +60,12 @@ interface QuestionDao {
     @Query("UPDATE questions SET reportedWrong = 0 WHERE id = :questionId")
     suspend fun clearReportedWrong(questionId: String)
 
+    @Query("UPDATE questions SET reportedWrong = 0")
+    suspend fun clearAllReportedWrong()
+
+    @Query("UPDATE questions SET reportedWrong = 1 WHERE id IN (:questionIds)")
+    suspend fun markReportedWrongByIds(questionIds: List<String>)
+
     @Query("UPDATE questions SET reviewed = 1 WHERE id = :questionId")
     suspend fun markReviewed(questionId: String)
 
@@ -174,6 +180,18 @@ interface AttemptDao {
     @Query("SELECT * FROM attempts WHERE status = 'IN_PROGRESS' AND endsAtEpochMs IS NOT NULL AND endsAtEpochMs <= :nowEpochMs")
     suspend fun getExpiredInProgressAttempts(nowEpochMs: Long): List<AttemptEntity>
 
+    @Query("SELECT * FROM attempts ORDER BY startedAt ASC")
+    suspend fun getAllAttempts(): List<AttemptEntity>
+
+    @Query("SELECT * FROM attempt_items ORDER BY attemptId ASC, position ASC")
+    suspend fun getAllAttemptItems(): List<AttemptItemEntity>
+
+    @Query("DELETE FROM attempt_items")
+    suspend fun deleteAllAttemptItems()
+
+    @Query("DELETE FROM attempts")
+    suspend fun deleteAllAttempts()
+
     @Query(
         "SELECT packId, COUNT(*) AS attemptCount, MAX(total) AS bestScore, MAX(finishedAt) AS lastFinishedAt " +
             "FROM attempts WHERE packId IS NOT NULL AND status = 'COMPLETED' GROUP BY packId",
@@ -198,12 +216,27 @@ interface QuestionStatDao {
 
     @Upsert
     suspend fun upsert(stat: QuestionStatEntity)
+
+    @Upsert
+    suspend fun upsertAll(stats: List<QuestionStatEntity>)
+
+    @Query("DELETE FROM question_stats")
+    suspend fun deleteAll()
 }
 
 @Dao
 interface BookmarkDao {
     @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
     fun observeAll(): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT * FROM bookmarks ORDER BY createdAt ASC")
+    suspend fun getAll(): List<BookmarkEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(bookmarks: List<BookmarkEntity>)
+
+    @Query("DELETE FROM bookmarks")
+    suspend fun deleteAll()
 
     @Query("SELECT targetId FROM bookmarks WHERE targetType = :targetType")
     fun observeTargetIds(targetType: String): Flow<List<String>>
@@ -231,6 +264,18 @@ interface LessonDao {
 
     @Query("SELECT * FROM lesson_progress")
     fun observeAllProgress(): Flow<List<LessonProgressEntity>>
+
+    @Query("SELECT * FROM lesson_progress")
+    suspend fun getAllProgress(): List<LessonProgressEntity>
+
+    @Query("SELECT completedAt FROM lesson_progress WHERE completedAt IS NOT NULL")
+    fun observeCompletedTimestamps(): Flow<List<Long>>
+
+    @Upsert
+    suspend fun upsertProgressAll(items: List<LessonProgressEntity>)
+
+    @Query("DELETE FROM lesson_progress")
+    suspend fun deleteAllProgress()
 
     @Query("SELECT * FROM lesson_progress WHERE lessonId = :lessonId")
     fun observeProgress(lessonId: String): Flow<LessonProgressEntity?>
@@ -261,6 +306,9 @@ interface ImportReportDao {
 interface ReportedVariationDao {
     @Upsert
     suspend fun upsert(entity: ReportedVariationEntity)
+
+    @Upsert
+    suspend fun upsertAll(entities: List<ReportedVariationEntity>)
 
     @Query("SELECT fingerprint FROM reported_variations")
     suspend fun getAllFingerprints(): List<String>
@@ -393,6 +441,9 @@ interface StatsDao {
 
     @Query("SELECT * FROM attempts WHERE status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT :limit")
     fun observeCompletedHistory(limit: Int = 100): Flow<List<AttemptEntity>>
+
+    @Query("SELECT answeredAt FROM attempt_items WHERE answeredAt IS NOT NULL")
+    fun observeAnsweredTimestamps(): Flow<List<Long>>
 }
 
 @Dao

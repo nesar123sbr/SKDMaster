@@ -1,0 +1,320 @@
+package id.projectLatihan.skdmaster.data.repo
+
+import androidx.room.withTransaction
+import id.projectLatihan.skdmaster.core.AppClock
+import id.projectLatihan.skdmaster.core.AppDispatchers
+import id.projectLatihan.skdmaster.data.db.AttemptEntity
+import id.projectLatihan.skdmaster.data.db.AttemptItemEntity
+import id.projectLatihan.skdmaster.data.db.BookmarkEntity
+import id.projectLatihan.skdmaster.data.db.LessonProgressEntity
+import id.projectLatihan.skdmaster.data.db.QuestionDeckSeenEntity
+import id.projectLatihan.skdmaster.data.db.QuestionStatEntity
+import id.projectLatihan.skdmaster.data.db.ReportedVariationEntity
+import id.projectLatihan.skdmaster.data.db.SeenVariationEntity
+import id.projectLatihan.skdmaster.data.db.SkdDatabase
+import id.projectLatihan.skdmaster.domain.model.BackupAttemptItemRecord
+import id.projectLatihan.skdmaster.domain.model.BackupAttemptRecord
+import id.projectLatihan.skdmaster.domain.model.BackupBookmarkRecord
+import id.projectLatihan.skdmaster.domain.model.BackupDeckSeenRecord
+import id.projectLatihan.skdmaster.domain.model.BackupLessonProgressRecord
+import id.projectLatihan.skdmaster.domain.model.BackupQuestionStatRecord
+import id.projectLatihan.skdmaster.domain.model.BackupReportedVariationRecord
+import id.projectLatihan.skdmaster.domain.model.BackupSeenVariationRecord
+import id.projectLatihan.skdmaster.domain.model.ProgressBackupPayload
+import id.projectLatihan.skdmaster.domain.model.ProgressBackupSerializer
+import id.projectLatihan.skdmaster.domain.model.RestoreProgressSummary
+import id.projectLatihan.skdmaster.domain.repo.ProgressBackupRepository
+import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class ProgressBackupRepositoryImpl @Inject constructor(
+    private val database: SkdDatabase,
+    private val userPreferencesRepository: UserPreferencesRepository,
+    private val clock: AppClock,
+    private val dispatchers: AppDispatchers,
+    private val json: Json,
+) : ProgressBackupRepository {
+
+    override suspend fun exportProgressJson(): String = withContext(dispatchers.io) {
+        val prefs = userPreferencesRepository.getPreferences()
+        val payload = database.withTransaction {
+            val attempts = database.attemptDao().getAllAttempts().map { a ->
+                BackupAttemptRecord(
+                    id = a.id,
+                    mode = a.mode,
+                    title = a.title,
+                    startedAt = a.startedAt,
+                    endsAtEpochMs = a.endsAtEpochMs,
+                    finishedAt = a.finishedAt,
+                    status = a.status,
+                    profile = a.profile,
+                    thresholdsJson = a.thresholdsJson,
+                    scoreTwk = a.scoreTwk,
+                    scoreTiu = a.scoreTiu,
+                    scoreTkp = a.scoreTkp,
+                    total = a.total,
+                    passed = a.passed,
+                    currentPosition = a.currentPosition,
+                    packId = a.packId,
+                )
+            }
+            val items = database.attemptDao().getAllAttemptItems().map { i ->
+                BackupAttemptItemRecord(
+                    id = i.id,
+                    attemptId = i.attemptId,
+                    position = i.position,
+                    questionId = i.questionId,
+                    seed = i.seed,
+                    resolvedJson = i.resolvedJson,
+                    selectedOptionId = i.selectedOptionId,
+                    scoreEarned = i.scoreEarned,
+                    flagged = i.flagged,
+                    timeSpentMs = i.timeSpentMs,
+                    answeredAt = i.answeredAt,
+                    category = i.category,
+                    subCategory = i.subCategory,
+                    maxScore = i.maxScore,
+                )
+            }
+            val lessons = database.lessonDao().getAllProgress().map { l ->
+                BackupLessonProgressRecord(
+                    lessonId = l.lessonId,
+                    status = l.status,
+                    scrollPos = l.scrollPos,
+                    completedAt = l.completedAt,
+                )
+            }
+            val bookmarks = database.bookmarkDao().getAll().map { b ->
+                BackupBookmarkRecord(
+                    id = b.id,
+                    targetType = b.targetType,
+                    targetId = b.targetId,
+                    createdAt = b.createdAt,
+                )
+            }
+            val stats = database.questionStatDao().getAll().map { s ->
+                BackupQuestionStatRecord(
+                    questionId = s.questionId,
+                    timesSeen = s.timesSeen,
+                    timesBest = s.timesBest,
+                    lastSeenAt = s.lastSeenAt,
+                    lastWasWrong = s.lastWasWrong,
+                    reviewStage = s.reviewStage,
+                )
+            }
+            val deckSeen = database.questionMemoryDao().getAllDeckSeen().map { d ->
+                BackupDeckSeenRecord(
+                    subCategory = d.subCategory,
+                    questionId = d.questionId,
+                    seenAt = d.seenAt,
+                )
+            }
+            val seenVariations = database.questionMemoryDao().getAllSeenVariations().map { v ->
+                BackupSeenVariationRecord(
+                    fingerprint = v.fingerprint,
+                    questionId = v.questionId,
+                    subCategory = v.subCategory,
+                    lastSessionSeq = v.lastSessionSeq,
+                    lastSeenAt = v.lastSeenAt,
+                )
+            }
+            val reportedVariations = database.reportedVariationDao().getAll().map { r ->
+                BackupReportedVariationRecord(
+                    fingerprint = r.fingerprint,
+                    questionId = r.questionId,
+                    kind = r.kind,
+                    subCategory = r.subCategory,
+                    snapshotJson = r.snapshotJson,
+                    reportedAt = r.reportedAt,
+                )
+            }
+            val reportedWrongIds = database.questionDao().getReportedWrongIds()
+
+            ProgressBackupPayload(
+                schemaVersion = ProgressBackupPayload.CURRENT_SCHEMA_VERSION,
+                exportedAtEpochMs = clock.nowEpochMs(),
+                preferences = prefs,
+                attempts = attempts,
+                attemptItems = items,
+                lessonProgress = lessons,
+                bookmarks = bookmarks,
+                questionStats = stats,
+                deckSeen = deckSeen,
+                seenVariations = seenVariations,
+                reportedVariations = reportedVariations,
+                reportedWrongQuestionIds = reportedWrongIds,
+            )
+        }
+        ProgressBackupSerializer.encode(payload, json)
+    }
+
+    override suspend fun restoreProgressJson(rawJson: String): RestoreProgressSummary =
+        withContext(dispatchers.io) {
+            val payload = ProgressBackupSerializer.decodeAndValidate(rawJson, json)
+            database.withTransaction {
+                clearProgressTablesLocked()
+
+                val attemptDao = database.attemptDao()
+                for (a in payload.attempts) {
+                    attemptDao.insertAttempt(
+                        AttemptEntity(
+                            id = a.id,
+                            mode = a.mode,
+                            title = a.title,
+                            startedAt = a.startedAt,
+                            endsAtEpochMs = a.endsAtEpochMs,
+                            finishedAt = a.finishedAt,
+                            status = a.status,
+                            profile = a.profile,
+                            thresholdsJson = a.thresholdsJson,
+                            scoreTwk = a.scoreTwk,
+                            scoreTiu = a.scoreTiu,
+                            scoreTkp = a.scoreTkp,
+                            total = a.total,
+                            passed = a.passed,
+                            currentPosition = a.currentPosition,
+                            packId = a.packId,
+                        ),
+                    )
+                }
+                payload.attemptItems.chunked(BATCH_SIZE).forEach { chunk ->
+                    attemptDao.insertItems(
+                        chunk.map { i ->
+                            AttemptItemEntity(
+                                id = i.id,
+                                attemptId = i.attemptId,
+                                position = i.position,
+                                questionId = i.questionId,
+                                seed = i.seed,
+                                resolvedJson = i.resolvedJson,
+                                selectedOptionId = i.selectedOptionId,
+                                scoreEarned = i.scoreEarned,
+                                flagged = i.flagged,
+                                timeSpentMs = i.timeSpentMs,
+                                answeredAt = i.answeredAt,
+                                category = i.category,
+                                subCategory = i.subCategory,
+                                maxScore = i.maxScore,
+                            )
+                        },
+                    )
+                }
+                if (payload.lessonProgress.isNotEmpty()) {
+                    database.lessonDao().upsertProgressAll(
+                        payload.lessonProgress.map { l ->
+                            LessonProgressEntity(
+                                lessonId = l.lessonId,
+                                status = l.status,
+                                scrollPos = l.scrollPos,
+                                completedAt = l.completedAt,
+                            )
+                        },
+                    )
+                }
+                if (payload.bookmarks.isNotEmpty()) {
+                    database.bookmarkDao().upsertAll(
+                        payload.bookmarks.map { b ->
+                            BookmarkEntity(
+                                id = b.id,
+                                targetType = b.targetType,
+                                targetId = b.targetId,
+                                createdAt = b.createdAt,
+                            )
+                        },
+                    )
+                }
+                payload.questionStats.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.questionStatDao().upsertAll(
+                        chunk.map { s ->
+                            QuestionStatEntity(
+                                questionId = s.questionId,
+                                timesSeen = s.timesSeen,
+                                timesBest = s.timesBest,
+                                lastSeenAt = s.lastSeenAt,
+                                lastWasWrong = s.lastWasWrong,
+                                reviewStage = s.reviewStage,
+                            )
+                        },
+                    )
+                }
+                payload.deckSeen.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.questionMemoryDao().upsertDeckSeen(
+                        chunk.map { d ->
+                            QuestionDeckSeenEntity(
+                                subCategory = d.subCategory,
+                                questionId = d.questionId,
+                                seenAt = d.seenAt,
+                            )
+                        },
+                    )
+                }
+                payload.seenVariations.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.questionMemoryDao().upsertSeenVariations(
+                        chunk.map { v ->
+                            SeenVariationEntity(
+                                fingerprint = v.fingerprint,
+                                questionId = v.questionId,
+                                subCategory = v.subCategory,
+                                lastSessionSeq = v.lastSessionSeq,
+                                lastSeenAt = v.lastSeenAt,
+                            )
+                        },
+                    )
+                }
+                if (payload.reportedVariations.isNotEmpty()) {
+                    database.reportedVariationDao().upsertAll(
+                        payload.reportedVariations.map { r ->
+                            ReportedVariationEntity(
+                                fingerprint = r.fingerprint,
+                                questionId = r.questionId,
+                                kind = r.kind,
+                                subCategory = r.subCategory,
+                                snapshotJson = r.snapshotJson,
+                                reportedAt = r.reportedAt,
+                            )
+                        },
+                    )
+                }
+                payload.reportedWrongQuestionIds.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.questionDao().markReportedWrongByIds(chunk)
+                }
+            }
+            userPreferencesRepository.replacePreferences(payload.preferences)
+
+            RestoreProgressSummary(
+                attemptsRestored = payload.attempts.size,
+                itemsRestored = payload.attemptItems.size,
+                lessonsRestored = payload.lessonProgress.size,
+                bookmarksRestored = payload.bookmarks.size,
+                statsRestored = payload.questionStats.size,
+            )
+        }
+
+    override suspend fun resetAllProgress() {
+        withContext(dispatchers.io) {
+            database.withTransaction {
+                clearProgressTablesLocked()
+            }
+        }
+    }
+
+    private suspend fun clearProgressTablesLocked() {
+        database.attemptDao().deleteAllAttemptItems()
+        database.attemptDao().deleteAllAttempts()
+        database.lessonDao().deleteAllProgress()
+        database.bookmarkDao().deleteAll()
+        database.questionStatDao().deleteAll()
+        database.questionMemoryDao().clearAllDeck()
+        database.questionMemoryDao().clearAllSeenVariations()
+        database.reportedVariationDao().clearAll()
+        database.questionDao().clearAllReportedWrong()
+    }
+
+    companion object {
+        private const val BATCH_SIZE = 500
+    }
+}

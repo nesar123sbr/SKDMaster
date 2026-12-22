@@ -114,6 +114,15 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
                     onOpenResult = { attemptId ->
                         navController.navigate(AppRoute.AttemptResult(attemptId))
                     },
+                    onResumeLiveTest = { attemptId ->
+                        navController.navigate(AppRoute.LiveTestSession(attemptId))
+                    },
+                    onResumePractice = { attemptId ->
+                        navController.navigate(AppRoute.PracticeSession(attemptId))
+                    },
+                    onResumeLesson = { lessonId ->
+                        navController.navigate(AppRoute.LessonDetail(lessonId))
+                    },
                     onOpenSettings = { navController.navigate(AppRoute.Settings) },
                 )
             }

@@ -384,7 +384,37 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
 
 ### Langkah Berikutnya
-- **V2 Tahap 6 (Baru — TAMBAHAN) — Backup/Restore JSON, Pengaturan Lengkap & Beranda Lengkap**:
-  1. Simpan preferensi pengguna di DataStore (`themeMode`, `fontScale`, `defaultThresholdProfile`, `dailyTargetQuestions`, `examDateEpochDay`, `onlyReviewedQuestions`) dan hubungkan ke `MainActivity`/`SKDMasterTheme`, `LiveTestHubViewModel`, dan `PracticeHubViewModel`.
-  2. Backup & restore seluruh progres belajar (riwayat sesi, progres materi, bookmark, statistik & memori soal, laporan variasi, dan preferensi) ke/dari file JSON via SAF tanpa menghapus bank soal, ditambah **Reset Progres dengan konfirmasi ganda**.
-  3. Lengkapi **Beranda** dengan hitung mundur ujian, progres target harian hari ini, streak harian, dan kartu/tombol **Lanjutkan** (Live Test aktif → Latihan aktif → Materi terakhir).
+- **V2 Tahap 6 (Baru — TAMBAHAN) — Backup/Restore JSON, Pengaturan Lengkap & Beranda Lengkap**: Selesai (lihat bagian di bawah).
+
+---
+
+## V2 Tahap 6 — Backup/Restore Progres JSON, Pengaturan Lengkap & Beranda Lengkap (SELESAI)
+
+### Yang Dikerjakan
+- **Preferensi Pengguna Berbasis DataStore (`UserPreferences`, `UserPreferencesRepositoryImpl`)**:
+  - Menyimpan dan mengamati secara reaktif: `themeMode` (`SYSTEM` / `LIGHT` / `DARK`), `fontScale` (`0.85`–`1.35`), `defaultThresholdProfile` (`UMUM` / `CUMLAUDE_DIASPORA` / `DISABILITAS_PAPUA`), `dailyTargetQuestions` (`10` / `20` / `30` / `50` / `110`), `examDateEpochDay`, dan `onlyReviewedQuestions`.
+  - Terhubung langsung ke `MainActivity` & `SKDMasterTheme` (tema terang/gelap & skala huruf berlaku langsung di seluruh aplikasi), `LiveTestHubViewModel` (profil bawaan + filter `onlyReviewed`), serta `PracticeHubViewModel` (profil + filter `onlyReviewed`).
+- **Backup & Restore Progres JSON + Reset Progres (`ProgressBackupSerializer`, `ProgressBackupRepositoryImpl`)**:
+  - Mengekspor seluruh data progres (riwayat sesi, snapshot jawaban, progres materi, bookmark, statistik soal, memori tumpukan kartu & variasi, laporan variasi salah, ID soal dilaporkan salah, dan preferensi pengguna) ke satu berkas JSON offline (`schemaVersion = 1`) melalui SAF `CreateDocument` tanpa menggandakan bank soal.
+  - Memulihkan dari JSON melalui SAF `OpenDocument` dengan validasi skema, batas ukuran aman 25 MB, pembersihan item yatim, dan pembaruan transaksional Room (`withTransaction`) yang menjaga seluruh bank soal bawaan maupun impor tetap utuh.
+  - Menyediakan **Reset Progres** transaksional (menghapus riwayat, statistik, bookmark, dan progres belajar tanpa menghapus bank soal) yang dilindungi **konfirmasi ganda 2 langkah** di UI.
+- **Layar Pengaturan Lengkap (`SettingsScreen`, `SettingsSections`, `SettingsViewModel`)**:
+  - Bagian Tampilan (Tema & Ukuran Huruf), Target & Profil Ujian (Profil Ambang Bawaan, Target Harian, Tanggal Ujian dengan Material 3 `DatePickerDialog` bebas pergeseran zona waktu UTC, sakelar Hanya Soal Ditinjau), Cadangkan & Pulihkan Progres (JSON), Reset Progres (Konfirmasi Ganda), Bank Soal, Galeri Debug, dan Info Aplikasi.
+- **Beranda Lengkap (`HomeDashboardCalculator`, `HomeViewModel`, `HomeDashboardCards`, `HomeScreen`, `SkdMasterNavRoot`)**:
+  - **Hitung mundur ujian** (`H-XX hari` / `Hari Ujian!` / `Lewat X hari` / ajakan atur tanggal di Pengaturan).
+  - **Target harian** (`X / Y soal hari ini` + indikator progres + status tercapai).
+  - **Streak belajar** (`N hari beruntun`, tetap aktif selama hari ini atau kemarin ada soal terjawab atau materi selesai).
+  - **Kartu & tombol "Lanjutkan"** otomatis memprioritaskan Live Test aktif (belum habis waktu) → Latihan aktif → Materi yang sedang dipelajari, dan langsung menavigasi ke sesi/materi tersebut.
+- **Unit test baru (6 tes di 3 suite)**:
+  - `HomeDashboardCalculatorTest` (3 tes: hitung mundur masa depan/hari H/lewat/kosong, target harian khusus hari ini + streak beruntun, grace kemarin + selesai materi + streak putus).
+  - `ProgressBackupSerializerTest` (2 tes: round-trip penuh seluruh 10 entitas & preferensi + pembuangan item yatim, serta penolakan JSON rusak & `schemaVersion` tidak didukung).
+  - `SettingsViewModelTest` (1 tes dengan `StandardTestDispatcher` & `viewModelScope.cancel()` di `finally`).
+
+### Bukti Gerbang
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 10m 42s`
+- Jumlah tes: **72 unit test** (26 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus; 0 import `android.*` di `domain/` & `core/`.
+- Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
+
+### Langkah Berikutnya
+- **Penutup — Audit Independen Menyeluruh**: Periksa seluruh repositori sebagai reviewer yang tidak percaya `PROGRESS.md` (izin manifest, kemurnian domain, stub/TODO, warning kompilasi, kesesuaian setiap butir V2, jumlah soal per 21 submateri, dan tes keragaman), perbaiki temuan, jalankan ulang gerbang penuh, perbarui dokumentasi, dan buat laporan akhir jujur.

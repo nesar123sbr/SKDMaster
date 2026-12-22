@@ -32,6 +32,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.domain.scoring.ResumeKind
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,6 +42,9 @@ fun HomeScreen(
     onOpenPractice: () -> Unit,
     onOpenLiveTest: () -> Unit,
     onOpenResult: (String) -> Unit,
+    onResumeLiveTest: (String) -> Unit,
+    onResumePractice: (String) -> Unit,
+    onResumeLesson: (String) -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
@@ -104,6 +108,28 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                     }
+                }
+            }
+
+            item {
+                HomeStudyDashboardCard(
+                    dashboard = state.dashboard,
+                    onOpenSettings = onOpenSettings,
+                )
+            }
+
+            state.resumeTarget?.let { resume ->
+                item {
+                    HomeResumeCard(
+                        resumeTarget = resume,
+                        onResume = {
+                            when (resume.kind) {
+                                ResumeKind.LIVE_TEST -> onResumeLiveTest(resume.targetId)
+                                ResumeKind.PRACTICE -> onResumePractice(resume.targetId)
+                                ResumeKind.LESSON -> onResumeLesson(resume.targetId)
+                            }
+                        },
+                    )
                 }
             }
 

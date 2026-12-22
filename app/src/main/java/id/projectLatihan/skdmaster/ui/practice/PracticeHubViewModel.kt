@@ -14,6 +14,7 @@ import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.PackAttemptStats
 import id.projectLatihan.skdmaster.domain.repo.PracticeAttemptRequest
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
+import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import id.projectLatihan.skdmaster.domain.selector.QuestionSourceFilter
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,6 +46,8 @@ data class PracticeHubUiState(
     val selectedDifficulties: Set<Int> = emptySet(),
     val sourceFilter: QuestionSourceFilter = QuestionSourceFilter.ALL,
     val timerMinutes: Int? = null,
+    val onlyReviewedQuestions: Boolean = false,
+    val defaultThresholdProfile: ThresholdProfile = ThresholdProfile.UMUM,
     val matchingCount: Int = 0,
     val isLoadingBank: Boolean = true,
     val isStartingSession: Boolean = false,
@@ -56,6 +59,7 @@ class PracticeHubViewModel @Inject constructor(
     config: SkdConfig,
     private val questionRepository: QuestionRepository,
     private val attemptRepository: AttemptRepository,
+    private val userPreferencesRepository: UserPreferencesRepository,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -70,6 +74,20 @@ class PracticeHubViewModel @Inject constructor(
             questionRepository.ensureBundledPacksLoaded()
             _uiState.update { it.copy(isLoadingBank = false) }
             refreshMatchingCount()
+        }
+        viewModelScope.launch {
+            userPreferencesRepository.observePreferences().collect { prefs ->
+                val changed = _uiState.value.onlyReviewedQuestions != prefs.onlyReviewedQuestions
+                _uiState.update {
+                    it.copy(
+                        onlyReviewedQuestions = prefs.onlyReviewedQuestions,
+                        defaultThresholdProfile = prefs.defaultThresholdProfile,
+                    )
+                }
+                if (changed) {
+                    refreshMatchingCount()
+                }
+            }
         }
         viewModelScope.launch {
             combine(
@@ -181,9 +199,10 @@ class PracticeHubViewModel @Inject constructor(
             val request = PracticeAttemptRequest(
                 title = pack.title,
                 mode = AttemptMode.PRACTICE_PACK,
-                profile = ThresholdProfile.UMUM,
+                profile = _uiState.value.defaultThresholdProfile,
                 packId = pack.packId,
                 questionCount = pack.questionCount.coerceAtLeast(1),
+                onlyReviewed = _uiState.value.onlyReviewedQuestions,
                 boostWeakSubCategories = false,
             )
             runCatching {
@@ -216,13 +235,14 @@ class PracticeHubViewModel @Inject constructor(
         return PracticeAttemptRequest(
             title = title,
             mode = AttemptMode.PRACTICE_TOPIC,
-            profile = ThresholdProfile.UMUM,
+            profile = s.defaultThresholdProfile,
             category = s.selectedCategory,
             subCategories = s.selectedSubCategories,
             questionCount = s.questionCount,
             difficulties = s.selectedDifficulties,
             source = s.sourceFilter,
             endsAtEpochMs = endsAtEpochMs,
+            onlyReviewed = s.onlyReviewedQuestions,
             boostWeakSubCategories = true,
         )
     }

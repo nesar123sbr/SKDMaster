@@ -264,6 +264,7 @@ private class FakeAttemptRepository(
         onlyReviewed: Boolean,
     ): StartLiveTestOutcome = StartLiveTestOutcome.Started(attemptFlow.value.id)
     override fun observeLatestInProgressLiveTest(): Flow<AttemptRecord?> = flowOf(null)
+    override fun observeLatestInProgressAttempt(): Flow<AttemptRecord?> = flowOf(null)
     override suspend fun autoFinishExpiredLiveTests(): List<String> = emptyList()
 
     override fun observeAttempt(attemptId: String): Flow<AttemptRecord?> = attemptFlow

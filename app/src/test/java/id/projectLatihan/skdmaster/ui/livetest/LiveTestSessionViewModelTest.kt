@@ -281,6 +281,7 @@ private class InMemoryLiveTestRepo(
     ): StartLiveTestOutcome = StartLiveTestOutcome.Started(attemptFlow.value.id)
 
     override fun observeLatestInProgressLiveTest(): Flow<AttemptRecord?> = attemptFlow
+    override fun observeLatestInProgressAttempt(): Flow<AttemptRecord?> = attemptFlow
     override suspend fun autoFinishExpiredLiveTests(): List<String> = emptyList()
     override fun observeAttempt(attemptId: String): Flow<AttemptRecord?> = attemptFlow
     override fun observeAttemptItems(attemptId: String): Flow<List<AttemptItemRecord>> = itemsFlow

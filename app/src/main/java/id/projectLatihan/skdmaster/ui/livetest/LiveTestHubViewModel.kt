@@ -10,6 +10,7 @@ import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.domain.repo.StartLiveTestOutcome
+import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
 import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -26,6 +27,7 @@ data class LiveTestHubUiState(
     val config: SkdConfig,
     val selectedScope: LiveTestScope = LiveTestScope.FULL_SKD,
     val selectedProfile: ThresholdProfile = ThresholdProfile.UMUM,
+    val onlyReviewedQuestions: Boolean = false,
     val useVisualImpairmentDuration: Boolean = false,
     val availability: LiveTestAvailability? = null,
     val activeAttempt: AttemptRecord? = null,
@@ -44,6 +46,7 @@ class LiveTestHubViewModel @Inject constructor(
     config: SkdConfig,
     private val questionRepository: QuestionRepository,
     private val attemptRepository: AttemptRepository,
+    private val userPreferencesRepository: UserPreferencesRepository,
     val clock: AppClock,
 ) : ViewModel() {
 
@@ -53,6 +56,8 @@ class LiveTestHubViewModel @Inject constructor(
     private val _openSessionEvents = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val openSessionEvents: SharedFlow<String> = _openSessionEvents.asSharedFlow()
 
+    private var userOverrodeProfile = false
+
     init {
         viewModelScope.launch {
             questionRepository.ensureBundledPacksLoaded()
@@ -61,6 +66,20 @@ class LiveTestHubViewModel @Inject constructor(
                 _uiState.update { it.copy(autoSubmittedAttemptId = expiredIds.first()) }
             }
             refreshAvailability()
+        }
+        viewModelScope.launch {
+            userPreferencesRepository.observePreferences().collect { prefs ->
+                val onlyRevChanged = _uiState.value.onlyReviewedQuestions != prefs.onlyReviewedQuestions
+                _uiState.update { state ->
+                    state.copy(
+                        selectedProfile = if (userOverrodeProfile) state.selectedProfile else prefs.defaultThresholdProfile,
+                        onlyReviewedQuestions = prefs.onlyReviewedQuestions,
+                    )
+                }
+                if (onlyRevChanged) {
+                    refreshAvailability()
+                }
+            }
         }
         viewModelScope.launch {
             attemptRepository.observeLatestInProgressLiveTest().collect { active ->
@@ -80,6 +99,7 @@ class LiveTestHubViewModel @Inject constructor(
     }
 
     fun selectProfile(profile: ThresholdProfile) {
+        userOverrodeProfile = true
         _uiState.update { it.copy(selectedProfile = profile) }
     }
 
@@ -103,6 +123,7 @@ class LiveTestHubViewModel @Inject constructor(
                     profile = state.selectedProfile,
                     useVisualImpairmentDuration = state.useVisualImpairmentDuration,
                     allowMiniProportional = allowMiniProportional,
+                    onlyReviewed = state.onlyReviewedQuestions,
                 )
             }.onSuccess { outcome ->
                 when (outcome) {
@@ -137,6 +158,7 @@ class LiveTestHubViewModel @Inject constructor(
                 attemptRepository.inspectLiveTestAvailability(
                     scope = s.selectedScope,
                     useVisualImpairmentDuration = s.useVisualImpairmentDuration,
+                    onlyReviewed = s.onlyReviewedQuestions,
                 )
             }.getOrNull()
             _uiState.update { it.copy(availability = avail) }

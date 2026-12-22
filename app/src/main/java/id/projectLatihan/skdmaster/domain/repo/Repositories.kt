@@ -1,5 +1,7 @@
 package id.projectLatihan.skdmaster.domain.repo
 
+import id.projectLatihan.skdmaster.domain.model.ActivityTimestamps
+import id.projectLatihan.skdmaster.domain.model.AppThemeMode
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
@@ -7,11 +9,13 @@ import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.PackSummary
 import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
+import id.projectLatihan.skdmaster.domain.model.RestoreProgressSummary
 import id.projectLatihan.skdmaster.domain.model.StatsOverview
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
+import id.projectLatihan.skdmaster.domain.model.UserPreferences
 import id.projectLatihan.skdmaster.domain.pack.ImportReportSummary
 import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
 import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
@@ -116,6 +120,7 @@ interface AttemptRepository {
         onlyReviewed: Boolean = false,
     ): StartLiveTestOutcome
     fun observeLatestInProgressLiveTest(): Flow<AttemptRecord?>
+    fun observeLatestInProgressAttempt(): Flow<AttemptRecord?>
     suspend fun autoFinishExpiredLiveTests(): List<String>
     suspend fun finishAttempt(attemptId: String): AttemptRecord
     fun observeRecentAttempts(limit: Int = 20): Flow<List<AttemptRecord>>
@@ -137,4 +142,23 @@ interface BookmarkRepository {
 
 interface StatsRepository {
     fun observeStatsOverview(): Flow<StatsOverview>
+    fun observeActivityTimestamps(): Flow<ActivityTimestamps>
+}
+
+interface UserPreferencesRepository {
+    fun observePreferences(): Flow<UserPreferences>
+    suspend fun getPreferences(): UserPreferences
+    suspend fun setThemeMode(mode: AppThemeMode)
+    suspend fun setFontScale(scale: Float)
+    suspend fun setDefaultThresholdProfile(profile: ThresholdProfile)
+    suspend fun setDailyTargetQuestions(target: Int)
+    suspend fun setExamDateEpochDay(epochDay: Long?)
+    suspend fun setOnlyReviewedQuestions(onlyReviewed: Boolean)
+    suspend fun replacePreferences(preferences: UserPreferences)
+}
+
+interface ProgressBackupRepository {
+    suspend fun exportProgressJson(): String
+    suspend fun restoreProgressJson(rawJson: String): RestoreProgressSummary
+    suspend fun resetAllProgress()
 }

@@ -99,3 +99,11 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Tempel kembali jawaban JSON dari AI (termasuk jika masih dibungkus pagar kode ```` ```json ... ``` ````) ke kotak tempel, lalu ketuk **Validasi & Impor Soal AI**; pastikan laporan validasi/lint muncul dan ID soal otomatis berawalan `ai-`.
 - [ ] Pastikan soal AI yang baru diimpor tampil di daftar **Periksa Kunci Soal AI** dan **belum** masuk hitungan ketersediaan Live Test sebelum pengguna membaca kunci/pembahasannya lalu menekan **"Sudah kucek"**.
 - [ ] Uji tombol **"Sudah kucek"** (soal hilang dari daftar belum dicek dan boleh masuk Live Test) serta tombol **"Tolak"** (soal ditandai bermasalah dan disembunyikan).
+
+### V2 Tahap 6 — Pengaturan Lengkap, Backup/Restore JSON & Beranda Lengkap
+- [ ] Buka **Pengaturan**; uji mengganti **Tema** (`Sistem` / `Terang` / `Gelap`) dan **Ukuran Huruf** (`Kecil` / `Normal` / `Besar` / `Sangat Besar`) dan pastikan seluruh layar berubah seketika.
+- [ ] Atur **Profil Ambang Batas Bawaan**, **Target Harian**, dan **Tanggal Ujian SKD** lewat pemilih tanggal; kembali ke **Beranda** dan pastikan tampil **Hitung Mundur Ujian (`H-...`)**, bilah **Target Harian (`X / Y soal hari ini`)**, dan **Streak Belajar**.
+- [ ] Mulai 1 sesi Latihan atau buka 1 materi Belajar lalu kembali ke **Beranda**; pastikan kartu **Lanjutkan Terakhir** muncul dan tombol **Lanjutkan** langsung membawa kembali ke sesi/materi tersebut.
+- [ ] Di **Pengaturan**, ketuk **Cadangkan Progres (JSON)** dan simpan berkas `skd_master_backup.json`.
+- [ ] Uji **Reset Seluruh Progres**; pastikan muncul **2 langkah dialog konfirmasi berurutan** (tidak langsung terhapus pada ketukan pertama), setelah dikonfirmasi semua riwayat & statistik kosong sementara bank soal tetap utuh.
+- [ ] Ketuk **Pulihkan Progres (JSON)** dan pilih kembali `skd_master_backup.json`; pastikan seluruh riwayat, statistik, bookmark, progres materi, dan pengaturan kembali utuh.
