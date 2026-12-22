@@ -69,13 +69,22 @@ class FiguralSerialGenerator(
 
     override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
-            val variant = rng.nextInt(4)
-            val built = when (variant) {
-                0 -> buildRotateAndFillSeries(rng)
-                1 -> buildPerimeterOrbitSeries(rng)
-                2 -> buildCountAndFillSeries(rng)
-                else -> buildDualElementSeries(rng)
+            val built = when (diff) {
+                1 -> when (rng.nextInt(2)) {
+                    0 -> buildRotateAndFillSeries(rng)
+                    else -> buildCountAndFillSeries(rng)
+                }
+                2 -> when (rng.nextInt(3)) {
+                    0 -> buildRotateAndFillSeries(rng)
+                    1 -> buildPerimeterOrbitSeries(rng)
+                    else -> buildCountAndFillSeries(rng)
+                }
+                else -> when (rng.nextInt(2)) {
+                    0 -> buildDualElementSeries(rng)
+                    else -> buildPerimeterOrbitSeries(rng)
+                }
             }
             val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
             val prompt = FiguralPrompt.Serial(built.sequence)
@@ -85,7 +94,7 @@ class FiguralSerialGenerator(
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.FIGURAL_SERIAL,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = "Perhatikan urutan 4 gambar berikut. Manakah gambar ke-5 yang tepat melanjutkan pola?",
                 figurePromptJson = json.encodeToString(FiguralPrompt.serializer(), prompt),
                 options = options,
@@ -263,13 +272,22 @@ class FiguralAnalogyGenerator(
 
     override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
-            val variant = rng.nextInt(4)
-            val built = when (variant) {
-                0 -> buildRotateAndFillAnalogy(rng)
-                1 -> buildMirrorAnalogy(rng)
-                2 -> buildCountAndInvertAnalogy(rng)
-                else -> buildPositionAndFillAnalogy(rng)
+            val built = when (diff) {
+                1 -> when (rng.nextInt(2)) {
+                    0 -> buildRotateAndFillAnalogy(rng)
+                    else -> buildCountAndInvertAnalogy(rng)
+                }
+                2 -> when (rng.nextInt(3)) {
+                    0 -> buildRotateAndFillAnalogy(rng)
+                    1 -> buildCountAndInvertAnalogy(rng)
+                    else -> buildPositionAndFillAnalogy(rng)
+                }
+                else -> when (rng.nextInt(2)) {
+                    0 -> buildMirrorAnalogy(rng)
+                    else -> buildPositionAndFillAnalogy(rng)
+                }
             }
             val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
             val prompt = FiguralPrompt.Analogy(built.a, built.b, built.c)
@@ -279,7 +297,7 @@ class FiguralAnalogyGenerator(
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.FIGURAL_ANALOGI,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = "Perhatikan hubungan gambar pertama terhadap gambar kedua (A : B). Terapkan aturan yang sama pada gambar ketiga (C : ?) untuk menentukan gambar keempat.",
                 figurePromptJson = json.encodeToString(FiguralPrompt.serializer(), prompt),
                 options = options,
@@ -382,12 +400,18 @@ class FiguralMatrixGenerator(
 
     override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
-            val variant = rng.nextInt(3)
-            val built = when (variant) {
-                0 -> buildLatinSquareMatrix(rng)
+            val built = when (diff) {
                 1 -> buildRowRotationAndFillMatrix(rng)
-                else -> buildElementUnionMatrix(rng)
+                2 -> when (rng.nextInt(2)) {
+                    0 -> buildLatinSquareMatrix(rng)
+                    else -> buildRowRotationAndFillMatrix(rng)
+                }
+                else -> when (rng.nextInt(2)) {
+                    0 -> buildElementUnionMatrix(rng)
+                    else -> buildLatinSquareMatrix(rng)
+                }
             }
             val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
             val prompt = FiguralPrompt.Matrix(built.cells)
@@ -397,7 +421,7 @@ class FiguralMatrixGenerator(
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.FIGURAL_MATRIKS,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = "Perhatikan matriks 3×3 berikut. Tentukan gambar yang tepat untuk mengisi kotak kosong (?) berdasarkan aturan baris dan kolom.",
                 figurePromptJson = json.encodeToString(FiguralPrompt.serializer(), prompt),
                 options = options,

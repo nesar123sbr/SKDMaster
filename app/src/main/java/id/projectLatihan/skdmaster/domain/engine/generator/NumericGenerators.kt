@@ -1,7 +1,6 @@
 package id.projectLatihan.skdmaster.domain.engine.generator
 
 import id.projectLatihan.skdmaster.core.RandomProvider
-import id.projectLatihan.skdmaster.domain.engine.PoolProvider
 import id.projectLatihan.skdmaster.domain.engine.expr.EvalValue
 import id.projectLatihan.skdmaster.domain.engine.expr.ExprEvaluator
 import id.projectLatihan.skdmaster.domain.engine.expr.Rational
@@ -26,14 +25,27 @@ class ArithmeticGenerator(
 
     override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
-            val variant = rng.nextInt(4)
-            val built = when (variant) {
-                0 -> buildFractionSum(rng)
-                1 -> buildPercentSum(rng)
-                2 -> buildDistributive(rng)
-                else -> buildMixedOps(rng)
-            } ?: return@repeat
+            val built = when (diff) {
+                1 -> when (rng.nextInt(3)) {
+                    0 -> buildFractionSum(rng, diff)
+                    1 -> buildPercentSum(rng, diff)
+                    else -> buildMixedOps(rng, diff)
+                }
+                2 -> when (rng.nextInt(4)) {
+                    0 -> buildFractionSum(rng, diff)
+                    1 -> buildPercentSum(rng, diff)
+                    2 -> buildDistributive(rng, diff)
+                    else -> buildMixedOps(rng, diff)
+                }
+                else -> when (rng.nextInt(4)) {
+                    0 -> buildThreeTermFraction(rng)
+                    1 -> buildPercentSum(rng, diff)
+                    2 -> buildDistributive(rng, diff)
+                    else -> buildMixedOps(rng, diff)
+                }
+            }
 
             val options = buildUniqueNumericOptions(built.answer, built.format, built.distractors, rng) ?: return@repeat
             if (!ArithmeticVerifier.verify(built.visibleExpr, options)) return@repeat
@@ -43,7 +55,7 @@ class ArithmeticGenerator(
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.BERHITUNG,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = "Hasil dari ${built.displayExpr} adalah...",
                 options = options,
                 explanation = built.explanation,
@@ -63,8 +75,8 @@ class ArithmeticGenerator(
         val explanation: String,
     )
 
-    private fun buildFractionSum(rng: Random): BuiltArith {
-        val dens = listOf(4, 5, 6, 8, 10, 12)
+    private fun buildFractionSum(rng: Random, diff: Int): BuiltArith {
+        val dens = if (diff == 1) listOf(2, 4, 5, 8, 10) else listOf(4, 5, 6, 8, 10, 12, 15)
         val d1 = dens[rng.nextInt(dens.size)]
         val d2 = dens[rng.nextInt(dens.size)]
         val n1 = rng.nextInt(1, d1)
@@ -98,42 +110,69 @@ class ArithmeticGenerator(
         )
     }
 
-    private fun buildPercentSum(rng: Random): BuiltArith {
-        val pcts = listOf(10, 15, 20, 25, 30, 40, 50)
+    private fun buildThreeTermFraction(rng: Random): BuiltArith {
+        val dens = listOf(4, 6, 8, 10, 12)
+        val d1 = dens[rng.nextInt(dens.size)]
+        val d2 = dens[rng.nextInt(dens.size)]
+        val d3 = dens[rng.nextInt(dens.size)]
+        val n1 = rng.nextInt(1, d1)
+        val n2 = rng.nextInt(1, d2)
+        val n3 = rng.nextInt(1, d3)
+        val r1 = Rational.of(n1, d1)
+        val r2 = Rational.of(n2, d2)
+        val r3 = Rational.of(n3, d3)
+        val sum12 = r1 + r2
+        val (expr, ans) = if (sum12 >= r3) {
+            "$n1/$d1 + $n2/$d2 - $n3/$d3" to (sum12 - r3)
+        } else {
+            "$n1/$d1 + $n2/$d2 + $n3/$d3" to (sum12 + r3)
+        }
+        val dList = listOf(
+            ans + Rational.of(1, d1),
+            ans + Rational.of(1, d2),
+            ans - Rational.of(1, d3),
+            ans + Rational.of(1, 4),
+            ans + Rational.of(1, 6),
+        ).filter { !it.isNegative }
+        return BuiltArith(
+            visibleExpr = expr,
+            displayExpr = expr,
+            answer = ans,
+            format = "fraction",
+            distractors = dList,
+            explanation = "Samakan penyebut tiga pecahan lalu hitung berurutan: $expr = ${ValueFormatter.format(EvalValue.Num(ans), "fraction")}.",
+        )
+    }
+
+    private fun buildPercentSum(rng: Random, diff: Int): BuiltArith {
+        val pcts = when (diff) {
+            1 -> listOf(10, 20, 25, 50)
+            2 -> listOf(10, 15, 20, 25, 30, 40, 50)
+            else -> listOf(15, 25, 35, 45, 55, 65, 75)
+        }
         val p1 = pcts[rng.nextInt(pcts.size)]
         val p2 = pcts[rng.nextInt(pcts.size)]
-        val b1 = rng.nextInt(2, 10) * 40
-        val b2 = rng.nextInt(2, 10) * 20
+        val scale = if (diff == 1) 20 else 40
+        val maxMult = when (diff) {
+            1 -> 9
+            2 -> 14
+            else -> 22
+        }
+        val b1 = rng.nextInt(2, maxMult) * scale
+        val b2 = rng.nextInt(2, maxMult) * 20
+        val subtract = diff == 3 && (p1 * b1 > p2 * b2) && rng.nextBoolean()
         val part1 = Rational.of(p1 * b1, 100)
         val part2 = Rational.of(p2 * b2, 100)
-        val ans = part1 + part2
-        val expr = "($p1/100)*$b1 + ($p2/100)*$b2"
-        val disp = "$p1% × $b1 + $p2% × $b2"
-        val dList = listOf(ans + Rational.of(5), ans - Rational.of(5), ans + Rational.of(10), ans - Rational.of(10), ans + Rational.of(15))
-        return BuiltArith(
-            visibleExpr = expr,
-            displayExpr = disp,
-            answer = ans,
-            format = "int",
-            distractors = dList,
-            explanation = "$p1% × $b1 = $part1 dan $p2% × $b2 = $part2, sehingga jumlahnya $part1 + $part2 = $ans.",
-        )
-    }
-
-    private fun buildDistributive(rng: Random): BuiltArith {
-        val k = rng.nextInt(11, 29)
-        val b = rng.nextInt(8, 25)
-        val diff = listOf(5, 10, 12, 15, 20)[rng.nextInt(5)]
-        val a = b + diff
-        val ans = Rational.of(diff * k)
-        val expr = "$a * $k - $b * $k"
-        val disp = "$a × $k - $b × $k"
+        val ans = if (subtract) part1 - part2 else part1 + part2
+        val op = if (subtract) "-" else "+"
+        val expr = "($p1/100)*$b1 $op ($p2/100)*$b2"
+        val disp = "$p1% × $b1 $op $p2% × $b2"
         val dList = listOf(
-            Rational.of((diff + 1) * k),
-            Rational.of((diff - 1) * k),
+            ans + Rational.of(5),
+            ans - Rational.of(5),
             ans + Rational.of(10),
             ans - Rational.of(10),
-            Rational.of((a + b) * k),
+            ans + Rational.of(15),
         )
         return BuiltArith(
             visibleExpr = expr,
@@ -141,35 +180,58 @@ class ArithmeticGenerator(
             answer = ans,
             format = "int",
             distractors = dList,
-            explanation = "Gunakan sifat distributif: ($a - $b) × $k = $diff × $k = $ans.",
+            explanation = "$p1% × $b1 = $part1 dan $p2% × $b2 = $part2, sehingga $part1 $op $part2 = $ans.",
         )
     }
 
-    private fun buildMixedOps(rng: Random): BuiltArith {
-        val d = rng.nextInt(3, 12)
-        val q = rng.nextInt(4, 15)
-        val m = d * q
-        val a = rng.nextInt(15, 60)
-        val b = rng.nextInt(3, 12)
-        val c = rng.nextInt(2, 9)
-        val ans = Rational.of(a + b * c - q)
-        val expr = "$a + $b * $c - $m / $d"
-        val disp = "$a + $b × $c - $m : $d"
+    private fun buildDistributive(rng: Random, diff: Int): BuiltArith {
+        val k = if (diff <= 2) rng.nextInt(11, 29) else rng.nextInt(24, 67)
+        val b = if (diff <= 2) rng.nextInt(8, 25) else rng.nextInt(18, 55)
+        val diffs = if (diff <= 2) listOf(5, 10, 12, 15, 20) else listOf(13, 17, 19, 23, 25, 27)
+        val delta = diffs[rng.nextInt(diffs.size)]
+        val a = b + delta
+        val extra = if (diff == 3) rng.nextInt(15, 85) else 0
+        val ans = Rational.of(delta * k + extra)
+        val expr = if (extra > 0) "$a * $k - $b * $k + $extra" else "$a * $k - $b * $k"
+        val disp = if (extra > 0) "$a × $k - $b × $k + $extra" else "$a × $k - $b × $k"
         val dList = listOf(
-            Rational.of((a + b) * c - q),
+            Rational.of((delta + 1) * k + extra),
+            Rational.of((delta - 1) * k + extra),
+            ans + Rational.of(10),
+            ans - Rational.of(10),
+            Rational.of((a + b) * k + extra),
+        )
+        val expl = if (extra > 0) {
+            "Gunakan sifat distributif: ($a - $b) × $k + $extra = $delta × $k + $extra = $ans."
+        } else {
+            "Gunakan sifat distributif: ($a - $b) × $k = $delta × $k = $ans."
+        }
+        return BuiltArith(expr, disp, ans, "int", dList, expl)
+    }
+
+    private fun buildMixedOps(rng: Random, diff: Int): BuiltArith {
+        val d = rng.nextInt(3, if (diff == 1) 8 else 14)
+        val q = rng.nextInt(3, if (diff == 1) 10 else 22)
+        val m = d * q
+        val a = rng.nextInt(if (diff == 3) 40 else 12, if (diff == 3) 140 else 65)
+        val b = rng.nextInt(3, if (diff == 3) 18 else 12)
+        val c = rng.nextInt(2, if (diff == 3) 14 else 9)
+        val ans = if (diff == 1) Rational.of(a + b * c) else Rational.of(a + b * c - q)
+        val expr = if (diff == 1) "$a + $b * $c" else "$a + $b * $c - $m / $d"
+        val disp = if (diff == 1) "$a + $b × $c" else "$a + $b × $c - $m : $d"
+        val dList = listOf(
+            Rational.of((a + b) * c - if (diff == 1) 0 else q),
             ans + Rational.of(2),
             ans - Rational.of(2),
             ans + Rational.of(4),
             ans - Rational.of(4),
         )
-        return BuiltArith(
-            visibleExpr = expr,
-            displayExpr = disp,
-            answer = ans,
-            format = "int",
-            distractors = dList,
-            explanation = "Dahulukan perkalian dan pembagian: $a + (${b * c}) - ($q) = $ans.",
-        )
+        val expl = if (diff == 1) {
+            "Dahulukan perkalian: $a + (${b * c}) = $ans."
+        } else {
+            "Dahulukan perkalian dan pembagian: $a + (${b * c}) - ($q) = $ans."
+        }
+        return BuiltArith(expr, disp, ans, "int", dList, expl)
     }
 
     private fun buildUniqueNumericOptions(
@@ -186,7 +248,7 @@ class ArithmeticGenerator(
             if (txt != ansText) distractors.add(txt)
         }
         var offset = 1
-        while (distractors.size < 4 && offset <= 20) {
+        while (distractors.size < 4 && offset <= 24) {
             val delta = if (format == "fraction") Rational.of(offset, 6) else Rational.of(offset)
             for (cand in listOf(answer + delta, answer - delta)) {
                 if (distractors.size >= 4) break
@@ -211,15 +273,26 @@ class NumberSeriesGenerator(
 
     override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
         repeat(80) {
-            val family = rng.nextInt(6)
-            val built = when (family) {
-                0 -> buildArithmetic(rng)
-                1 -> buildSecondOrder(rng)
-                2 -> buildGeometric(rng)
-                3 -> buildAlternatingAdd(rng)
-                4 -> buildAlternatingMulSub(rng)
-                else -> buildInterleaved(rng)
+            val built = when (diff) {
+                1 -> when (rng.nextInt(3)) {
+                    0 -> buildArithmetic(rng, diff)
+                    1 -> buildGeometric(rng)
+                    else -> buildAlternatingAdd(rng, diff)
+                }
+                2 -> when (rng.nextInt(4)) {
+                    0 -> buildArithmetic(rng, diff)
+                    1 -> buildSecondOrder(rng, diff)
+                    2 -> buildAlternatingAdd(rng, diff)
+                    else -> buildAlternatingMulSub(rng)
+                }
+                else -> when (rng.nextInt(4)) {
+                    0 -> buildSecondOrder(rng, diff)
+                    1 -> buildAlternatingMulSub(rng)
+                    2 -> buildInterleaved(rng)
+                    else -> buildFibonacciLike(rng)
+                }
             }
             val options = buildOptions(built.nextVal, built.stepHint, rng) ?: return@repeat
             if (!NumberSeriesVerifier.verify(built.terms, options)) return@repeat
@@ -230,7 +303,7 @@ class NumberSeriesGenerator(
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.DERET_ANGKA,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = "Lanjutkan deret angka berikut: $displayTerms, ...",
                 options = options,
                 explanation = built.explanation,
@@ -248,20 +321,21 @@ class NumberSeriesGenerator(
         val explanation: String,
     )
 
-    private fun buildArithmetic(rng: Random): BuiltSeries {
-        val start = rng.nextInt(5, 40).toLong()
-        val diff = listOf(-9L, -7L, -5L, -4L, 4L, 6L, 7L, 8L, 9L, 11L, 13L)[rng.nextInt(11)]
-        val actualStart = if (diff < 0) start + (-diff * 7) else start
-        val terms = List(6) { i -> actualStart + diff * i }
-        val next = actualStart + diff * 6
-        val sign = if (diff > 0) "+$diff" else "$diff"
-        return BuiltSeries(terms, next, kotlin.math.abs(diff), "Setiap suku berubah tetap sebesar $sign, sehingga suku berikutnya ${terms.last()} $sign = $next.")
+    private fun buildArithmetic(rng: Random, diff: Int): BuiltSeries {
+        val start = rng.nextInt(4, 60).toLong()
+        val steps = if (diff == 1) listOf(-6L, -4L, -3L, 3L, 4L, 5L, 6L, 7L, 8L) else listOf(-13L, -11L, -9L, -7L, 9L, 11L, 13L, 14L, 17L)
+        val step = steps[rng.nextInt(steps.size)]
+        val actualStart = if (step < 0) start + (-step * 7) else start
+        val terms = List(6) { i -> actualStart + step * i }
+        val next = actualStart + step * 6
+        val sign = if (step > 0) "+$step" else "$step"
+        return BuiltSeries(terms, next, kotlin.math.abs(step), "Setiap suku berubah tetap sebesar $sign, sehingga suku berikutnya ${terms.last()} $sign = $next.")
     }
 
-    private fun buildSecondOrder(rng: Random): BuiltSeries {
-        val start = rng.nextInt(2, 20).toLong()
-        val d0 = rng.nextInt(2, 7).toLong()
-        val dd = rng.nextInt(1, 5).toLong()
+    private fun buildSecondOrder(rng: Random, diff: Int): BuiltSeries {
+        val start = rng.nextInt(2, 35).toLong()
+        val d0 = rng.nextInt(2, if (diff == 3) 12 else 7).toLong()
+        val dd = rng.nextInt(if (diff == 3) 2 else 1, if (diff == 3) 8 else 5).toLong()
         val terms = mutableListOf(start)
         var curDiff = d0
         repeat(5) {
@@ -278,7 +352,7 @@ class NumberSeriesGenerator(
     }
 
     private fun buildGeometric(rng: Random): BuiltSeries {
-        val start = rng.nextInt(2, 6).toLong()
+        val start = rng.nextInt(2, 11).toLong()
         val ratio = listOf(2L, 3L)[rng.nextInt(2)]
         val count = if (ratio == 2L) 6 else 5
         val terms = mutableListOf(start)
@@ -287,64 +361,57 @@ class NumberSeriesGenerator(
         return BuiltSeries(terms, next, terms.last() / 2L, "Setiap suku dikalikan $ratio dari suku sebelumnya, sehingga ${terms.last()} × $ratio = $next.")
     }
 
-    private fun buildAlternatingAdd(rng: Random): BuiltSeries {
-        val start = rng.nextInt(10, 40).toLong()
-        val a = rng.nextInt(4, 12).toLong()
-        val b = -rng.nextInt(2, 7).toLong()
+    private fun buildAlternatingAdd(rng: Random, diff: Int): BuiltSeries {
+        val start = rng.nextInt(10, 60).toLong()
+        val a = rng.nextInt(4, if (diff == 1) 11 else 18).toLong()
+        val b = -rng.nextInt(2, if (diff == 1) 6 else 11).toLong()
         val terms = mutableListOf(start)
-        repeat(5) { idx ->
-            terms.add(terms.last() + if (idx % 2 == 0) a else b)
-        }
-        val next = terms.last() + b // index 5 -> odd step -> b
-        return BuiltSeries(
-            terms = terms,
-            nextVal = next,
-            stepHint = 2L,
-            explanation = "Pola bergantian +$a lalu $b. Setelah +$a pada suku terakhir, langkah berikutnya adalah ${terms.last()} $b = $next.",
-        )
+        repeat(5) { idx -> terms.add(terms.last() + if (idx % 2 == 0) a else b) }
+        val next = terms.last() + b
+        return BuiltSeries(terms, next, 2L, "Pola bergantian +$a lalu $b. Setelah +$a pada suku terakhir, langkah berikutnya adalah ${terms.last()} $b = $next.")
     }
 
     private fun buildAlternatingMulSub(rng: Random): BuiltSeries {
-        val start = rng.nextInt(3, 9).toLong()
-        val sub = rng.nextInt(1, 5).toLong()
+        val start = rng.nextInt(3, 15).toLong()
+        val sub = rng.nextInt(1, 7).toLong()
         val terms = mutableListOf(start)
-        repeat(5) { idx ->
-            terms.add(if (idx % 2 == 0) terms.last() * 2L else terms.last() - sub)
-        }
-        val next = terms.last() - sub // step index 5 -> subtract
-        return BuiltSeries(
-            terms = terms,
-            nextVal = next,
-            stepHint = sub.coerceAtLeast(2L),
-            explanation = "Pola bergantian ×2 lalu -$sub. Suku berikutnya adalah ${terms.last()} - $sub = $next.",
-        )
+        repeat(5) { idx -> terms.add(if (idx % 2 == 0) terms.last() * 2L else terms.last() - sub) }
+        val next = terms.last() - sub
+        return BuiltSeries(terms, next, sub.coerceAtLeast(2L), "Pola bergantian ×2 lalu -$sub. Suku berikutnya adalah ${terms.last()} - $sub = $next.")
     }
 
     private fun buildInterleaved(rng: Random): BuiltSeries {
-        val a0 = rng.nextInt(3, 20).toLong()
-        val b0 = rng.nextInt(25, 50).toLong()
-        val da = rng.nextInt(3, 8).toLong()
-        val db = -rng.nextInt(2, 6).toLong()
+        val a0 = rng.nextInt(3, 30).toLong()
+        val b0 = rng.nextInt(25, 70).toLong()
+        val da = rng.nextInt(3, 12).toLong()
+        val db = -rng.nextInt(2, 9).toLong()
         val terms = listOf(a0, b0, a0 + da, b0 + db, a0 + 2 * da, b0 + 2 * db)
         val next = a0 + 3 * da
+        return BuiltSeries(terms, next, da, "Deret terdiri dari dua pola selang-seling: suku ganjil (+$da) dan suku genap ($db). Suku ke-7 mengikuti pola ganjil: ${terms[4]} + $da = $next.")
+    }
+
+    private fun buildFibonacciLike(rng: Random): BuiltSeries {
+        val a = rng.nextInt(2, 14).toLong()
+        val b = rng.nextInt(a.toInt() + 1, 20).toLong()
+        val terms = mutableListOf(a, b)
+        repeat(4) { terms.add(terms[terms.lastIndex] + terms[terms.lastIndex - 1]) }
+        val next = terms[terms.lastIndex] + terms[terms.lastIndex - 1]
         return BuiltSeries(
             terms = terms,
             nextVal = next,
-            stepHint = da,
-            explanation = "Deret terdiri dari dua pola selang-seling: suku ganjil (+$da) dan suku genap ($db). Suku ke-7 mengikuti pola ganjil: ${terms[4]} + $da = $next.",
+            stepHint = terms[terms.lastIndex - 2].coerceAtLeast(3L),
+            explanation = "Setiap suku merupakan jumlah dua suku sebelumnya: ${terms[terms.lastIndex - 1]} + ${terms.last()} = $next.",
         )
     }
 
     private fun buildOptions(answer: Long, stepHint: Long, rng: Random): List<ResolvedOption>? {
-        val s = stepHint.coerceIn(1L, 12L)
+        val s = stepHint.coerceIn(1L, 14L)
         val rawOffsets = listOf(-2 * s, -s, -1L, 1L, s, 2 * s, 3L, -3L, s + 2L).shuffled(rng)
         val distractors = linkedSetOf<Long>()
         for (off in rawOffsets) {
             if (distractors.size >= 4) break
             val cand = answer + off
-            if (cand != answer && (answer < 0 || cand > 0)) {
-                distractors.add(cand)
-            }
+            if (cand != answer && (answer < 0 || cand > 0)) distractors.add(cand)
         }
         if (distractors.size < 4) return null
         return buildList {
@@ -361,14 +428,26 @@ class QuantCompareGenerator(
 
     override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
-        repeat(60) {
-            val variant = rng.nextInt(5)
-            val spec = when (variant) {
-                0 -> buildConcreteComparison(rng)
-                1 -> buildLinearPositiveDomain(rng)
-                2 -> buildLinearNegativeDomain(rng)
-                3 -> buildThreeDataComparison(rng)
-                else -> buildIndeterminateQuadratic(rng)
+        val diff = raw.difficulty.coerceIn(1, 3)
+        repeat(80) {
+            val spec = when (diff) {
+                1 -> when (rng.nextInt(3)) {
+                    0 -> buildConcreteComparison(rng)
+                    1 -> buildLinearPositiveDomain(rng)
+                    else -> buildThreeDataComparison(rng, allowNegative = false)
+                }
+                2 -> when (rng.nextInt(4)) {
+                    0 -> buildConcreteComparison(rng)
+                    1 -> buildNegativeDomainVaried(rng)
+                    2 -> buildThreeDataComparison(rng, allowNegative = true)
+                    else -> buildQuadraticVariedDomain(rng)
+                }
+                else -> when (rng.nextInt(4)) {
+                    0 -> buildNegativeDomainVaried(rng)
+                    1 -> buildQuadraticVariedDomain(rng)
+                    2 -> buildThreeDataComparison(rng, allowNegative = true)
+                    else -> buildShiftedLinearDomain(rng)
+                }
             }
             val proved = QuantCompareVerifier.proveRelation(spec.pExpr, spec.qExpr, spec.domain) ?: return@repeat
             val options = listOf(
@@ -388,7 +467,7 @@ class QuantCompareGenerator(
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.PERBANDINGAN_KUANTITATIF,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = spec.stem,
                 options = options,
                 explanation = spec.explanation,
@@ -408,11 +487,11 @@ class QuantCompareGenerator(
     )
 
     private fun buildConcreteComparison(rng: Random): QuantSpec {
-        val p1 = listOf(20, 25, 30, 40, 50)[rng.nextInt(5)]
-        val base1 = rng.nextInt(3, 10) * 20
-        val num = rng.nextInt(1, 5)
+        val p1 = listOf(15, 20, 25, 30, 40, 50, 60)[rng.nextInt(7)]
+        val base1 = rng.nextInt(3, 15) * 20
+        val num = rng.nextInt(1, 6)
         val den = listOf(4, 5, 8, 10)[rng.nextInt(4)]
-        val base2 = rng.nextInt(2, 8) * den * 5
+        val base2 = rng.nextInt(2, 12) * den * 5
         val pExpr = "($p1/100)*$base1"
         val qExpr = "($num/$den)*$base2"
         val pVal = ExprEvaluator.evalRational(pExpr)
@@ -426,15 +505,15 @@ class QuantCompareGenerator(
             stem = "Diketahui P = $p1% dari $base1 dan Q = $num/$den dari $base2. Manakah hubungan yang benar antara P dan Q?",
             pExpr = pExpr,
             qExpr = qExpr,
-            domain = QuantDomain.CONSTANT,
+            domain = QuantDomain.Constant,
             explanation = "P = $pVal dan Q = $qVal, sehingga berlaku $sym.",
         )
     }
 
     private fun buildLinearPositiveDomain(rng: Random): QuantSpec {
-        val m = rng.nextInt(2, 7)
-        val c1 = rng.nextInt(1, 15)
-        val c2 = rng.nextInt(1, 15)
+        val m = rng.nextInt(2, 9)
+        val c1 = rng.nextInt(1, 20)
+        val c2 = rng.nextInt(1, 20)
         val rel = when {
             c1 > c2 -> "P > Q"
             c1 < c2 -> "P < Q"
@@ -444,197 +523,234 @@ class QuantCompareGenerator(
             stem = "Diketahui x > 0. Jika P = ${m}x + $c1 dan Q = ${m}x + $c2, manakah hubungan yang benar antara P dan Q?",
             pExpr = "$m * x + $c1",
             qExpr = "$m * x + $c2",
-            domain = QuantDomain.X_GT_ZERO,
-            explanation = "Selisih P - Q = (${m}x + $c1) - (${m}x + $c2) = ${c1 - c2}, berlaku konstan untuk setiap x > 0 sehingga $rel.",
+            domain = QuantDomain.XGreaterThan(0),
+            explanation = "Selisih P - Q = (${m}x + $c1) - (${m}x + $c2) = ${c1 - c2}, berlaku tetap untuk setiap x > 0 sehingga $rel.",
         )
     }
 
-    private fun buildLinearNegativeDomain(rng: Random): QuantSpec {
-        val a = rng.nextInt(2, 6)
-        val b = a + rng.nextInt(1, 4)
-        val c = rng.nextInt(1, 10)
-        // Since x < 0 and a < b, a*x > b*x!
-        return QuantSpec(
-            stem = "Diketahui x < 0. Jika P = ${a}x + $c dan Q = ${b}x + $c, manakah hubungan yang benar antara P dan Q?",
-            pExpr = "$a * x + $c",
-            qExpr = "$b * x + $c",
-            domain = QuantDomain.X_LT_ZERO,
-            explanation = "Karena x negatif dan $a < $b, maka ${a}x lebih besar daripada ${b}x. Penambahan $c tidak mengubah tanda pertidaksamaan, sehingga P > Q.",
-        )
+    /**
+     * Non-guessable x < 0 family: produces P > Q, P < Q, P = Q, AND INDETERMINATE unpredictably!
+     */
+    private fun buildNegativeDomainVaried(rng: Random): QuantSpec {
+        return when (rng.nextInt(4)) {
+            0 -> {
+                // Random order of coefficients a vs b -> equally likely P > Q or P < Q!
+                val a = rng.nextInt(2, 9)
+                val delta = rng.nextInt(1, 5)
+                val swap = rng.nextBoolean()
+                val pCoef = if (swap) a + delta else a
+                val qCoef = if (swap) a else a + delta
+                val c = rng.nextInt(1, 18)
+                val rel = if (pCoef < qCoef) "P > Q" else "P < Q"
+                QuantSpec(
+                    stem = "Diketahui x < 0. Jika P = ${pCoef}x + $c dan Q = ${qCoef}x + $c, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = "$pCoef * x + $c",
+                    qExpr = "$qCoef * x + $c",
+                    domain = QuantDomain.XLessThan(0),
+                    explanation = "Karena x < 0, mengalikan x dengan koefisien lebih besar menghasilkan nilai lebih kecil. Di sini $pCoef vs $qCoef menghasilkan $rel.",
+                )
+            }
+            1 -> {
+                // Algebraic equivalence even on x < 0 -> P = Q!
+                val a = rng.nextInt(2, 9)
+                val d = rng.nextInt(2, 12)
+                QuantSpec(
+                    stem = "Diketahui x < 0. Jika P = $a(x + $d) dan Q = ${a}x + ${a * d}, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = "$a * (x + $d)",
+                    qExpr = "$a * x + ${a * d}",
+                    domain = QuantDomain.XLessThan(0),
+                    explanation = "Dengan sifat distributif, $a(x + $d) = ${a}x + ${a * d} untuk semua x, sehingga P = Q.",
+                )
+            }
+            2 -> {
+                // Lines cross at negative x = -k -> INDETERMINATE on x < 0!
+                val a = rng.nextInt(2, 6)
+                val b = a + rng.nextInt(1, 4)
+                val cross = rng.nextInt(2, 8) // lines meet at x = -cross < 0
+                val c1 = (b - a) * cross
+                val swap = rng.nextBoolean()
+                val pExpr = if (swap) "$b * x" else "$a * x - $c1"
+                val qExpr = if (swap) "$a * x - $c1" else "$b * x"
+                val pDisp = if (swap) "${b}x" else "${a}x - $c1"
+                val qDisp = if (swap) "${a}x - $c1" else "${b}x"
+                QuantSpec(
+                    stem = "Diketahui x < 0. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = pExpr,
+                    qExpr = qExpr,
+                    domain = QuantDomain.XLessThan(0),
+                    explanation = "Untuk x = -$cross diperoleh P = Q, sedangkan untuk x = -1 dan x = -${cross + 5} tanda perbandingannya berbalik. Jadi hubungan P dan Q tidak dapat ditentukan.",
+                )
+            }
+            else -> {
+                // x^2 vs k*x on x < 0 (always positive vs negative, swapped 50% for P < Q or P > Q!)
+                val k = rng.nextInt(2, 10)
+                val swap = rng.nextBoolean()
+                val pExpr = if (swap) "$k * x" else "x ^ 2"
+                val qExpr = if (swap) "x ^ 2" else "$k * x"
+                val pDisp = if (swap) "${k}x" else "x²"
+                val qDisp = if (swap) "x²" else "${k}x"
+                val rel = if (swap) "P < Q" else "P > Q"
+                QuantSpec(
+                    stem = "Diketahui x < 0. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = pExpr,
+                    qExpr = qExpr,
+                    domain = QuantDomain.XLessThan(0),
+                    explanation = "Karena x < 0, maka x² selalu positif sedangkan ${k}x selalu negatif, sehingga $rel.",
+                )
+            }
+        }
     }
 
-    private fun buildThreeDataComparison(rng: Random): QuantSpec {
-        val k = rng.nextInt(2, 6)
-        val add = rng.nextInt(2, 12)
+    /**
+     * Non-guessable x² vs kx family: varies domain across x > k (strict), 0 < x < k (strict opposite),
+     * algebraic identity (P = Q), and x > 0 / positive int (INDETERMINATE)!
+     */
+    private fun buildQuadraticVariedDomain(rng: Random): QuantSpec {
+        val k = rng.nextInt(2, 10)
         val swap = rng.nextBoolean()
-        val pExpr = if (swap) "$k * b + $add" else "$k * a + $add"
-        val qExpr = if (swap) "$k * a + $add" else "$k * b + $add"
-        val pDisp = if (swap) "${k}b + $add" else "${k}a + $add"
-        val qDisp = if (swap) "${k}a + $add" else "${k}b + $add"
-        val rel = if (swap) "P < Q" else "P > Q"
+        return when (rng.nextInt(4)) {
+            0 -> {
+                // x > k -> x² > kx (or swapped -> P < Q)
+                val pExpr = if (swap) "$k * x" else "x ^ 2"
+                val qExpr = if (swap) "x ^ 2" else "$k * x"
+                val pDisp = if (swap) "${k}x" else "x²"
+                val qDisp = if (swap) "x²" else "${k}x"
+                val rel = if (swap) "P < Q" else "P > Q"
+                QuantSpec(
+                    stem = "Diketahui x > $k. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = pExpr,
+                    qExpr = qExpr,
+                    domain = QuantDomain.XGreaterThan(k),
+                    explanation = "Karena x > $k > 0, maka x² - ${k}x = x(x - $k) > 0, sehingga x² > ${k}x dan berlaku $rel.",
+                )
+            }
+            1 -> {
+                // 0 < x < k -> x² < kx (or swapped -> P > Q)
+                val pExpr = if (swap) "$k * x" else "x ^ 2"
+                val qExpr = if (swap) "x ^ 2" else "$k * x"
+                val pDisp = if (swap) "${k}x" else "x²"
+                val qDisp = if (swap) "x²" else "${k}x"
+                val rel = if (swap) "P > Q" else "P < Q"
+                QuantSpec(
+                    stem = "Diketahui 0 < x < $k. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = pExpr,
+                    qExpr = qExpr,
+                    domain = QuantDomain.XBetween(0, k),
+                    explanation = "Untuk 0 < x < $k, nilai x - $k negatif sehingga x(x - $k) < 0, maka x² < ${k}x dan berlaku $rel.",
+                )
+            }
+            2 -> {
+                // Algebraic quadratic identity -> P = Q
+                val pDisp = "(x + $k)² - ${2 * k}x"
+                val qDisp = "x² + ${k * k}"
+                QuantSpec(
+                    stem = "Diketahui x > 0. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = "(x + $k) ^ 2 - ${2 * k} * x",
+                    qExpr = "x ^ 2 + ${k * k}",
+                    domain = QuantDomain.XGreaterThan(0),
+                    explanation = "Jabarkan P = x² + ${2 * k}x + ${k * k} - ${2 * k}x = x² + ${k * k} = Q, sehingga P = Q.",
+                )
+            }
+            else -> {
+                // Unbounded positive int -> crosses at x = k -> INDETERMINATE
+                val pExpr = if (swap) "$k * x" else "x ^ 2"
+                val qExpr = if (swap) "x ^ 2" else "$k * x"
+                val pDisp = if (swap) "${k}x" else "x²"
+                val qDisp = if (swap) "x²" else "${k}x"
+                QuantSpec(
+                    stem = "Diketahui x adalah bilangan bulat positif. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = pExpr,
+                    qExpr = qExpr,
+                    domain = QuantDomain.XPositiveInt,
+                    explanation = "Saat x = 1 nilai x² < ${k}x, saat x = $k nilainya sama, dan saat x = ${k + 1} nilai x² > ${k}x. Hubungan P dan Q tidak dapat ditentukan.",
+                )
+            }
+        }
+    }
+
+    private fun buildThreeDataComparison(rng: Random, allowNegative: Boolean): QuantSpec {
+        val k = rng.nextInt(2, 8)
+        val add = rng.nextInt(2, 18)
+        val mode = if (allowNegative) rng.nextInt(3) else 0
+        val swap = rng.nextBoolean()
+        return when (mode) {
+            0 -> {
+                val pExpr = if (swap) "$k * b + $add" else "$k * a + $add"
+                val qExpr = if (swap) "$k * a + $add" else "$k * b + $add"
+                val pDisp = if (swap) "${k}b + $add" else "${k}a + $add"
+                val qDisp = if (swap) "${k}a + $add" else "${k}b + $add"
+                val rel = if (swap) "P < Q" else "P > Q"
+                QuantSpec(
+                    stem = "Diketahui a > b > 0 dengan konstanta $add. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = pExpr,
+                    qExpr = qExpr,
+                    domain = QuantDomain.AGtBGtZero,
+                    explanation = "Karena a > b > 0 dan pengali $k positif, maka ${k}a > ${k}b sehingga $rel.",
+                )
+            }
+            1 -> {
+                // a < b < 0: squares flip inequality (a² > b²)!
+                val pExpr = if (swap) "b ^ 2 + $add" else "a ^ 2 + $add"
+                val qExpr = if (swap) "a ^ 2 + $add" else "b ^ 2 + $add"
+                val pDisp = if (swap) "b² + $add" else "a² + $add"
+                val qDisp = if (swap) "a² + $add" else "b² + $add"
+                val rel = if (swap) "P < Q" else "P > Q"
+                QuantSpec(
+                    stem = "Diketahui a < b < 0 dengan konstanta $add. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                    pExpr = pExpr,
+                    qExpr = qExpr,
+                    domain = QuantDomain.ALtBLtZero,
+                    explanation = "Karena a < b < 0, maka |a| > |b| sehingga a² > b², menghasilkan $rel.",
+                )
+            }
+            else -> {
+                // a > 0 > b: a + b vs 0 is indeterminate, while a - b vs 0 is strictly positive!
+                val indeterminate = rng.nextBoolean()
+                if (indeterminate) {
+                    QuantSpec(
+                        stem = "Diketahui a > 0 > b dengan konstanta $add. Jika P = a + b + $add dan Q = $add, manakah hubungan yang benar antara P dan Q?",
+                        pExpr = "a + b + $add",
+                        qExpr = "$add",
+                        domain = QuantDomain.AGtZeroGtB,
+                        explanation = "Tanda a + b bergantung pada besar |a| dibanding |b| (bisa positif, nol, atau negatif), sehingga hubungan P dan Q tidak dapat ditentukan.",
+                    )
+                } else {
+                    val pExpr = if (swap) "$add" else "a - b + $add"
+                    val qExpr = if (swap) "a - b + $add" else "$add"
+                    val pDisp = if (swap) "$add" else "a - b + $add"
+                    val qDisp = if (swap) "a - b + $add" else "$add"
+                    val rel = if (swap) "P < Q" else "P > Q"
+                    QuantSpec(
+                        stem = "Diketahui a > 0 > b dengan konstanta $add. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+                        pExpr = pExpr,
+                        qExpr = qExpr,
+                        domain = QuantDomain.AGtZeroGtB,
+                        explanation = "Karena a > 0 dan b < 0, maka a - b selalu positif, sehingga a - b + $add > $add dan berlaku $rel.",
+                    )
+                }
+            }
+        }
+    }
+
+    private fun buildShiftedLinearDomain(rng: Random): QuantSpec {
+        val bound = rng.nextInt(3, 12)
+        val m1 = rng.nextInt(2, 7)
+        val m2 = m1 + rng.nextInt(1, 4)
+        val c1 = rng.nextInt(2, 16)
+        // At x = bound, m2*bound - m1*bound = (m2 - m1)*bound; choose c2 so strict inequality holds for x > bound!
+        val c2 = c1 - (m2 - m1) * bound + rng.nextInt(0, 5)
+        val swap = rng.nextBoolean()
+        val pExpr = if (swap) "$m2 * x + $c2" else "$m1 * x + $c1"
+        val qExpr = if (swap) "$m1 * x + $c1" else "$m2 * x + $c2"
+        val pDisp = if (swap) "${m2}x + $c2" else "${m1}x + $c1"
+        val qDisp = if (swap) "${m1}x + $c1" else "${m2}x + $c2"
+        val rel = if (swap) "P > Q" else "P < Q"
         return QuantSpec(
-            stem = "Diketahui a > b > 0 dengan tiga besaran: a, b, dan konstanta $add. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
+            stem = "Diketahui x > $bound. Jika P = $pDisp dan Q = $qDisp, manakah hubungan yang benar antara P dan Q?",
             pExpr = pExpr,
             qExpr = qExpr,
-            domain = QuantDomain.A_GT_B_GT_ZERO,
-            explanation = "Karena a > b > 0 dan pengali $k bernilai positif, maka ${k}a > ${k}b, sehingga $rel.",
-        )
-    }
-
-    private fun buildIndeterminateQuadratic(rng: Random): QuantSpec {
-        val k = rng.nextInt(2, 5)
-        return QuantSpec(
-            stem = "Diketahui x adalah bilangan bulat positif. Jika P = x² dan Q = ${k}x, manakah hubungan yang benar antara P dan Q?",
-            pExpr = "x ^ 2",
-            qExpr = "$k * x",
-            domain = QuantDomain.X_POS_INT,
-            explanation = "Untuk x = 1 diperoleh P = 1 < Q = $k, untuk x = $k diperoleh P = ${k * k} = Q = ${k * k}, sedangkan untuk x = ${k + 1} diperoleh P = ${(k + 1) * (k + 1)} > Q = ${k * (k + 1)}. Hubungannya tidak tetap sehingga tidak dapat ditentukan.",
-        )
-    }
-}
-
-class WordProblemGenerator(
-    private val randomProvider: RandomProvider,
-    private val poolProvider: PoolProvider,
-) : QuestionGenerator {
-    override val name: String = "numeric.word_problem"
-
-    override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
-        val rng = randomProvider.create(seed)
-        val names = poolProvider.getPool("names").ifEmpty { listOf("Adi", "Bima", "Citra", "Dina") }
-        val items = poolProvider.getPool("items").ifEmpty { listOf("buku catatan", "map arsip") }
-        val tasks = poolProvider.getPool("tasks").ifEmpty { listOf("renovasi ruang arsip") }
-
-        repeat(50) {
-            val built = when (rng.nextInt(3)) {
-                0 -> buildInverseWorkers(rng, tasks)
-                1 -> buildDiscountPrice(rng, items)
-                else -> buildAgeRatio(rng, names)
-            } ?: return@repeat
-
-            // Independent recomputation check
-            val verifiedVal = runCatching { ExprEvaluator.evalRational(built.verifyExpr) }.getOrNull() ?: return@repeat
-            val expectedText = ValueFormatter.format(EvalValue.Num(verifiedVal), built.format)
-                ?.let { if (built.unit.isBlank()) it else "$it ${built.unit}" } ?: return@repeat
-
-            val match = built.options.filter { it.text == expectedText }
-            if (match.size != 1 || match.first().score != 5 || built.options.map { it.text }.toSet().size != 5) {
-                return@repeat
-            }
-
-            return ResolvedQuestion(
-                questionId = raw.id,
-                kind = QuestionKind.GENERATOR,
-                category = TestCategory.TIU,
-                subCategory = SubCategory.SOAL_CERITA,
-                difficulty = raw.difficulty.coerceIn(1, 3),
-                stem = built.stem,
-                options = built.options,
-                explanation = built.explanation,
-                sourceNote = raw.sourceNote,
-                reviewed = raw.reviewed,
-            )
-        }
-        return null
-    }
-
-    private data class BuiltWord(
-        val stem: String,
-        val verifyExpr: String,
-        val format: String,
-        val unit: String,
-        val options: List<ResolvedOption>,
-        val explanation: String,
-    )
-
-    private fun buildInverseWorkers(rng: Random, tasks: List<String>): BuiltWord? {
-        val pairs = listOf(
-            Triple(12, 15, 10),
-            Triple(10, 18, 12),
-            Triple(8, 15, 10),
-            Triple(15, 12, 9),
-            Triple(16, 15, 12),
-            Triple(9, 20, 12),
-            Triple(14, 15, 10),
-            Triple(18, 10, 12),
-        )
-        val (w1, d1, d2) = pairs[rng.nextInt(pairs.size)]
-        val totalEffort = w1 * d1
-        if (totalEffort % d2 != 0) return null
-        val ans = totalEffort / d2
-        val task = tasks[rng.nextInt(tasks.size)]
-        val distractors = linkedSetOf(ans - 2, ans + 2, ans + 4, (w1 * d2) / d1, ans - 3, ans + 3)
-            .filter { it > 0 && it != ans }
-            .take(4)
-        if (distractors.size < 4) return null
-        val options = buildList {
-            add(ResolvedOption("ans", "$ans orang", 5))
-            distractors.forEachIndexed { i, v -> add(ResolvedOption("d${i + 1}", "$v orang", 0)) }
-        }.shuffled(rng)
-        return BuiltWord(
-            stem = "Pekerjaan $task dapat diselesaikan oleh $w1 pekerja dalam $d1 hari. Jika pekerjaan harus selesai dalam $d2 hari dengan kemampuan kerja yang sama, berapa jumlah pekerja yang dibutuhkan?",
-            verifyExpr = "($w1 * $d1) / $d2",
-            format = "int",
-            unit = "orang",
-            options = options,
-            explanation = "Perbandingan berbalik nilai: $w1 × $d1 = n × $d2, sehingga n = $totalEffort / $d2 = $ans orang.",
-        )
-    }
-
-    private fun buildDiscountPrice(rng: Random, items: List<String>): BuiltWord? {
-        val item = items[rng.nextInt(items.size)]
-        val price = rng.nextInt(4, 21) * 10_000
-        val disc = listOf(10, 15, 20, 25, 30, 40)[rng.nextInt(6)]
-        val pay = price * (100 - disc) / 100
-        val priceFmt = ValueFormatter.format(EvalValue.Num(Rational.of(price)), "rupiah") ?: return null
-        val payFmt = ValueFormatter.format(EvalValue.Num(Rational.of(pay)), "rupiah") ?: return null
-        val offsets = listOf(-10_000, -5_000, 5_000, 10_000, 15_000, -15_000).shuffled(rng)
-        val distTexts = linkedSetOf<String>()
-        for (off in offsets) {
-            if (distTexts.size >= 4) break
-            val v = pay + off
-            if (v > 0 && v != pay) {
-                ValueFormatter.format(EvalValue.Num(Rational.of(v)), "rupiah")?.let { distTexts.add(it) }
-            }
-        }
-        if (distTexts.size < 4) return null
-        val options = buildList {
-            add(ResolvedOption("ans", payFmt, 5))
-            distTexts.forEachIndexed { i, t -> add(ResolvedOption("d${i + 1}", t, 0)) }
-        }.shuffled(rng)
-        return BuiltWord(
-            stem = "Sebuah $item berharga $priceFmt dijual dengan diskon $disc%. Berapakah harga yang harus dibayar setelah diskon?",
-            verifyExpr = "$price * (100 - $disc) / 100",
-            format = "rupiah",
-            unit = "",
-            options = options,
-            explanation = "Harga bayar = (100% - $disc%) × $priceFmt = ${100 - disc}% × $priceFmt = $payFmt.",
-        )
-    }
-
-    private fun buildAgeRatio(rng: Random, names: List<String>): BuiltWord? {
-        val n1 = names[rng.nextInt(names.size)]
-        val n2 = names.filter { it != n1 }[rng.nextInt(names.size - 1)]
-        val r1 = rng.nextInt(2, 6)
-        val r2 = r1 + rng.nextInt(1, 4)
-        val unitVal = rng.nextInt(3, 9)
-        val total = (r1 + r2) * unitVal
-        val ans = r2 * unitVal
-        val distractors = linkedSetOf(r1 * unitVal, ans + unitVal, ans - unitVal, ans + 2, ans - 2, ans + 4)
-            .filter { it > 0 && it != ans }
-            .take(4)
-        if (distractors.size < 4) return null
-        val options = buildList {
-            add(ResolvedOption("ans", "$ans tahun", 5))
-            distractors.forEachIndexed { i, v -> add(ResolvedOption("d${i + 1}", "$v tahun", 0)) }
-        }.shuffled(rng)
-        return BuiltWord(
-            stem = "Perbandingan usia $n1 dan $n2 adalah $r1 : $r2. Jika jumlah usia mereka berdua adalah $total tahun, berapakah usia $n2?",
-            verifyExpr = "$total * $r2 / ($r1 + $r2)",
-            format = "int",
-            unit = "tahun",
-            options = options,
-            explanation = "Usia $n2 = ($r2 / ($r1 + $r2)) × $total = ($r2 / ${r1 + r2}) × $total = $ans tahun.",
+            domain = QuantDomain.XGreaterThan(bound),
+            explanation = "Bandingkan selisih (${m2}x + $c2) - (${m1}x + $c1) = ${m2 - m1}x + (${c2 - c1}). Untuk setiap x > $bound, nilainya selalu positif sehingga $rel.",
         )
     }
 }

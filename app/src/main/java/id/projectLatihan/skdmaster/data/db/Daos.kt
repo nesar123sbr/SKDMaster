@@ -385,3 +385,33 @@ interface StatsDao {
     @Query("SELECT * FROM attempts WHERE status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT :limit")
     fun observeCompletedHistory(limit: Int = 100): Flow<List<AttemptEntity>>
 }
+
+@Dao
+interface QuestionMemoryDao {
+    @Query("SELECT questionId FROM question_deck_seen")
+    suspend fun getAllDeckSeenIds(): List<String>
+
+    @Query("SELECT * FROM question_deck_seen")
+    suspend fun getAllDeckSeen(): List<QuestionDeckSeenEntity>
+
+    @Upsert
+    suspend fun upsertDeckSeen(items: List<QuestionDeckSeenEntity>)
+
+    @Query("DELETE FROM question_deck_seen WHERE subCategory = :subCategory")
+    suspend fun clearDeckForSubCategory(subCategory: String)
+
+    @Query("DELETE FROM question_deck_seen")
+    suspend fun clearAllDeck()
+
+    @Query("SELECT * FROM seen_variations")
+    suspend fun getAllSeenVariations(): List<SeenVariationEntity>
+
+    @Upsert
+    suspend fun upsertSeenVariations(items: List<SeenVariationEntity>)
+
+    @Query("SELECT COALESCE(MAX(lastSessionSeq), 0) FROM seen_variations")
+    suspend fun getMaxSessionSeq(): Int
+
+    @Query("DELETE FROM seen_variations")
+    suspend fun clearAllSeenVariations()
+}

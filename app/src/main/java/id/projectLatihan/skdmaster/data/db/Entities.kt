@@ -137,6 +137,7 @@ data class QuestionStatEntity(
     val timesBest: Int,
     val lastSeenAt: Long,
     val lastWasWrong: Boolean,
+    @ColumnInfo(defaultValue = "-1") val reviewStage: Int = -1,
 )
 
 @Entity(
@@ -172,4 +173,30 @@ data class ReportedVariationEntity(
     val subCategory: String,
     val snapshotJson: String,
     val reportedAt: Long,
+)
+
+@Entity(
+    tableName = "question_deck_seen",
+    primaryKeys = ["subCategory", "questionId"],
+    indices = [Index(value = ["subCategory"])],
+)
+data class QuestionDeckSeenEntity(
+    val subCategory: String,
+    val questionId: String,
+    val seenAt: Long,
+)
+
+@Entity(
+    tableName = "seen_variations",
+    indices = [
+        Index(value = ["subCategory"]),
+        Index(value = ["lastSessionSeq"]),
+    ],
+)
+data class SeenVariationEntity(
+    @PrimaryKey val fingerprint: String,
+    val questionId: String,
+    val subCategory: String,
+    val lastSessionSeq: Int,
+    val lastSeenAt: Long,
 )

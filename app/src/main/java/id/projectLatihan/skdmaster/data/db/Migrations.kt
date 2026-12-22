@@ -59,6 +59,38 @@ object SkdMigrations {
     const val CREATE_ATTEMPT_ITEMS_CAT_INDEX_SQL =
         "CREATE INDEX IF NOT EXISTS `index_attempt_items_category_subCategory` ON `attempt_items` (`category`, `subCategory`)"
 
+    const val ADD_QUESTION_STATS_REVIEW_STAGE_SQL =
+        "ALTER TABLE `question_stats` ADD COLUMN `reviewStage` INTEGER NOT NULL DEFAULT -1"
+
+    const val CREATE_QUESTION_DECK_SEEN_SQL = """
+        CREATE TABLE IF NOT EXISTS `question_deck_seen` (
+            `subCategory` TEXT NOT NULL,
+            `questionId` TEXT NOT NULL,
+            `seenAt` INTEGER NOT NULL,
+            PRIMARY KEY(`subCategory`, `questionId`)
+        )
+    """
+
+    const val CREATE_QUESTION_DECK_SEEN_INDEX_SQL =
+        "CREATE INDEX IF NOT EXISTS `index_question_deck_seen_subCategory` ON `question_deck_seen` (`subCategory`)"
+
+    const val CREATE_SEEN_VARIATIONS_SQL = """
+        CREATE TABLE IF NOT EXISTS `seen_variations` (
+            `fingerprint` TEXT NOT NULL,
+            `questionId` TEXT NOT NULL,
+            `subCategory` TEXT NOT NULL,
+            `lastSessionSeq` INTEGER NOT NULL,
+            `lastSeenAt` INTEGER NOT NULL,
+            PRIMARY KEY(`fingerprint`)
+        )
+    """
+
+    const val CREATE_SEEN_VARIATIONS_SUB_INDEX_SQL =
+        "CREATE INDEX IF NOT EXISTS `index_seen_variations_subCategory` ON `seen_variations` (`subCategory`)"
+
+    const val CREATE_SEEN_VARIATIONS_SEQ_INDEX_SQL =
+        "CREATE INDEX IF NOT EXISTS `index_seen_variations_lastSessionSeq` ON `seen_variations` (`lastSessionSeq`)"
+
     val MIGRATION_1_2: Migration = object : Migration(1, 2) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(CREATE_IMPORT_REPORTS_SQL)
@@ -107,5 +139,16 @@ object SkdMigrations {
         }
     }
 
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+    val MIGRATION_5_6: Migration = object : Migration(5, 6) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(ADD_QUESTION_STATS_REVIEW_STAGE_SQL)
+            db.execSQL(CREATE_QUESTION_DECK_SEEN_SQL)
+            db.execSQL(CREATE_QUESTION_DECK_SEEN_INDEX_SQL)
+            db.execSQL(CREATE_SEEN_VARIATIONS_SQL)
+            db.execSQL(CREATE_SEEN_VARIATIONS_SUB_INDEX_SQL)
+            db.execSQL(CREATE_SEEN_VARIATIONS_SEQ_INDEX_SQL)
+        }
+    }
+
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
 }

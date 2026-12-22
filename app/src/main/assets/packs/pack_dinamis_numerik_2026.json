@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_dinamis_numerik_2026",
   "title": "Paket Dinamis TIU Numerik 2026",
-  "version": 1,
+  "version": 2,
   "questions": [
     {
       "id": "tiu-cerita-tpl-berpapasan-01",
@@ -13,10 +13,10 @@
       "tags": ["kecepatan", "berpapasan"],
       "difficulty": 2,
       "params": {
-        "v1": {"type": "int", "min": 30, "max": 60, "step": 5},
-        "v2": {"type": "int", "min": 30, "max": 60, "step": 5},
-        "t": {"type": "int", "min": 2, "max": 4},
-        "h0": {"type": "int", "min": 6, "max": 9},
+        "v1": {"type": "int", "min": 30, "max": 80, "step": 5},
+        "v2": {"type": "int", "min": 30, "max": 80, "step": 5},
+        "t": {"type": "int", "min": 2, "max": 5},
+        "h0": {"type": "int", "min": 6, "max": 11},
         "n1": {"type": "choice", "pool": "names"},
         "n2": {"type": "choice", "pool": "names", "distinctFrom": ["n1"]}
       },
@@ -24,7 +24,7 @@
         "d": "(v1+v2)*t",
         "tiba": "h0*60+t*60"
       },
-      "constraints": ["v1 != v2", "d <= 400"],
+      "constraints": ["v1 != v2", "d <= 600"],
       "stem": "Jarak Kota P ke Kota Q adalah {d} km. Pukul {clock(h0*60)}, {n1} berangkat dari Kota P dengan kecepatan {v1} km/jam dan pada saat yang sama {n2} berangkat dari Kota Q menuju Kota P dengan kecepatan {v2} km/jam. Pukul berapa mereka berpapasan?",
       "answer": {"value": "tiba", "format": "clock"},
       "distractors": [
@@ -44,8 +44,8 @@
       "tags": ["diskon", "rupiah"],
       "difficulty": 1,
       "params": {
-        "harga": {"type": "int", "min": 50000, "max": 200000, "step": 10000},
-        "persen": {"type": "int", "min": 10, "max": 40, "step": 5},
+        "harga": {"type": "int", "min": 50000, "max": 450000, "step": 10000},
+        "persen": {"type": "int", "min": 10, "max": 45, "step": 5},
         "barang": {"type": "choice", "pool": "items"}
       },
       "derived": {
@@ -72,24 +72,27 @@
       "tags": ["kecepatan_kerja", "pecahan"],
       "difficulty": 3,
       "params": {
-        "a": {"type": "int", "min": 3, "max": 12, "step": 1},
-        "b": {"type": "int", "min": 3, "max": 12, "step": 1},
+        "r": {"type": "int", "min": 1, "max": 6, "step": 1},
+        "s": {"type": "int", "min": 2, "max": 9, "step": 1},
+        "k": {"type": "int", "min": 1, "max": 4, "step": 1},
         "n1": {"type": "choice", "pool": "names"},
         "n2": {"type": "choice", "pool": "names", "distinctFrom": ["n1"]}
       },
       "derived": {
+        "a": "k*r*(r+s)",
+        "b": "k*s*(r+s)",
         "bersama": "(a*b)/(a+b)"
       },
-      "constraints": ["a != b", "(a*b) % (a+b) == 0"],
-      "stem": "{n1} dapat menyelesaikan penataan arsip dalam {a} hari, sedangkan {n2} menyelesaikannya dalam {b} hari. Jika keduanya bekerja bersama, berapa hari pekerjaan tersebut selesai?",
-      "answer": {"value": "bersama", "format": "int", "unit": "hari"},
+      "constraints": ["r != s", "a <= 96", "b <= 96"],
+      "stem": "{n1} dapat menyelesaikan penataan arsip dalam {a} jam, sedangkan {n2} menyelesaikannya dalam {b} jam. Jika keduanya bekerja bersama, berapa jam pekerjaan tersebut selesai?",
+      "answer": {"value": "bersama", "format": "int", "unit": "jam"},
       "distractors": [
-        {"value": "bersama+1", "format": "int", "unit": "hari"},
-        {"value": "bersama+2", "format": "int", "unit": "hari"},
-        {"value": "round((a+b)/2)", "format": "int", "unit": "hari"},
-        {"value": "min(a,b)", "format": "int", "unit": "hari"}
+        {"value": "bersama+1", "format": "int", "unit": "jam"},
+        {"value": "bersama+2", "format": "int", "unit": "jam"},
+        {"value": "round((a+b)/2)", "format": "int", "unit": "jam"},
+        {"value": "min(a,b)", "format": "int", "unit": "jam"}
       ],
-      "explanation": "Laju gabungan = 1/{a} + 1/{b} = ({a}+{b})/({a}×{b}), sehingga waktu bersama = ({a}×{b})/({a}+{b}) = {bersama} hari.",
+      "explanation": "Laju gabungan = 1/{a} + 1/{b} = ({a}+{b})/({a}×{b}), sehingga waktu bersama = ({a}×{b})/({a}+{b}) = {bersama} jam.",
       "reviewed": true
     },
     {
@@ -100,9 +103,9 @@
       "tags": ["persen", "operasi"],
       "difficulty": 1,
       "params": {
-        "p": {"type": "int", "min": 10, "max": 45, "step": 5},
-        "n": {"type": "int", "min": 80, "max": 320, "step": 40},
-        "k": {"type": "int", "min": 10, "max": 50, "step": 5}
+        "p": {"type": "int", "min": 10, "max": 65, "step": 5},
+        "n": {"type": "int", "min": 40, "max": 400, "step": 20},
+        "k": {"type": "int", "min": 5, "max": 95, "step": 5}
       },
       "derived": {
         "bagian": "p*n/100",
@@ -146,7 +149,7 @@
       "category": "TIU",
       "subCategory": "BERHITUNG",
       "tags": ["dinamis", "berhitung"],
-      "difficulty": 2,
+      "difficulty": 3,
       "generator": "numeric.arithmetic",
       "reviewed": true
     },
@@ -211,12 +214,22 @@
       "reviewed": true
     },
     {
+      "id": "tiu-pk-gen-03",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "PERBANDINGAN_KUANTITATIF",
+      "tags": ["dinamis", "kuantitatif"],
+      "difficulty": 3,
+      "generator": "numeric.quant_compare",
+      "reviewed": true
+    },
+    {
       "id": "tiu-cer-gen-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
       "tags": ["dinamis", "cerita"],
-      "difficulty": 2,
+      "difficulty": 1,
       "generator": "numeric.word_problem",
       "reviewed": true
     },
@@ -228,6 +241,94 @@
       "tags": ["dinamis", "cerita"],
       "difficulty": 2,
       "generator": "numeric.word_problem",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-susul-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "saling_susul"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "config": {"type": "saling_susul"},
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-campuran-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "campuran"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "config": {"type": "campuran"},
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-untungrugi-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "untung_rugi"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "config": {"type": "untung_rugi"},
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-bunga-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "bunga_tunggal"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "config": {"type": "bunga_tunggal"},
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-ratarata-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "rata_rata_gabungan"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "config": {"type": "rata_rata_gabungan"},
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-peluang-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "peluang"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "config": {"type": "peluang"},
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-himpunan-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "himpunan"],
+      "difficulty": 2,
+      "generator": "numeric.word_problem",
+      "config": {"type": "himpunan"},
+      "reviewed": true
+    },
+    {
+      "id": "tiu-cer-gen-pipa-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": ["dinamis", "pipa_kran"],
+      "difficulty": 3,
+      "generator": "numeric.word_problem",
+      "config": {"type": "pipa_kran"},
       "reviewed": true
     }
   ]

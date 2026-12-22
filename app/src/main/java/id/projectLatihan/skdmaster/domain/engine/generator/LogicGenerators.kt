@@ -30,14 +30,20 @@ class SyllogismGenerator(
         val triples = factDataProvider.getLogicPools().syllogismTriples
         if (triples.isEmpty()) return null
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
+
+        val allowedMoods = when (diff) {
+            1 -> listOf(0, 1) // Barbara, Celarent (direct chains)
+            2 -> listOf(1, 2, 3) // Celarent, Darii, Ferio (particular premises)
+            else -> listOf(3, 4, 5) // Ferio, Camestres, Baroco (figure-2 contraposition)
+        }
 
         repeat(80) {
             val t = triples[rng.nextInt(triples.size)]
             val terms = listOf(t.a, t.b, t.c)
 
-            // Valid classical moods that hold in ALL 256 Venn models WITHOUT existential import
-            val mood = rng.nextInt(6)
-            val (premises, conclusion, explanationTemplate) = when (mood) {
+            val mood = allowedMoods[rng.nextInt(allowedMoods.size)]
+            val (basePremises, conclusion, explanationTemplate) = when (mood) {
                 0 -> Triple( // Barbara: ALL(0,1), ALL(1,2) => ALL(0,2)
                     listOf(CategoricalStmt(Quantifier.ALL, 0, 1), CategoricalStmt(Quantifier.ALL, 1, 2)),
                     CategoricalStmt(Quantifier.ALL, 0, 2),
@@ -69,8 +75,8 @@ class SyllogismGenerator(
                     "Setiap ${t.b} adalah ${t.a}, sedangkan sebagian ${t.c} bukan ${t.a}, sehingga sebagian ${t.c} pasti bukan ${t.b}.",
                 )
             }
+            val premises = if (diff >= 2 && rng.nextBoolean()) basePremises.reversed() else basePremises
 
-            // Build distractor pool from all statements between (0,2), (2,0), (0,1), (2,1)
             val allCandidatePool = buildList {
                 for (q in Quantifier.entries) {
                     add(CategoricalStmt(q, 0, 2))
@@ -88,11 +94,9 @@ class SyllogismGenerator(
             val seenTexts = hashSetOf(renderStmt(conclusion, terms))
             for (cand in allCandidatePool) {
                 if (distractors.size >= 4) break
-                if (models.all { m -> cand.holdsInModel(m) }) continue // must NOT be entailed
+                if (models.all { m -> cand.holdsInModel(m) }) continue
                 val text = renderStmt(cand, terms)
-                if (seenTexts.add(text)) {
-                    distractors.add(cand)
-                }
+                if (seenTexts.add(text)) distractors.add(cand)
             }
             if (distractors.size < 4) return@repeat
 
@@ -115,7 +119,7 @@ class SyllogismGenerator(
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.SILOGISME,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = stem,
                 options = options,
                 explanation = explanationTemplate,
@@ -138,6 +142,12 @@ class SyllogismGenerator(
     }
 }
 
+/**
+ * Dynamic random-constraint analytical reasoning generator (V2 Tahap 3):
+ * Randomly assembles true relational constraints for a hidden permutation,
+ * filters/minimizes via brute-force [AnalyticalVerifier], and verifies that
+ * exact ONE candidate entity consistently occupies the asked position across all valid permutations.
+ */
 class AnalyticalGenerator(
     private val randomProvider: RandomProvider,
     private val poolProvider: PoolProvider,
@@ -150,56 +160,71 @@ class AnalyticalGenerator(
         val scenarios = factDataProvider.getLogicPools().analyticalScenarios
         if (namesPool.size < 5 || scenarios.isEmpty()) return null
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
 
-        repeat(80) {
+        repeat(100) {
             val scenario = scenarios[rng.nextInt(scenarios.size)]
-            val pickedNames = namesPool.shuffled(rng).take(5)
-            // Ground-truth permutation: entity idx -> hidden order
-            val trueOrder = (0 until 5).shuffled(rng).toIntArray()
-            val e0 = trueOrder[0]
-            val e1 = trueOrder[1]
-            val e2 = trueOrder[2]
-            val e3 = trueOrder[3]
-            val e4 = trueOrder[4]
-
-            // Build varied minimal constraint sets that force a unique (or target-unique) solution
-            val pattern = rng.nextInt(3)
-            val constraints = when (pattern) {
-                0 -> listOf(
-                    AnalyticalConstraint.AtPosition(e0, 0),
-                    AnalyticalConstraint.AtPosition(e4, 4),
-                    AnalyticalConstraint.AdjacentBefore(e2, e3),
-                    AnalyticalConstraint.Between(e1, e0, e2),
-                )
-                1 -> listOf(
-                    AnalyticalConstraint.AtPosition(e1, 1),
-                    AnalyticalConstraint.AdjacentBefore(e2, e3),
-                    AnalyticalConstraint.Before(e0, e1),
-                    AnalyticalConstraint.NotAtPosition(e4, 2),
-                    AnalyticalConstraint.Before(e3, e4),
-                )
-                else -> listOf(
-                    AnalyticalConstraint.AtPosition(e2, 2),
-                    AnalyticalConstraint.AdjacentBefore(e0, e1),
-                    AnalyticalConstraint.AdjacentBefore(e3, e4),
-                    AnalyticalConstraint.Before(e1, e2),
-                )
-            }
-
-            // Pick a target position to ask about (prefer one NOT directly given by AtPosition)
-            val givenPos = constraints.filterIsInstance<AnalyticalConstraint.AtPosition>().map { it.position }.toSet()
-            val askCandidates = (0 until 5).filter { it !in givenPos }
-            val askPos = askCandidates[rng.nextInt(askCandidates.size)]
+            val entityCount = 5
+            val pickedNames = namesPool.shuffled(rng).take(entityCount)
+            val trueOrder = (0 until entityCount).shuffled(rng).toIntArray()
+            val askPos = rng.nextInt(entityCount)
             val expectedEntity = trueOrder[askPos]
 
-            // Brute-force independent verification across all 120 permutations!
-            val candidateEntities = (0 until 5).toList()
-            if (!AnalyticalVerifier.verifyPositionQuestion(5, constraints, askPos, candidateEntities, expectedEntity)) {
+            // Build full pool of true constraints excluding trivial AtPosition(expectedEntity, askPos)
+            val candidateClues = buildTrueConstraintPool(trueOrder, askPos, diff).shuffled(rng)
+            val selected = mutableListOf<AnalyticalConstraint>()
+            var currentPerms = AnalyticalVerifier.allConsistentPermutations(entityCount, emptyList())
+            val maxClues = when (diff) {
+                1 -> 4
+                2 -> 5
+                else -> 6
+            }
+
+            // Greedily pick random informative clues that actually narrow the consistent permutations
+            for (clue in candidateClues) {
+                if (selected.size >= maxClues) break
+                val narrowed = currentPerms.filter { clue.holds(it) }
+                if (narrowed.isEmpty() || narrowed.size == currentPerms.size) continue
+                selected.add(clue)
+                currentPerms = narrowed
+                val targetFixed = currentPerms.all { it[askPos] == expectedEntity }
+                if (targetFixed && selected.size >= (diff + 2).coerceAtMost(4)) {
+                    break
+                }
+            }
+
+            if (selected.size < 3) return@repeat
+            val candidateEntities = (0 until entityCount).toList()
+            if (!AnalyticalVerifier.verifyPositionQuestion(entityCount, selected, askPos, candidateEntities, expectedEntity)) {
                 return@repeat
             }
 
-            val clueSentences = constraints.shuffled(rng).map { c ->
-                renderConstraint(c, pickedNames, scenario.slotNames, scenario.beforeVerb, scenario.adjacentBeforeVerb, scenario.atVerb, scenario.notAtVerb)
+            // Prune any redundant clue while preserving unique answer to keep puzzle crisp
+            val minimal = selected.toMutableList()
+            var idx = minimal.lastIndex
+            while (idx >= 0 && minimal.size > 3) {
+                val without = minimal.toMutableList().apply { removeAt(idx) }
+                if (AnalyticalVerifier.verifyPositionQuestion(entityCount, without, askPos, candidateEntities, expectedEntity)) {
+                    minimal.removeAt(idx)
+                }
+                idx--
+            }
+
+            // Final independent brute-force verification on the exact visible clues
+            if (!AnalyticalVerifier.verifyPositionQuestion(entityCount, minimal, askPos, candidateEntities, expectedEntity)) {
+                return@repeat
+            }
+
+            val clueSentences = minimal.shuffled(rng).map { c ->
+                renderConstraint(
+                    c = c,
+                    names = pickedNames,
+                    slots = scenario.slotNames,
+                    beforeVerb = scenario.beforeVerb,
+                    adjBeforeVerb = scenario.adjacentBeforeVerb,
+                    atVerb = scenario.atVerb,
+                    notAtVerb = scenario.notAtVerb,
+                )
             }
             val namesList = pickedNames.joinToString(", ")
             val slotLabel = scenario.slotNames[askPos]
@@ -217,14 +242,14 @@ class AnalyticalGenerator(
 
             val orderDesc = trueOrder.mapIndexed { pos, ent -> "${scenario.slotNames[pos]}: ${pickedNames[ent]}" }
                 .joinToString(", ")
-            val explanation = "Dari seluruh syarat diperoleh susunan konsisten tunggal: $orderDesc. Jadi pada $slotLabel adalah ${pickedNames[expectedEntity]}."
+            val explanation = "Dari seluruh syarat yang diberikan, susunan yang memenuhi (misalnya: $orderDesc) selalu menempatkan ${pickedNames[expectedEntity]} pada $slotLabel."
 
             return ResolvedQuestion(
                 questionId = raw.id,
                 kind = QuestionKind.GENERATOR,
                 category = TestCategory.TIU,
                 subCategory = SubCategory.ANALITIS,
-                difficulty = raw.difficulty.coerceIn(1, 3),
+                difficulty = diff,
                 stem = stem,
                 options = options,
                 explanation = explanation,
@@ -233,6 +258,50 @@ class AnalyticalGenerator(
             )
         }
         return null
+    }
+
+    private fun buildTrueConstraintPool(
+        trueOrder: IntArray,
+        askPos: Int,
+        diff: Int,
+    ): List<AnalyticalConstraint> {
+        val n = trueOrder.size
+        val pool = mutableListOf<AnalyticalConstraint>()
+        // AdjacentBefore clues
+        for (i in 0 until n - 1) {
+            pool.add(AnalyticalConstraint.AdjacentBefore(trueOrder[i], trueOrder[i + 1]))
+        }
+        // Before clues
+        for (i in 0 until n) {
+            for (j in i + 2 until n) {
+                pool.add(AnalyticalConstraint.Before(trueOrder[i], trueOrder[j]))
+            }
+        }
+        // Between clues (emphasized at diff 2..3)
+        if (diff >= 2) {
+            for (mid in 1 until n - 1) {
+                pool.add(AnalyticalConstraint.Between(trueOrder[mid], trueOrder[mid - 1], trueOrder[mid + 1]))
+            }
+        }
+        // NotAtPosition clues (emphasized at diff 2..3)
+        if (diff >= 2) {
+            for (pos in 0 until n) {
+                for (otherPos in 0 until n) {
+                    if (otherPos != pos) {
+                        pool.add(AnalyticalConstraint.NotAtPosition(trueOrder[pos], otherPos))
+                    }
+                }
+            }
+        }
+        // AtPosition anchor clues (allowed on diff 1..2, minimized on diff 3; NEVER for askPos!)
+        if (diff <= 2) {
+            for (pos in 0 until n) {
+                if (pos != askPos) {
+                    pool.add(AnalyticalConstraint.AtPosition(trueOrder[pos], pos))
+                }
+            }
+        }
+        return pool
     }
 
     private fun renderConstraint(
@@ -262,10 +331,14 @@ class InductiveGenerator(
         val scenarios = factDataProvider.getLogicPools().inductiveScenarios
         if (scenarios.isEmpty()) return null
         val rng = randomProvider.create(seed)
+        val diff = raw.difficulty.coerceIn(1, 3)
 
         repeat(60) {
-            val useAlphaNum = rng.nextBoolean()
-            val result = if (useAlphaNum) buildAlphaNum(raw, rng) else buildLinearTable(raw, scenarios, rng)
+            val result = when {
+                diff == 3 && rng.nextInt(3) == 0 -> buildQuadraticTable(raw, scenarios, rng)
+                rng.nextBoolean() -> buildAlphaNum(raw, rng, diff)
+                else -> buildLinearTable(raw, scenarios, rng, diff)
+            }
             if (result != null) return result
         }
         return null
@@ -275,13 +348,14 @@ class InductiveGenerator(
         raw: RawQuestionJson,
         scenarios: List<id.projectLatihan.skdmaster.domain.engine.InductiveScenario>,
         rng: Random,
+        diff: Int,
     ): ResolvedQuestion? {
         val sc = scenarios[rng.nextInt(scenarios.size)]
-        val baseUnits = rng.nextInt(1, 6).toLong()
-        val stepUnits = rng.nextInt(2, 6).toLong()
+        val baseUnits = rng.nextInt(1, if (diff == 1) 5 else 9).toLong()
+        val stepUnits = rng.nextInt(if (diff == 1) 1 else 2, if (diff == 1) 5 else 9).toLong()
         val xs = listOf(1L, 2L, 3L, 4L)
         val points = xs.map { x -> x to (baseUnits + stepUnits * x) * sc.scaleY }
-        val targetX = listOf(6L, 7L, 8L)[rng.nextInt(3)]
+        val targetX = if (diff == 1) listOf(5L, 6L)[rng.nextInt(2)] else listOf(6L, 7L, 8L, 9L)[rng.nextInt(4)]
         val expected = (baseUnits + stepUnits * targetX) * sc.scaleY
 
         val offsets = listOf(-2L, -1L, 1L, 2L, 3L).shuffled(rng)
@@ -322,7 +396,7 @@ class InductiveGenerator(
             kind = QuestionKind.GENERATOR,
             category = TestCategory.TIU,
             subCategory = SubCategory.INDUKTIF,
-            difficulty = raw.difficulty.coerceIn(1, 3),
+            difficulty = diff,
             stem = stem,
             options = options,
             explanation = explanation,
@@ -331,12 +405,80 @@ class InductiveGenerator(
         )
     }
 
-    private fun buildAlphaNum(raw: RawQuestionJson, rng: Random): ResolvedQuestion? {
-        val dL = listOf(1, 2, 3)[rng.nextInt(3)]
-        val dN = rng.nextInt(2, 6)
+    private fun buildQuadraticTable(
+        raw: RawQuestionJson,
+        scenarios: List<id.projectLatihan.skdmaster.domain.engine.InductiveScenario>,
+        rng: Random,
+    ): ResolvedQuestion? {
+        val sc = scenarios[rng.nextInt(scenarios.size)]
+        val a = rng.nextInt(1, 4).toLong()
+        val b = rng.nextInt(1, 5).toLong()
+        val c = rng.nextInt(1, 6).toLong()
+        val xs = listOf(1L, 2L, 3L, 4L)
+        val points = xs.map { x -> x to (a * x * x + b * x + c) * sc.scaleY }
+        val targetX = listOf(5L, 6L)[rng.nextInt(2)]
+        val expected = (a * targetX * targetX + b * targetX + c) * sc.scaleY
+
+        val offsets = listOf(-3L, -2L, -1L, 1L, 2L, 3L).shuffled(rng)
+        val distractors = linkedSetOf<Long>()
+        for (off in offsets) {
+            if (distractors.size >= 4) break
+            val cand = expected + off * sc.scaleY
+            if (cand > 0 && cand != expected) distractors.add(cand)
+        }
+        if (distractors.size < 4) return null
+
+        val allValues = (listOf(expected) + distractors).shuffled(rng)
+        if (!InductiveVerifier.verifyLinearTable(points, targetX, allValues, expected)) return null
+
+        fun fmtY(v: Long): String {
+            val numStr = if (sc.yPrefix == "Rp") {
+                ValueFormatter.format(EvalValue.Num(Rational.of(v)), "rupiah") ?: "Rp$v"
+            } else {
+                ValueFormatter.formatThousandsDot(java.math.BigInteger.valueOf(v))
+            }
+            return if (sc.yPrefix == "Rp") numStr else "$numStr${sc.ySuffix}"
+        }
+
+        val dataStr = points.joinToString(", ") { (x, y) -> "$x ${sc.xUnit} = ${fmtY(y)}" }
+        val stem = "Pengamatan pola bertingkat pada ${sc.context} tercatat: $dataStr. Berdasarkan pola kenaikan bertingkat tersebut, berapakah nilai untuk $targetX ${sc.xUnit}?"
+        val options = allValues.mapIndexed { idx, v ->
+            ResolvedOption(
+                id = if (v == expected) "ans" else "d$idx",
+                text = fmtY(v),
+                score = if (v == expected) 5 else 0,
+            )
+        }
+        val explanation = "Selisih antartahap meningkat tetap sebesar ${fmtY(2 * a * sc.scaleY)} setiap langkah (pola kuadratik), sehingga untuk $targetX ${sc.xUnit} diperoleh ${fmtY(expected)}."
+
+        return ResolvedQuestion(
+            questionId = raw.id,
+            kind = QuestionKind.GENERATOR,
+            category = TestCategory.TIU,
+            subCategory = SubCategory.INDUKTIF,
+            difficulty = 3,
+            stem = stem,
+            options = options,
+            explanation = explanation,
+            sourceNote = raw.sourceNote,
+            reviewed = raw.reviewed,
+        )
+    }
+
+    private fun buildAlphaNum(raw: RawQuestionJson, rng: Random, diff: Int): ResolvedQuestion? {
+        val dL = when (diff) {
+            1 -> 1
+            2 -> listOf(1, 2)[rng.nextInt(2)]
+            else -> listOf(2, 3)[rng.nextInt(2)]
+        }
+        val dN = when (diff) {
+            1 -> rng.nextInt(2, 4)
+            2 -> rng.nextInt(3, 7)
+            else -> rng.nextInt(5, 10)
+        }
         val maxStartL = (25 - 4 * dL).coerceAtLeast(0)
         val startL = rng.nextInt(0, maxStartL + 1)
-        val startN = rng.nextInt(1, 10)
+        val startN = rng.nextInt(1, 12)
 
         val visible = List(4) { i -> (startL + i * dL) to (startN + i * dN) }
         val expected = (startL + 4 * dL) to (startN + 4 * dN)
@@ -373,7 +515,7 @@ class InductiveGenerator(
             kind = QuestionKind.GENERATOR,
             category = TestCategory.TIU,
             subCategory = SubCategory.INDUKTIF,
-            difficulty = raw.difficulty.coerceIn(1, 3),
+            difficulty = diff,
             stem = stem,
             options = options,
             explanation = explanation,

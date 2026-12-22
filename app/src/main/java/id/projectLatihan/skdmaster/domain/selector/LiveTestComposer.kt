@@ -147,6 +147,9 @@ object LiveTestComposer {
         allowMiniProportional: Boolean,
         rng: Random,
         blockedVariationFingerprints: Set<String> = emptySet(),
+        deckSeenStaticIds: Set<String> = emptySet(),
+        seenVariations: Map<String, SeenVariationInfo> = emptyMap(),
+        currentSessionSeq: Int = 1,
         resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
     ): LiveTestCompositionResult {
         val availability = inspectAvailability(
@@ -183,7 +186,7 @@ object LiveTestComposer {
                 if (!isMini) q else floor(q.toDouble() * catTarget / fullCatCount).toInt()
             }
 
-            // Pass 1: fill each subcategory up to its quota using fair weighted ordering
+            // Pass 1: fill each subcategory up to its quota using fair weighted ordering + static deck
             for ((sub, subQuota) in scaledSubQuotas) {
                 if (subQuota <= 0 || catSelected.size >= catTarget) continue
                 val subPool = catCandidates.filter { it.subCategory == sub && it.id !in usedIds }
@@ -191,22 +194,29 @@ object LiveTestComposer {
                     candidates = subPool,
                     statsById = statsById,
                     bookmarkedIds = emptySet(),
-                    criteria = SelectionCriteria(boostWeakSubCategories = false),
+                    criteria = SelectionCriteria(
+                        boostWeakSubCategories = false,
+                        applyStaticDeck = true,
+                        enableSpacedRepetition = false,
+                    ),
                     nowEpochMs = nowEpochMs,
                     maxCount = subPool.size,
                     rng = rng,
+                    deckSeenStaticIds = deckSeenStaticIds,
                 )
                 var takenForSub = 0
                 for (cand in ordered) {
                     if (takenForSub >= subQuota || catSelected.size >= catTarget) break
                     if (cand.id in usedIds) continue
                     val pos = composed.size + catSelected.size
-                    val picked = resolveAvoidingBlocked(
+                    val picked = VariationMemoryResolver.resolveWithMemory(
                         candidate = cand,
                         attemptId = attemptId,
                         position = pos,
                         seenRendered = seenRendered,
                         blockedVariationFingerprints = blockedVariationFingerprints,
+                        seenVariations = seenVariations,
+                        currentSessionSeq = currentSessionSeq,
                         resolve = resolve,
                     ) ?: continue
                     usedIds.add(cand.id)
@@ -223,21 +233,28 @@ object LiveTestComposer {
                     candidates = remainingPool,
                     statsById = statsById,
                     bookmarkedIds = emptySet(),
-                    criteria = SelectionCriteria(boostWeakSubCategories = false),
+                    criteria = SelectionCriteria(
+                        boostWeakSubCategories = false,
+                        applyStaticDeck = true,
+                        enableSpacedRepetition = false,
+                    ),
                     nowEpochMs = nowEpochMs,
                     maxCount = remainingPool.size,
                     rng = rng,
+                    deckSeenStaticIds = deckSeenStaticIds,
                 )
                 for (cand in ordered) {
                     if (catSelected.size >= catTarget) break
                     if (cand.id in usedIds) continue
                     val pos = composed.size + catSelected.size
-                    val picked = resolveAvoidingBlocked(
+                    val picked = VariationMemoryResolver.resolveWithMemory(
                         candidate = cand,
                         attemptId = attemptId,
                         position = pos,
                         seenRendered = seenRendered,
                         blockedVariationFingerprints = blockedVariationFingerprints,
+                        seenVariations = seenVariations,
+                        currentSessionSeq = currentSessionSeq,
                         resolve = resolve,
                     ) ?: continue
                     usedIds.add(cand.id)
@@ -261,30 +278,5 @@ object LiveTestComposer {
             durationMinutes = durationMin,
             isMiniProportional = isMini,
         )
-    }
-
-    private const val MAX_VARIATION_ATTEMPTS = 24
-
-    private fun resolveAvoidingBlocked(
-        candidate: StoredQuestion,
-        attemptId: String,
-        position: Int,
-        seenRendered: Set<String>,
-        blockedVariationFingerprints: Set<String>,
-        resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
-    ): Pair<Long, ResolvedQuestion>? {
-        val maxTries = if (candidate.kind == QuestionKind.STATIC) 1 else MAX_VARIATION_ATTEMPTS
-        for (retry in 0 until maxTries) {
-            val seed = if (retry == 0) {
-                StableSeed.questionSeed(candidate.id, attemptId, position)
-            } else {
-                StableSeed.fnv1a64("${candidate.id}|$attemptId|$position|v$retry")
-            }
-            val resolved = resolve(candidate, seed) ?: continue
-            if (resolved.variationFingerprint() in blockedVariationFingerprints) continue
-            if (resolved.renderedDedupKey() in seenRendered) continue
-            return seed to resolved
-        }
-        return null
     }
 }

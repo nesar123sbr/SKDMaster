@@ -9,7 +9,9 @@ import id.projectLatihan.skdmaster.core.StableSeed
 import id.projectLatihan.skdmaster.core.ThresholdRule
 import id.projectLatihan.skdmaster.data.db.AttemptEntity
 import id.projectLatihan.skdmaster.data.db.AttemptItemEntity
+import id.projectLatihan.skdmaster.data.db.QuestionDeckSeenEntity
 import id.projectLatihan.skdmaster.data.db.QuestionStatEntity
+import id.projectLatihan.skdmaster.data.db.SeenVariationEntity
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.domain.engine.QuestionResolutionService
 import id.projectLatihan.skdmaster.domain.engine.generator.ResolveContext
@@ -33,8 +35,11 @@ import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
 import id.projectLatihan.skdmaster.domain.selector.LiveTestComposer
 import id.projectLatihan.skdmaster.domain.selector.LiveTestCompositionResult
 import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
+import id.projectLatihan.skdmaster.domain.selector.QuestionSourceFilter
 import id.projectLatihan.skdmaster.domain.selector.QuestionStatSnapshot
+import id.projectLatihan.skdmaster.domain.selector.SeenVariationInfo
 import id.projectLatihan.skdmaster.domain.selector.SelectionCriteria
+import id.projectLatihan.skdmaster.domain.selector.VariationMemoryResolver
 import id.projectLatihan.skdmaster.domain.selector.WeightedQuestionSelector
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -110,6 +115,14 @@ class AttemptRepositoryImpl @Inject constructor(
             emptyMap()
         }
 
+        val applyDeck = request.mode != AttemptMode.PRACTICE_PACK &&
+            request.source != QuestionSourceFilter.WRONG_BEFORE &&
+            request.source != QuestionSourceFilter.BOOKMARKED
+        val enableSpaced = request.mode == AttemptMode.PRACTICE_TOPIC || request.mode == AttemptMode.MINI_QUIZ
+        val deckSeenStaticIds = if (applyDeck) database.questionMemoryDao().getAllDeckSeenIds().toSet() else emptySet()
+        val seenVariations = loadSeenVariations()
+        val currentSessionSeq = database.questionMemoryDao().getMaxSessionSeq() + 1
+
         val ordered = WeightedQuestionSelector.selectOrdered(
             candidates = eligible,
             statsById = statsById,
@@ -119,11 +132,14 @@ class AttemptRepositoryImpl @Inject constructor(
                 difficulties = request.difficulties,
                 onlyReviewed = request.onlyReviewed,
                 boostWeakSubCategories = request.boostWeakSubCategories,
+                applyStaticDeck = applyDeck,
+                enableSpacedRepetition = enableSpaced,
             ),
             nowEpochMs = now,
             subCategoryWeakness = weaknessMap,
             maxCount = eligible.size,
             rng = rng,
+            deckSeenStaticIds = deckSeenStaticIds,
         )
         require(ordered.isNotEmpty()) { "Tidak ada soal yang cocok dengan filter sumber/tingkat ini." }
 
@@ -134,13 +150,16 @@ class AttemptRepositoryImpl @Inject constructor(
         }
 
         val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
-        val items = resolveUniqueItems(
+        val resolvedPairs = resolveUniqueItems(
             candidates = ordered,
             attemptId = attemptId,
             limit = targetLimit,
             isLiveTest = request.mode == AttemptMode.LIVE_TEST,
             blockedVariationFingerprints = blockedFingerprints,
+            seenVariations = seenVariations,
+            currentSessionSeq = currentSessionSeq,
         )
+        val items = resolvedPairs.map { it.first }
         require(items.isNotEmpty()) { "Tidak ada soal valid yang dapat disiapkan." }
 
         val threshold = skdConfig.thresholdFor(request.profile)
@@ -166,6 +185,18 @@ class AttemptRepositoryImpl @Inject constructor(
         database.withTransaction {
             database.attemptDao().insertAttempt(attemptEntity)
             database.attemptDao().insertItems(items)
+            recordQuestionMemory(
+                resolvedQuestions = resolvedPairs.map { it.second },
+                eligibleStaticBySub = if (applyDeck) {
+                    eligible.filter { it.kind == QuestionKind.STATIC }.groupBy { it.subCategory.name }
+                } else {
+                    emptyMap()
+                },
+                prevDeckSeenIds = deckSeenStaticIds,
+                recordStaticDeck = applyDeck,
+                currentSessionSeq = currentSessionSeq,
+                nowEpochMs = now,
+            )
         }
         attemptId
     }
@@ -192,13 +223,19 @@ class AttemptRepositoryImpl @Inject constructor(
         val rng = randomProvider.create(sessionSeed)
 
         val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
-        val items = resolveUniqueItems(
+        val seenVariations = loadSeenVariations()
+        val currentSessionSeq = database.questionMemoryDao().getMaxSessionSeq() + 1
+        // Deck-of-cards is explicitly EXEMPT for "Ulangi yang Salah"
+        val resolvedPairs = resolveUniqueItems(
             candidates = candidates.shuffled(rng),
             attemptId = attemptId,
             limit = candidates.size,
             isLiveTest = false,
             blockedVariationFingerprints = blockedFingerprints,
+            seenVariations = seenVariations,
+            currentSessionSeq = currentSessionSeq,
         )
+        val items = resolvedPairs.map { it.first }
         require(items.isNotEmpty()) { "Gagal menyiapkan ulang soal yang salah." }
 
         val threshold = skdConfig.thresholdFor(ThresholdProfile.UMUM)
@@ -223,6 +260,14 @@ class AttemptRepositoryImpl @Inject constructor(
         database.withTransaction {
             database.attemptDao().insertAttempt(attemptEntity)
             database.attemptDao().insertItems(items)
+            recordQuestionMemory(
+                resolvedQuestions = resolvedPairs.map { it.second },
+                eligibleStaticBySub = emptyMap(),
+                prevDeckSeenIds = emptySet(),
+                recordStaticDeck = false,
+                currentSessionSeq = currentSessionSeq,
+                nowEpochMs = now,
+            )
         }
         attemptId
     }
@@ -295,6 +340,9 @@ class AttemptRepositoryImpl @Inject constructor(
         val rng = randomProvider.create(sessionSeed)
 
         val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
+        val deckSeenStaticIds = database.questionMemoryDao().getAllDeckSeenIds().toSet()
+        val seenVariations = loadSeenVariations()
+        val currentSessionSeq = database.questionMemoryDao().getMaxSessionSeq() + 1
         val result = LiveTestComposer.compose(
             config = skdConfig,
             scope = scope,
@@ -306,6 +354,9 @@ class AttemptRepositoryImpl @Inject constructor(
             allowMiniProportional = allowMiniProportional,
             rng = rng,
             blockedVariationFingerprints = blockedFingerprints,
+            deckSeenStaticIds = deckSeenStaticIds,
+            seenVariations = seenVariations,
+            currentSessionSeq = currentSessionSeq,
             resolve = { q, seed ->
                 resolutionService.resolve(q, seed, ResolveContext(isLiveTest = true))
             },
@@ -365,6 +416,14 @@ class AttemptRepositoryImpl @Inject constructor(
                 database.withTransaction {
                     database.attemptDao().insertAttempt(attemptEntity)
                     database.attemptDao().insertItems(itemEntities)
+                    recordQuestionMemory(
+                        resolvedQuestions = result.items.map { it.resolved },
+                        eligibleStaticBySub = eligible.filter { it.kind == QuestionKind.STATIC }.groupBy { it.subCategory.name },
+                        prevDeckSeenIds = deckSeenStaticIds,
+                        recordStaticDeck = true,
+                        currentSessionSeq = currentSessionSeq,
+                        nowEpochMs = now,
+                    )
                 }
                 StartLiveTestOutcome.Started(attemptId)
             }
@@ -480,28 +539,26 @@ class AttemptRepositoryImpl @Inject constructor(
         limit: Int,
         isLiveTest: Boolean,
         blockedVariationFingerprints: Set<String> = emptySet(),
-    ): List<AttemptItemEntity> {
+        seenVariations: Map<String, SeenVariationInfo> = emptyMap(),
+        currentSessionSeq: Int = 1,
+    ): List<Pair<AttemptItemEntity, ResolvedQuestion>> {
         val seenRendered = HashSet<String>()
-        val items = mutableListOf<AttemptItemEntity>()
+        val items = mutableListOf<Pair<AttemptItemEntity, ResolvedQuestion>>()
         val ctx = ResolveContext(isLiveTest = isLiveTest)
         for (candidate in candidates) {
             if (items.size >= limit) break
             val position = items.size
-            val maxTries = if (candidate.kind == QuestionKind.STATIC) 1 else 24
-            var chosen: Pair<Long, ResolvedQuestion>? = null
-            for (retry in 0 until maxTries) {
-                val qSeed = if (retry == 0) {
-                    StableSeed.questionSeed(candidate.id, attemptId, position)
-                } else {
-                    StableSeed.fnv1a64("${candidate.id}|$attemptId|$position|v$retry")
-                }
-                val resolved = resolutionService.resolve(candidate, qSeed, ctx) ?: continue
-                if (resolved.variationFingerprint() in blockedVariationFingerprints) continue
-                if (resolved.renderedDedupKey() in seenRendered) continue
-                chosen = qSeed to resolved
-                break
-            }
-            val (qSeed, resolved) = chosen ?: continue
+            val chosen = VariationMemoryResolver.resolveWithMemory(
+                candidate = candidate,
+                attemptId = attemptId,
+                position = position,
+                seenRendered = seenRendered,
+                blockedVariationFingerprints = blockedVariationFingerprints,
+                seenVariations = seenVariations,
+                currentSessionSeq = currentSessionSeq,
+                resolve = { q, seed -> resolutionService.resolve(q, seed, ctx) },
+            ) ?: continue
+            val (qSeed, resolved) = chosen
             seenRendered.add(resolved.renderedDedupKey())
 
             items.add(
@@ -520,10 +577,74 @@ class AttemptRepositoryImpl @Inject constructor(
                     category = resolved.category.name,
                     subCategory = resolved.subCategory.name,
                     maxScore = resolved.maxOptionScore,
-                ),
+                ) to resolved,
             )
         }
         return items
+    }
+
+    private suspend fun loadSeenVariations(): Map<String, SeenVariationInfo> =
+        database.questionMemoryDao().getAllSeenVariations().associate { row ->
+            row.fingerprint to SeenVariationInfo(
+                fingerprint = row.fingerprint,
+                lastSessionSeq = row.lastSessionSeq,
+                lastSeenAt = row.lastSeenAt,
+            )
+        }
+
+    private suspend fun recordQuestionMemory(
+        resolvedQuestions: List<ResolvedQuestion>,
+        eligibleStaticBySub: Map<String, List<StoredQuestion>>,
+        prevDeckSeenIds: Set<String>,
+        recordStaticDeck: Boolean,
+        currentSessionSeq: Int,
+        nowEpochMs: Long,
+    ) {
+        val memoryDao = database.questionMemoryDao()
+        val dynamicVariations = resolvedQuestions
+            .filter { it.kind != QuestionKind.STATIC }
+            .map { q ->
+                SeenVariationEntity(
+                    fingerprint = q.variationFingerprint(),
+                    questionId = q.questionId,
+                    subCategory = q.subCategory.name,
+                    lastSessionSeq = currentSessionSeq,
+                    lastSeenAt = nowEpochMs,
+                )
+            }
+        if (dynamicVariations.isNotEmpty()) {
+            memoryDao.upsertSeenVariations(dynamicVariations)
+        }
+
+        if (!recordStaticDeck) return
+        val drawnStaticBySub = resolvedQuestions
+            .filter { it.kind == QuestionKind.STATIC }
+            .groupBy { it.subCategory.name }
+
+        for ((subName, drawn) in drawnStaticBySub) {
+            val allSubIds = eligibleStaticBySub[subName]?.map { it.id }?.toSet().orEmpty()
+            val drawnIds = drawn.map { it.questionId }.toSet()
+            val combinedSeen = prevDeckSeenIds + drawnIds
+            val completedCycle = allSubIds.isNotEmpty() && allSubIds.all { it in combinedSeen }
+            if (completedCycle) {
+                memoryDao.clearDeckForSubCategory(subName)
+                // If this draw already wrapped into the new cycle, keep only items drawn past the wrap
+                val wrappedCarry = drawnIds.filter { it in prevDeckSeenIds }
+                if (wrappedCarry.isNotEmpty()) {
+                    memoryDao.upsertDeckSeen(
+                        wrappedCarry.map { qid ->
+                            QuestionDeckSeenEntity(subName, qid, nowEpochMs)
+                        },
+                    )
+                }
+            } else {
+                memoryDao.upsertDeckSeen(
+                    drawnIds.map { qid ->
+                        QuestionDeckSeenEntity(subName, qid, nowEpochMs)
+                    },
+                )
+            }
+        }
     }
 
     private suspend fun loadStatSnapshots(): Map<String, QuestionStatSnapshot> =
@@ -534,6 +655,7 @@ class AttemptRepositoryImpl @Inject constructor(
                 timesBest = s.timesBest,
                 lastSeenAt = s.lastSeenAt,
                 lastWasWrong = s.lastWasWrong,
+                reviewStage = s.reviewStage,
             )
         }
 
@@ -546,6 +668,7 @@ class AttemptRepositoryImpl @Inject constructor(
         val statDao = database.questionStatDao()
         val prev = statDao.getByQuestionId(questionId)
         val isBest = earned >= maxOptionScore && earned > 0
+        val nextStage = WeightedQuestionSelector.nextReviewStage(prev?.reviewStage ?: -1, isBest)
         statDao.upsert(
             QuestionStatEntity(
                 questionId = questionId,
@@ -553,6 +676,7 @@ class AttemptRepositoryImpl @Inject constructor(
                 timesBest = (prev?.timesBest ?: 0) + if (isBest) 1 else 0,
                 lastSeenAt = now,
                 lastWasWrong = !isBest,
+                reviewStage = nextStage,
             ),
         )
     }

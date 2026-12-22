@@ -21,12 +21,13 @@ class RoomSchemaAndMigrationTest {
     }
 
     @Test
-    fun exportedSchemasV1ToV5MatchMigrations() {
+    fun exportedSchemasV1ToV6MatchMigrations() {
         val v1Json = Json.parseToJsonElement(schemaFile(1).readText()).jsonObject
         val v2Json = Json.parseToJsonElement(schemaFile(2).readText()).jsonObject
         val v3Json = Json.parseToJsonElement(schemaFile(3).readText()).jsonObject
         val v4Json = Json.parseToJsonElement(schemaFile(4).readText()).jsonObject
         val v5Json = Json.parseToJsonElement(schemaFile(5).readText()).jsonObject
+        val v6Json = Json.parseToJsonElement(schemaFile(6).readText()).jsonObject
 
         val v1Tables = v1Json["database"]!!.jsonObject["entities"]!!.jsonArray
             .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
@@ -44,13 +45,22 @@ class RoomSchemaAndMigrationTest {
             .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
             .toSet()
         val v5Entities = v5Json["database"]!!.jsonObject["entities"]!!.jsonArray
+        val v5Tables = v5Entities
+            .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
+            .toSet()
+        val v6Entities = v6Json["database"]!!.jsonObject["entities"]!!.jsonArray
+        val v6Tables = v6Entities
+            .map { it.jsonObject["tableName"]!!.jsonPrimitive.content }
+            .toSet()
 
         assertEquals(setOf("import_reports"), v2Tables - v1Tables)
         assertEquals(setOf("reported_variations"), v4Tables - v3Tables)
+        assertEquals(setOf("question_deck_seen", "seen_variations"), v6Tables - v5Tables)
         assertTrue(SkdMigrations.MIGRATION_1_2.startVersion == 1 && SkdMigrations.MIGRATION_1_2.endVersion == 2)
         assertTrue(SkdMigrations.MIGRATION_2_3.startVersion == 2 && SkdMigrations.MIGRATION_2_3.endVersion == 3)
         assertTrue(SkdMigrations.MIGRATION_3_4.startVersion == 3 && SkdMigrations.MIGRATION_3_4.endVersion == 4)
         assertTrue(SkdMigrations.MIGRATION_4_5.startVersion == 4 && SkdMigrations.MIGRATION_4_5.endVersion == 5)
+        assertTrue(SkdMigrations.MIGRATION_5_6.startVersion == 5 && SkdMigrations.MIGRATION_5_6.endVersion == 6)
 
         val importReportsEntity = v2Entities.first {
             it.jsonObject["tableName"]!!.jsonPrimitive.content == "import_reports"
@@ -99,5 +109,17 @@ class RoomSchemaAndMigrationTest {
         assertTrue(SkdMigrations.ADD_ATTEMPT_ITEMS_CATEGORY_SQL.contains("`category`"))
         assertTrue(SkdMigrations.ADD_ATTEMPT_ITEMS_SUBCATEGORY_SQL.contains("`subCategory`"))
         assertTrue(SkdMigrations.ADD_ATTEMPT_ITEMS_MAXSCORE_SQL.contains("`maxScore`"))
+
+        // Verify v5 -> v6 added reviewStage on question_stats and memory tables
+        val v5StatCols = v5Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "question_stats"
+        }.jsonObject["fields"]!!.jsonArray.map { it.jsonObject["columnName"]!!.jsonPrimitive.content }.toSet()
+        val v6StatCols = v6Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "question_stats"
+        }.jsonObject["fields"]!!.jsonArray.map { it.jsonObject["columnName"]!!.jsonPrimitive.content }.toSet()
+        assertEquals(setOf("reviewStage"), v6StatCols - v5StatCols)
+        assertTrue(SkdMigrations.ADD_QUESTION_STATS_REVIEW_STAGE_SQL.contains("`reviewStage`"))
+        assertTrue(SkdMigrations.CREATE_QUESTION_DECK_SEEN_SQL.contains("`question_deck_seen`"))
+        assertTrue(SkdMigrations.CREATE_SEEN_VARIATIONS_SQL.contains("`seen_variations`"))
     }
 }

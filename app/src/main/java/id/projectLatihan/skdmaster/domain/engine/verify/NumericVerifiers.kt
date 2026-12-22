@@ -137,18 +137,31 @@ enum class QuantRelation(val optionId: String) {
     INDETERMINATE("nd"),
 }
 
-enum class QuantDomain {
-    CONSTANT,
-    X_GT_ZERO,
-    X_LT_ZERO,
-    X_POS_INT,
-    X_NONZERO_INT,
-    A_GT_B_GT_ZERO,
+sealed interface QuantDomain {
+    data object Constant : QuantDomain
+    data class XGreaterThan(val bound: Int) : QuantDomain
+    data class XLessThan(val bound: Int) : QuantDomain
+    data class XBetween(val low: Int, val high: Int) : QuantDomain
+    data object XPositiveInt : QuantDomain
+    data object XNonZeroInt : QuantDomain
+    data object AGtBGtZero : QuantDomain
+    data object ALtBLtZero : QuantDomain
+    data object AGtZeroGtB : QuantDomain
+
+    companion object {
+        val CONSTANT: QuantDomain = Constant
+        val X_GT_ZERO: QuantDomain = XGreaterThan(0)
+        val X_LT_ZERO: QuantDomain = XLessThan(0)
+        val X_POS_INT: QuantDomain = XPositiveInt
+        val X_NONZERO_INT: QuantDomain = XNonZeroInt
+        val A_GT_B_GT_ZERO: QuantDomain = AGtBGtZero
+    }
 }
 
 /**
  * Independent verifier for PERBANDINGAN_KUANTITATIF:
  * evaluates P and Q across exact Rational sample points covering the visible domain constraints
+ * (including parameterized intervals x > k, x < k, low < x < high, and 2-variable domains)
  * before concluding the relationship.
  */
 object QuantCompareVerifier {
@@ -159,26 +172,73 @@ object QuantCompareVerifier {
         domain: QuantDomain,
     ): QuantRelation? {
         val samples: List<Map<String, EvalValue>> = when (domain) {
-            QuantDomain.CONSTANT -> listOf(emptyMap())
-            QuantDomain.X_GT_ZERO -> listOf(
-                Rational.of(1, 10), Rational.of(1, 2), Rational.ONE,
-                Rational.of(2), Rational.of(3), Rational.of(10), Rational.of(50),
-            ).map { mapOf("x" to EvalValue.Num(it)) }
-            QuantDomain.X_LT_ZERO -> listOf(
-                Rational.of(-50), Rational.of(-10), Rational.of(-3),
-                Rational.of(-2), Rational.of(-1), Rational.of(-1, 2), Rational.of(-1, 10),
-            ).map { mapOf("x" to EvalValue.Num(it)) }
-            QuantDomain.X_POS_INT -> listOf(1, 2, 3, 4, 5, 10, 25)
+            QuantDomain.Constant -> listOf(emptyMap())
+            is QuantDomain.XGreaterThan -> {
+                val b = Rational.of(domain.bound)
+                listOf(
+                    b + Rational.of(1, 20),
+                    b + Rational.of(1, 4),
+                    b + Rational.of(1, 2),
+                    b + Rational.ONE,
+                    b + Rational.of(2),
+                    b + Rational.of(5),
+                    b + Rational.of(15),
+                    b + Rational.of(60),
+                ).map { mapOf("x" to EvalValue.Num(it)) }
+            }
+            is QuantDomain.XLessThan -> {
+                val b = Rational.of(domain.bound)
+                listOf(
+                    b - Rational.of(60),
+                    b - Rational.of(15),
+                    b - Rational.of(5),
+                    b - Rational.of(2),
+                    b - Rational.ONE,
+                    b - Rational.of(1, 2),
+                    b - Rational.of(1, 4),
+                    b - Rational.of(1, 20),
+                ).map { mapOf("x" to EvalValue.Num(it)) }
+            }
+            is QuantDomain.XBetween -> {
+                if (domain.high <= domain.low) return null
+                val lo = Rational.of(domain.low)
+                val span = Rational.of(domain.high - domain.low)
+                listOf(1, 2, 3, 5, 7, 8, 9).map { num ->
+                    val v = lo + span * Rational.of(num, 10)
+                    mapOf("x" to EvalValue.Num(v))
+                }
+            }
+            QuantDomain.XPositiveInt -> listOf(1, 2, 3, 4, 5, 6, 8, 12, 25)
                 .map { mapOf("x" to EvalValue.Num(Rational.of(it))) }
-            QuantDomain.X_NONZERO_INT -> listOf(-10, -3, -2, -1, 1, 2, 3, 10)
+            QuantDomain.XNonZeroInt -> listOf(-12, -5, -3, -2, -1, 1, 2, 3, 5, 12)
                 .map { mapOf("x" to EvalValue.Num(Rational.of(it))) }
-            QuantDomain.A_GT_B_GT_ZERO -> listOf(
-                2 to 1, 3 to 1, 5 to 2, 10 to 3, 20 to 19,
+            QuantDomain.AGtBGtZero -> listOf(
+                Rational.of(2) to Rational.ONE,
+                Rational.of(3) to Rational.ONE,
+                Rational.of(5) to Rational.of(2),
+                Rational.of(10) to Rational.of(3),
+                Rational.of(20) to Rational.of(19),
+                Rational.of(1, 2) to Rational.of(1, 4),
             ).map { (a, b) ->
-                mapOf(
-                    "a" to EvalValue.Num(Rational.of(a)),
-                    "b" to EvalValue.Num(Rational.of(b)),
-                )
+                mapOf("a" to EvalValue.Num(a), "b" to EvalValue.Num(b))
+            }
+            QuantDomain.ALtBLtZero -> listOf(
+                Rational.of(-10) to Rational.of(-2),
+                Rational.of(-5) to Rational.of(-1),
+                Rational.of(-3) to Rational.of(-2),
+                Rational.of(-1) to Rational.of(-1, 2),
+                Rational.of(-20) to Rational.of(-19),
+            ).map { (a, b) ->
+                mapOf("a" to EvalValue.Num(a), "b" to EvalValue.Num(b))
+            }
+            QuantDomain.AGtZeroGtB -> listOf(
+                Rational.of(5) to Rational.of(-1),
+                Rational.ONE to Rational.of(-5),
+                Rational.of(2) to Rational.of(-2),
+                Rational.of(10) to Rational.of(-3),
+                Rational.of(1, 2) to Rational.of(-1, 2),
+            ).map { (a, b) ->
+                mapOf("a" to EvalValue.Num(a), "b" to EvalValue.Num(b))
             }
         }
 
