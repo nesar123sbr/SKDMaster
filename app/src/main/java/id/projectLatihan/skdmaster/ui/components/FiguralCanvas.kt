@@ -150,8 +150,8 @@ fun FiguralPromptView(
 @Composable
 fun FigureFromJsonTile(
     figureJson: String,
-    size: Dp = 64.dp,
     modifier: Modifier = Modifier,
+    size: Dp = 64.dp,
     accessibilityDescription: String? = null,
 ) {
     val figure = remember(figureJson) {

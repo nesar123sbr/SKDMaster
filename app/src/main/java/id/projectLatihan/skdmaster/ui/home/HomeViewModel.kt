@@ -12,6 +12,7 @@ import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.StatsOverview
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.LessonRepository
+import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.domain.repo.StatsRepository
 import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import id.projectLatihan.skdmaster.domain.scoring.HomeDashboardCalculator
@@ -40,6 +41,7 @@ class HomeViewModel @Inject constructor(
     private val statsRepository: StatsRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
     private val attemptRepository: AttemptRepository,
+    private val questionRepository: QuestionRepository,
     private val lessonRepository: LessonRepository,
     private val clock: AppClock,
 ) : ViewModel() {
@@ -48,6 +50,10 @@ class HomeViewModel @Inject constructor(
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            questionRepository.ensureBundledPacksLoaded()
+            lessonRepository.ensureBundledLessonsLoaded()
+        }
         viewModelScope.launch {
             val metricsFlow = combine(
                 statsRepository.observeStatsOverview(),

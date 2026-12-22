@@ -417,4 +417,33 @@ Status pengujian perangkat saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada per
 - Status perangkat: **BELUM DIUJI DI PERANGKAT** (`adb devices` kosong; langkah uji ditambahkan ke `docs/UJI_MANUAL.md`).
 
 ### Langkah Berikutnya
-- **Penutup — Audit Independen Menyeluruh**: Periksa seluruh repositori sebagai reviewer yang tidak percaya `PROGRESS.md` (izin manifest, kemurnian domain, stub/TODO, warning kompilasi, kesesuaian setiap butir V2, jumlah soal per 21 submateri, dan tes keragaman), perbaiki temuan, jalankan ulang gerbang penuh, perbarui dokumentasi, dan buat laporan akhir jujur.
+- **Penutup — Audit Independen Menyeluruh**: Selesai (lihat bagian di bawah).
+
+---
+
+## Penutup — Audit Independen Menyeluruh (SELESAI)
+
+### Audit Independen yang Dilakukan
+Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, dan rangkaian unit test tanpa mempercayai catatan sebelumnya:
+1. **Keamanan & Privasi (`AndroidManifest.xml`)**: Terverifikasi **0 izin `INTERNET`**, tanpa iklan, tanpa analytics/pelacakan, tanpa kredensial/keystore di git.
+2. **Keutuhan Toolchain (`app/build.gradle.kts`, `gradle/libs.versions.toml`)**: Tetap `applicationId = "id.projectLatihan.skdmaster"`, AGP `9.5.3`, Gradle `9.6.0`, Kotlin `2.2.10`, `compileSdk 37`, `minSdk 30`, tanpa dependensi alpha/beta.
+3. **Kemurnian Arsitektur (`ui → domain → data`)**: Terverifikasi **0 import `android.*`** di paket `domain/` dan `core/`, tidak ada `TODO()`, `FIXME`, `NotImplementedError`, `eval`, `@Ignore`, maupun penghapusan/pelonggaran tes.
+4. **Kisi-kisi SKD 2026**: Seluruh 21 submateri resmi tersedia (349 butir paket JSON + 26 baris fakta TWK + 152 butir Bahasa Indonesia + 21 materi belajar mendalam); terverifikasi **0 kemunculan** submateri lama (`ANALOGI_KATA`, `KETIDAKSAMAAN_GAMBAR`).
+5. **Temuan yang Diperbaiki di Penutup**:
+   - Memperbaiki warning kompilasi `KT-73255` di `UserPreferencesRepositoryImpl.kt` (`@param:ApplicationContext`) → kembali **0 compiler warnings**.
+   - Memperbaiki lint `FrequentlyChangingValue` di `LessonDetailScreen.kt` (menggunakan `snapshotFlow { listState.firstVisibleItemIndex }.distinctUntilChanged()`).
+   - Memperbaiki lint `ModifierParameter` di `FiguralCanvas.kt` (`FigureFromJsonTile`) dan `RedundantLabel` di `AndroidManifest.xml`.
+   - Menambahkan backfill otomatis `category`/`subCategory`/`maxScore` dari `resolvedJson` pada `ProgressBackupRepositoryImpl.restoreProgressJson` bila item cadangan tidak mencantumkan metadata tersebut.
+   - Memicu pemuatan awal aset non-blocking (`ensureBundledPacksLoaded` + `ensureBundledLessonsLoaded`) di `HomeViewModel.init` (berjalan di `Dispatchers.IO` + hash-skip).
+   - Menghapus kode mati `FoundationViewModel.kt`.
+   - Menulis `README.md` di akar proyek (aturan SKD 2026, cara build, cara menambah soal lewat AI/JSON SAF, dan batasan).
+6. **Catatan Jujur Fakta & Pengujian Perangkat**:
+   - 25 baris fakta dasar umum pada `assets/facts/twk_facts.json` berasal dari Fase 5 (Pancasila, lambang Garuda, 5 hari nasional, 5 nilai bela negara, 5 nilai integritas KPK) dan sudah dicek kecocokannya terhadap ringkasan sumber resmi `.go.id`, namun `sourceNote`-nya berupa nama regulasi/dokumen tanpa URL langsung karena sumber web tidak dibuka langsung lewat browser. Seluruh 210+ soal baru V2 Tahap 4 dan 21 materi belajar ditandai `reviewed: false` dan tidak menambahkan fakta baru berstatus `verified: true` tanpa URL.
+   - `adb devices` kosong (`0 perangkat`) sehingga seluruh fitur berstatus **BELUM DIUJI DI PERANGKAT** (langkah uji manual lengkap tersedia di `docs/UJI_MANUAL.md`).
+
+### Bukti Gerbang Final
+- Perintah: `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug`
+- Hasil: `BUILD SUCCESSFUL in 6m 31s` (**0 compiler warnings**)
+- Jumlah tes: **72 unit test** (26 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus (0 error, seluruh warning temuan audit bersih); 0 import `android.*` di `domain/` & `core/`.
+- APK Debug terbaru: `app\build\outputs\apk\debug\app-debug.apk` (69,56 MB).
+- Status perangkat: **BELUM DIUJI DI PERANGKAT**.

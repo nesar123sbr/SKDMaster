@@ -21,7 +21,7 @@ import javax.inject.Singleton
 
 @Singleton
 class UserPreferencesRepositoryImpl @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @param:ApplicationContext private val context: Context,
 ) : UserPreferencesRepository {
 
     override fun observePreferences(): Flow<UserPreferences> =

@@ -25,6 +25,7 @@ import id.projectLatihan.skdmaster.domain.model.ProgressBackupSerializer
 import id.projectLatihan.skdmaster.domain.model.RestoreProgressSummary
 import id.projectLatihan.skdmaster.domain.repo.ProgressBackupRepository
 import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
+import id.projectLatihan.skdmaster.domain.scoring.StatsAggregator
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
@@ -184,6 +185,11 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                 payload.attemptItems.chunked(BATCH_SIZE).forEach { chunk ->
                     attemptDao.insertItems(
                         chunk.map { i ->
+                            val fallbackMeta = if (i.category.isBlank() || i.subCategory.isBlank()) {
+                                StatsAggregator.extractItemMetadataFromResolvedJson(i.resolvedJson)
+                            } else {
+                                null
+                            }
                             AttemptItemEntity(
                                 id = i.id,
                                 attemptId = i.attemptId,
@@ -196,9 +202,9 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                                 flagged = i.flagged,
                                 timeSpentMs = i.timeSpentMs,
                                 answeredAt = i.answeredAt,
-                                category = i.category,
-                                subCategory = i.subCategory,
-                                maxScore = i.maxScore,
+                                category = i.category.ifBlank { fallbackMeta?.category.orEmpty() },
+                                subCategory = i.subCategory.ifBlank { fallbackMeta?.subCategory.orEmpty() },
+                                maxScore = if (i.maxScore > 0) i.maxScore else (fallbackMeta?.maxScore ?: 5),
                             )
                         },
                     )
