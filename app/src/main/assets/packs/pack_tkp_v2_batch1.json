@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch1",
   "title": "Paket TKP Lengkap V2 — Bagian 1 (Pelayanan Publik & Jejaring Kerja)",
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "tkp-v2-pel-01",
@@ -19,27 +19,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Membimbing ibu menuju kursi prioritas agar layanan loket dapat didahulukan.",
+          "text": "Membimbing ibu duduk di kursi prioritas; berkasnya dipanggil lebih awal.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menyediakan kursi khusus bagi ibu usai meminta izin warga barisan terdepan.",
+          "text": "Mengajak ibu menunggu di bangku depan setelah meminta izin antrean awal.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Meminta bantuan petugas pengaman mengarahkan ibu menuju kursi ruang samping.",
+          "text": "Meminta petugas pengaman mengantar ibu menuju bangku di ruangan samping.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Mengajak ibu tetap bertahan di urutan panggil demi ketertiban alur antrean.",
+          "text": "Menyampaikan ketertiban giliran supaya proses pelayanan berjalan lancar.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Menawarkan pengurusan berkas esok pagi saat suasana ruang loket agak sepi.",
+          "text": "Menyarankan pengurusan besok pagi saat jadwal baru layanan sepi.",
           "score": 1
         }
       ],
@@ -60,12 +60,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Permohonan maaf disampaikan, data diperiksa ulang, surat dicetak ulang.",
+          "text": "Maaf disampaikan; data diperiksa kembali, surat baru dicetak ulang.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Bukti formulir awal ditinjau ulang untuk menjadwalkan pencetakan surat baru.",
+          "text": "Isian formulir awal ditinjau; cetakan revisi dijadwalkan sore nanti.",
           "score": 4
         },
         {
@@ -75,12 +75,12 @@
         },
         {
           "id": "d",
-          "text": "Huruf keliru diperbaiki lewat coretan tipis disertai paraf petugas samping.",
+          "text": "Huruf keliru diperbaiki lewat coretan tipis dengan paraf petugas samping.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Kekeliruan ejaan dikaitkan pada tulisan tangan pemohon di lembaran formulir.",
+          "text": "Salah ketik dikaitkan pada tulisan tangan warga di lembaran formulir awal.",
           "score": 1
         }
       ],
@@ -101,27 +101,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Amplop dikembalikan secara wajar; alur layanan tanpa biaya diterangkan.",
+          "text": "Amplop dipulangkan santun; info bebas pungutan di loket disampaikan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menggeser balik amplop tanpa membuka isinya; meneruskan pemeriksaan berkas.",
+          "text": "Amplop digeser balik tanpa dibuka isinya; telaah berkas tetap berjalan.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Meletakkan amplop di sudut meja supaya warga mengambil seusai berkas beres.",
+          "text": "Amplop diletakkan di sudut meja agar diambil warga seusai urusan beres.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Mengarahkan warga memasukkan amplop itu ke kotak amal pada sudut ruang tunggu.",
+          "text": "Warga diberi saran memasukkan uang titipan ke kotak amal ruang tunggu.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Menyimpan amplop itu sebagai ucapan terima kasih tanpa mengubah urutan loket.",
+          "text": "Titipan diterima sebagai ucapan terima kasih tanpa mengubah laju loket.",
           "score": 1
         }
       ],
@@ -142,27 +142,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Rincian tarif resmi dijelaskan langsung; pembaruan papan layanan diusulkan.",
+          "text": "Biaya resmi dipaparkan sesuai aturan; pembaruan papan turut diajukan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Selebaran tarif resmi dibagikan ke warga disertai catatan masukan evaluasi.",
+          "text": "Selebaran daftar biaya dibagikan langsung saat warga mengajukan tanya.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Pertanyaan biaya dijawab secara lisan setiap kali ada warga yang menanyakan.",
+          "text": "Pertanyaan biaya dijawab secara lisan setiap kali ada warga menanyakan.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Warga diarahkan memeriksa daftar tarif melalui situs resmi pemerintah daerah.",
+          "text": "Warga diminta meninjau daftar biaya lewat laman resmi pemerintah daerah.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Penggantian papan tarif dijadwalkan mengikuti agenda pengadaan tahun depan.",
+          "text": "Perbaikan papan tarif baru masuk daftar agenda pengadaan tahun depan.",
           "score": 1
         }
       ],
@@ -183,27 +183,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Tulisan ringkas di layar tablet meja layanan dipakai menerangkan syarat.",
+          "text": "Syarat disajikan tertulis pada layar tablet meja loket sesuai urutan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menuliskan tahapan syarat di kertas kosong sembari menunjuk kolom formulir.",
+          "text": "Alur syarat ditulis di kertas kosong sembari menunjuk kolom formulir.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Melafalkan penjelasan lisan agak pelan dengan posisi wajah menghadap pemohon.",
+          "text": "Penjelasan lisan diucapkan pelan dengan posisi wajah menghadap pemohon.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Meminta rekan loket sebelah membantu mengulangi penjelasan syarat pelayanan.",
+          "text": "Rekan loket sebelah diminta membantu menerangkan ulang syarat pengajuan.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Pemohon dianjurkan pulang dahulu agar hadir kembali bersama kerabatnya.",
+          "text": "Pemohon diminta menjadwalkan kedatangan ulang bersama kerabat nanti.",
           "score": 1
         }
       ],
@@ -224,27 +224,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Keabsahan salinan digital dicek mengikuti ketentuan supaya berkas maju.",
+          "text": "Salinan digital resmi ditinjau sesuai ketentuan supaya proses berlanjut.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Berkas yang tersedia dicatat terlebih dulu; panduan pelengkapan diberikan.",
+          "text": "Berkas yang ada dicatat dahulu; rincian kelengkapan disampaikan rapi.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Pemohon diarahkan mencetak berkas digital itu di kios percetakan sekitar.",
+          "text": "Pemohon diarahkan mencetak berkas digital di kios fotokopi terdekat.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Pemohon diminta melengkapi kembali fotokopi fisik sebelum berkas diproses.",
+          "text": "Pemohon diminta melengkapi lembaran fisik sebelum tahapan dicek lanjut.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Pemeriksaan berkas dijadwalkan ulang setelah kelengkapan fisik terkumpul.",
+          "text": "Verifikasi berkas baru dibuka sesudah kelengkapan cetak terkumpul utuh.",
           "score": 1
         }
       ],
@@ -265,22 +265,22 @@
       "options": [
         {
           "id": "a",
-          "text": "Letak berkas dilacak, penanganan dipercepat, pemohon menerima kabar baru.",
+          "text": "Letak berkas dilacak, proses dikebut, kabar disampaikan kembali ke warga.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Melaporkan hambatan pada pimpinan unit untuk menyiapkan klarifikasi warga.",
+          "text": "Kendala diuraikan pada kepala unit saat menyiapkan klarifikasi publik.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Meminta warga mengirim ulang nomor registrasi lewat kanal pesan pengaduan.",
+          "text": "Warga diminta mengirim ulang nomor registrasi lewat kanal pesan aduan.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Menyerahkan jawaban komentar pada tim humas memakai format tanggapan umum.",
+          "text": "Pimpinan humas diserahi balasan komentar memakai draf tanggapan umum.",
           "score": 2
         },
         {
@@ -306,12 +306,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Ventilasi udara dibuka, kipas ditambah, kecepatan pelayanan ditingkatkan.",
+          "text": "Ventilasi disetel lebar, kipas ditambah, laju pemeriksaan dipercepat.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Pengumuman perbaikan dipasang; persediaan air minum disiapkan bagi warga.",
+          "text": "Papan pemberitahuan dipasang; air minum dingin disiapkan bagi pengunjung.",
           "score": 4
         },
         {
@@ -321,12 +321,12 @@
         },
         {
           "id": "d",
-          "text": "Layanan loket berjalan biasa dengan imbauan agar warga bersabar menunggu.",
+          "text": "Loket beroperasi seperti biasa; warga diajak bersabar selama perbaikan.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Pelayanan loket ditutup agak awal supaya ruangan kembali nyaman digunakan.",
+          "text": "Pelayanan dihentikan lebih awal demi perbaikan tata udara di ruang tunggu.",
           "score": 1
         }
       ],
@@ -347,27 +347,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Menyapa warga, memandu urus mandiri, memberi tahu petugas pengaman gedung.",
+          "text": "Warga disapa, dibimbing urus mandiri, penjaga gedung turut dikabari.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menerangkan pada warga bahwa pengurusan mandiri mudah tanpa biaya tambahan.",
+          "text": "Pemohon diberi tahu bahwa pengurusan mandiri mudah tanpa biaya ekstra.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Menunjuk poster larangan jasa perantara dekat pintu supaya terbaca warga.",
+          "text": "Poster larangan perantara dekat pintu ditunjuk supaya terbaca pemohon.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Menunggu warga menghampiri meja loket sebelum memberi bantuan informasi.",
+          "text": "Menanti warga mendekat sendiri sebelum panduan layanan disampaikan jelas.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Menganggap situasi di luar meja loket bukan bagian pengawasan petugas.",
+          "text": "Urusan di luar meja loket dinilai termasuk tugas petugas jaga gedung.",
           "score": 1
         }
       ],
@@ -388,12 +388,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Meja bantu pendaftaran dibuka; laporan kendala dikirim ke unit pengelola.",
+          "text": "Meja bantu tatap muka disediakan; laporan gangguan diteruskan ke tim TI.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Berkas warga diunggah langsung melalui perangkat komputer meja pelayanan.",
+          "text": "Berkas pemohon diunggah langsung memakai komputer di meja pelayanan.",
           "score": 4
         },
         {
@@ -403,12 +403,12 @@
         },
         {
           "id": "d",
-          "text": "Warga diarahkan mencoba unggah ulang memakai peramban berbeda dari rumah.",
+          "text": "Warga diminta mengulang unggah memakai peramban berbeda dari rumah.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Pendaftaran tatap muka dialihkan penuh ke kanal daring sesuai ketentuan.",
+          "text": "Pengajuan tatap muka dialihkan penuh ke kanal daring terpadu instansi.",
           "score": 1
         }
       ],
@@ -429,12 +429,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Mengusulkan loket darurat bencana memakai verifikasi berkas lebih ringkas.",
+          "text": "Mengusulkan meja khusus korban banjir memakai verifikasi lebih ringkas.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mengelompokkan berkas rusak disertai tambahan jam layanan izin pimpinan.",
+          "text": "Mengelompokkan berkas rusak; tambahan jam kerja dimintakan izin pimpinan.",
           "score": 4
         },
         {
@@ -444,12 +444,12 @@
         },
         {
           "id": "d",
-          "text": "Melayani sesuai kuota harian biasa; sisanya dijadwalkan pada pekan depan.",
+          "text": "Melayani kuota harian biasa; warga terdampak masuk jadwal pekan depan.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Menunggu terbitnya surat edaran resmi daerah sebelum mengubah pola layanan.",
+          "text": "Menanti terbitnya surat edaran resmi baru sebelum pola layanan diubah.",
           "score": 1
         }
       ],
@@ -470,7 +470,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Permohonan dijaga privasinya; ketentuan surat kuasa tertulis diterangkan.",
+          "text": "Privasi pemohon dijaga utuh; ketentuan surat kuasa wajib disampaikan.",
           "score": 5
         },
         {
@@ -485,12 +485,12 @@
         },
         {
           "id": "d",
-          "text": "Status singkat disebutkan lisan selama nama lengkap cocok pada data berkas.",
+          "text": "Status singkat disebutkan lisan asal nama lengkap cocok pada arsip.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Salinan berkas diberikan usai melihat foto kartu identitas di layar ponsel.",
+          "text": "Salinan dokumen dibuka usai melihat foto kartu identitas di layar ponsel.",
           "score": 1
         }
       ],
@@ -511,12 +511,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Titik perlambatan berkas dipetakan guna bahan perbaikan alur kerja loket.",
+          "text": "Hambatan waktu berkas dipetakan untuk menyempurnakan alur meja loket.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Berdiskusi bersama rekan loket guna mempercepat proses pemeriksaan awal.",
+          "text": "Berdiskusi bareng rekan loket saat meninjau tahap pemeriksaan awal.",
           "score": 4
         },
         {
@@ -526,12 +526,12 @@
         },
         {
           "id": "d",
-          "text": "Mempertahankan standar ramah mengingat capaian umum sudah cukup memadai.",
+          "text": "Mempertahankan standar ramah karena capaian mutu dinilai cukup memadai.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Angka survei dinilai lumrah mengingat volume pemohon harian sedang padat.",
+          "text": "Angka survei dinilai lumrah termasuk saat volume pemohon sedang padat.",
           "score": 1
         }
       ],
@@ -552,12 +552,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Kosakata mudah, panduan gambar, bantuan rekan fasih disiapkan utuh.",
+          "text": "Istilah sederhana, bagan gambar, bantuan rekan fasih disiapkan utuh.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Rekan yang lebih fasih dimintai bantuan; petugas tetap mendampingi warga.",
+          "text": "Rekan fasih dimintai bantuan sembari petugas tetap mendampingi pengunjung.",
           "score": 4
         },
         {
@@ -593,12 +593,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Kewenangan diterangkan, alamat ditulis jelas, papan arah baru diajukan.",
+          "text": "Dinas tujuan diuraikan, alamat ditulis rapi, papan arah pun diajukan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menjelaskan dinas tujuan berikut syarat pokok agar warga tidak kebingungan.",
+          "text": "Menjelaskan dinas tujuan beserta syarat pokok supaya tidak kebingungan.",
           "score": 4
         },
         {
@@ -608,12 +608,12 @@
         },
         {
           "id": "d",
-          "text": "Mengarahkan warga menanyakan lokasi gedung dinas kepada petugas jaga lobi.",
+          "text": "Nama dinas diuraikan singkat; warga diminta tanya ke penjaga lobi.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Kekeliruan alamat disebut ringkas agar laju antrean berikutnya terjaga.",
+          "text": "Salah tujuan diulas singkat; antrean nomor berikutnya langsung dipanggil.",
           "score": 1
         }
       ],
@@ -634,12 +634,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Pelimpahan wewenang dikoordinasikan; warga dikabari sebelum batas waktu.",
+          "text": "Pelimpahan wewenang diproses tuntas; warga dikabari sebelum tenggat.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Pemohon dihubungi sebelum tenggat guna memberi kepastian jadwal terbaru.",
+          "text": "Pemohon dihubungi sebelum tenggat saat kepastian tanggal rilis disusun.",
           "score": 4
         },
         {
@@ -649,12 +649,12 @@
         },
         {
           "id": "d",
-          "text": "Penjelasan keterlambatan disampaikan saat pemohon datang bertanya status.",
+          "text": "Informasi jadwal baru disampaikan saat pemohon datang menanyakan berkas.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Keterlambatan disebut berasal dari kondisi eksternal luar kendali loket.",
+          "text": "Alasan molor dikaitkan pada jadwal perjalanan pejabat yang mendadak.",
           "score": 1
         }
       ],

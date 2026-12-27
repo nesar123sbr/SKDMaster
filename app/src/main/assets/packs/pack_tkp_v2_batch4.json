@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch4",
   "title": "Paket TKP Lengkap V2 — Bagian 4 (Profesionalisme & Anti Radikalisme)",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "tkp-v2-pro-09",
@@ -19,12 +19,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menuntaskan analisis cermat disertai kabar pulang ke rumah.",
+          "text": "Analisis dikerjakan tuntas dengan mengabari keluarga di rumah.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menyelesaikan poin utama awal agar sisa bab tepat jadwal.",
+          "text": "Poin utama dibereskan dulu agar sisa tugas kelar tepat waktu.",
           "score": 4
         },
         {
@@ -34,12 +34,12 @@
         },
         {
           "id": "d",
-          "text": "Mengisi draf cepat mengejar jam pulang tepat pukul empat.",
+          "text": "Draf disusun kilat mengejar waktu pulang tepat pukul empat.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Meninggalkan tugas tambahan untuk agenda pribadi malam.",
+          "text": "Tugas tambahan ditinggalkan demi menghadiri jadwal pribadi.",
           "score": 1
         }
       ],
@@ -60,12 +60,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menjalankan putusan sah berikut catatan evaluasi bersama.",
+          "text": "Putusan dijalankan penuh disertai catatan evaluasi berkala tim.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mendukung skema baru supaya masa peralihan tim stabil.",
+          "text": "Skema baru didukung supaya transisi tugas unit berjalan stabil.",
           "score": 4
         },
         {
@@ -75,12 +75,12 @@
         },
         {
           "id": "d",
-          "text": "Mengeluhkan putusan pimpinan kepada rekan satu pandangan.",
+          "text": "Keluhan atas keputusan pimpinan dicurahkan ke rekan sepaham.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Memakai pola kerja lama senyap agar hasil di luar efektif.",
+          "text": "Alur kerja lama diteruskan diam-diam sebab dinilai lebih efektif.",
           "score": 1
         }
       ],
@@ -101,12 +101,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menggeser tawaran nominal agar catatan biaya nyata akurat.",
+          "text": "Tawaran nominal ditepis sopan; angka riil saja yang ditulis.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mencatat seluruh bukti belanja jujur menurut nominal bayar.",
+          "text": "Nilai belanja dicatat jujur di laporan menurut bayaran nyata.",
           "score": 4
         },
         {
@@ -116,12 +116,12 @@
         },
         {
           "id": "d",
-          "text": "Menerima kuitansi jika selisih minim menutup makan jalan.",
+          "text": "Nominal lebih tinggi dicek sekilas; selisih kecil diterima saja.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Menyetujui nominal usulan dengan batas plafon anggaran.",
+          "text": "Nominal usulan disetujui berdasar bukti plafon pagu anggaran.",
           "score": 1
         }
       ],
@@ -142,12 +142,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menyambut koreksi terbuka guna merapikan konsep surat.",
+          "text": "Kritik diterima terbuka sebagai bahan memperbaiki naskah surat.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Merapikan kalimat berbelit memakai pedoman tata naskah dinas.",
+          "text": "Kalimat berbelit disederhanakan memakai pedoman naskah dinas.",
           "score": 4
         },
         {
@@ -157,12 +157,12 @@
         },
         {
           "id": "d",
-          "text": "Menjelaskan penyusunan itu meniru format surat di arsip.",
+          "text": "Menjelaskan penyusunan itu meniru format surat di arsip lama.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Merasa kritik kurang hargai jerih payah awal susun naskah.",
+          "text": "Kritik dianggap kurang menghargai usaha awal penyusunan naskah.",
           "score": 1
         }
       ],
@@ -183,12 +183,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menyanggupi peran sementara demi membuat ringkasan rapat.",
+          "text": "Peran sementara diterima demi membuat ringkasan hasil rapat.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menerima tugas notulis guna konfirmasi pokok akhir.",
+          "text": "Tugas notulis diambil untuk merangkum pokok putusan akhir.",
           "score": 4
         },
         {
@@ -198,12 +198,12 @@
         },
         {
           "id": "d",
-          "text": "Mengusulkan rekan berbeda berdasar pengalaman notula.",
+          "text": "Mengusulkan pegawai berbeda berdasar pengalaman susun notula.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Mengesampingkan ganti peran merujuk uraian tugas pegawai.",
+          "text": "Menampik peran pengganti merujuk uraian daftar kerja pegawai.",
           "score": 1
         }
       ],
@@ -224,12 +224,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menerangkan prosedur sahnya guna hindari benturan nama.",
+          "text": "Prosedur resmi diterangkan demi cegah benturan kepentingan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mengarahkan saudara daftar lelang terbuka sesuai aturan umum.",
+          "text": "Saudara diimbau mengikuti lelang terbuka sesuai aturan umum.",
           "score": 4
         },
         {
@@ -239,12 +239,12 @@
         },
         {
           "id": "d",
-          "text": "Menitipkan brosur bisnis pada panitia tanpa desakan pilih.",
+          "text": "Brosur usaha dititipkan pada panitia tanpa desakan pemilihan.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Mengajukan bisnis kerabat langsung ke PPK agar prioritas.",
+          "text": "Usaha kerabat diajukan ke PPK agar masuk urutan prioritas.",
           "score": 1
         }
       ],
@@ -265,12 +265,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Mengatur urutan kerja supaya peran terbagi berdasar ahli.",
+          "text": "Urutan tugas diatur ulang agar peran sesuai keahlian anggota.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Memegang analisis utama kemudian membagi berkas rutin.",
+          "text": "Analisis utama dikerjakan; berkas rutin dibagi ke anggota.",
           "score": 4
         },
         {
@@ -280,12 +280,12 @@
         },
         {
           "id": "d",
-          "text": "Memegang tiap bagian sendiri demi kerapian tampilan hasil.",
+          "text": "Tiap bagian dipegang sendiri demi kerapian tampilan dokumen.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Membagi tugas acak merata; evaluasi digelar hari tenggat.",
+          "text": "Tugas dibagi acak merata; evaluasi disusun pada hari tenggat.",
           "score": 1
         }
       ],
@@ -306,12 +306,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Membawa gagasan ringkas alur lewat rapat evaluasi unit.",
+          "text": "Usul pemangkasan birokrasi dibawa ke dalam forum evaluasi unit.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menahan unggahan pribadi dengan bahas alur bersama pimpinan.",
+          "text": "Unggahan pribadi diurungkan; kendala dibahas dengan pimpinan.",
           "score": 4
         },
         {
@@ -321,12 +321,12 @@
         },
         {
           "id": "d",
-          "text": "Mengunggah sindiran halus ke medsos tanpa nama instansi.",
+          "text": "Sindiran halus diunggah ke medsos tanpa menyebut nama kantor.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Mengunggah keluhan prosedur terbuka agar publik tahu isu.",
+          "text": "Keluhan prosedur diunggah terbuka supaya publik tahu persoalan.",
           "score": 1
         }
       ],

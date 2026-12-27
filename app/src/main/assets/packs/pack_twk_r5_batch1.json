@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "pack_twk_r5_batch1",
+  "title": "Paket Latihan TWK V4 R5 Batch 1",
+  "version": 1,
+  "questions": [
+    {
+      "id": "twk-r5-b1-001",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "identitas_bangsa",
+        "inovasi_budaya"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-nas-01",
+      "conceptId": "nasionalisme-kreatif-budaya",
+      "stem": "Seorang perancang busana muda memadukan motif kain adat dari tiga pulau ke dalam koleksi siap pakai untuk pasar regional dengan tetap mencantumkan asal-usul setiap motif. Langkah tersebut mencerminkan sikap...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nasionalisme kreatif lewat pengangkatan identitas budaya.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Konservatisme tradisi melalui pewarisan pakem tertutup.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Regionalisme estetis dengan penonjolan satu daerah asal.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Orientasi pasar bebas demi mengutamakan selera luar negeri.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Proteksionisme seni guna membatasi perjumpaan lintas pulau.",
+          "score": 0
+        }
+      ],
+      "explanation": "Memadukan motif dari tiga pulau ke karya modern sambil menjaga catatan asal-usul adalah nasionalisme kreatif yang memajukan identitas budaya bangsa secara terbuka. Konservatisme tertutup membatasi adaptasi, regionalisme estetis berfokus pada satu daerah saja, orientasi pasar bebas mengesampingkan akar budaya, sedangkan proteksionisme membatasi pertukaran budaya antarpulau.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-002",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "asn",
+        "perekat_bangsa",
+        "netralitas"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-nas-02",
+      "conceptId": "asn-perekat-polarisasi",
+      "stem": "Menjelang pemilihan kepala daerah, ruang percakapan warga di lingkungan tempat tinggal seorang ASN memanas akibat perbedaan dukungan kandidat. Peran konstruktif ASN sebagai perekat bangsa paling tepat diwujudkan dengan...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengimbau warga menyeragamkan pilihan demi kerukunan RT.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Menarik diri dari forum warga guna menjaga kesan netralitas.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengajak warga merawat silaturahmi melampaui beda pilihan.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Mengarahkan warga berdebat terbuka sampai satu kubu unggul.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menjajaki dukungan informal bersama tokoh kubu terbesar.",
+          "score": 0
+        }
+      ],
+      "explanation": "Sebagai perekat bangsa yang netral, ASN menjaga persaudaraan warga di atas perbedaan pilihan politik tanpa memihak salah satu kandidat. Menyeragamkan pilihan mengekang hak demokrasi, menarik diri dari forum sosial memutus peran pemersatu, mendorong debat hingga satu kubu unggul memperuncing gesekan, dan merapat pada kubu terbesar melanggar prinsip ketidakberpihakan.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-003",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "diplomasi_ekonomi",
+        "kedaulatan"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-nas-03",
+      "conceptId": "nasionalisme-ekonomi-diplomasi",
+      "stem": "Dalam perundingan dagang lintas negara, delegasi Indonesia dihadapkan pada tawaran penurunan tarif yang menguntungkan ekspor manufaktur jangka pendek tetapi berpotensi menekan petani pangan domestik. Prinsip nasionalisme yang tepat mendasari sikap delegasi adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menerima skema tarif penuh demi perluasan pasar luar negeri.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Memutus keanggotaan forum dagang agar pangan lokal aman.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengalihkan keputusan tarif kepada asosiasi eksportir nasional.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Memfokuskan insentif fiskal khusus bagi komoditas ekspor.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengutamakan kemandirian ekonomi lewat perundingan setara.",
+          "score": 5
+        }
+      ],
+      "explanation": "Nasionalisme dalam diplomasi ekonomi menjaga kepentingan strategis bangsa melalui perundingan yang adil tanpa mengorbankan sektor pangan rakyat. Menerima skema tarif penuh merugikan petani domestik, memutus forum mengarah pada isolasi diri, menyerahkan kebijakan ke eksportir mengabaikan mandat negara, dan memusatkan insentif ke ekspor memperlebar ketimpangan pangan.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-004",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "diaspora",
+        "teknologi",
+        "pengabdian"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-nas-04",
+      "conceptId": "nasionalisme-diaspora-ilmu",
+      "stem": "Seorang insinyur warga negara Indonesia yang bekerja di industri semikonduktor luar negeri mendirikan kelas pendampingan daring gratis bagi mahasiswa teknik di tanah air untuk membahas standar desain industri terkini. Kontribusi tersebut menunjukkan bahwa nasionalisme modern diwujudkan lewat...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kewajiban menetap di dalam negeri sebagai syarat cinta bangsa.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Pengalihan pengetahuan global untuk memperkuat daya saing.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Penyelarasan kurikulum kampus lokal penuh pada korporasi asing.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pemusatan riset teori murni tanpa mengaitkan dunia industri.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pembatasan masuknya metode industri luar ke ruang kuliah.",
+          "score": 0
+        }
+      ],
+      "explanation": "Berbagi wawasan standar industri global kepada mahasiswa dalam negeri adalah bentuk nyata kontribusi diaspora memperkuat kapasitas teknologi bangsa. Mewajibkan domisili lokal menyempitkan makna pengabdian, menyelaraskan kurikulum sepenuhnya ke korporasi asing mengurangi otonomi nasional, memisahkan riset dari industri memperlambat inovasi, dan membatasi ilmu luar menghambat kemajuan.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-005",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "bahasa_negara",
+        "bahasa_daerah"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-nas-05",
+      "conceptId": "trigatra-bahasa-publik",
+      "stem": "Sebuah pemerintah kota menetapkan papan nama layanan publik berbahasa Indonesia di baris utama, bahasa daerah di bawahnya berukuran lebih kecil, serta bahasa Inggris khusus pada kawasan wisata. Analisis paling tepat atas kebijakan tersebut terkait jati diri kebangsaan adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aturan itu menggeser peran bahasa daerah menuju kepunahan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Aturan itu menunjukkan ketergantungan pada bahasa asing.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Aturan itu menghambat adaptasi penduduk pendatang di kota.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Aturan itu menyelaraskan bahasa negara dengan jati diri lokal.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Aturan itu menurunkan wibawa bahasa persatuan secara resmi.",
+          "score": 0
+        }
+      ],
+      "explanation": "Menempatkan bahasa Indonesia sebagai bahasa utama sambil tetap memfasilitasi bahasa daerah dan bahasa asing secara proporsional menjaga persatuan sekaligus melestarikan kekayaan lokal. Kebijakan ini justru merawat bahasa daerah di ruang publik, tidak menimbulkan ketergantungan asing karena dibatasi area wisata, tetap ramah bagi pendatang, dan tidak merendahkan bahasa negara.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-006",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "pemerataan",
+        "civic_nationalism"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-nas-06",
+      "conceptId": "pemerataan-infrastruktur-kebangsaan",
+      "stem": "Pemerintah mengalokasikan anggaran lebih besar bagi jalur logistik antarpulau di kawasan timur meskipun imbal hasil ekonomi jangka pendeknya lebih rendah dibandingkan kawasan barat yang sudah padat. Dari sudut pandang nasionalisme kewarganegaraan, kebijakan tersebut beralasan karena...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pemerataan konektivitas menjaga rasa setara warga negara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pertumbuhan kawasan barat dapat ditopang penuh pihak swasta.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Belanja modal di timur mempermudah ekspor bahan mentah.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pengalihan dana meredam usulan pemekaran wilayah baru.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Hitungan efisiensi fiskal dapat dikesampingkan di daerah.",
+          "score": 0
+        }
+      ],
+      "explanation": "Nasionalisme kewarganegaraan menempatkan setiap warga negara memiliki hak setara atas akses layanan dan konektivitas tanpa terpaku pada hitung-hitungan laba jangka pendek. Mengandalkan swasta di barat atau mempermudah ekspor bahan mentah bukan tujuan utama kebangsaan, meredam pemekaran bersifat politis sempit, dan efisiensi fiskal tetap perlu dijaga secara akuntabel.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-007",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "kejujuran",
+        "pelaporan_data"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-int-01",
+      "conceptId": "integritas-kejujuran-data",
+      "stem": "Menjelang evaluasi tahunan, seorang analis mendapati dua indikator kepuasan layanan turun tipis dibandingkan kuartal sebelumnya, padahal pimpinan berharap laporan terlihat meningkat agar predikat unit baik. Tindakan paling berintegritas bagi analis tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengubah rentang pembanding agar grafik tahunan naik.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Menyajikan angka asli beserta uraian penyebab koreksi.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menampilkan rata-rata gabungan tanpa merinci pos turun.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengirim capaian sementara sembari menyiapkan revisi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengulang survei khusus bagi responden yang cukup puas.",
+          "score": 0
+        }
+      ],
+      "explanation": "Integritas menuntut kejujuran penyajian data apa adanya disertai analisis penyebab agar unit dapat memperbaiki layanan secara nyata. Mengubah rentang pembanding, menyembunyikan rincian di balik angka rata-rata, mengirim capaian yang dipoles sementara, maupun memilih responden yang puas merupakan bentuk manipulasi informasi yang menyesatkan pengambilan keputusan.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-008",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "tanggung_jawab",
+        "komitmen_waktu"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-int-02",
+      "conceptId": "integritas-komitmen-jadwal",
+      "stem": "Seorang koordinator proyek berjanji menyerahkan hasil verifikasi dokumen perizinan kepada tim teknis pada Kamis pukul 14.00. Kamis pagi ia menyadari dua berkas masih membutuhkan klarifikasi instansi lain sehingga belum rampung tepat waktu. Tindakan berintegritas paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meloloskan berkas belum final agar jadwal rapat terjaga.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Mengalihkan dua berkas itu ke rekan baru tanpa catatan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menunggu jawaban instansi lain sebelum memberi kabar.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengabarkan kendala lebih awal beserta jadwal revisi.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Meminta tim teknis melacak sendiri data yang kurang.",
+          "score": 0
+        }
+      ],
+      "explanation": "Keterbukaan sejak dini mengenai hambatan nyata beserta perkiraan penyelesaian menjaga akuntabilitas serta memberi waktu tim teknis menyesuaikan agenda. Meloloskan berkas belum lengkap membahayakan keabsahan izin, mengalihkan tanpa catatan memicu salah paham, menunggu hingga tenggat lewat menghambat kerja tim, dan melempar pelacakan ke pihak lain mengaburkan tanggung jawab.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-009",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "konflik_kepentingan",
+        "pengadaan"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-int-03",
+      "conceptId": "konflik-kepentingan-peran-ganda",
+      "stem": "Seorang pegawai dinas kesehatan memiliki keahlian menyusun modul gizi. Sebuah vendor makanan yang sedang mengikuti prakualifikasi pengadaan di dinasnya menawarkan kontrak narasumber berbayar pada akhir pekan dengan alasan kegiatan berlangsung di luar jam dinas. Sikap berintegritas paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Melepas tawaran itu demi menjaga independensi evaluasi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menerima tawaran asalkan dilaksanakan penuh akhir pekan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengalihkan kontrak tersebut atas nama kerabat dekat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menerima honor tanpa ikut menilai peserta terkait.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Meminta pembayaran ditunda hingga prakualifikasi usai.",
+          "score": 0
+        }
+      ],
+      "explanation": "Hubungan finansial dengan calon penyedia barang berpotensi menimbulkan benturan kepentingan baik secara nyata maupun di mata publik, sehingga tawaran harus dilepas demi independensi pengadaan. Pelaksanaan akhir pekan tidak menghapus relasi bisnis, pengalihan ke kerabat menyamarkan konflik, absen menilai tetap rentan memengaruhi suasana tim, dan menunda bayaran hanya menggeser waktu benturan.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-010",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "gratifikasi",
+        "objektivitas"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-int-04",
+      "conceptId": "gratifikasi-non-tunai",
+      "stem": "Dalam evaluasi layanan perizinan, seorang kepala seksi mendapati bahwa imbalan tidak resmi dari pemohon bukan berbentuk uang tunai, melainkan potongan harga layanan swasta dan akses antrean cepat bagi keluarga pegawai. Dalam perspektif antikorupsi, praktik tersebut digolongkan sebagai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Timbal balik sosial wajar sepanjang kas negara utuh.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Fasilitas kemitraan usaha sah di luar jam layanan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Gratifikasi terselubung pengikis objektivitas publik.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Tunjangan tambahan untuk mengompensasi beban kerja.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Apresiasi sukarela warga yang bebas catatan resmi.",
+          "score": 0
+        }
+      ],
+      "explanation": "Potongan harga khusus maupun kemudahan fasilitas bagi keluarga pegawai yang diberikan karena jabatan tergolong gratifikasi yang berisiko merusak netralitas keputusan publik. Praktik itu tidak dapat dibenarkan sebagai timbal balik sosial, kemitraan di luar jam kerja, kompensasi beban kerja, ataupun apresiasi sukarela tanpa pelaporan resmi.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-011",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "tekanan_atasan",
+        "tata_kelola"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-int-05",
+      "conceptId": "integritas-arahan-lisan",
+      "stem": "Seorang verifikator bantuan sosial diminta secara lisan oleh pejabat lebih tinggi agar meloloskan daftar tambahan penerima yang belum memiliki dokumen kependudukan lengkap, dengan dalih kebutuhan mendesak menjelang hari raya. Tindakan berintegritas yang tetap menjaga tata kelola adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyetujui daftar tambahan demi loyalitas arahan atasan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Memasukkan separuh nama tambahan supaya tegangan reda.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengalihkan berkas tambahan agar ditangani staf junior.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menangguhkan penyaluran utama hingga rapat lanjutan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Meminta arahan tertulis resmi guna menguji kesesuaian.",
+          "score": 5
+        }
+      ],
+      "explanation": "Meminta dasar tertulis resmi membantu memastikan keabsahan prosedur sekaligus melindungi penerima yang berhak dan integritas pejabat publik. Meloloskan penuh atau separuh nama tanpa syarat melanggar aturan akuntabilitas, melempar berkas ke staf junior menghindari tanggung jawab, sedangkan menangguhkan bantuan utama justru merugikan warga yang datanya sudah lengkap.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-012",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "akuntabilitas",
+        "pengakuan_kesalahan"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-int-06",
+      "conceptId": "akuntabilitas-insiden-sistem",
+      "stem": "Aplikasi pengaduan yang dikelola seorang pegawai ternyata gagal merekam tiket keluhan warga selama tiga hari akibat salah konfigurasi. Sebelum kesalahan itu ditemukan auditor, ia bisa memperbaikinya diam-diam tanpa meninggalkan catatan. Prinsip integritas mendorongnya untuk...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memperbaiki galat diam-diam agar citra layanan aman.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Mencatat insiden pada log resmi guna memulihkan hak.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menyimpan catatan galat khusus di berkas pribadi.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menunggu jadwal audit tiba sebelum memaparkan dampak.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menghubungi pengadu manual tanpa merekam penyebab.",
+          "score": 0
+        }
+      ],
+      "explanation": "Integritas dan akuntabilitas menuntut transparansi atas kegagalan sistem melalui pencatatan resmi sehingga warga yang keluhannya hilang tetap mendapat penanganan. Memperbaiki diam-diam mengorbankan hak pengadu, menyimpan di arsip pribadi memutus jejak perbaikan organisasi, menunggu audit memperpanjang kerugian layanan, dan menghubungi tanpa catatan menghalangi evaluasi pencegahan.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-013",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "keamanan_siber",
+        "kewaspadaan"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-bn-01",
+      "conceptId": "bela-negara-siber-phishing",
+      "stem": "Seorang staf administrasi menerima tautan pembaruan aplikasi presensi dari nomor tak dikenal yang mengatasnamakan pusat data instansi. Sebagai wujud bela negara di bidang keamanan informasi unit kerja, langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memasang pembaruan di komputer dinas demi uji fungsi.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Meneruskan tautan ke grup kerja guna penilaian rekan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menanyakan keaslian tautan di meja layanan TI instansi.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Mengunduh tautan di perangkat kerja untuk cek mandiri.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Meminta rekan memeriksa tautan di ponsel kerja pribadi.",
+          "score": 0
+        }
+      ],
+      "explanation": "Konfirmasi langsung melalui petugas resmi TI memutus risiko kebocoran data dan penyusupan perangkat lunak berbahaya pada jaringan instansi. Memasang di komputer dinas tetap berpotensi menularkan serangan dalam jaringan, meneruskan ke grup memperluas paparan korban, mengunduh sendiri berisiko terinfeksi, dan menguji di ponsel rekan mengalihkan ancaman ke perangkat lain.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-014",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "lingkungan",
+        "cinta_tanah_air"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-bn-02",
+      "conceptId": "bela-negara-bank-sampah",
+      "stem": "Warga sebuah kawasan perumahan menginisiasi bank sampah terpilah guna menekan beban tempat pembuangan akhir sekaligus mengolah kompos untuk taman bersama. Kontribusi tersebut relevan dengan semangat bela negara karena...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menggantikan peran daerah dalam kebijakan persampahan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Menyiapkan cadangan personel keamanan tingkat kelurahan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menghilangkan pungutan kebersihan bagi penghuni kawasan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menonjolkan laba komunitas melampaui aturan tata ruang.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Memelihara daya dukung alam sekitar di ruang bersama.",
+          "score": 5
+        }
+      ],
+      "explanation": "Cinta tanah air dalam bela negara mencakup kepedulian merawat kebersihan dan kelestarian ruang hidup bersama agar ketahanan lingkungan terjaga. Program warga tidak menggantikan peran pemerintah melainkan melengkapi, tidak terkait fungsi komponen cadangan keamanan, tidak semata mengejar penghapusan retribusi, serta tidak menempatkan keuntungan di atas aturan tata ruang.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-015",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "ketahanan_sdm",
+        "kesehatan"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-bn-03",
+      "conceptId": "bela-negara-ketahanan-sdm",
+      "stem": "Pemerintah daerah memperkuat layanan posyandu, pemantauan gizi balita, dan edukasi sanitasi rumah tangga di wilayah pedesaan terpencil. Dari perspektif ketahanan nasional dan bela negara, kebijakan tersebut bermakna strategis sebagai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pemenuhan serapan belanja daerah pada akhir tahun.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Pembinaan mutu manusia demi daya tahan jangka panjang.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Perluasan simpati politik lewat layanan kesehatan desa.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Peningkatan kepadatan desa agar arus urbanisasi reda.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Penyesuaian pola makan desa dengan standar kota besar.",
+          "score": 0
+        }
+      ],
+      "explanation": "Generasi yang sehat sejak usia dini membentuk sumber daya manusia unggul yang menentukan daya saing dan ketangguhan bangsa jangka panjang. Memandang layanan gizi sebatas serapan anggaran atau alat dukungan politik mereduksi esensinya, sementara menahan urbanisasi secara kaku maupun menyamakan pola makan dengan gaya kota bukan tujuan strategis kebijakan tersebut.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-016",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "kedaulatan_digital",
+        "ekonomi"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-bn-04",
+      "conceptId": "bela-negara-infrastruktur-data",
+      "stem": "Sebuah perusahaan rintisan lokal membangun layanan penyimpanan awan berbasis pusat data dalam negeri yang patuh pada regulasi perlindungan data Indonesia. Ditinjau dari bela negara bidang ekonomi digital, langkah tersebut penting karena...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menghapus kolaborasi teknologi dengan mitra luar negeri.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Menjamin biaya layanan otomatis lebih hemat dibanding asing.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menggantikan tugas pengawas resmi pada audit keamanan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengurangi ketergantungan pada server luar wilayah hukum.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Membebaskan penyedia lokal dari aturan persaingan sehat.",
+          "score": 0
+        }
+      ],
+      "explanation": "Kehadiran infrastruktur digital domestik memperkuat kemandirian dan kepastian hukum atas data strategis bangsa sehingga mengurangi ketergantungan penuh pada penyedia luar negeri. Langkah ini tetap membuka ruang kerja sama global, tidak otomatis menjamin harga termurah, tidak menggantikan peran lembaga pengawas, serta tetap berada dalam iklim persaingan sehat.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-017",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "perbatasan",
+        "kedaulatan_sosial"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-bn-05",
+      "conceptId": "bela-negara-sabuk-perbatasan",
+      "stem": "Di wilayah perbatasan darat antarnegara, pemerintah memperbanyak pembangunan pasar lokal, jaringan telekomunikasi, dan pendidikan kejuruan agar masyarakat tidak bergantung pada layanan negara tetangga. Strategi bela negara tersebut menitikberatkan pada...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Peningkatan kesejahteraan warga di kawasan perbatasan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Penutupan niaga lintas batas agar transaksi terpusat.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Prioritas pengamanan militer melebihi layanan sosial.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pemusatan sekolah kejuruan di ibu kota provinsi saja.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pembatasan izin kunjungan keluarga antarwilayah batas.",
+          "score": 0
+        }
+      ],
+      "explanation": "Membangun ekonomi, konektivitas, dan pendidikan di beranda negara menumbuhkan kesejahteraan serta rasa kepemilikan warga atas kedaulatan NKRI melalui pendekatan kesejahteraan. Menutup niaga atau membatasi kunjungan merugikan kehidupan sosial masyarakat perbatasan, mengutamakan militer saja mengabaikan akar kebutuhan warga, dan memusatkan sekolah menjauhkan akses lokal.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-018",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "literasi_digital",
+        "disinformasi"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-bn-06",
+      "conceptId": "bela-negara-cegah-kepanikan",
+      "stem": "Saat muncul gejolak ekonomi regional, beredar potongan video lama tanpa keterangan waktu yang memicu kepanikan warga untuk menarik simpanan bank serentak. Dalam bela negara nonmiliter, peran warga berliterasi digital paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membalas unggahan secara tegas agar timbul efek jera.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Meneruskan video disertai catatan keraguan pembacaan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Memutus sebaran isu lewat pemeriksaan konteks aslinya.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Menarik simpanan tunai sebelum pengumuman bank resmi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menutup akun daring supaya berita tidak mengganggu warga.",
+          "score": 0
+        }
+      ],
+      "explanation": "Memeriksa kebenaran konteks sumber asli sebelum membagikan mencegah kepanikan massal yang dapat mengguncang stabilitas ekonomi nasional. Komentar bernada tegas justru menaikkan jangkauan unggahan, meneruskan dengan catatan keraguan tetap menyebarkan potongan menyesatkan, menarik dana lebih dulu memicu kepanikan nyata, dan menutup akun meninggalkan ruang informasi tanpa verifikasi.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-019",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "pancasila",
+        "nkri",
+        "uu_20_2023"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-ek-01",
+      "conceptId": "uu-asn-setia-pemerintahan-sah",
+      "sourceFile": "kepmenpanrb_674_2026_ringkasan.md",
+      "sourceRef": "UU Nomor 20 Tahun 2023 Pasal 3 ayat 1",
+      "sourceQuote": "Pegawai ASN memegang teguh ideologi Pancasila, Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, setia kepada Negara Kesatuan Republik Indonesia serta pemerintahan yang sah.",
+      "stem": "Setelah hasil pemilihan umum disahkan oleh lembaga berwenang, seorang ASN yang memiliki pandangan pribadi berbeda tetap menjalankan kebijakan pelayanan sesuai arah pemerintahan terpilih. Sikap tersebut selaras dengan amanat UU Nomor 20 Tahun 2023 Pasal 3 ayat (1) mengenai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kebebasan memilih program sesuai aspirasi politik pribadi ASN.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Loyalitas personal pegawai kepada figur pengusung karier dinas.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kesepakatan internal pegawai dalam menyeleksi arahan pimpinan baru.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Kesetiaan pada Pancasila, UUD 1945, NKRI, beserta pemerintah sah.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Netralitas penuh yang mengizinkan penangguhan instruksi resmi.",
+          "score": 0
+        }
+      ],
+      "explanation": "Pasal 3 ayat (1) UU Nomor 20 Tahun 2023 menegaskan kewajiban pegawai ASN memegang teguh ideologi Pancasila, UUD NRI Tahun 1945, serta setia kepada NKRI dan pemerintahan yang sah. Kebebasan memilih program menurut pandangan pribadi, loyalitas personal kepada figur tertentu, penyeleksian arahan oleh kelompok pegawai, maupun penangguhan instruksi sah tidak sesuai dengan ketentuan tersebut.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-020",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "nilai_dasar_asn",
+        "uu_20_2023"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-ek-02",
+      "conceptId": "uu-asn-nilai-dasar-kolaborasi",
+      "sourceFile": "kepmenpanrb_674_2026_ringkasan.md",
+      "sourceRef": "UU Nomor 20 Tahun 2023 Pasal 3 ayat 2",
+      "sourceQuote": "Pegawai ASN mengimplementasikan nilai dasar ASN yang terdiri atas: a. Berorientasi pelayanan; b. Akuntabel; c. Kompeten; d. Harmonis; e. Loyal; f. Adaptif; dan g. Kolaboratif.",
+      "stem": "Upaya sebuah instansi menyatukan petugas perizinan, hukum, dan sistem informasi lewat satu portal digital yang transparan menunjukkan perwujudan nilai dasar ASN menurut UU Nomor 20 Tahun 2023 Pasal 3 ayat (2), khususnya...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paduan sikap kolaboratif, adaptif, akuntabel bagi warga.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Penguatan loyalitas melalui pemisahan tugas berjenjang.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Penekanan kompetensi tunggal pada satu bagian pengawas.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Penerapan harmoni lewat pengaturan jam kerja fleksibel.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Peningkatan tertib berkas dengan verifikasi tanda tangan.",
+          "score": 0
+        }
+      ],
+      "explanation": "Mengintegrasikan tiga bidang lewat portal digital terbuka mencerminkan kolaboratif (kerja lintas unit), adaptif (pemanfaatan teknologi), dan akuntabel (proses terpantau) guna melayani warga sesuai Pasal 3 ayat (2) UU Nomor 20 Tahun 2023. Pemisahan tugas berjenjang, pengawasan tunggal, jam kerja fleksibel, serta penambahan verifikasi manual tidak menangkap inti integrasi digital tersebut.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-021",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "bhinneka_tunggal_ika",
+        "keadilan_sosial"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-ek-03",
+      "conceptId": "bti-kebijakan-ruang-publik",
+      "stem": "Sebuah rancangan peraturan daerah mengatur jam operasional pasar tradisional dengan mempertimbangkan kebiasaan ibadah mingguan kelompok penduduk terbesar. Agar selaras dengan Bhinneka Tunggal Ika sekaligus sila Keadilan Sosial, pemerintah daerah seharusnya...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menutup pasar penuh mengikuti agenda kelompok terbanyak.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Meniadakan pertimbangan kebiasaan warga secara kaku.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menjamin akses usaha adil bagi beragam latar keyakinan.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Memisahkan kawasan pasar menurut latar agama pedagang.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengutamakan lapak pedagang besar demi retribusi stabil.",
+          "score": 0
+        }
+      ],
+      "explanation": "Bhinneka Tunggal Ika dan sila Keadilan Sosial menuntut regulasi publik yang akomodatif terhadap keragaman sekaligus memberi peluang usaha adil bagi setiap pedagang tanpa diskriminasi. Menutup pasar penuh mengesampingkan pedagang berlatar lain, bersikap kaku tanpa mendengar aspirasi melemahkan harmoni, pemisahan pasar memicu segregasi sosial, dan mengutamakan pedagang besar menyalahi asas keadilan.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-022",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "uud_1945",
+        "negara_hukum"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-ek-04",
+      "conceptId": "hierarki-aturan-layanan-publik",
+      "stem": "Sebuah unit menerbitkan surat edaran internal yang mewajibkan warga membayar biaya cetak tambahan di luar ketentuan tarif peraturan pemerintah dengan alasan keterbatasan dana operasional. Dalam sistem negara hukum berdasarkan UUD 1945, kelemahan utama kebijakan itu adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Masa sosialisasi aturan dinilai terlalu singkat bagi warga.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Surat edaran cukup sah apabila disetujui kepala bidang.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pungutan tambahan wajar sementara bila nilainya ringan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Tarif pemerintah pusat dapat disesuaikan kondisi unit.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Aturan bawahan dilarang melampaui dasar hukum di atas.",
+          "score": 5
+        }
+      ],
+      "explanation": "Prinsip negara hukum menegaskan hierarki peraturan perundang-undangan sehingga surat edaran internal tidak boleh menetapkan pungutan baru yang bertentangan dengan peraturan lebih tinggi. Lamanya sosialisasi tidak membenarkan pelanggaran dasar hukum, persetujuan kepala bidang bukan legitimasi tarif, pungutan ringan tanpa dasar tetap menyalahi aturan, dan tarif pusat tidak bisa diubah sepihak oleh unit.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-023",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "nkri",
+        "otonomi_daerah"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-ek-05",
+      "conceptId": "nkri-koordinasi-lintas-daerah",
+      "stem": "Kebijakan wisata pesisir di satu provinsi ternyata memicu sengketa ruang tangkap nelayan dengan kabupaten tetangga serta merusak terumbu karang lintas wilayah. Dalam kerangka Negara Kesatuan Republik Indonesia, jalan keluar paling konstitusional adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyerahkan penyelesaian kepada kedua daerah otonom.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Menyelaraskan kewenangan daerah lewat koordinasi pusat.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Mencabut status otonomi provinsi agar penuh terpusat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Memenangkan wilayah penyumbang pajak daerah terbesar.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menghentikan kegiatan nelayan sampai kontrak selesai.",
+          "score": 0
+        }
+      ],
+      "explanation": "Bentuk NKRI memadukan otonomi daerah dengan kewenangan koordinasi pemerintah pusat agar konflik lintas batas dan kelestarian ekosistem bersama terkelola adil. Menyerahkan penuh tanpa fasilitasi berisiko memperpanjang sengketa, mencabut otonomi melanggar prinsip desentralisasi, mendahulukan penyumbang pajak terbesar mencederai keadilan, dan menghentikan nelayan mengorbankan mata pencaharian rakyat.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-024",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "pancasila",
+        "kesatuan_organis",
+        "musyawarah"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-ek-06",
+      "conceptId": "pancasila-sila-keempat-keadilan",
+      "stem": "Sebuah rapat warga menyepakati melalui suara terbanyak pembangunan gudang logistik di lahan kosong yang menempel pada panti lansia dan taman bermain anak. Jika diuji dengan Pancasila sebagai satu kesatuan organis, keputusan rapat itu patut dievaluasi karena...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Suara terbanyak menyalahi tata cara musyawarah warga.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Hasil kuorum tetap wajib dijalankan demi kepastian.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Fasilitas logistik unggul bagi laju ekonomi kawasan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Suara mayoritas belum memadukan hak warga terdampak.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Aspirasi minoritas relevan bila jumlahnya mencukupi.",
+          "score": 0
+        }
+      ],
+      "explanation": "Sebagai kesatuan organis, penerapan demokrasi dan suara terbanyak pada sila keempat wajib dijiwai kemanusiaan serta keadilan sosial agar tidak mengabaikan keselamatan lansia dan anak. Pemungutan suara terbanyak tidak dilarang saat mufakat sulit dicapai, kuorum tidak otomatis membenarkan dampak merugikan, alasan ekonomi tidak meniadakan hak warga, dan kelompok kecil tetap wajib dilindungi.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-025",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "gagasan_utama"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-bi-01",
+      "conceptId": "bi-gagasan-utama-taman-hujan",
+      "passage": "Pembuatan taman hujan di sudut permukiman perkotaan mampu menampung limpasan air sementara sebelum meresap ke lapisan tanah dangkal. Selain meredam risiko genangan setelah hujan deras, vegetasi lokal pada taman tersebut turut menurunkan suhu udara mikro pada musim kemarau. Oleh karena itu, ruang terbuka kecil di halaman warga dapat berperan ganda sebagai pengendali banjir sekaligus penyejuk lingkungan.",
+      "stem": "Inti gagasan yang dikembangkan pada paragraf taman hujan di atas adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kewajiban warga menanam pohon besar di halaman rumahnya.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Keunggulan saluran beton dibandingkan ruang terbuka hijau.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Dampak kemarau terhadap suhu gedung tinggi perkotaan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Penyebab rusaknya tanah dangkal di kawasan permukiman.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Peran ganda taman hujan meredam banjir sekaligus panas.",
+          "score": 5
+        }
+      ],
+      "explanation": "Kalimat penutup merangkum keseluruhan isi paragraf bahwa taman hujan berperan ganda untuk meredam genangan air dan menurunkan suhu lingkungan mikro. Bacaan tidak mewajibkan pohon besar, tidak membahas saluran beton, tidak menyoroti suhu gedung tinggi, serta tidak memaparkan penyebab kerusakan tanah dangkal.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-026",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "makna_kontekstual"
+      ],
+      "difficulty": 1,
+      "familyId": "twk-r5-b1-bi-02",
+      "conceptId": "bi-makna-kata-menjembatani",
+      "passage": "Kehadiran perpustakaan keliling di wilayah kepulauan terbukti mampu menjembatani kesenjangan akses bahan bacaan bermutu antara pusat kabupaten dan pulau terluar. Selama ini, anak-anak pesisir kerap bergantung pada buku paket lama karena mahalnya biaya distribusi logistik penerbitan. Kini, jadwal kunjungan kapal baca yang teratur perlahan menghidupkan ruang diskusi literasi di dermaga desa.",
+      "stem": "Makna kata 'menjembatani' sesuai konteks paragraf bacaan tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membangun jembatan fisik penghubung antarpulau daerah.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Mengurangi jarak perbedaan akses bacaan antarwilayah.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menggantikan sekolah dasar memakai kapal baca keliling.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Memangkas harga buku penerbit lewat subsidi dermaga.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menyatukan jadwal belajar pesisir dengan pusat kota.",
+          "score": 0
+        }
+      ],
+      "explanation": "Dalam konteks kesenjangan akses bacaan, 'menjembatani' bermakna kiasan mengurangi atau menutup jurang perbedaan perolehan bahan bacaan antara pusat kabupaten dan pulau terluar. Makna tersebut bukan pembangunan jembatan fisik, bukan pula penggantian sekolah, pemangkasan harga buku lewat subsidi, atau penyatuan jadwal belajar.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-027",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "inferensi"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-bi-03",
+      "conceptId": "bi-inferensi-inklusi-digital",
+      "passage": "Sejak menerapkan pendaftaran kunjungan daring, antrean fisik di lobi puskesmas kecamatan berkurang drastis pada pukul delapan pagi. Namun, catatan petugas menunjukkan pasien lanjut usia justru sering datang tanpa nomor antrean karena kesulitan mengoperasikan layar ponsel pintar. Guna menjaga keadilan akses layanan, pengelola kemudian membuka dua loket pendampingan khusus tanpa membatasi jalur daring. Sejak loket itu berjalan, jumlah keluhan pasien senior menurun tajam pada dua bulan berikutnya.",
+      "stem": "Simpulan tersirat yang paling tepat berdasarkan bacaan tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pendaftaran daring patut dihentikan di tingkat kecamatan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Mayoritas pasien senior kini mahir memakai aplikasi kota.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Loket tambahan memicu antrean pagi kembali memadat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Layanan digital tetap memerlukan pendampingan khusus.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Keluhan pasien turun akibat bertambahnya jumlah dokter.",
+          "score": 0
+        }
+      ],
+      "explanation": "Keberhasilan loket pendampingan menekan keluhan pasien lanjut usia tanpa menutup jalur daring menyiratkan bahwa digitalisasi layanan tetap membutuhkan akses pendamping bagi kelompok rentan. Bacaan tidak menyarankan penghentian sistem daring, tidak menyatakan pasien senior telah mahir memakai aplikasi, tidak menyebut antrean kembali padat, dan tidak menyinggung penambahan dokter.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-028",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "koherensi"
+      ],
+      "difficulty": 2,
+      "familyId": "twk-r5-b1-bi-04",
+      "conceptId": "bi-koherensi-kalimat-sumbang",
+      "passage": "(1) Pemanfaatan kecerdasan buatan dalam penyusunan draf surat dapat mempercepat pekerjaan rutin aparatur. (2) Kendati demikian, pegawai tetap berkewajiban memverifikasi ketepatan fakta sebelum naskah tersebut diterbitkan secara resmi. (3) Data rahasia instansi maupun identitas pribadi warga pun tidak patut dimasukkan ke layanan daring publik. (4) Selain itu, produsen komputer kini berlomba menghadirkan desain layar lipat tipis untuk kebutuhan hiburan rumah tangga. (5) Oleh sebab itu, kecepatan teknologi hendaknya diiringi ketelitian verifikasi dan perlindungan data.",
+      "stem": "Kalimat yang tidak padu sehingga mengganggu koherensi paragraf tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kalimat (4) berisi bahasan desain layar lipat hiburan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Kalimat (1) berisi bahasan percepatan draf surat dinas.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kalimat (2) berisi bahasan kewajiban ketelitian fakta.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Kalimat (3) berisi bahasan keamanan identitas pribadi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kalimat (5) berisi bahasan simpulan prinsip kerja staf.",
+          "score": 0
+        }
+      ],
+      "explanation": "Topik paragraf adalah pemanfaatan kecerdasan buatan secara bertanggung jawab di lingkungan kerja aparatur, meliputi percepatan draf, verifikasi fakta, perlindungan data, dan simpulannya. Kalimat keempat menyimpang dari gagasan utama karena mendadak membahas persaingan desain layar lipat untuk hiburan rumah tangga.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-029",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "kalimat_efektif"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-bi-05",
+      "conceptId": "bi-kalimat-efektif-hemat",
+      "passage": "Laporan evaluasi program air bersih desa memuat beberapa catatan penting mengenai keberlanjutan pompa tenaga surya. Panitia menemukan bahwa sebagian kalimat pada draf ringkasan eksekutif terasa bertele-tele, pleonastis, atau memiliki subjek yang kabur. Redaktur diminta memilih satu rumusan kalimat efektif agar informasi teknis mudah dipahami kepala desa.",
+      "stem": "Rumusan kalimat paling efektif tanpa pemborosan kata maupun struktur kabur sesuai konteks bacaan adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bagi warga desa merawat pompa tenaga surya tiap minggu.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Warga desa saling merawat-rawat pompa air tenaga surya.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pompa tenaga surya adalah merupakan aset penting desa.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Agar supaya air lancar, warga merawat pompa surya itu.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Warga desa merawat pompa agar pasokan air tetap lancar.",
+          "score": 5
+        }
+      ],
+      "explanation": "Kalimat yang menyebut subjek jelas warga desa, predikat merawat, objek pompa, serta keterangan tujuan agar pasokan air tetap lancar tersusun hemat dan padu. Preposisi 'bagi' mengaburkan subjek, kata ulang 'saling merawat-rawat' tidak tepat bentuknya, 'agar supaya' merupakan konjungsi ganda, dan 'adalah merupakan' bersifat pleonastis.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "twk-r5-b1-030",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "kbbi_eyd"
+      ],
+      "difficulty": 3,
+      "familyId": "twk-r5-b1-bi-06",
+      "conceptId": "bi-ejaan-baku-kbbi-eyd",
+      "sourceFile": "kbbi_eyd_verifikasi.md",
+      "sourceRef": "Bagian 2 — Pasangan Pengganti",
+      "sourceQuote": "Kandidat cadangan lain yang juga ikut dicek dan tidak memiliki homonim baku: `kuantitas` / `kwantitas` (9 / 9) dan `februari` / `pebruari` (8 / 8).",
+      "passage": "Panitia survei layanan masyarakat membagikan 'kuisioner' kepada warga yang beribadah di sekitar 'mesjid' kecamatan pada bulan 'pebruari' lalu. Hasil pengisian tersebut kemudian diperiksa secara 'seksama' oleh tim evaluasi sebelum laporan 'kwantitas' pengunjung disahkan. Redaktur bahasa diminta memperbaiki ejaan kata yang bertanda petik sesuai kaidah KBBI dan EYD.",
+      "stem": "Perbaikan bentuk baku kelima kata bertanda petik pada bacaan secara berurutan sesuai KBBI dan EYD adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kuesioner, mesjid, Februari, seksama, kuantitas.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Kuisioner, masjid, Pebruari, saksama, kwantitas.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kuesioner, masjid, Februari, saksama, kuantitas.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Kuesioner, masjid, Pebruari, seksama, kwantitas.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kuisioner, mesjid, Februari, saksama, kwantitas.",
+          "score": 0
+        }
+      ],
+      "explanation": "Bentuk baku menurut KBBI berturut-turut adalah kuesioner, masjid, Februari, saksama, dan kuantitas. Penulisan bulan Februari juga wajib diawali huruf kapital menurut EYD. Bentuk kuisioner, mesjid, Pebruari, seksama, serta kwantitas tergolong tidak baku.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    }
+  ]
+}

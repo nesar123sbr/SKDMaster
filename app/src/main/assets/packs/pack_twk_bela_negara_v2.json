@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_twk_bela_negara_v2",
   "title": "Paket TWK V2 — Bela Negara",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "twk-v2-bn-01",
@@ -19,27 +19,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Pengabdian profesi, ketahanan nasional, patuh terhadap hukum.",
+          "text": "Pengabdian kerja profesi agar negara maju bersama.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Keterlibatan khusus prajurit militer di luar peran warga sipil.",
+          "text": "Penugasan militer negara untuk operasi jaga wilayah.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Penutupan relasi ekonomi terhadap negara sahabat pada kawasan.",
+          "text": "Proteksi ekonomi nasional yang membatasi barang impor.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Pembatasan kebebasan warga berpendapat dalam ruang demokrasi.",
+          "text": "Pengawasan ruang publik bagi stabilitas dalam negeri.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Latihan tempur bersenjata tiap pekan bagi para pelajar sekolah.",
+          "text": "Latihan baris fisik rutin untuk pelajar di sekolah.",
           "score": 0
         }
       ],
@@ -60,27 +60,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Ancaman siber nonmiliter yang menguji kapasitas aparat negara.",
+          "text": "Keamanan siber pada layanan digital milik pemerintah.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Agresi militer darat konvensional di area perbatasan negara.",
+          "text": "Agresi darat tentara asing dekat perbatasan negara.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Gangguan teknis biasa yang jauh dari pengaruh kepercayaan warga.",
+          "text": "Gangguan perangkat keras yang muncul dari beban arus.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Persaingan usaha menjadi tanggung jawab penyedia jasa internet.",
+          "text": "Persaingan usaha jaringan milik penyedia jasa swasta.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Isu tata usaha ringan yang cukup diatasi memakai berkas kertas.",
+          "text": "Kesalahan arsip cetak terkait data penduduk daerah.",
           "score": 0
         }
       ],
@@ -101,27 +101,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Stabilitas sosial terjaga agar kedaulatan bangsa makin kokoh.",
+          "text": "Kecukupan pasokan dalam menjaga kedaulatan daerah.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Program pangan berkaitan erat pada laba pedagang skala besar.",
+          "text": "Produksi panen lokal menaikkan laba pedagang besar.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Pasokan pangan terpisah dari ketahanan nasional milik negara.",
+          "text": "Distribusi stok mempercepat arus ekonomi bangsa.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Pangan lokal meniadakan uji mutu kelayakan konsumsi masyarakat.",
+          "text": "Kebijakan tani diarahkan untuk perluasan ekspor rutin.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Swasembada pangan penting khusus pada kondisi perang terbuka.",
+          "text": "Cadangan beras nasional disiapkan saat perang luas.",
           "score": 0
         }
       ],
@@ -142,27 +142,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Kemampuan awal bela negara saat melindungi sesama masyarakat.",
+          "text": "Kesiapan awal masyarakat bagi keselamatan sesamanya.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Pengambilalihan tugas resmi badan bencana oleh warga setempat.",
+          "text": "Pelimpahan tugas resmi badan bencana kepada kelurahan.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Aktivitas hobi lingkungan yang lepas dari ketahanan di kota.",
+          "text": "Penghijauan kawasan demi menjaga tampilan taman kota.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Kewajiban warga pesisir bukan tanggung jawab masyarakat kota.",
+          "text": "Kewajiban pokok penduduk pesisir saat cuaca ekstrem.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Ketergantungan bantuan luar setiap kali curah hujan meningkat.",
+          "text": "Penyerahan logistik bencana lewat lembaga luar negeri.",
           "score": 0
         }
       ],
@@ -183,27 +183,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Merusak kesehatan, produktivitas, masa depan generasi penerus.",
+          "text": "Merusak mutu generasi muda bagi masa depan bangsa.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menimbulkan isu kesehatan pribadi kurang berdampak bagi sosial.",
+          "text": "Menghambat serapan anggaran medis pemerintah provinsi.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Masalah ringan yang cukup diatasi aparat di luar peran keluarga.",
+          "text": "Memperberat beban hukum aparat di kawasan industri.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Berdampak pada kota besar saja kurang menyentuh area terpencil.",
+          "text": "Menggeser fokus penataan ruang publik di dalam negeri.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Cukup diselesaikan lewat vonis pidana lepas dari rehabilitasi.",
+          "text": "Memicu penyesuaian aturan hukum bagi pelaku dewasa.",
           "score": 0
         }
       ],
@@ -224,27 +224,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Menahan berita ramai apabila sumber resmi belum mengonfirmasi.",
+          "text": "Memastikan rujukan resmi sebelum ikut berbagi berita.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Meneruskan pesan ramai agar para pembaca bisa menilai sendiri.",
+          "text": "Meneruskan isu hangat demi menilai tanggapan pembaca.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Menutup portal berita resmi demi grup percakapan yang tertutup.",
+          "text": "Membatasi bacaan berita dari grup percakapan pribadi.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Membalas hoaks memakai cacian keras guna membela sudut pandang.",
+          "text": "Membalas isu provokatif memakai bantahan tegas daring.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Menjauhi kabar publik agar jauh dari isu hangat yang beredar.",
+          "text": "Mengutamakan topik hiburan yang meredam ketegangan.",
           "score": 0
         }
       ],
@@ -265,27 +265,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Unsur pendukung bersinergi bersama aparat TNI beserta Polri.",
+          "text": "Kekuatan pendukung seiring peran TNI beserta Polri.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Pengganti penuh tugas komando tempur di area perbatasan negara.",
+          "text": "Unsur utama pemegang komando operasi batas negara.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Pihak pasif yang minim peran dalam menjaga keamanan masyarakat.",
+          "text": "Pengawas eksternal atas pelaksanaan hukum di daerah.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Kelompok bebas dari kewajiban menjaga ketertiban di lingkungan.",
+          "text": "Mitra sukarela untuk acara sosial lingkungan warga.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Satu unsur penjaga batas fisik tanpa dukungan aparat nasional.",
+          "text": "Pengganti patroli rutin aparat keamanan di wilayah.",
           "score": 0
         }
       ],
@@ -306,27 +306,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Bekerja jujur, cakap layani warga, menjaga arsip rahasia dinas.",
+          "text": "Menegakkan kejujuran kerja dalam melayani publik.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Memakai atribut militer saat melayani berkas administrasi sipil.",
+          "text": "Mengenakan seragam upacara pada jam kerja pegawai.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Fokus hadir apel pagi kurang memperbaiki kualitas berkas warga.",
+          "text": "Mendahulukan kepatuhan apel pagi di unit instansi.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Menahan proses layanan guna menunggu arahan tertulis baru dulu.",
+          "text": "Menunggu arahan tertulis untuk proses administrasi.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Fokus pada acara seremonial di atas layanan masyarakat langsung.",
+          "text": "Mengutamakan laporan seremonial untuk evaluasi unit.",
           "score": 0
         }
       ],
@@ -347,27 +347,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Jasmani rohani yang sehat mendukung ketangguhan hadapi krisis.",
+          "text": "Jasmani rohani tangguh menghadapi datangnya krisis.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Tiap warga diwajibkan menang kejuaraan olahraga tingkat dunia.",
+          "text": "Capaian olahraga nasional mengharumkan nama bangsa.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Kebugaran pribadi bukan bagian produktivitas kerja nasional.",
+          "text": "Stamina pegawai muda mendorong target kerja kantor.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Pegawai muda saja yang perlu menjaga stamina saat sedang kerja.",
+          "text": "Ketahanan tubuh diukur lewat latihan baris bersama.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Indikator bela negara diukur kekuatan otot mengalahkan akal.",
+          "text": "Pembinaan mental terpusat pada patuh jam kehadiran.",
           "score": 0
         }
       ],
@@ -388,27 +388,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Merawat kelestarian alam, menghemat pasokan energi nasional.",
+          "text": "Merawat kelestarian alam untuk hemat energi negeri.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Aturan rumah tangga biasa yang jauh dari anggaran milik negara.",
+          "text": "Menekan belanja rutin negara pada anggaran instansi.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Mengurangi kenyamanan kerja sehingga kurang sesuai diterapkan.",
+          "text": "Mematuhi tata tertib fasilitas dalam gedung kantor.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Tugas petugas kebersihan untuk memeriksa lampu bersama keran.",
+          "text": "Meringankan tugas harian petugas kebersihan dinas.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Cocok diterapkan khusus saat terjadi pemadaman listrik meluas.",
+          "text": "Membantu pencatatan daya listrik saat audit gedung.",
           "score": 0
         }
       ],
@@ -429,27 +429,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Kesadaran warga menegakkan aturan dalam kehidupan bernegara.",
+          "text": "Kesadaran taat hukum atas dorongan jiwa sendiri.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Kepatuhan semu akibat khawatir terkena tilang kamera otomatis.",
+          "text": "Kepatuhan sesaat demi terhindar dari tilang aparat.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Sikap kaku penghambat arus gerak ketika jalanan sedang lengang.",
+          "text": "Disiplin berkendara bagi sopir dinas milik negara.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Urusan teknis transportasi yang lepas dari jiwa nasionalisme.",
+          "text": "Penerapan standar angkutan umum antarmoda nasional.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Kebiasaan khusus pengemudi dinas di luar pengguna jalan umum.",
+          "text": "Keteladanan teknis petugas pengatur di jalan raya.",
           "score": 0
         }
       ],
@@ -470,27 +470,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Mengurangi dana proyek publik, memperlebar kesenjangan sosial.",
+          "text": "Menggerus anggaran sehingga jurang sosial meluas.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Merugikan satu kantor saja tanpa efek luas bagi masyarakat.",
+          "text": "Menghambat serapan dana rutin pada satuan instansi.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Tidak mengganggu mutu infrastruktur maupun layanan pendidikan.",
+          "text": "Menurunkan reputasi bangsa di forum ekonomi kawasan.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Tertutupi otomatis bila laju ekonomi makro nasional membaik.",
+          "text": "Menambah jadwal periksa arsip negara tiap triwulan.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Isu etika kecil yang tidak terkait kedaulatan milik negara.",
+          "text": "Mengganggu pelaporan aset daerah pada akhir tahun.",
           "score": 0
         }
       ],
@@ -511,27 +511,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Dialog damai menghargai perbedaan tanpa aksi kekerasan warga.",
+          "text": "Mengedepankan dialog setara demi kerukunan daerah.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menyeragamkan gaya hidup masyarakat tanpa keragaman budaya.",
+          "text": "Menyeragamkan tradisi lokal demi tertib bersama.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Menghafalkan teks sila-sila tanpa menerapkan di hidup harian.",
+          "text": "Menggelar lomba hafalan nilai Pancasila kelurahan.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Membalas intoleransi melalui pengucilan bagi keluarga pelaku.",
+          "text": "Membatasi pergaulan dengan pihak berpandangan beda.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Menganggap paham keras urusan privat yang boleh terus tumbuh.",
+          "text": "Menyerahkan penyelesaian isu publik pada tetua adat.",
           "score": 0
         }
       ],
@@ -552,27 +552,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Mencurahkan tenaga ekstra tulus bagi keselamatan publik luas.",
+          "text": "Bekerja tulus melampaui rutin sesuai prosedur aman.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Meminta insentif tinggi di muka saat membantu warga terdampak.",
+          "text": "Mengajukan tunjangan tambahan sebelum piket mulai.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Menutup kantor lebih awal supaya staf tidak kewalahan antrean.",
+          "text": "Mempersingkat jam layanan agar antrean tetap rapi.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Mengalihkan penanganan darurat pada relawan warga di sekitar.",
+          "text": "Mengalihkan layanan dasar kepada relawan wilayah.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Mengesampingkan prosedur aman diri ketika situasi jadi genting.",
+          "text": "Menjalankan evakuasi melewati batas aman petugas.",
           "score": 0
         }
       ],
@@ -593,27 +593,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Ketahanan ekonomi rakyat bagi kemajuan produsen dalam negeri.",
+          "text": "Ekonomi kerakyatan yang menguatkan produsen negeri.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Penggeseran pasar tradisional dari ekonomi masyarakat daerah.",
+          "text": "Modernisasi ritel pengganti fungsi pasar daerah.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Larangan bagi warga membeli alat buatan negara di kawasan luar.",
+          "text": "Proteksi niaga lewat batasan perangkat asal luar.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Bantuan modal tanpa pendampingan mutu bagi produk usaha lokal.",
+          "text": "Penyaluran modal kerja berbasis kredit bank umum.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Monopoli dagang oleh satu korporasi besar di tingkat provinsi.",
+          "text": "Penguatan distribusi lewat jaringan niaga besar.",
           "score": 0
         }
       ],
@@ -634,27 +634,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Menjaga etika terpuji, taat hukum, harumkan identitas bangsa.",
+          "text": "Berperilaku santun menaati aturan di negara tujuan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mengurangi interaksi bersama warga setempat selama masa studi.",
+          "text": "Memfokuskan pergaulan antarperantau selama studi.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Merendahkan negara lain daring supaya kita tampak lebih unggul.",
+          "text": "Membandingkan prestasi bangsa di forum lintas negara.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Melepas identitas asal tanpa peduli kemajuan tanah air kita.",
+          "text": "Menyesuaikan identitas penuh pada adat setempat.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Mengesampingkan aturan setempat demi bangga budaya daerahnya.",
+          "text": "Menerapkan adat asal di atas hukum negara setempat.",
           "score": 0
         }
       ],
@@ -675,27 +675,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Menggerus pajak negara, menekan industri legal di dalam negeri.",
+          "text": "Menekan penerimaan pajak sekaligus industri lokal.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menguntungkan warga luas lewat harga jual murah untuk sesaat.",
+          "text": "Menurunkan harga pasar sesaat bagi daya beli warga.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Tidak membawa dampak bagi pengawasan wilayah batas di negara.",
+          "text": "Meningkatkan aktivitas niaga di kawasan perbatasan.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Merugikan produsen asing tanpa dampak terhadap pekerja lokal.",
+          "text": "Memicu persaingan harga antarproduk pabrik nasional.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Wajar dibiarkan selama barang laku di berbagai pasar kota ini.",
+          "text": "Memperluas pilihan barang impor di pasar sentra.",
           "score": 0
         }
       ],
@@ -716,27 +716,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Kesiapan warga dalam menjaga ketahanan kesehatan masyarakat.",
+          "text": "Kesiapan penduduk menjaga ketahanan medis publik.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Kecemasan berlebihan yang kurang cocok bagi warga usia muda.",
+          "text": "Kewaspadaan yang membebani aktivitas usia muda.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Urusan rumah sakit semata sehingga publik tidak perlu patuh.",
+          "text": "Kepatuhan protokol di fasilitas medis perkotaan.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Penghentian roda ekonomi tanpa adaptasi protokol aman warga.",
+          "text": "Pengetatan aktivitas ekonomi daerah secara terpusat.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Sikap egois menimbun obat bagi kebutuhan diri secara pribadi.",
+          "text": "Persediaan obat pribadi untuk berjaga di rumah.",
           "score": 0
         }
       ],
@@ -757,27 +757,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Sektor bahari, usaha nelayan lokal, keberlanjutan ekosistem.",
+          "text": "Kelautan yang menyokong nelayan beserta ekosistem.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Budaya pedalaman jauh dari kawasan pesisir samudra nasional.",
+          "text": "Kebudayaan pesisir di kawasan tengah pedalaman.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Tata kependudukan darat berbeda dari kekayaan laut nasional.",
+          "text": "Kependudukan darat terkait sebaran antarpulau.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Persaingan olahraga bahari yang sifatnya cukup sementara saja.",
+          "text": "Olahraga bahari tahunan pada saat musim wisata.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Urusan usaha swasta sehingga negara tidak perlu mengambil aksi.",
+          "text": "Perniagaan swasta yang dikelola pelaku perikanan.",
           "score": 0
         }
       ],
@@ -798,27 +798,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Membiasakan jujur, toleran, kritis, cinta terhadap tanah air.",
+          "text": "Keteladanan jujur untuk membentuk nalar kritis.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Hafalan teori semata tanpa keteladanan nyata di ruang sekolah.",
+          "text": "Penguatan hafalan materi demi nilai ujian akhir.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Menutup ruang diskusi isu kebangsaan bagi kalangan siswa muda.",
+          "text": "Penertiban diskusi kelas agar kajian seragam.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Menanamkan rasa benci budaya asing supaya siswa tampak bangga.",
+          "text": "Pembatasan bacaan budaya luar dalam materi kelas.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Menyerahkan bina karakter ke rumah tanpa peran tenaga guru.",
+          "text": "Penyerahan bina karakter utama pada orang tua.",
           "score": 0
         }
       ],
@@ -839,27 +839,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Membangun rasa aman mulai dari lingkungan warga secara dini.",
+          "text": "Membangun deteksi dini gangguan ketertiban sekitar.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Memberi kuasa warga menghukum pelaku tanpa proses pengadilan.",
+          "text": "Melimpahkan kuasa hukum kepada pengurus RT lokal.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Menggantikan peran kepolisian hingga melapor jadi tidak perlu.",
+          "text": "Mengalihkan patroli polisi kepada petugas ronda.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Membatasi kunjungan tamu luar ke kawasan perumahan penduduk.",
+          "text": "Memperketat izin kunjungan bagi tamu luar wilayah.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Kegiatan kumpul malam biasa yang lepas dari ketertiban umum.",
+          "text": "Menguatkan kumpul malam demi keakraban bersama.",
           "score": 0
         }
       ],
@@ -880,27 +880,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Adaptif hadapi ancaman militer maupun nonmiliter yang baru.",
+          "text": "Adaptif hadapi ragam ancaman baru lintas bidang.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mempertahankan cara kerja lama tanpa adopsi teknologi terkini.",
+          "text": "Mempertahankan cara kerja lama agar tetap stabil.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Mengandalkan satu sektor militer tanpa aspek kesejahteraan.",
+          "text": "Mengutamakan kekuatan militer sebagai pilar inti.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Menutup kerja sama global demi kemandirian negara yang tertutup.",
+          "text": "Membatasi kerja sama luar bagi kedaulatan bangsa.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Menunggu krisis datang terlebih dahulu sebelum menyusun siaga.",
+          "text": "Menyusun siaga setelah krisis mulai dirasakan.",
           "score": 0
         }
       ],

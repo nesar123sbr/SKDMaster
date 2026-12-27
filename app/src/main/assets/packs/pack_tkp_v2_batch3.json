@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch3",
   "title": "Paket TKP Lengkap V2 — Bagian 3 (Adaptasi TIK & Profesionalisme)",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "tkp-v2-tik-01",
@@ -675,12 +675,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Mengalihkan sesi foto agar kode etik netralitas terjaga.",
+          "text": "Mengalihkan sesi foto demi menjaga sikap ASN tanpa memihak.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Melewati sesi foto supaya persepsi netralitas publik terjaga.",
+          "text": "Melewati sesi foto di acara itu untuk jaga wibawa pegawai.",
           "score": 4
         },
         {
@@ -690,12 +690,12 @@
         },
         {
           "id": "d",
-          "text": "Mengambil foto singkat tanpa seragam dinas atau unggah medsos.",
+          "text": "Berfoto singkat tanpa seragam dinas atau unggahan media sosial.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Mengikuti sesi foto saat agenda berlangsung di luar jam kerja.",
+          "text": "Ikut berfoto mengira aturan netralitas berlaku pada jam kantor.",
           "score": 1
         }
       ],
@@ -716,12 +716,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menguraikan syarat kurang beserta berkas percepatan sah.",
+          "text": "Rincian syarat kurang dipaparkan berikut berkas alternatif resmi.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mengirim catatan tertulis atas syarat kurang menurut prosedur.",
+          "text": "Catatan tertulis dikirim atas kekurangan tugas sesuai pedoman.",
           "score": 4
         },
         {
@@ -731,12 +731,12 @@
         },
         {
           "id": "d",
-          "text": "Meloloskan sementara disertai catatan syarat menyusul sepekan.",
+          "text": "Berkas disetujui sementara dengan catatan susulan sepekan depan.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Meloloskan berkas cepat agar target serapan bidang tercapai.",
+          "text": "Berkas usulan disetujui cepat agar target serapan bidang tercapai.",
           "score": 1
         }
       ],
@@ -757,12 +757,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menepati jam mulai rapat bersama usul durasi tiap bahasan.",
+          "text": "Datang tepat waktu bersama usul batas durasi tiap pokok agenda.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Hadir tepat waktu memakai jeda tunggu guna cek paparan.",
+          "text": "Hadir tepat waktu di ruang sembari meninjau ulang bahan tayang.",
           "score": 4
         },
         {
@@ -772,12 +772,12 @@
         },
         {
           "id": "d",
-          "text": "Menyesuaikan waktu masuk sepuluh menit agar jeda tak panjang.",
+          "text": "Masuk sepuluh menit belakangan agar jeda tunggu rapat tak lama.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Membereskan tugas tersisa hingga peserta rapat hadir lengkap.",
+          "text": "Merampungkan sisa pekerjaan hingga para peserta rapat lengkap.",
           "score": 1
         }
       ],
@@ -798,12 +798,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Membatasi pakai fasilitas negara guna mencari sewa lain.",
+          "text": "Permintaan pinjam ditampik halus; opsi rental mobil ditawarkan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Mengulas larangan memakai barang dinas bagi kepentingan pribadi.",
+          "text": "Ketentuan pakai aset negara disampaikan khusus bagi tugas kantor.",
           "score": 4
         },
         {
@@ -813,12 +813,12 @@
         },
         {
           "id": "d",
-          "text": "Meminjamkan kunci sebentar dengan bahan bakar diisi penuh.",
+          "text": "Kunci diserahkan sebentar dengan syarat bahan bakar diisi penuh.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Mengizinkan pakai singkat dengan catatan pelat tak terlihat.",
+          "text": "Kendaraan dipinjamkan singkat asal jadwal kembali sebelum Senin.",
           "score": 1
         }
       ],
@@ -839,12 +839,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Menahan informasi tertutup supaya kawan menunggu rilis resmi.",
+          "text": "Data rahasia disimpan rapat; kawan diminta tunggu rilis resmi.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menerangkan sifat tertutup angka hingga pengumuman rilis.",
+          "text": "Diuraikan bahwa angka awal bersifat rahasia sampai hari rilis.",
           "score": 4
         },
         {
@@ -854,12 +854,12 @@
         },
         {
           "id": "d",
-          "text": "Menyebut kisaran umum tanpa membagikan salinan berkas unit.",
+          "text": "Kisaran angka umum disebut tanpa mengirimkan salinan berkas.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Mengirim kisaran nilai atas janji nama sumber tetap rahasia.",
+          "text": "Nilai kira-kira dikirim usai janji rahasia dibicarakan lisan.",
           "score": 1
         }
       ],
@@ -880,12 +880,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Mengelola pikiran tenang supaya fokus telaah dokumen terjaga.",
+          "text": "Menenangkan pikiran dulu supaya fokus telaah berkas tetap utuh.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Memakai daftar periksa agar ketelitian kerja tetap stabil.",
+          "text": "Mengandalkan panduan periksa tertulis agar mutu kerja konsisten.",
           "score": 4
         },
         {
@@ -895,12 +895,12 @@
         },
         {
           "id": "d",
-          "text": "Mendahulukan berkas ringan, menggeser utama esok pagi.",
+          "text": "Tugas ringan didahulukan; verifikasi utama digeser esok hari.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Meneruskan tugas bernada ketus saat rekan bertanya berkas.",
+          "text": "Tugas verifikasi dicek; tanya jawab rekan dilayani bernada ketus.",
           "score": 1
         }
       ],
@@ -921,12 +921,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Memilah target per sesi pendek melalui uji silang daftar.",
+          "text": "Target dipilah per blok pendek disertai pemeriksaan ulang rekan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Memasang rumus validasi otomatis diselingi jeda peregangan mata.",
+          "text": "Rumus validasi otomatis dipasang diselingi jeda peregangan mata.",
           "score": 4
         },
         {
@@ -936,12 +936,12 @@
         },
         {
           "id": "d",
-          "text": "Mempercepat ketik supaya tuntas meski sebagian kolom lewat.",
+          "text": "Ketikan dipercepat biar tuntas walau sebagian kolom terlewat.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Mengajukan pindah peran supaya variasi tugas lebih luas.",
+          "text": "Mengusulkan pindah posisi agar variasi tugas kantor lebih luas.",
           "score": 1
         }
       ],
@@ -962,12 +962,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Mengkaji naskah baru agar poin penting siap dibahas tim.",
+          "text": "Naskah dibaca tuntas bersama rekan untuk persiapan penerapan.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Menuntaskan bacaan regulasi guna menyusun daftar periksa.",
+          "text": "Isi regulasi ditelaah menyeluruh; poin kunci dicatat di buku.",
           "score": 4
         },
         {
@@ -977,12 +977,12 @@
         },
         {
           "id": "d",
-          "text": "Mulai membaca naskah awal bulan ketika ketentuan resmi jalan.",
+          "text": "Mulai membaca daftar perubahan ketika aturan resmi dijalankan.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Memakai cara periksa awal sampai muncul catatan pemeriksaan.",
+          "text": "Cara periksa awal dipakai sampai muncul temuan dari pemeriksaan.",
           "score": 1
         }
       ],

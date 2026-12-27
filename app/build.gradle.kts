@@ -71,6 +71,7 @@ afterEvaluate {
         val target = unitTestTask.get()
         testClassesDirs = target.testClassesDirs
         classpath = target.classpath
+        inputs.dir(layout.projectDirectory.dir("src/main/assets"))
         timeout.set(Duration.ofMinutes(10))
         filter {
             includeTestsMatching("id.projectLatihan.skdmaster.bank.*")
