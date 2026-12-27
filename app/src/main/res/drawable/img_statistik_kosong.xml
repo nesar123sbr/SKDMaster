@@ -1,0 +1,148 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Aura lembut -->
+    <group android:name="aura">
+        <path
+            android:fillColor="#3AB5B5"
+            android:fillAlpha="0.16"
+            android:pathData="M18,70 C22,34 52,12 90,18 C132,24 156,56 148,94 C140,132 106,146 70,140 C34,134 14,106 18,70 Z" />
+    </group>
+
+    <!-- Bayangan lantai -->
+    <group android:name="bayangan_lantai">
+        <path
+            android:fillColor="#6E95D6"
+            android:fillAlpha="0.2"
+            android:pathData="M20,148 A60,4 0 1,1 140,148 A60,4 0 1,1 20,148 Z" />
+    </group>
+
+    <!-- Kartu grafik -->
+    <group android:name="kartu_grafik">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#7A8CA8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M30,28 H122 C127.5,28 132,32.5 132,38 V122 C132,127.5 127.5,132 122,132 H30 C24.5,132 20,127.5 20,122 V38 C20,32.5 24.5,28 30,28 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M20.6,122 H131.4 C131,127.5 127,131.4 122,131.4 H30 C25,131.4 21,127.5 20.6,122 Z" />
+        <path
+            android:strokeColor="#DCE3F2"
+            android:strokeWidth="5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M32,40 H62" />
+    </group>
+
+    <!-- Garis sumbu dasar -->
+    <group android:name="sumbu">
+        <path
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M32,50 V112 H118" />
+    </group>
+
+    <!-- Tiga batang bertingkat -->
+    <group android:name="batang_grafik">
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M41,112 V94 C41,92.3 42.3,91 44,91 H52 C53.7,91 55,92.3 55,94 V112 Z" />
+        <path
+            android:fillColor="#0E8585"
+            android:pathData="M64,112 V79 C64,77.3 65.3,76 67,76 H75 C76.7,76 78,77.3 78,79 V112 Z" />
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M87,112 V63 C87,61.3 88.3,60 90,60 H98 C99.7,60 101,61.3 101,63 V112 Z" />
+        <path
+            android:fillColor="#3461A8"
+            android:pathData="M51,91.3 H52 C53.7,91.3 55,92.3 55,94 V112 H51 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M97,60.3 H98 C99.7,60.3 101,61.3 101,63 V112 H97 Z" />
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M44.5,95 H49" />
+        <path
+            android:strokeColor="#2CB5B5"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M67.5,80 H72.5" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M90.5,64 H95.5" />
+    </group>
+
+    <!-- Garis tren naik dengan tiga titik -->
+    <group android:name="garis_tren">
+        <path
+            android:strokeColor="#F2A53A"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M48,77 L71,62 L94,45" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M43,77 A5,5 0 1,1 53,77 A5,5 0 1,1 43,77 Z M66,62 A5,5 0 1,1 76,62 A5,5 0 1,1 66,62 Z M89,45 A5,5 0 1,1 99,45 A5,5 0 1,1 89,45 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:pathData="M46,77 A2,2 0 1,1 50,77 A2,2 0 1,1 46,77 Z M69,62 A2,2 0 1,1 73,62 A2,2 0 1,1 69,62 Z M92,45 A2,2 0 1,1 96,45 A2,2 0 1,1 92,45 Z" />
+    </group>
+
+    <!-- Gagang kaca pembesar -->
+    <group android:name="gagang">
+        <path
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="11"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M131,128 L144.5,141.5" />
+        <path
+            android:strokeColor="#7DA8F0"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M136,129.5 L145,138.5" />
+    </group>
+
+    <!-- Bingkai dan lensa kaca pembesar -->
+    <group android:name="kaca_pembesar">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M93,114 A24,24 0 1,1 141,114 A24,24 0 1,1 93,114 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M134,97 C143.4,106.4 143.4,121.6 134,131 C124.6,140.4 109.4,140.4 100,131 C112,137 124,134 131,125 C138,116 138,106 134,97 Z" />
+        <path
+            android:fillColor="#AEEAEA"
+            android:strokeColor="#C97A12"
+            android:strokeWidth="1.5"
+            android:pathData="M99.5,114 A17.5,17.5 0 1,1 134.5,114 A17.5,17.5 0 1,1 99.5,114 Z" />
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="3.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M104,111 C105,106 108,102.5 112.5,101" />
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M97,108 C98.5,102 102,97.5 107,94.5" />
+    </group>
+</vector>

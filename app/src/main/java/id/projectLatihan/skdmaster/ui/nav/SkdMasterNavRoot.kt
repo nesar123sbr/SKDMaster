@@ -1,6 +1,8 @@
 package id.projectLatihan.skdmaster.ui.nav
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -76,6 +78,7 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (showBottomBar) {
                 NavigationBar {
@@ -104,7 +107,8 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
             startDestination = AppRoute.Home,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding),
         ) {
             composable<AppRoute.Home> {
                 HomeScreen(

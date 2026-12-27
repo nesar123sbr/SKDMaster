@@ -1,30 +1,81 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="85.84757"
-                android:endY="92.4963"
-                android:startX="42.9492"
-                android:startY="49.59793"
-                android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
-        android:strokeWidth="1"
-        android:strokeColor="#00000000" />
+
+    <!-- Grup utama sedikit diperbesar agar proporsional di homescreen namun tetap aman di safe zone -->
+    <group
+        android:name="ikon_utama"
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.08"
+        android:scaleY="1.08">
+
+    <!-- Bayangan perisai -->
+    <group android:name="bayangan_perisai">
+        <path
+            android:fillColor="#102544"
+            android:fillAlpha="0.5"
+            android:pathData="M54,41 C60,44.5 68,46 76,45.5 V59 C76,71 67,79 54,84 C41,79 32,71 32,59 V45.5 C40,46 48,44.5 54,41 Z" />
+    </group>
+
+    <!-- Bingkai emas perisai -->
+    <group android:name="bingkai_emas">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M54,39 C60,42.5 68,44 76,43.5 V57 C76,69 67,77 54,82 C41,77 32,69 32,57 V43.5 C40,44 48,42.5 54,39 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M54,39 C60,42.5 68,44 76,43.5 V57 C76,69 67,77 54,82 Z" />
+    </group>
+
+    <!-- Muka perisai putih kebiruan -->
+    <group android:name="muka_perisai">
+        <path
+            android:fillColor="#F8FAFF"
+            android:pathData="M54,43.2 C59.5,45.9 66,47.3 72.5,47.1 V57 C72.5,66.8 65.3,73.6 54,78.2 C42.7,73.6 35.5,66.8 35.5,57 V47.1 C42,47.3 48.5,45.9 54,43.2 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M54,43.2 C59.5,45.9 66,47.3 72.5,47.1 V57 C72.5,66.8 65.3,73.6 54,78.2 Z" />
+    </group>
+
+    <!-- Centang prestasi teal -->
+    <group android:name="centang_prestasi">
+        <path
+            android:strokeColor="#0E8585"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M44,60 L51,67 L64.5,53.5" />
+        <path
+            android:strokeColor="#2CB5B5"
+            android:strokeWidth="1.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M44.3,58.8 L51,65.5 L63.8,52.7" />
+    </group>
+
+    <!-- Kilau bingkai kiri -->
+    <group android:name="kilau_bingkai">
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="1.4"
+            android:strokeLineCap="round"
+            android:pathData="M33.8,47.5 V57 C33.8,61.8 35.5,65.8 38.5,69" />
+    </group>
+
+    <!-- Bintang emas di puncak -->
+    <group android:name="bintang_puncak">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M54,24 L55.9,28.4 L60.7,28.8 L57,32 L58.1,36.7 L54,34.2 L49.9,36.7 L51,32 L47.3,28.8 L52.1,28.4 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M54,31 L54,24 L55.9,28.4 Z M54,31 L60.7,28.8 L57,32 Z M54,31 L58.1,36.7 L54,34.2 Z M54,31 L49.9,36.7 L51,32 Z M54,31 L47.3,28.8 L52.1,28.4 Z" />
+        <path
+            android:fillColor="#FFE0A8"
+            android:pathData="M54,31 L52.1,28.4 L54,24 Z" />
+    </group>
+    </group>
 </vector>

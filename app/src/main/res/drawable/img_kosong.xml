@@ -1,0 +1,191 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Aura lembut -->
+    <group android:name="aura">
+        <path
+            android:fillColor="#3AB5B5"
+            android:fillAlpha="0.16"
+            android:pathData="M18,70 C22,34 52,12 90,18 C132,24 156,56 148,94 C140,132 106,146 70,140 C34,134 14,106 18,70 Z" />
+    </group>
+
+    <!-- Bayangan lantai -->
+    <group android:name="bayangan_lantai">
+        <path
+            android:fillColor="#6E95D6"
+            android:fillAlpha="0.2"
+            android:pathData="M24,148 A56,4 0 1,1 136,148 A56,4 0 1,1 24,148 Z" />
+    </group>
+
+    <!-- Lembar dokumen belakang -->
+    <group
+        android:name="dokumen_belakang"
+        android:rotation="-10"
+        android:pivotX="65"
+        android:pivotY="70">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#7A8CA8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M40,27 H82 L96,41 V106 C96,109.3 93.3,112 90,112 H40 C36.7,112 34,109.3 34,106 V33 C34,29.7 36.7,27 40,27 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M82,27 L96,41 H86 C83.8,41 82,39.2 82,37 Z" />
+        <path
+            android:strokeColor="#DCE3F2"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M44,44 H70 M44,56 H84 M44,68 H76 M44,80 H80" />
+    </group>
+
+    <!-- Lembar dokumen depan -->
+    <group
+        android:name="dokumen_depan"
+        android:rotation="6"
+        android:pivotX="81"
+        android:pivotY="76">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#7A8CA8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round"
+            android:pathData="M55,28 H99 L113,42 V118 C113,121.3 110.3,124 107,124 H55 C51.7,124 49,121.3 49,118 V34 C49,30.7 51.7,28 55,28 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M99,28 L113,42 H103 C100.8,42 99,40.2 99,38 Z" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M59,43 H86" />
+        <path
+            android:strokeColor="#DCE3F2"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M59,55 H102 M59,79 H80" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M59,67 H94" />
+    </group>
+
+    <!-- Gagang kaca pembesar menyambung ke bingkai -->
+    <group android:name="gagang">
+        <path
+            android:strokeColor="#F2A53A"
+            android:strokeWidth="12"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M113,117 L136,140" />
+        <path
+            android:strokeColor="#C97A12"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M115,123 L132,140" />
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M118,116.5 L130,128.5" />
+        <path
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="12"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M132,136 L138,142" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M135,135.5 L139,139.5" />
+        <path
+            android:fillColor="#0E8585"
+            android:strokeColor="#0E8585"
+            android:strokeWidth="2"
+            android:strokeLineJoin="round"
+            android:pathData="M116.9,112.5 L122.5,118.1 L114.1,126.5 L108.5,120.9 Z" />
+        <path
+            android:strokeColor="#2CB5B5"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M119.3,115.8 L121.3,117.8" />
+    </group>
+
+    <!-- Bingkai kaca pembesar -->
+    <group android:name="bingkai_lensa">
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M62,97 A31,31 0 1,1 124,97 A31,31 0 1,1 62,97 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M115,75 C127,87 127,107 115,119 C103,131 83,131 71,119 C86,128 104,125 113,113 C122,101 122,87 115,75 Z" />
+        <path
+            android:strokeColor="#0E8585"
+            android:strokeWidth="3.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M66.2,97 A26.8,26.8 0 1,1 119.8,97 A26.8,26.8 0 1,1 66.2,97 Z" />
+        <path
+            android:strokeColor="#7DA8F0"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M66.5,90 C69,80 76,73 85,70" />
+    </group>
+
+    <!-- Lensa dengan pantulan -->
+    <group android:name="lensa">
+        <path
+            android:fillColor="#AEEAEA"
+            android:pathData="M69,97 A24,24 0 1,1 117,97 A24,24 0 1,1 69,97 Z" />
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M75,93 C76.5,86 81,80.5 87,78" />
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M109,108 C107.5,110.5 105.5,112.5 103,114" />
+    </group>
+
+    <!-- Tanda tanya di dalam lensa -->
+    <group android:name="tanda_tanya">
+        <path
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="5.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M84.5,91 C84.5,86 88.3,82.5 93.3,82.5 C98.3,82.5 102,85.7 102,90.3 C102,94 99.8,96 96.8,98 C94.3,99.7 93.3,101 93.3,104.5" />
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M89.9,112.5 A3.4,3.4 0 1,1 96.7,112.5 A3.4,3.4 0 1,1 89.9,112.5 Z" />
+    </group>
+
+    <!-- Kilau kecil -->
+    <group android:name="kilau">
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M131,35 C132.3,40 133,40.7 138,42 C133,43.3 132.3,44 131,49 C129.7,44 129,43.3 124,42 C129,40.7 129.7,40 131,35 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M28,116.5 C29,120.4 29.6,121 33.5,122 C29.6,123 29,123.6 28,127.5 C27,123.6 26.4,123 22.5,122 C26.4,121 27,120.4 28,116.5 Z" />
+    </group>
+</vector>

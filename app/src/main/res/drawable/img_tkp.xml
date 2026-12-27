@@ -1,0 +1,88 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Badge dasar bulat lembut -->
+    <group android:name="badge_dasar">
+        <path
+            android:fillColor="#3AB5B5"
+            android:fillAlpha="0.16"
+            android:pathData="M6,48 A42,42 0 1,1 90,48 A42,42 0 1,1 6,48 Z" />
+    </group>
+
+    <!-- Bingkai perisai integritas -->
+    <group android:name="bingkai_perisai">
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M48,11 C56,15.5 65,17.5 74,18 V39 C74,54 63.5,65.5 48,73 C32.5,65.5 22,54 22,39 V18 C31,17.5 40,15.5 48,11 Z" />
+    </group>
+
+    <!-- Sisi kiri teal dan sisi kanan navy -->
+    <group android:name="badan_perisai">
+        <path
+            android:fillColor="#0E8585"
+            android:pathData="M48,16.5 C41,19.8 34.5,21.8 27,22.6 V39 C27,51.5 35,60.5 48,67.2 Z" />
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M48,16.5 C55,19.8 61.5,21.8 69,22.6 V39 C69,51.5 61,60.5 48,67.2 Z" />
+        <path
+            android:strokeColor="#AEEAEA"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M24.8,22 V39 C24.9,44 26,48.5 28.3,52.5" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M65.3,26.5 V39 C65.3,43 64.5,46 63,49" />
+    </group>
+
+    <!-- Bintang emas faceted -->
+    <group android:name="bintang">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M48,25 L51.5,34.1 L61.3,34.7 L53.7,40.9 L56.2,50.3 L48,45 L39.8,50.3 L42.3,40.9 L34.7,34.7 L44.5,34.1 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M48,39 L48,25 L51.5,34.1 Z M48,39 L61.3,34.7 L53.7,40.9 Z M48,39 L56.2,50.3 L48,45 Z M48,39 L39.8,50.3 L42.3,40.9 Z M48,39 L34.7,34.7 L44.5,34.1 Z" />
+    </group>
+
+    <!-- Ekor pita pelayanan -->
+    <group android:name="ekor_pita">
+        <path
+            android:fillColor="#D9433E"
+            android:pathData="M32,66 L15,64.5 L20,71.5 L17,78.5 L32,76 Z" />
+        <path
+            android:fillColor="#D9433E"
+            android:pathData="M64,66 L81,64.5 L76,71.5 L79,78.5 L64,76 Z" />
+        <path
+            android:fillColor="#A82924"
+            android:pathData="M26,72 L32,76 V69 Z M70,72 L64,76 V69 Z" />
+    </group>
+
+    <!-- Pita pelayanan emas -->
+    <group android:name="pita">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M26,61 C33,67 40.5,69.5 48,69.5 C55.5,69.5 63,67 70,61 V72 C63,78 55.5,81 48,81 C40.5,81 33,78 26,72 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M58,68.2 C62.5,66.6 66.5,64 70,61 V72 C66.5,75 62.5,77.6 58,79.2 Z" />
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,68 C35,71.5 40,73 46,73.4" />
+        <path
+            android:strokeColor="#D9433E"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M33,75 C38,77 43,78 48,78 C53,78 58,77 63,75" />
+    </group>
+</vector>

@@ -1,0 +1,136 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Aura lembut -->
+    <group android:name="aura">
+        <path
+            android:fillColor="#6E95D6"
+            android:fillAlpha="0.16"
+            android:pathData="M18,70 C22,34 52,12 90,18 C132,24 156,56 148,94 C140,132 106,146 70,140 C34,134 14,106 18,70 Z" />
+    </group>
+
+    <!-- Bayangan lantai -->
+    <group android:name="bayangan_lantai">
+        <path
+            android:fillColor="#6E95D6"
+            android:fillAlpha="0.2"
+            android:pathData="M12,148 A68,4 0 1,1 148,148 A68,4 0 1,1 12,148 Z" />
+    </group>
+
+    <!-- Matahari pagi di balik gunung -->
+    <group android:name="matahari">
+        <path
+            android:fillColor="#FFE0A8"
+            android:fillAlpha="0.4"
+            android:pathData="M18,60 A28,28 0 1,1 74,60 A28,28 0 1,1 18,60 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M28,60 A18,18 0 1,1 64,60 A18,18 0 1,1 28,60 Z" />
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M34.5,56 C36,50.5 40,47 45.5,46" />
+        <path
+            android:strokeColor="#F2A53A"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M46,24 V28 M20,34 L23,37 M11,60 H15 M72,34 L69,37" />
+    </group>
+
+    <!-- Gunung lapis belakang -->
+    <group android:name="gunung_belakang">
+        <path
+            android:fillColor="#3461A8"
+            android:pathData="M45,70 C46.5,67.5 49.5,67.5 51,70 L96,145 H16 C13,145 11.5,142 13,139.5 Z" />
+        <path
+            android:strokeColor="#7DA8F0"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M38.5,91 L27,112" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M48,69 L58,86 L52,83 L48,88 L43,83 L38.5,85 Z" />
+    </group>
+
+    <!-- Gunung utama yang lebih tinggi -->
+    <group android:name="gunung_depan">
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M96,48 L150,140 C151.5,142.5 150,145 147,145 H45 C42,145 40.5,142.5 42,140 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M96,48 L150,140 C151.5,142.5 150,145 147,145 H112 L122,118 L108,98 L114,82 Z" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M74,91 L50,132" />
+    </group>
+
+    <!-- Tudung salju di puncak -->
+    <group android:name="tudung_salju">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#7A8CA8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1"
+            android:strokeLineJoin="round"
+            android:pathData="M96,48 L113,77 L105,73.5 L98.5,81 L91.5,73.5 L79,77 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M96,48.8 L112,76.2 L105,72.8 L100.5,77.5 Z" />
+    </group>
+
+    <!-- Jalur putus-putus menuju puncak -->
+    <group android:name="jalur">
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M68,139 Q70.4,138.2 72.8,137.5 M77.9,136.1 Q80.4,135.4 82.8,134.8 M87.9,133.4 Q90.3,132.7 92.7,132 M97.7,130.4 Q100.2,129.4 102.4,128.3 M106.6,125.3 Q108,123.2 108.4,120.8 M106.2,116.1 Q104.4,114.5 102.2,113.1 M97.5,111 Q95.1,110.1 92.7,109.3 M87.8,107.6 Q85.3,106.5 83.2,105.4 M80,101.4 Q80,98.9 81,96.6 M84.9,93.2 Q87.1,92.1 89.5,91.1 M94.5,89.4 Q96.9,88.4 99,87.3 M101.2,82.9 Q100.5,80.4 99.5,78.2" />
+        <path
+            android:strokeColor="#F2A53A"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M97.3,73.4 Q96.4,71.2 95.6,68.7 M94.9,63.5 Q94.9,61 95.1,58.4" />
+    </group>
+
+    <!-- Bendera teal di puncak -->
+    <group android:name="bendera">
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M96,49 V19" />
+        <path
+            android:fillColor="#0E8585"
+            android:pathData="M97,20 C104,17 111,25 122,21 V35 C111,39 104,31 97,34 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M97,20 C104,17 111,25 122,21 V27.5 C111,31.5 104,23.5 97,26.5 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M93.2,17.5 A2.8,2.8 0 1,1 98.8,17.5 A2.8,2.8 0 1,1 93.2,17.5 Z" />
+    </group>
+
+    <!-- Kilau penyemangat -->
+    <group android:name="kilau">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M136,41 C137.4,46.7 138.3,47.6 144,49 C138.3,50.4 137.4,51.3 136,57 C134.6,51.3 133.7,50.4 128,49 C133.7,47.6 134.6,46.7 136,41 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M78,19 C78.9,22.6 79.4,23.1 83,24 C79.4,24.9 78.9,25.4 78,29 C77.1,25.4 76.6,24.9 73,24 C76.6,23.1 77.1,22.6 78,19 Z" />
+    </group>
+</vector>

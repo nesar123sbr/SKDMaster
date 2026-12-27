@@ -1,0 +1,165 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Aura lembut -->
+    <group android:name="aura">
+        <path
+            android:fillColor="#3AB5B5"
+            android:fillAlpha="0.16"
+            android:pathData="M16,80 C18,40 50,16 92,18 C134,20 154,50 149,92 C144,134 108,148 70,144 C34,140 14,116 16,80 Z" />
+    </group>
+
+    <!-- Bayangan lantai -->
+    <group android:name="bayangan_lantai">
+        <path
+            android:fillColor="#6E95D6"
+            android:fillAlpha="0.2"
+            android:pathData="M20,149 A60,4 0 1,1 140,149 A60,4 0 1,1 20,149 Z" />
+    </group>
+
+    <!-- Map paket Amber (belakang) -->
+    <group
+        android:name="map_amber"
+        android:pivotX="74"
+        android:pivotY="86"
+        android:rotation="-12">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M34,42 C34,38.7 36.7,36 40,36 H60 L67,43 H108 C111.3,43 114,45.7 114,49 V130 C114,133.3 111.3,136 108,136 H40 C36.7,136 34,133.3 34,130 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M108,43 C111.3,43 114,45.7 114,49 V130 C114,133.3 111.3,136 108,136 Z" />
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round"
+            android:pathData="M40,41 H57 M38,48 V126" />
+    </group>
+
+    <!-- Map paket Teal (tengah) -->
+    <group
+        android:name="map_teal"
+        android:pivotX="76"
+        android:pivotY="90"
+        android:rotation="-4">
+        <path
+            android:fillColor="#0E8585"
+            android:pathData="M36,50 C36,46.7 38.7,44 42,44 H66 L72,51 H112 C115.3,51 118,53.7 118,57 V134 C118,137.3 115.3,140 112,140 H42 C38.7,140 36,137.3 36,134 Z" />
+        <path
+            android:strokeColor="#2CB5B5"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round"
+            android:pathData="M42,49 H63 M40,56 V132" />
+    </group>
+
+    <!-- Lembar LJK menyembul -->
+    <group
+        android:name="lembar_ljk"
+        android:pivotX="96"
+        android:pivotY="56"
+        android:rotation="9">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#7A8CA8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1.2"
+            android:pathData="M74,18 H118 C120.2,18 122,19.8 122,22 V94 H70 V22 C70,19.8 71.8,18 74,18 Z" />
+        <path
+            android:strokeColor="#0E8585"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="M77,26 H102" />
+        <path
+            android:strokeColor="#F2A53A"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="M109,26 H115" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round"
+            android:pathData="M76,37 H78 M76,46 H78 M76,55 H78 M76,64 H78" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="1.2"
+            android:pathData="M85,34.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M103,34.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M112,34.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M94,43.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M103,43.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M112,43.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="1.2"
+            android:pathData="M85,52.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M94,52.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M103,52.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M85,61.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M94,61.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z M112,61.2 a2.8,2.8 0 1,1 0,5.6 a2.8,2.8 0 1,1 0,-5.6 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M94,33.6 a3.4,3.4 0 1,1 0,6.8 a3.4,3.4 0 1,1 0,-6.8 Z M85,42.6 a3.4,3.4 0 1,1 0,6.8 a3.4,3.4 0 1,1 0,-6.8 Z M112,51.6 a3.4,3.4 0 1,1 0,6.8 a3.4,3.4 0 1,1 0,-6.8 Z M103,60.6 a3.4,3.4 0 1,1 0,6.8 a3.4,3.4 0 1,1 0,-6.8 Z" />
+    </group>
+
+    <!-- Map paket Navy (depan) -->
+    <group
+        android:name="map_navy"
+        android:pivotX="80"
+        android:pivotY="102"
+        android:rotation="3">
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M38,66 C38,62.7 40.7,60 44,60 H66 L74,68 H116 C119.3,68 122,70.7 122,74 V136 C122,139.3 119.3,142 116,142 H44 C40.7,142 38,139.3 38,136 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M38,66 C38,62.7 40.7,60 44,60 H50 V142 H44 C40.7,142 38,139.3 38,136 Z" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round"
+            android:pathData="M51,62 V140 M73,70 H118" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M44,73.5 a2.2,2.2 0 1,1 0,4.4 a2.2,2.2 0 1,1 0,-4.4 Z M44,124 a2.2,2.2 0 1,1 0,4.4 a2.2,2.2 0 1,1 0,-4.4 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:pathData="M63,83 H99 C101.2,83 103,84.8 103,87 V108 C103,110.2 101.2,112 99,112 H63 C60.8,112 59,110.2 59,108 V87 C59,84.8 60.8,83 63,83 Z" />
+        <path
+            android:strokeColor="#0E8585"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="M66,92.5 H95" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:pathData="M66,102 H86" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:pathData="M61,123 H92 M61,131 H81" />
+    </group>
+
+    <!-- Pita segel -->
+    <group android:name="pita_segel">
+        <path
+            android:fillColor="#D9433E"
+            android:pathData="M113,134 L106,149 L112.5,147.5 L116,153 L124,139 Z" />
+        <path
+            android:fillColor="#A82924"
+            android:pathData="M126,139 L134,153 L137.5,147.5 L144,149 L137,134 Z" />
+    </group>
+
+    <!-- Segel lencana bintang emas -->
+    <group android:name="segel_bintang">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M125,107.5 A4.8,4.8 0 0,1 133.3,109.7 A4.8,4.8 0 0,1 139.3,115.8 A4.8,4.8 0 0,1 141.5,124 A4.8,4.8 0 0,1 139.3,132.3 A4.8,4.8 0 0,1 133.3,138.3 A4.8,4.8 0 0,1 125,140.5 A4.8,4.8 0 0,1 116.8,138.3 A4.8,4.8 0 0,1 110.7,132.3 A4.8,4.8 0 0,1 108.5,124 A4.8,4.8 0 0,1 110.7,115.8 A4.8,4.8 0 0,1 116.8,109.7 A4.8,4.8 0 0,1 125,107.5 Z" />
+        <path
+            android:fillColor="#FFE0A8"
+            android:strokeColor="#C97A12"
+            android:strokeWidth="1.4"
+            android:pathData="M125,111 A13,13 0 1,1 125,137 A13,13 0 1,1 125,111 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M125,115.5 L127.4,121.3 L133.6,121.7 L128.8,125.7 L130.3,131.8 L125,128.5 L119.7,131.8 L121.2,125.7 L116.4,121.7 L122.6,121.3 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M125,124.5 L125,115.5 L127.4,121.3 Z M125,124.5 L133.6,121.7 L128.8,125.7 Z M125,124.5 L130.3,131.8 L125,128.5 Z M125,124.5 L119.7,131.8 L121.2,125.7 Z M125,124.5 L116.4,121.7 L122.6,121.3 Z" />
+    </group>
+</vector>

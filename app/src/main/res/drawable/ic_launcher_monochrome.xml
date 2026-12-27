@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Grup utama selaras skala dengan foreground -->
+    <group
+        android:name="ikon_utama"
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.08"
+        android:scaleY="1.08">
+
+    <!-- Bingkai perisai berlubang -->
+    <group android:name="bingkai_perisai">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M54,39 C60,42.5 68,44 76,43.5 V57 C76,69 67,77 54,82 C41,77 32,69 32,57 V43.5 C40,44 48,42.5 54,39 Z M54,44.8 C59.5,47.2 65.5,48.5 71.5,48.5 V57 C71.5,66.2 64.5,72.6 54,77 C43.5,72.6 36.5,66.2 36.5,57 V48.5 C42.5,48.5 48.5,47.2 54,44.8 Z" />
+    </group>
+
+    <!-- Centang prestasi -->
+    <group android:name="centang_prestasi">
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M44,60 L51,67 L64.5,53.5" />
+    </group>
+
+    <!-- Bintang di puncak -->
+    <group android:name="bintang_puncak">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,24 L55.9,28.4 L60.7,28.8 L57,32 L58.1,36.7 L54,34.2 L49.9,36.7 L51,32 L47.3,28.8 L52.1,28.4 Z" />
+    </group>
+    </group>
+</vector>

@@ -1,0 +1,136 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Badge dasar bulat lembut -->
+    <group android:name="badge_dasar">
+        <path
+            android:fillColor="#6E95D6"
+            android:fillAlpha="0.16"
+            android:pathData="M6,48 A42,42 0 1,1 90,48 A42,42 0 1,1 6,48 Z" />
+    </group>
+
+    <!-- Tiang dan bendera Merah Putih di puncak atap -->
+    <group android:name="bendera">
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M48,13 V32" />
+        <path
+            android:fillColor="#D9433E"
+            android:pathData="M48.5,13 C54,11 59,16 66,13.5 V19.5 C59,22 54,17 48.5,19 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#7A8CA8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1"
+            android:strokeLineJoin="round"
+            android:pathData="M48.5,19 C54,17 59,22 66,19.5 V25.5 C59,28 54,23 48.5,25 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M59,22 C61,21.5 63.5,20.8 66,19.5 V25.5 C63.5,26.6 61,27 59,26.6 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M45.8,12.5 A2.2,2.2 0 1,1 50.2,12.5 A2.2,2.2 0 1,1 45.8,12.5 Z" />
+    </group>
+
+    <!-- Atap segitiga dan balok penopang -->
+    <group android:name="atap">
+        <path
+            android:fillColor="#1B3A6B"
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="2.5"
+            android:strokeLineJoin="round"
+            android:pathData="M48,29 L78,47 H18 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M48,29 L78,47 H48 Z" />
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M22,46 H74 V52 H22 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M48,47 H74 V52 H48 Z" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M23,45 L46,31.5" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M25,48.8 H35" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M44.8,40 A3.2,3.2 0 1,1 51.2,40 A3.2,3.2 0 1,1 44.8,40 Z" />
+    </group>
+
+    <!-- Bayangan ruang di balik pilar -->
+    <group android:name="dinding_dalam">
+        <path
+            android:fillColor="#102544"
+            android:pathData="M23,52 H73 V68 H23 Z" />
+    </group>
+
+    <!-- Empat pilar putih -->
+    <group android:name="pilar">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#7A8CA8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1"
+            android:strokeLineJoin="round"
+            android:pathData="M22.5,52 H29.5 V68 H22.5 Z M32.5,52 H39.5 V68 H32.5 Z M56.5,52 H63.5 V68 H56.5 Z M66.5,52 H73.5 V68 H66.5 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M26.9,52.6 H28.9 V67.4 H26.9 Z M36.9,52.6 H38.9 V67.4 H36.9 Z M60.9,52.6 H62.9 V67.4 H60.9 Z M70.9,52.6 H72.9 V67.4 H70.9 Z" />
+    </group>
+
+    <!-- Pintu lengkung emas -->
+    <group android:name="pintu">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M41.5,68 V60.5 C41.5,56.9 44.4,54 48,54 C51.6,54 54.5,56.9 54.5,60.5 V68 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M48,54 C51.6,54 54.5,56.9 54.5,60.5 V68 H50 V60 C50,57.5 49.3,55.5 48,54 Z" />
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M44.5,65 V60.5 C44.5,59 45,58 46,57.5" />
+    </group>
+
+    <!-- Alas tangga bertingkat -->
+    <group android:name="tangga">
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M20,68 H76 V73.5 H20 Z" />
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M17,73.5 H79 V79 H17 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M62,68 H76 V73.5 H62 Z M66,73.5 H79 V79 H66 Z" />
+        <path
+            android:strokeColor="#3461A8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M23,70 H34" />
+        <path
+            android:strokeColor="#7DA8F0"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M20.5,75.5 H31" />
+    </group>
+</vector>
