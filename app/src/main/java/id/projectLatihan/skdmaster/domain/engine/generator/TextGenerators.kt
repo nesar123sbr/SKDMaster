@@ -178,20 +178,59 @@ class BahasaIndonesiaGenerator(
         pairs: List<id.projectLatihan.skdmaster.domain.engine.BakuPair>,
         rng: kotlin.random.Random,
     ): ResolvedQuestion? {
+        // Fixes C2 word-position bias: mix single-word baku recognition AND reversed/balanced 3-word groups!
+        val mode = rng.nextInt(3)
+        if (mode == 0) {
+            // Single-word baku recognition from 5 completely different pairs -> ZERO comma-position cue!
+            val picked = pairs.shuffled(rng).take(5)
+            if (picked.size < 5) return null
+            val target = picked[0]
+            val distractors = picked.drop(1)
+            val options = (listOf(ResolvedOption("ans", target.baku, 5)) +
+                distractors.mapIndexed { i, p -> ResolvedOption("d$i", p.tidakBaku, 0) }).shuffled(rng)
+            if (options.map { it.text.lowercase() }.toSet().size != 5) return null
+            val explanation = "Bentuk baku sesuai KBBI adalah \"${target.baku}\" (bukan \"${target.tidakBaku}\"). " +
+                "Keempat opsi lain tidak baku: " + distractors.joinToString("; ") { "${it.tidakBaku} → ${it.baku}" } + "."
+            return ResolvedQuestion(
+                questionId = raw.id,
+                kind = QuestionKind.GENERATOR,
+                category = TestCategory.TWK,
+                subCategory = SubCategory.BAHASA_INDONESIA,
+                difficulty = raw.difficulty.coerceIn(1, 3),
+                stem = "Manakah penulisan kata baku yang sesuai dengan kaidah KBBI?",
+                options = options,
+                explanation = explanation,
+                sourceNote = "KBBI",
+                reviewed = false,
+            )
+        }
+
         val chosen = pairs.shuffled(rng).take(3)
         if (chosen.size < 3) return null
-        val correctText = chosen.joinToString(", ") { it.baku }
-        val distractors = linkedSetOf(
-            chosen.joinToString(", ") { it.tidakBaku },
-            "${chosen[0].baku}, ${chosen[1].tidakBaku}, ${chosen[2].tidakBaku}",
-            "${chosen[0].tidakBaku}, ${chosen[1].baku}, ${chosen[2].tidakBaku}",
-            "${chosen[0].baku}, ${chosen[1].baku}, ${chosen[2].tidakBaku}",
-            "${chosen[0].tidakBaku}, ${chosen[1].baku}, ${chosen[2].baku}",
-        ).filter { it != correctText }.take(4)
+        // Mode 1: all baku; Mode 2: all TIDAK baku (prevents fixed position/majority gaming!)
+        val askAllBaku = mode == 1
+        val correctText = if (askAllBaku) {
+            chosen.joinToString(", ") { it.baku }
+        } else {
+            chosen.joinToString(", ") { it.tidakBaku }
+        }
+        val allMasks = (0..7).map { mask ->
+            listOf(
+                if ((mask and 1) != 0) chosen[0].baku else chosen[0].tidakBaku,
+                if ((mask and 2) != 0) chosen[1].baku else chosen[1].tidakBaku,
+                if ((mask and 4) != 0) chosen[2].baku else chosen[2].tidakBaku,
+            ).joinToString(", ")
+        }.filter { it != correctText }.distinct().shuffled(rng)
+        val distractors = allMasks.take(4)
         if (distractors.size < 4) return null
 
         val options = (listOf(ResolvedOption("ans", correctText, 5)) +
             distractors.mapIndexed { i, t -> ResolvedOption("d$i", t, 0) }).shuffled(rng)
+        val stem = if (askAllBaku) {
+            "Kelompok kata berikut yang seluruhnya merupakan kata baku sesuai KBBI adalah..."
+        } else {
+            "Kelompok kata berikut yang seluruhnya merupakan kata TIDAK baku adalah..."
+        }
         val explanation = "Bentuk baku sesuai KBBI adalah: " +
             chosen.joinToString("; ") { "${it.baku} (bukan ${it.tidakBaku})" } + "."
 
@@ -201,11 +240,11 @@ class BahasaIndonesiaGenerator(
             category = TestCategory.TWK,
             subCategory = SubCategory.BAHASA_INDONESIA,
             difficulty = raw.difficulty.coerceIn(1, 3),
-            stem = "Kelompok kata berikut yang seluruhnya merupakan kata baku sesuai KBBI adalah...",
+            stem = stem,
             options = options,
             explanation = explanation,
             sourceNote = "KBBI",
-            reviewed = true,
+            reviewed = false,
         )
     }
 
@@ -255,7 +294,7 @@ class BahasaIndonesiaGenerator(
             options = options,
             explanation = item.reason,
             sourceNote = "EYD / Tata Bahasa Baku",
-            reviewed = true,
+            reviewed = false,
         )
     }
 }

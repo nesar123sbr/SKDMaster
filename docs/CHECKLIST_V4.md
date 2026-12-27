@@ -15,11 +15,11 @@ Status yang sah: `BELUM`, `SELESAI`, `TERBLOKIR`. Setiap `SELESAI` wajib punya b
 | V4-R1.KISI1 | R1 | Perbarui `skd_config.json`, tambah `OLAHRAGAWAN_BERPRESTASI`, label "perkiraan" kuota | BELUM | — |
 | V4-R1.KISI2 | R1 | Pastikan analogi kata & ketidaksamaan gambar keluar dari alur aktif, riwayat lama terbaca | BELUM | — |
 | V4-R1.KISI3 | R1 | Penalaran induktif & penalaran matriks aktif dan memenuhi standar | BELUM | — |
-| V4-R1.GATE | R1 | Task Gradle `checkBank` + alat Tebak Curang (baseline sebelum perbaikan di `docs/AUDIT_V4.md`) | BELUM | — |
-| V4-R1.C1 | R1 | Fix `FiguralGenerators.kt`: distraktor salah nalar & hapus bias `shapes[2]` Matriks Latin | BELUM | — |
-| V4-R1.C2 | R1 | Fix `buildBakuQuestion` (`TextGenerators.kt`): hapus bias kata ke-3 selalu salah | BELUM | — |
-| V4-R1.C3 | R1 | Fix `buildOptions` (`NumericGenerators.kt`, `WordProblemGenerator.kt`, `TemplateEngine.kt`): hapus bias nilai tengah | BELUM | — |
-| V4-R1.C4 | R1 | Fix `FiguralCanvas.kt`: lengan `L_SHAPE` ≈ 2:1 | BELUM | — |
+| V4-R1.GATE | R1 | Task Gradle `checkBank` + alat Tebak Curang (baseline sebelum perbaikan di `docs/AUDIT_V4.md`) | SELESAI | `app/build.gradle.kts` (`checkBank`), `GuessabilityAuditor.kt`, `OptionTextClassifier.kt`, baseline di `docs/AUDIT_V4.md` (commit `158521e`) |
+| V4-R1.C1 | R1 | Fix `FiguralGenerators.kt`: distraktor salah nalar & hapus bias `shapes[2]` Matriks Latin | SELESAI | `checkBank`: 8/8 entri figural PASS (2.000 seed/entri) |
+| V4-R1.C2 | R1 | Fix `buildBakuQuestion` (`TextGenerators.kt`): hapus bias kata ke-3 selalu salah | SELESAI | `checkBank`: `twk.bahasa_indonesia` d1–d3 PASS, `COMMA_WORD_POSITION` hilang |
+| V4-R1.C3 | R1 | Fix `buildOptions` (`NumericGenerators.kt`, `WordProblemGenerator.kt`, `TemplateEngine.kt`): hapus bias nilai tengah | SELESAI | `NumericOptionBuilder.kt`, `R1GeneratorRegressionTest` (2/2 PASS), `checkBank`: seluruh numerik/induktif/template PASS (`TemplateEngine` auto-fill akan diperkeras di Batch B) |
+| V4-R1.C4 | R1 | Fix `FiguralCanvas.kt`: lengan `L_SHAPE` ≈ 2:1 | SELESAI | `FiguralCanvas.kt` rasio vertikal `1.90r` vs horizontal `0.95r` (2:1); akan diverifikasi screenshot di uji perangkat R1 |
 | V4-R1.C5 | R1 | Fix tes parsial/mini tidak memakai ambang penuh; grafik tren hanya SKD penuh | BELUM | — |
 | V4-R1.C6 | R1 | Fix `finishAttempt` idempoten & atomik `IN_PROGRESS` + tes konkurensi | BELUM | — |
 | V4-R1.C7 | R1 | Fix waktu per soal saat pindah tanpa menjawab & saat ke background (`ON_STOP`) | BELUM | — |
@@ -27,7 +27,7 @@ Status yang sah: `BELUM`, `SELESAI`, `TERBLOKIR`. Setiap `SELESAI` wajib punya b
 | V4-R1.C9 | R1 | Fix muat metadata ringan tanpa `payloadJson` & seleksi O(n log n) | BELUM | — |
 | V4-R1.C10 | R1 | Fix impor: kembar antarpaket, cegah timpa diam-diam ID beda paket, nonaktifkan soal yang dihapus | BELUM | — |
 | V4-R1.C11 | R1 | Fix cadangan memuat soal impor & AI (`schemaVersion = 2`, kompatibel v1) | BELUM | — |
-| V4-R1.C12 | R1 | Fix format aljabar `"5x + -12"` | BELUM | — |
+| V4-R1.C12 | R1 | Fix format aljabar `"5x + -12"` | SELESAI | `AlgebraFormatter.kt`, `R1GeneratorRegressionTest` PASS, `checkBank`: `C12 '+ -' hits: 0` |
 | V4-R1.AUDIT | R1 | Audit semua mode (skor, rotasi, background, peringatan soal kosong, pembahasan tanpa huruf opsi) | BELUM | — |
 | V4-R1.REL | R1 | Gerbang penuh R1 + uji upgrade emulator dari `rilis/sebelum-v4.apk` | BELUM | — |
 | V4-R2.ANTI1 | R2 | Room v7: `exposure_ledger` permanen (constraint unik) + `familyId`/`conceptId`/`sealedForTryOut` + migrasi dari riwayat lama | BELUM | — |

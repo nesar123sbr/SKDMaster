@@ -134,14 +134,13 @@ class FiguralSerialGenerator(
 
         val seq = List(4) { atStep(it) }
         val target = atStep(4)
-        val distractors = listOf(
-            FigureTransforms.rotateFigureCw(target, 90),
-            FigureTransforms.rotateFigureCw(target, 180),
-            FigureTransforms.rotateFigureCw(target, 270),
-            FigureTransforms.cycleFill(target, 1),
-            FigureTransforms.cycleFill(target, 2),
-            FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(target, 90), 1),
-        )
+        // Orthogonal 2x2+1 distractors (fixes C1 majority-attribute bias):
+        // wrong rotation (reversed step or half-turn) x wrong fill (stale fill), plus 1 distinct corner
+        val wrongRot = FigureTransforms.rotateFigureCw(target, 90)
+        val wrongFill = FigureTransforms.cycleFill(target, 1)
+        val bothWrong = FigureTransforms.cycleFill(wrongRot, 1)
+        val extra = FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(target, 180), 2)
+        val distractors = listOf(wrongRot, wrongFill, bothWrong, extra)
         val dirWord = if (stepDeg > 0) "searah jarum jam 90°" else "berlawanan arah jarum jam 90°"
         return BuiltSerial(
             sequence = seq,
@@ -171,14 +170,12 @@ class FiguralSerialGenerator(
 
         val seq = List(4) { atStep(it) }
         val target = atStep(4)
-        val distractors = listOf(
-            FigureTransforms.movePerimeterCw(target, 1),
-            FigureTransforms.movePerimeterCw(target, -1),
-            FigureTransforms.rotateFigureCw(target, 90),
-            FigureTransforms.rotateFigureCw(target, 180),
-            FigureTransforms.cycleFill(target, 1),
-            FigureTransforms.movePerimeterCw(FigureTransforms.rotateFigureCw(target, 90), 1),
-        )
+        // Orthogonal 2x2+1: (wrong slot) x (wrong rotation) + distinct pair
+        val wrongSlot = FigureTransforms.movePerimeterCw(target, 1)
+        val wrongRot = FigureTransforms.rotateFigureCw(target, 90)
+        val bothWrong = FigureTransforms.movePerimeterCw(wrongRot, 1)
+        val extra = FigureTransforms.movePerimeterCw(FigureTransforms.rotateFigureCw(target, 180), -1)
+        val distractors = listOf(wrongSlot, wrongRot, bothWrong, extra)
         return BuiltSerial(
             sequence = seq,
             target = target,
@@ -206,13 +203,12 @@ class FiguralSerialGenerator(
 
         val seq = List(4) { atStep(it) }
         val target = atStep(4)
-        val distractors = listOf(
-            FigureTransforms.addCount(target, -1),
-            FigureTransforms.addCount(target, 1),
-            FigureTransforms.cycleFill(target, 1),
-            FigureTransforms.cycleFill(target, 2),
-            FigureTransforms.cycleFill(FigureTransforms.addCount(target, -1), 1),
-        )
+        // Orthogonal 2x2+1: (wrong count) x (wrong fill) + distinct pair
+        val wrongCount = FigureTransforms.addCount(target, -1)
+        val wrongFill = FigureTransforms.cycleFill(target, 1)
+        val bothWrong = FigureTransforms.cycleFill(wrongCount, 1)
+        val extra = FigureTransforms.cycleFill(FigureTransforms.addCount(target, 1), 2)
+        val distractors = listOf(wrongCount, wrongFill, bothWrong, extra)
         return BuiltSerial(
             sequence = seq,
             target = target,
@@ -248,12 +244,16 @@ class FiguralSerialGenerator(
         val target = atStep(4)
         val cEl = target.elements[0]
         val oEl = target.elements[1]
+        // Orthogonal 2x2+1 across center element & orbit element
+        val wrongCenter = FigureTransforms.rotateElementCw(cEl, 90)
+        val wrongOrbit = oEl.copy(slot = oEl.slot.movePerimeterCw(2))
+        val altCenter = FigureTransforms.rotateElementCw(cEl, 180).copy(fill = fills[2])
+        val altOrbit = oEl.copy(slot = oEl.slot.movePerimeterCw(-2))
         val distractors = listOf(
-            Figure(listOf(FigureTransforms.rotateElementCw(cEl, 90), oEl)),
-            Figure(listOf(FigureTransforms.rotateElementCw(cEl, 180), oEl)),
-            Figure(listOf(cEl, oEl.copy(slot = oEl.slot.movePerimeterCw(2)))),
-            Figure(listOf(cEl, oEl.copy(slot = oEl.slot.movePerimeterCw(-2)))),
-            Figure(listOf(cEl.copy(fill = FillPattern.DOTTED), oEl)),
+            Figure(listOf(wrongCenter, oEl)),
+            Figure(listOf(cEl, wrongOrbit)),
+            Figure(listOf(wrongCenter, wrongOrbit)),
+            Figure(listOf(altCenter, altOrbit)),
         )
         return BuiltSerial(
             sequence = seq,
@@ -326,13 +326,12 @@ class FiguralAnalogyGenerator(
         val b = FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(a, rotStep), fillStep)
         val c = Figure(listOf(FigureElement(shapes[1], size = FigureSize.LARGE, rotationDeg = listOf(90, 180)[rng.nextInt(2)], fill = FillPattern.STRIPED)))
         val d = FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(c, rotStep), fillStep)
-        val distractors = listOf(
-            FigureTransforms.rotateFigureCw(d, 90),
-            FigureTransforms.rotateFigureCw(d, 180),
-            FigureTransforms.cycleFill(d, 1),
-            FigureTransforms.cycleFill(d, 2),
-            FigureTransforms.rotateFigureCw(c, rotStep),
-        )
+        // Orthogonal 2x2+1: (wrong rotation) x (wrong fill) + distinct corner
+        val wRot = FigureTransforms.rotateFigureCw(d, 90)
+        val wFill = FigureTransforms.cycleFill(d, 1)
+        val bothW = FigureTransforms.cycleFill(wRot, 1)
+        val extra = FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(d, 180), 2)
+        val distractors = listOf(wRot, wFill, bothW, extra)
         return BuiltAnalogy(a, b, c, d, distractors, "Transformasi dari A ke B memutar bentuk ${rotStep}° searah jarum jam dan menggeser pola isian $fillStep tingkat. Aturan yang sama diterapkan pada C.")
     }
 
@@ -345,13 +344,12 @@ class FiguralAnalogyGenerator(
         val b = FigureTransforms.mirrorHorizontal(a)
         val c = Figure(listOf(FigureElement(ShapeType.L_SHAPE, slot = slot2, size = FigureSize.MEDIUM, rotationDeg = rot2, fill = FillPattern.STRIPED)))
         val d = FigureTransforms.mirrorHorizontal(c)
-        val distractors = listOf(
-            FigureTransforms.rotateFigureCw(c, 90),
-            FigureTransforms.rotateFigureCw(c, 180),
-            FigureTransforms.rotateFigureCw(d, 90),
-            FigureTransforms.cycleFill(d, 1),
-            c.copy(elements = c.elements.map { it.copy(slot = it.slot.mirrorHorizontal()) }), // moved without mirroring shape
-        )
+        // Orthogonal 2x2+1: (wrong mirror/rot) x (wrong fill) + distinct slot/rot
+        val wOrient = FigureTransforms.rotateFigureCw(d, 90)
+        val wFill = FigureTransforms.cycleFill(d, 1)
+        val bothW = FigureTransforms.cycleFill(wOrient, 1)
+        val extra = FigureTransforms.cycleFill(c.copy(elements = c.elements.map { it.copy(slot = it.slot.mirrorHorizontal()) }), 2)
+        val distractors = listOf(wOrient, wFill, bothW, extra)
         return BuiltAnalogy(a, b, c, d, distractors, "Gambar B adalah pencerminan horizontal (kiri↔kanan) dari A beserta posisi sudutnya. Menerapkan pencerminan horizontal pada C menghasilkan jawaban yang tepat.")
     }
 
@@ -363,12 +361,12 @@ class FiguralAnalogyGenerator(
         val b = Figure(listOf(FigureElement(shapes[0], count = n1 + 2, size = FigureSize.MEDIUM, fill = FillPattern.SOLID)))
         val c = Figure(listOf(FigureElement(shapes[1], count = n2, size = FigureSize.MEDIUM, fill = FillPattern.EMPTY)))
         val d = Figure(listOf(FigureElement(shapes[1], count = n2 + 2, size = FigureSize.MEDIUM, fill = FillPattern.SOLID)))
+        // Orthogonal 2x2+1: (wrong count) x (wrong fill) + distinct pair
         val distractors = listOf(
             Figure(listOf(FigureElement(shapes[1], count = n2 + 1, size = FigureSize.MEDIUM, fill = FillPattern.SOLID))),
             Figure(listOf(FigureElement(shapes[1], count = n2 + 2, size = FigureSize.MEDIUM, fill = FillPattern.EMPTY))),
-            Figure(listOf(FigureElement(shapes[1], count = n2 + 2, size = FigureSize.MEDIUM, fill = FillPattern.STRIPED))),
-            Figure(listOf(FigureElement(shapes[1], count = n2 + 3, size = FigureSize.MEDIUM, fill = FillPattern.SOLID))),
-            Figure(listOf(FigureElement(shapes[0], count = n2 + 2, size = FigureSize.MEDIUM, fill = FillPattern.SOLID))),
+            Figure(listOf(FigureElement(shapes[1], count = n2 + 1, size = FigureSize.MEDIUM, fill = FillPattern.EMPTY))),
+            Figure(listOf(FigureElement(shapes[1], count = n2 + 3, size = FigureSize.MEDIUM, fill = FillPattern.STRIPED))),
         )
         return BuiltAnalogy(a, b, c, d, distractors, "Dari A ke B, jumlah elemen bertambah +2 dan isiannya berubah dari kosong menjadi penuh gelap.")
     }
@@ -381,13 +379,12 @@ class FiguralAnalogyGenerator(
         val b = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(a, 4), 1)
         val c = Figure(listOf(FigureElement(shapes[1], slot = slotC, size = FigureSize.SMALL, fill = FillPattern.EMPTY)))
         val d = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(c, 4), 1)
-        val distractors = listOf(
-            FigureTransforms.movePerimeterCw(d, 2),
-            FigureTransforms.movePerimeterCw(d, -2),
-            FigureTransforms.cycleFill(d, 1),
-            FigureTransforms.cycleFill(d, 2),
-            FigureTransforms.movePerimeterCw(c, 4),
-        )
+        // Orthogonal 2x2+1: (wrong slot) x (wrong fill) + distinct pair
+        val wSlot = FigureTransforms.movePerimeterCw(d, 2)
+        val wFill = FigureTransforms.cycleFill(d, 1)
+        val bothW = FigureTransforms.cycleFill(wSlot, 1)
+        val extra = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(d, -2), 2)
+        val distractors = listOf(wSlot, wFill, bothW, extra)
         return BuiltAnalogy(a, b, c, d, distractors, "Dari A ke B, posisi elemen berpindah ke sisi berseberangan (4 langkah keliling) dan pola isian bergeser satu tingkat.")
     }
 }
@@ -453,14 +450,17 @@ class FiguralMatrixGenerator(
             Figure(listOf(FigureElement(shape = shape, size = FigureSize.LARGE, fill = fill)))
         }
         val target = full[8]
+        val tShape = target.elements[0].shape
+        val tFill = target.elements[0].fill
+        val otherShapes = shapes.filter { it != tShape }
+        val otherFills = fills.filter { it != tFill }
         val cells: List<Figure?> = full.take(8) + listOf(null)
+        // Balanced orthogonal 2x2+1 grid (eliminates C1 shapes[2] bias!)
         val distractors = listOf(
-            Figure(listOf(FigureElement(shapes[0], size = FigureSize.LARGE, fill = target.elements[0].fill))),
-            Figure(listOf(FigureElement(shapes[1], size = FigureSize.LARGE, fill = target.elements[0].fill))),
-            Figure(listOf(FigureElement(shapes[2], size = FigureSize.LARGE, fill = fills[0]))),
-            Figure(listOf(FigureElement(shapes[2], size = FigureSize.LARGE, fill = fills[1]))),
-            Figure(listOf(FigureElement(shapes[2], size = FigureSize.LARGE, fill = fills[2]))),
-            Figure(listOf(FigureElement(shapes[0], size = FigureSize.LARGE, fill = fills[0]))),
+            Figure(listOf(FigureElement(otherShapes[0], size = FigureSize.LARGE, fill = tFill))),
+            Figure(listOf(FigureElement(tShape, size = FigureSize.LARGE, fill = otherFills[0]))),
+            Figure(listOf(FigureElement(otherShapes[0], size = FigureSize.LARGE, fill = otherFills[0]))),
+            Figure(listOf(FigureElement(otherShapes[1], size = FigureSize.LARGE, fill = otherFills[1]))),
         )
         return BuiltMatrix(
             cells = cells,
@@ -491,13 +491,11 @@ class FiguralMatrixGenerator(
         }
         val target = full[8]
         val cells: List<Figure?> = full.take(8) + listOf(null)
-        val distractors = listOf(
-            FigureTransforms.rotateFigureCw(target, 90),
-            FigureTransforms.rotateFigureCw(target, 180),
-            FigureTransforms.rotateFigureCw(target, 270),
-            FigureTransforms.cycleFill(target, 1),
-            FigureTransforms.cycleFill(target, 2),
-        )
+        val wRot = FigureTransforms.rotateFigureCw(target, 90)
+        val wFill = FigureTransforms.cycleFill(target, 1)
+        val bothW = FigureTransforms.cycleFill(wRot, 1)
+        val extra = FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(target, 180), 2)
+        val distractors = listOf(wRot, wFill, bothW, extra)
         return BuiltMatrix(
             cells = cells,
             target = target,
@@ -529,13 +527,28 @@ class FiguralMatrixGenerator(
         val cells: List<Figure?> = full.take(8) + listOf(null)
         val e0 = target.elements[0]
         val e1 = target.elements[1]
+        val altFill0 = FillPattern.entries[(FillPattern.entries.indexOf(e0.fill) + 1) % FillPattern.entries.size]
+        val altFill1 = FillPattern.entries[(FillPattern.entries.indexOf(e1.fill) + 1) % FillPattern.entries.size]
+        val altFill0b = FillPattern.entries[(FillPattern.entries.indexOf(e0.fill) + 2) % FillPattern.entries.size]
+        val altFill1b = FillPattern.entries[(FillPattern.entries.indexOf(e1.fill) + 2) % FillPattern.entries.size]
+        val altSlot0 = e0.slot.mirrorHorizontal().takeIf { it != e0.slot && it != e1.slot }
+            ?: e0.slot.movePerimeterCw(2)
+        val altSlot1 = e1.slot.mirrorVertical().takeIf { it != e1.slot && it != e0.slot && it != altSlot0 }
+            ?: e1.slot.movePerimeterCw(2)
+        val altSlot0b = e0.slot.mirrorVertical().takeIf { it != e0.slot && it != e1.slot && it != altSlot0 }
+            ?: e0.slot.movePerimeterCw(-2)
+        val altSlot1b = e1.slot.mirrorHorizontal().takeIf { it != e1.slot && it != e0.slot && it != altSlot1 }
+            ?: e1.slot.movePerimeterCw(-2)
+        // Orthogonal 2x2+1 grid of 2-element figures so no attribute piles up on target
+        val w0 = e0.copy(slot = altSlot0, fill = altFill0)
+        val w1 = e1.copy(slot = altSlot1, fill = altFill1)
+        val w0b = e0.copy(slot = altSlot0b, fill = altFill0b)
+        val w1b = e1.copy(slot = altSlot1b, fill = altFill1b)
         val distractors = listOf(
-            Figure(listOf(e0)),
-            Figure(listOf(e1)),
-            Figure(listOf(e0.copy(slot = e0.slot.mirrorHorizontal()), e1)),
-            Figure(listOf(e0, e1.copy(slot = e1.slot.mirrorVertical()))),
-            Figure(listOf(e0.copy(fill = FillPattern.EMPTY), e1.copy(fill = FillPattern.EMPTY))),
-            Figure(listOf(e0.copy(slot = GridSlot.CENTER), e1)),
+            Figure(listOf(w0, e1)),
+            Figure(listOf(e0, w1)),
+            Figure(listOf(w0, w1)),
+            Figure(listOf(w0b, w1b)),
         )
         return BuiltMatrix(
             cells = cells,

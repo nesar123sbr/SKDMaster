@@ -33,9 +33,9 @@ class SyllogismGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
 
         val allowedMoods = when (diff) {
-            1 -> listOf(0, 1) // Barbara, Celarent (direct chains)
-            2 -> listOf(1, 2, 3) // Celarent, Darii, Ferio (particular premises)
-            else -> listOf(3, 4, 5) // Ferio, Camestres, Baroco (figure-2 contraposition)
+            1 -> listOf(0, 1, 2, 3) // Barbara, Celarent, Darii, Ferio (balanced universal & particular)
+            2 -> listOf(0, 1, 2, 3, 4) // + Camestres
+            else -> listOf(1, 2, 3, 4, 5) // + Baroco
         }
 
         repeat(80) {
@@ -77,14 +77,19 @@ class SyllogismGenerator(
             }
             val premises = if (diff >= 2 && rng.nextBoolean()) basePremises.reversed() else basePremises
 
-            val allCandidatePool = buildList {
+            // Prefer distractors sharing the exact (0, 2) or (2, 0) term pair so stem-similarity cannot guess!
+            val prioritizedSamePair = listOf(
+                Quantifier.entries.map { CategoricalStmt(it, conclusion.subject, conclusion.predicate) },
+                Quantifier.entries.map { CategoricalStmt(it, conclusion.predicate, conclusion.subject) },
+            ).flatten().shuffled(rng)
+            val allCandidatePool = (prioritizedSamePair + buildList {
                 for (q in Quantifier.entries) {
                     add(CategoricalStmt(q, 0, 2))
                     add(CategoricalStmt(q, 2, 0))
                     add(CategoricalStmt(q, 2, 1))
                     add(CategoricalStmt(q, 1, 0))
                 }
-            }.shuffled(rng)
+            }.shuffled(rng)).distinct()
 
             val models = SyllogismVerifier.validModels(premises)
             if (models.isEmpty()) return@repeat
@@ -104,8 +109,8 @@ class SyllogismGenerator(
             val correctIdx = orderedStmts.indexOf(conclusion)
             if (!SyllogismVerifier.verifyQuestion(premises, orderedStmts, correctIdx)) return@repeat
 
-            val stem = premises.joinToString(" ") { renderStmt(it, terms) } +
-                " Simpulan yang paling tepat adalah..."
+            val stem = premises.joinToString(" ") { renderPremise(it, terms) } +
+                " Manakah simpulan yang sah?"
             val options = orderedStmts.mapIndexed { idx, stmt ->
                 ResolvedOption(
                     id = if (idx == correctIdx) "ans" else "d$idx",
@@ -130,14 +135,26 @@ class SyllogismGenerator(
         return null
     }
 
+    private fun renderPremise(stmt: CategoricalStmt, terms: List<String>): String {
+        val s = terms[stmt.subject]
+        val p = terms[stmt.predicate]
+        return when (stmt.quantifier) {
+            Quantifier.ALL -> "Setiap $s merupakan $p."
+            Quantifier.NO -> "Tidak satu pun $s merupakan $p."
+            Quantifier.SOME -> "Beberapa $s termasuk $p."
+            Quantifier.SOME_NOT -> "Beberapa $s bukan $p."
+        }
+    }
+
+    /** Equal-length (15 + |s| + |p|) option phrasings eliminate length & stem-overlap cues. */
     private fun renderStmt(stmt: CategoricalStmt, terms: List<String>): String {
         val s = terms[stmt.subject]
         val p = terms[stmt.predicate]
         return when (stmt.quantifier) {
             Quantifier.ALL -> "Semua $s adalah $p."
-            Quantifier.NO -> "Tidak ada $s yang merupakan $p."
-            Quantifier.SOME -> "Sebagian $s adalah $p."
-            Quantifier.SOME_NOT -> "Sebagian $s bukan merupakan $p."
+            Quantifier.NO -> "Tiada $s adalah $p."
+            Quantifier.SOME -> "Sebagian $s itu $p."
+            Quantifier.SOME_NOT -> "Sebagian $s tak $p."
         }
     }
 }
@@ -358,16 +375,15 @@ class InductiveGenerator(
         val targetX = if (diff == 1) listOf(5L, 6L)[rng.nextInt(2)] else listOf(6L, 7L, 8L, 9L)[rng.nextInt(4)]
         val expected = (baseUnits + stepUnits * targetX) * sc.scaleY
 
-        val offsets = listOf(-2L, -1L, 1L, 2L, 3L).shuffled(rng)
-        val distractors = linkedSetOf<Long>()
-        for (off in offsets) {
-            if (distractors.size >= 4) break
-            val cand = expected + off * sc.scaleY
-            if (cand > 0 && cand != expected) distractors.add(cand)
-        }
-        if (distractors.size < 4) return null
-
-        val allValues = (listOf(expected) + distractors).shuffled(rng)
+        val trailingStep = gcdLong(baseUnits, stepUnits) * sc.scaleY.coerceAtLeast(1L)
+        val optBuilt = NumericOptionBuilder.buildLongOptions(
+            answer = expected,
+            step = trailingStep,
+            plausibleMistakes = emptyList(),
+            rng = rng,
+            allowNegative = false,
+        ) ?: return null
+        val allValues = optBuilt.map { it.text.toLong() }
         if (!InductiveVerifier.verifyLinearTable(points, targetX, allValues, expected)) return null
 
         fun fmtY(v: Long): String {
@@ -419,16 +435,15 @@ class InductiveGenerator(
         val targetX = listOf(5L, 6L)[rng.nextInt(2)]
         val expected = (a * targetX * targetX + b * targetX + c) * sc.scaleY
 
-        val offsets = listOf(-3L, -2L, -1L, 1L, 2L, 3L).shuffled(rng)
-        val distractors = linkedSetOf<Long>()
-        for (off in offsets) {
-            if (distractors.size >= 4) break
-            val cand = expected + off * sc.scaleY
-            if (cand > 0 && cand != expected) distractors.add(cand)
-        }
-        if (distractors.size < 4) return null
-
-        val allValues = (listOf(expected) + distractors).shuffled(rng)
+        val trailingStep = gcdLong(gcdLong(a, b), c) * sc.scaleY.coerceAtLeast(1L)
+        val optBuilt = NumericOptionBuilder.buildLongOptions(
+            answer = expected,
+            step = trailingStep,
+            plausibleMistakes = emptyList(),
+            rng = rng,
+            allowNegative = false,
+        ) ?: return null
+        val allValues = optBuilt.map { it.text.toLong() }
         if (!InductiveVerifier.verifyLinearTable(points, targetX, allValues, expected)) return null
 
         fun fmtY(v: Long): String {
@@ -522,5 +537,16 @@ class InductiveGenerator(
             sourceNote = raw.sourceNote,
             reviewed = raw.reviewed,
         )
+    }
+
+    private fun gcdLong(a: Long, b: Long): Long {
+        var x = kotlin.math.abs(a)
+        var y = kotlin.math.abs(b)
+        while (y != 0L) {
+            val t = x % y
+            x = y
+            y = t
+        }
+        return x.coerceAtLeast(1L)
     }
 }

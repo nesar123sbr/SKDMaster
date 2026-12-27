@@ -377,14 +377,18 @@ private fun buildShapePath(shape: ShapeType, c: Offset, r: Float): Path = Path()
             close()
         }
         ShapeType.L_SHAPE -> {
-            // Chiral L: vertical stem left, foot extending right
-            val t = r * 0.55f
-            moveTo(c.x - r * 0.8f, c.y - r * 0.9f)
-            lineTo(c.x - r * 0.8f + t, c.y - r * 0.9f)
-            lineTo(c.x - r * 0.8f + t, c.y + r * 0.9f - t)
-            lineTo(c.x + r * 0.85f, c.y + r * 0.9f - t)
-            lineTo(c.x + r * 0.85f, c.y + r * 0.9f)
-            lineTo(c.x - r * 0.8f, c.y + r * 0.9f)
+            // Chiral L with distinct ~2:1 arm ratio (vertical stem 1.90r vs horizontal foot 0.95r)
+            val t = r * 0.40f
+            val xLeft = c.x - r * 0.48f
+            val xRight = c.x + r * 0.47f
+            val yTop = c.y - r * 0.95f
+            val yBottom = c.y + r * 0.95f
+            moveTo(xLeft, yTop)
+            lineTo(xLeft + t, yTop)
+            lineTo(xLeft + t, yBottom - t)
+            lineTo(xRight, yBottom - t)
+            lineTo(xRight, yBottom)
+            lineTo(xLeft, yBottom)
             close()
         }
         ShapeType.PLUS -> {

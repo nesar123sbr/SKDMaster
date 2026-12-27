@@ -68,4 +68,27 @@ Acuan batas lulus (`docs/TUGAS_V4.md` bagian 8):
 *Catatan: seluruh submateri statis lama TWK & TKP akan ditulis ulang / diganti batch baru di R2–R3 sampai lolos penuh batas Tebak Curang & pengklasifikasi tanpa stem; sementara seluruh generator & template diperbaiki langsung di R1.*
 
 ## 2. SESUDAH Perbaikan
-*(Diperbarui setelah perbaikan R1, R2, dan R3–R5.)*
+
+### A. Generator & Template R1 (2.000 seed per entri — **47/47 LULUS**)
+
+Diperbaiki pada Batch A R1 (`FiguralGenerators.kt`, `FiguralCanvas.kt`, `TextGenerators.kt`, `NumericGenerators.kt`, `NumericOptionBuilder.kt`, `WordProblemGenerator.kt`, `LogicGenerators.kt`, `twk_facts.json`, `bahasa_indonesia.json`, `pack_dinamis_numerik_2026.json`). Seluruh **47/47 entri generator & template** lolos semua heuristik Tebak Curang (`checkBank`):
+
+| Kelompok | Entri | Hasil Sebelum | Hasil Sesudah (2.000 seed) |
+|---|---|---|---|
+| Figural Analogi | `d1`, `d2`, `d3` | GAGAL (`MOST_FREQUENT_ATTRIBUTE = 0,916–1,000`) | **LULUS** (3/3) |
+| Figural Matriks | `d2`, `d3` | GAGAL `d2` (`0,492` bias `shapes[2]`) | **LULUS** (2/2) |
+| Figural Serial | `d1`, `d2`, `d3` | GAGAL (`1,000`) | **LULUS** (3/3) |
+| Penalaran Analitis | `d1`, `d2`, `d3` | LULUS | **LULUS** (3/3) |
+| Penalaran Induktif | `d1`, `d2` | GAGAL (`MIDDLE_VALUE = 0,604–0,615`, `MOST_SIMILAR_STEM = 0,343`) | **LULUS** (2/2; `gcdLong` menyamakan kelipatan digit akhir) |
+| Silogisme | `d1`, `d2`, `d3` | GAGAL (`MOST_SIMILAR_STEM = 0,593–0,960`, `LONGEST = 0,353–0,502`) | **LULUS** (3/3; opsi panjang seragam 15 kar + sinonim premis) |
+| Berhitung | `d1`, `d2`, `d3` | GAGAL (`MIDDLE_VALUE = 0,517–0,644`) | **LULUS** (3/3; `NumericOptionBuilder` rank 0..4 merata) |
+| Perbandingan Kuantitatif | `d1`, `d2`, `d3` | GAGAL (`LETTER_POSITION = 0,372–0,570`) | **LULUS** (3/3; `P>Q`/`P<Q`/`P=Q`/`ND` seimbang ~25%) |
+| Deret Angka | `d1`, `d2`, `d3` | GAGAL (`MIDDLE_VALUE = 0,471–0,494`) | **LULUS** (3/3) |
+| Soal Cerita | `d1`, `d2`, `d3` | GAGAL (`MIDDLE_VALUE = 0,459–0,861`) | **LULUS** (3/3) |
+| Bahasa Indonesia Gen | `d1`, `d2`, `d3` | GAGAL (`COMMA_WORD_POSITION = 0,964–0,974`, `SHORTEST = 0,408–0,426`) | **LULUS** (3/3; campur 1-kata/all-baku/all-tidak-baku & panjang kalimat efektif setara) |
+| TWK Tabel Fakta | `BELA_NEGARA`, `EMPAT_KONSENSUS`, `INTEGRITAS`, `NASIONALISME` (d1–d3) | GAGAL `BELA_NEGARA` (`SHORTEST = 0,460–0,481`) | **LULUS** (12/12) |
+| Template Numerik | `berpapasan`, `diskon`, `kerjasama`, `persen` | GAGAL 3/4 (`MIDDLE_VALUE = 0,973–0,999`, `MOST_SIMILAR_STEM = 0,422`) | **LULUS** (4/4; step 60 mnt di berpapasan, `shift` di diskon/persen) |
+| Format Aljabar (C12) | `PERBANDINGAN_KUANTITATIF` (`500 seed/item`) | Ada `"+ -"` (`tiu-pk-gen-03@9`) | **0 temuan** `"+ -"` atau `"+ (-"` |
+
+- **Bank soal statis lama**: masih **17/18 submateri GAGAL** (lihat Bagian 1.B); belum diubah di Batch A dan akan ditulis ulang/diganti pada R2–R3 tanpa melonggarkan batas.
+- `R1GeneratorRegressionTest`: **2/2 LULUS** (`algebraFormatterNeverEmitsPlusMinus`, `numericOptionBuilderDistributesCorrectRankUniformly`).

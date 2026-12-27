@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_dinamis_numerik_2026",
   "title": "Paket Dinamis TIU Numerik 2026",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "tiu-cerita-tpl-berpapasan-01",
@@ -17,21 +17,24 @@
         "v2": {"type": "int", "min": 30, "max": 80, "step": 5},
         "t": {"type": "int", "min": 2, "max": 5},
         "h0": {"type": "int", "min": 6, "max": 11},
+        "shift": {"type": "int", "min": 0, "max": 4},
         "n1": {"type": "choice", "pool": "names"},
         "n2": {"type": "choice", "pool": "names", "distinctFrom": ["n1"]}
       },
       "derived": {
         "d": "(v1+v2)*t",
-        "tiba": "h0*60+t*60"
+        "tiba": "h0*60+t*60",
+        "base": "tiba - shift * 60"
       },
-      "constraints": ["v1 != v2", "d <= 600"],
+      "constraints": ["v1 != v2", "d <= 600", "base >= 360"],
       "stem": "Jarak Kota P ke Kota Q adalah {d} km. Pukul {clock(h0*60)}, {n1} berangkat dari Kota P dengan kecepatan {v1} km/jam dan pada saat yang sama {n2} berangkat dari Kota Q menuju Kota P dengan kecepatan {v2} km/jam. Pukul berapa mereka berpapasan?",
       "answer": {"value": "tiba", "format": "clock"},
       "distractors": [
-        {"value": "tiba+30", "format": "clock"},
-        {"value": "tiba-30", "format": "clock"},
-        {"value": "tiba+60", "format": "clock"},
-        {"value": "h0*60+round(d*60/max(v1,v2))", "format": "clock"}
+        {"value": "base", "format": "clock"},
+        {"value": "base+60", "format": "clock"},
+        {"value": "base+120", "format": "clock"},
+        {"value": "base+180", "format": "clock"},
+        {"value": "base+240", "format": "clock"}
       ],
       "explanation": "Waktu berpapasan = {d} / ({v1} + {v2}) = {t} jam. Berangkat pukul {clock(h0*60)}, sehingga mereka berpapasan pukul {clock(tiba)}.",
       "reviewed": true
@@ -46,20 +49,23 @@
       "params": {
         "harga": {"type": "int", "min": 50000, "max": 450000, "step": 10000},
         "persen": {"type": "int", "min": 10, "max": 45, "step": 5},
+        "shift": {"type": "int", "min": 0, "max": 4},
         "barang": {"type": "choice", "pool": "items"}
       },
       "derived": {
         "potongan": "harga*persen/100",
-        "bayar": "harga-potongan"
+        "bayar": "harga-potongan",
+        "base": "bayar - shift * 5000"
       },
-      "constraints": ["bayar > 0"],
+      "constraints": ["bayar > 0", "base > 0"],
       "stem": "Harga sebuah {barang} adalah {rupiah(harga)} dan mendapat potongan harga {persen}%. Berapakah jumlah yang harus dibayar?",
       "answer": {"value": "bayar", "format": "rupiah"},
       "distractors": [
-        {"value": "bayar+5000", "format": "rupiah"},
-        {"value": "bayar-5000", "format": "rupiah"},
-        {"value": "potongan", "format": "rupiah"},
-        {"value": "bayar+10000", "format": "rupiah"}
+        {"value": "base", "format": "rupiah"},
+        {"value": "base+5000", "format": "rupiah"},
+        {"value": "base+10000", "format": "rupiah"},
+        {"value": "base+15000", "format": "rupiah"},
+        {"value": "base+20000", "format": "rupiah"}
       ],
       "explanation": "Potongan harga = {persen}% × {rupiah(harga)} = {rupiah(potongan)}. Harga bayar = {rupiah(harga)} - {rupiah(potongan)} = {rupiah(bayar)}.",
       "reviewed": true
@@ -105,20 +111,23 @@
       "params": {
         "p": {"type": "int", "min": 10, "max": 65, "step": 5},
         "n": {"type": "int", "min": 40, "max": 400, "step": 20},
-        "k": {"type": "int", "min": 5, "max": 95, "step": 5}
+        "k": {"type": "int", "min": 5, "max": 95, "step": 5},
+        "shift": {"type": "int", "min": 0, "max": 4}
       },
       "derived": {
         "bagian": "p*n/100",
-        "hasil": "bagian+k"
+        "hasil": "bagian+k",
+        "base": "hasil - shift * 5"
       },
-      "constraints": ["(p*n) % 100 == 0"],
+      "constraints": ["(p*n) % 100 == 0", "base > 0"],
       "stem": "Hasil dari {p}% dari {n} ditambah {k} adalah...",
       "answer": {"value": "hasil", "format": "int"},
       "distractors": [
-        {"value": "hasil+5", "format": "int"},
-        {"value": "hasil-5", "format": "int"},
-        {"value": "hasil+10", "format": "int"},
-        {"value": "bagian", "format": "int"}
+        {"value": "base", "format": "int"},
+        {"value": "base+5", "format": "int"},
+        {"value": "base+10", "format": "int"},
+        {"value": "base+15", "format": "int"},
+        {"value": "base+20", "format": "int"}
       ],
       "explanation": "{p}% × {n} = {bagian}, kemudian {bagian} + {k} = {hasil}.",
       "reviewed": true

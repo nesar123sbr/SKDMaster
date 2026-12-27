@@ -448,69 +448,35 @@ class WordProblemGenerator(
 
     private fun fmtClock(min: Int): String? = ValueFormatter.format(EvalValue.Num(Rational.of(min)), "clock")
 
-    private fun buildIntOptions(ans: Int, unit: String, candidates: List<Int>, rng: Random): List<ResolvedOption>? {
-        val dist = linkedSetOf<Int>()
-        for (c in candidates) {
-            if (dist.size >= 4) break
-            if (c > 0 && c != ans) dist.add(c)
-        }
-        var d = 1
-        while (dist.size < 4 && d <= 20) {
-            if (ans + d > 0) dist.add(ans + d)
-            if (dist.size < 4 && ans - d > 0) dist.add(ans - d)
-            d++
-        }
-        if (dist.size < 4) return null
-        fun fmt(v: Int): String = if (unit.isBlank()) "$v" else "$v $unit"
-        return buildList {
-            add(ResolvedOption("ans", fmt(ans), 5))
-            dist.take(4).forEachIndexed { i, v -> add(ResolvedOption("d${i + 1}", fmt(v), 0)) }
-        }.shuffled(rng)
-    }
+    private fun buildIntOptions(ans: Int, unit: String, candidates: List<Int>, rng: Random): List<ResolvedOption>? =
+        NumericOptionBuilder.buildLongOptions(
+            answer = ans.toLong(),
+            step = 2L,
+            plausibleMistakes = candidates.map { it.toLong() },
+            rng = rng,
+            unit = unit,
+            allowNegative = false,
+        )
 
     private fun buildRupiahOptions(ans: Int, candidates: List<Int>, rng: Random): List<ResolvedOption>? {
-        val ansFmt = fmtRupiah(ans) ?: return null
-        val dist = linkedSetOf<String>()
-        for (c in candidates) {
-            if (dist.size >= 4) break
-            if (c > 0 && c != ans) fmtRupiah(c)?.let { if (it != ansFmt) dist.add(it) }
-        }
-        var step = 5_000
-        while (dist.size < 4 && step <= 100_000) {
-            for (v in listOf(ans + step, ans - step)) {
-                if (dist.size >= 4) break
-                if (v > 0 && v != ans) fmtRupiah(v)?.let { if (it != ansFmt) dist.add(it) }
-            }
-            step += 5_000
-        }
-        if (dist.size < 4) return null
-        return buildList {
-            add(ResolvedOption("ans", ansFmt, 5))
-            dist.take(4).forEachIndexed { i, t -> add(ResolvedOption("d${i + 1}", t, 0)) }
-        }.shuffled(rng)
+        val step = if (ans >= 100_000) 10_000L else if (ans >= 10_000) 5_000L else 500L
+        return NumericOptionBuilder.buildRationalOptions(
+            answer = Rational.of(ans),
+            format = "rupiah",
+            step = Rational.of(step),
+            plausibleMistakes = candidates.filter { it > 0 }.map { Rational.of(it) },
+            rng = rng,
+            allowNegative = false,
+        )
     }
 
-    private fun buildClockOptions(ansMin: Int, candidates: List<Int>, rng: Random): List<ResolvedOption>? {
-        val ansFmt = fmtClock(ansMin) ?: return null
-        val dist = linkedSetOf<String>()
-        for (c in candidates) {
-            if (dist.size >= 4) break
-            if (c in 0 until 1440 && c != ansMin) fmtClock(c)?.let { if (it != ansFmt) dist.add(it) }
-        }
-        var off = 15
-        while (dist.size < 4 && off <= 180) {
-            for (v in listOf(ansMin + off, ansMin - off)) {
-                if (dist.size >= 4) break
-                if (v in 0 until 1440 && v != ansMin) fmtClock(v)?.let { if (it != ansFmt) dist.add(it) }
-            }
-            off += 15
-        }
-        if (dist.size < 4) return null
-        return buildList {
-            add(ResolvedOption("ans", ansFmt, 5))
-            dist.take(4).forEachIndexed { i, t -> add(ResolvedOption("d${i + 1}", t, 0)) }
-        }.shuffled(rng)
-    }
+    private fun buildClockOptions(ansMin: Int, candidates: List<Int>, rng: Random): List<ResolvedOption>? =
+        NumericOptionBuilder.buildClockOptions(
+            answerMin = ansMin,
+            stepMin = 30,
+            plausibleMistakes = candidates,
+            rng = rng,
+        )
 
     private fun gcdInt(a: Int, b: Int): Int {
         var x = kotlin.math.abs(a)
