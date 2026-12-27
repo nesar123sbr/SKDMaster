@@ -12,15 +12,17 @@ data class SeenVariationInfo(
 )
 
 /**
- * Resolves a candidate question while enforcing:
+ * Resolves a candidate question while enforcing strict anti-repeat rules (TUGAS V4 Section 7):
  * 1. Hard exclusion of reported-wrong variation fingerprints and in-session duplicates.
- * 2. Soft avoidance of generator/template variations seen in the last [RECENT_SESSION_WINDOW] (10) sessions.
- * 3. Graceful fallback to the least-recently-seen variation if every seed attempt lands on recent variations.
+ * 2. Permanent exclusion of any variation fingerprint present in [permanentlyExposedKeys] ("VAR:<fp>")
+ *    or static ID ("STATIC:<id>") when [allowRepeat] is false.
+ * 3. Soft avoidance of generator/template variations seen in the last [RECENT_SESSION_WINDOW] sessions
+ *    ONLY when [allowRepeat] is false; NEVER silently recycles an already-exposed variation!
  */
 object VariationMemoryResolver {
 
     const val RECENT_SESSION_WINDOW = 10
-    private const val MAX_VARIATION_ATTEMPTS = 32
+    private const val MAX_VARIATION_ATTEMPTS = 64
 
     fun resolveWithMemory(
         candidate: StoredQuestion,
@@ -30,10 +32,11 @@ object VariationMemoryResolver {
         blockedVariationFingerprints: Set<String>,
         seenVariations: Map<String, SeenVariationInfo>,
         currentSessionSeq: Int,
+        permanentlyExposedKeys: Set<String> = emptySet(),
+        allowRepeat: Boolean = false,
         resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
     ): Pair<Long, ResolvedQuestion>? {
         val maxTries = if (candidate.kind == QuestionKind.STATIC) 1 else MAX_VARIATION_ATTEMPTS
-        var bestFallback: Triple<Long, ResolvedQuestion, SeenVariationInfo>? = null
 
         for (retry in 0 until maxTries) {
             val seed = if (retry == 0) {
@@ -47,24 +50,19 @@ object VariationMemoryResolver {
             if (resolved.renderedDedupKey() in seenRendered) continue
 
             if (candidate.kind == QuestionKind.STATIC) {
+                if (!allowRepeat && "STATIC:${candidate.id}" in permanentlyExposedKeys) return null
                 return seed to resolved
             }
 
-            val seenInfo = seenVariations[fp]
-            val isRecent = seenInfo != null && (currentSessionSeq - seenInfo.lastSessionSeq) < RECENT_SESSION_WINDOW
-            if (!isRecent) {
-                return seed to resolved
+            if (!allowRepeat) {
+                if ("VAR:$fp" in permanentlyExposedKeys) continue
+                val seenInfo = seenVariations[fp]
+                if (seenInfo != null) continue
             }
 
-            // Track the oldest (least-recently-seen) candidate as fallback
-            val prev = bestFallback
-            if (prev == null ||
-                seenInfo.lastSessionSeq < prev.third.lastSessionSeq ||
-                (seenInfo.lastSessionSeq == prev.third.lastSessionSeq && seenInfo.lastSeenAt < prev.third.lastSeenAt)
-            ) {
-                bestFallback = Triple(seed, resolved, seenInfo)
-            }
+            return seed to resolved
         }
-        return bestFallback?.let { it.first to it.second }
+        // Honest exhaustion: NEVER silently recycle an already-seen variation!
+        return null
     }
 }

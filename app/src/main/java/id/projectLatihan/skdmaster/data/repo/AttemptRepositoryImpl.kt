@@ -122,6 +122,7 @@ class AttemptRepositoryImpl @Inject constructor(
         val enableSpaced = request.mode == AttemptMode.PRACTICE_TOPIC || request.mode == AttemptMode.MINI_QUIZ
         val deckSeenStaticIds = if (applyDeck) database.questionMemoryDao().getAllDeckSeenIds().toSet() else emptySet()
         val seenVariations = loadSeenVariations()
+        val exposedKeys = database.exposureLedgerDao().getAllKeys().toSet()
         val currentSessionSeq = database.questionMemoryDao().getMaxSessionSeq() + 1
 
         val targetLimit = if (request.mode == AttemptMode.PRACTICE_PACK) {
@@ -129,6 +130,9 @@ class AttemptRepositoryImpl @Inject constructor(
         } else {
             request.questionCount.coerceAtMost(eligibleMetas.size)
         }
+        val allowRepeat = request.mode == AttemptMode.PRACTICE_PACK ||
+            request.source == QuestionSourceFilter.WRONG_BEFORE ||
+            request.source == QuestionSourceFilter.BOOKMARKED
 
         val orderedMetas = WeightedQuestionSelector.selectOrdered(
             candidates = eligibleMetas,
@@ -141,14 +145,19 @@ class AttemptRepositoryImpl @Inject constructor(
                 boostWeakSubCategories = request.boostWeakSubCategories,
                 applyStaticDeck = applyDeck,
                 enableSpacedRepetition = enableSpaced,
+                excludeSealedForTryOut = request.mode != AttemptMode.LIVE_TEST && !allowRepeat,
+                permanentlyExposedKeys = exposedKeys,
+                allowRepeat = allowRepeat,
             ),
             nowEpochMs = now,
             subCategoryWeakness = weaknessMap,
-            maxCount = (targetLimit * 2).coerceAtLeast(targetLimit + 20).coerceAtMost(eligibleMetas.size),
+            maxCount = (targetLimit * 3).coerceAtLeast(targetLimit + 30).coerceAtMost(eligibleMetas.size),
             rng = rng,
             deckSeenStaticIds = deckSeenStaticIds,
         )
-        require(orderedMetas.isNotEmpty()) { "Tidak ada soal yang cocok dengan filter sumber/tingkat ini." }
+        require(orderedMetas.isNotEmpty()) {
+            "Stok soal baru habis untuk filter ini. Gunakan riwayat atau tombol \"Ulangi yang Salah\" untuk mengerjakan soal lama."
+        }
 
         val payloadsById = questionRepository.getQuestionsByIds(orderedMetas.map { it.id }).associateBy { it.id }
         val ordered = orderedMetas.mapNotNull { payloadsById[it.id] }
@@ -163,9 +172,13 @@ class AttemptRepositoryImpl @Inject constructor(
             blockedVariationFingerprints = blockedFingerprints,
             seenVariations = seenVariations,
             currentSessionSeq = currentSessionSeq,
+            permanentlyExposedKeys = exposedKeys,
+            allowRepeat = allowRepeat,
         )
         val items = resolvedPairs.map { it.first }
-        require(items.isNotEmpty()) { "Tidak ada soal valid yang dapat disiapkan." }
+        require(items.isNotEmpty()) {
+            "Stok variasi soal baru habis untuk filter ini (tidak didaur ulang diam-diam)."
+        }
 
         val threshold = skdConfig.thresholdFor(request.profile)
         val attemptEntity = AttemptEntity(
@@ -187,22 +200,11 @@ class AttemptRepositoryImpl @Inject constructor(
             packId = request.packId,
         )
 
+        // Note: exposure_ledger is written ONLY when items are actually displayed (markItemDisplayed),
+        // so unused reservations in abandoned sessions are never permanently burned!
         database.withTransaction {
             database.attemptDao().insertAttempt(attemptEntity)
             database.attemptDao().insertItems(items)
-            recordQuestionMemory(
-                resolvedQuestions = resolvedPairs.map { it.second },
-                eligibleStaticIdsBySub = if (applyDeck) {
-                    eligibleMetas.filter { it.kind == QuestionKind.STATIC }
-                        .groupBy({ it.subCategory.name }, { it.id })
-                } else {
-                    emptyMap()
-                },
-                prevDeckSeenIds = deckSeenStaticIds,
-                recordStaticDeck = applyDeck,
-                currentSessionSeq = currentSessionSeq,
-                nowEpochMs = now,
-            )
         }
         attemptId
     }
@@ -232,7 +234,7 @@ class AttemptRepositoryImpl @Inject constructor(
         val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
         val seenVariations = loadSeenVariations()
         val currentSessionSeq = database.questionMemoryDao().getMaxSessionSeq() + 1
-        // Deck-of-cards is explicitly EXEMPT for "Ulangi yang Salah"
+        // Explicit repeat mode ("Ulangi yang Salah"): allowRepeat = true bypasses exposure_ledger
         val resolvedPairs = resolveUniqueItems(
             candidates = candidates.shuffled(rng),
             attemptId = attemptId,
@@ -241,6 +243,7 @@ class AttemptRepositoryImpl @Inject constructor(
             blockedVariationFingerprints = blockedFingerprints,
             seenVariations = seenVariations,
             currentSessionSeq = currentSessionSeq,
+            allowRepeat = true,
         )
         val items = resolvedPairs.map { it.first }
         require(items.isNotEmpty()) { "Gagal menyiapkan ulang soal yang salah." }
@@ -291,6 +294,10 @@ class AttemptRepositoryImpl @Inject constructor(
             .observeTargetIds(LessonRepositoryImpl.BOOKMARK_TYPE_QUESTION)
             .first()
             .toSet()
+        val exposedKeys = database.exposureLedgerDao().getAllKeys().toSet()
+        val allowRepeat = request.mode == AttemptMode.PRACTICE_PACK ||
+            request.source == QuestionSourceFilter.WRONG_BEFORE ||
+            request.source == QuestionSourceFilter.BOOKMARKED
         WeightedQuestionSelector.filterEligible(
             candidates = eligible,
             statsById = statsById,
@@ -300,6 +307,9 @@ class AttemptRepositoryImpl @Inject constructor(
                 difficulties = request.difficulties,
                 onlyReviewed = request.onlyReviewed,
                 boostWeakSubCategories = false,
+                excludeSealedForTryOut = request.mode != AttemptMode.LIVE_TEST && !allowRepeat,
+                permanentlyExposedKeys = exposedKeys,
+                allowRepeat = allowRepeat,
             ),
         ).size
     }
@@ -323,11 +333,13 @@ class AttemptRepositoryImpl @Inject constructor(
     ): LiveTestAvailability = withContext(dispatchers.io) {
         questionRepository.ensureBundledPacksLoaded()
         val eligible = questionRepository.getEligibleQuestions(onlyReviewed = onlyReviewed)
+        val exposedKeys = database.exposureLedgerDao().getAllKeys().toSet()
         LiveTestComposer.inspectAvailability(
             config = skdConfig,
             scope = scope,
             eligibleQuestions = eligible,
             useVisualImpairmentDuration = useVisualImpairmentDuration,
+            permanentlyExposedKeys = exposedKeys,
         )
     }
 
@@ -349,6 +361,7 @@ class AttemptRepositoryImpl @Inject constructor(
         val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
         val deckSeenStaticIds = database.questionMemoryDao().getAllDeckSeenIds().toSet()
         val seenVariations = loadSeenVariations()
+        val exposedKeys = database.exposureLedgerDao().getAllKeys().toSet()
         val currentSessionSeq = database.questionMemoryDao().getMaxSessionSeq() + 1
         val result = LiveTestComposer.compose(
             config = skdConfig,
@@ -364,6 +377,7 @@ class AttemptRepositoryImpl @Inject constructor(
             deckSeenStaticIds = deckSeenStaticIds,
             seenVariations = seenVariations,
             currentSessionSeq = currentSessionSeq,
+            permanentlyExposedKeys = exposedKeys,
             resolve = { q, seed ->
                 resolutionService.resolve(q, seed, ResolveContext(isLiveTest = true))
             },
@@ -510,6 +524,54 @@ class AttemptRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun markItemDisplayed(attemptId: String, itemId: String) {
+        withContext(dispatchers.io) {
+            val item = database.attemptDao().getItem(itemId) ?: return@withContext
+            val attempt = database.attemptDao().getAttempt(attemptId) ?: return@withContext
+            val resolved = runCatching {
+                json.decodeFromString(ResolvedQuestion.serializer(), item.resolvedJson)
+            }.getOrNull() ?: return@withContext
+            val now = clock.nowEpochMs()
+            val exposureKey = if (resolved.kind == QuestionKind.STATIC) {
+                "STATIC:${item.questionId}"
+            } else {
+                "VAR:${resolved.variationFingerprint()}"
+            }
+            val meta = database.questionDao().getById(item.questionId)
+            database.exposureLedgerDao().insertIgnore(
+                id.projectLatihan.skdmaster.data.db.ExposureLedgerEntity(
+                    exposureKey = exposureKey,
+                    questionId = item.questionId,
+                    familyId = meta?.familyId?.ifBlank { item.questionId } ?: item.questionId,
+                    conceptId = meta?.conceptId?.ifBlank { resolved.subCategory.name } ?: resolved.subCategory.name,
+                    kind = resolved.kind.name,
+                    subCategory = resolved.subCategory.name,
+                    displayedAt = now,
+                    attemptId = attemptId,
+                    mode = attempt.mode,
+                ),
+            )
+            if (resolved.kind != QuestionKind.STATIC) {
+                val seq = database.questionMemoryDao().getMaxSessionSeq() + 1
+                database.questionMemoryDao().upsertSeenVariations(
+                    listOf(
+                        SeenVariationEntity(
+                            fingerprint = resolved.variationFingerprint(),
+                            questionId = item.questionId,
+                            subCategory = resolved.subCategory.name,
+                            lastSessionSeq = seq,
+                            lastSeenAt = now,
+                        ),
+                    ),
+                )
+            } else {
+                database.questionMemoryDao().upsertDeckSeen(
+                    listOf(QuestionDeckSeenEntity(resolved.subCategory.name, item.questionId, now)),
+                )
+            }
+        }
+    }
+
     override suspend fun updateCurrentPosition(attemptId: String, position: Int) {
         withContext(dispatchers.io) {
             database.attemptDao().updateCurrentPosition(attemptId, position)
@@ -567,6 +629,8 @@ class AttemptRepositoryImpl @Inject constructor(
         blockedVariationFingerprints: Set<String> = emptySet(),
         seenVariations: Map<String, SeenVariationInfo> = emptyMap(),
         currentSessionSeq: Int = 1,
+        permanentlyExposedKeys: Set<String> = emptySet(),
+        allowRepeat: Boolean = false,
     ): List<Pair<AttemptItemEntity, ResolvedQuestion>> {
         val seenRendered = HashSet<String>()
         val items = mutableListOf<Pair<AttemptItemEntity, ResolvedQuestion>>()
@@ -582,6 +646,8 @@ class AttemptRepositoryImpl @Inject constructor(
                 blockedVariationFingerprints = blockedVariationFingerprints,
                 seenVariations = seenVariations,
                 currentSessionSeq = currentSessionSeq,
+                permanentlyExposedKeys = permanentlyExposedKeys,
+                allowRepeat = allowRepeat,
                 resolve = { q, seed -> resolutionService.resolve(q, seed, ctx) },
             ) ?: continue
             val (qSeed, resolved) = chosen
@@ -647,23 +713,10 @@ class AttemptRepositoryImpl @Inject constructor(
             .filter { it.kind == QuestionKind.STATIC }
             .groupBy { it.subCategory.name }
 
+        // Permanent anti-repeat (V4 Section 7): NEVER silently clear/reset the deck cycle!
         for ((subName, drawn) in drawnStaticBySub) {
-            val allSubIds = eligibleStaticIdsBySub[subName]?.toSet().orEmpty()
             val drawnIds = drawn.map { it.questionId }.toSet()
-            val combinedSeen = prevDeckSeenIds + drawnIds
-            val completedCycle = allSubIds.isNotEmpty() && allSubIds.all { it in combinedSeen }
-            if (completedCycle) {
-                memoryDao.clearDeckForSubCategory(subName)
-                // If this draw already wrapped into the new cycle, keep only items drawn past the wrap
-                val wrappedCarry = drawnIds.filter { it in prevDeckSeenIds }
-                if (wrappedCarry.isNotEmpty()) {
-                    memoryDao.upsertDeckSeen(
-                        wrappedCarry.map { qid ->
-                            QuestionDeckSeenEntity(subName, qid, nowEpochMs)
-                        },
-                    )
-                }
-            } else {
+            if (drawnIds.isNotEmpty()) {
                 memoryDao.upsertDeckSeen(
                     drawnIds.map { qid ->
                         QuestionDeckSeenEntity(subName, qid, nowEpochMs)

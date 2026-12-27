@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-27",
-  "phase": "R1",
+  "phase": "R2",
   "milestones": {
     "M1": { "twkTarget": 750, "tkpTarget": 900, "perSubMin": 150, "achieved": false },
     "M2": { "twkTarget": 1500, "tkpTarget": 1800, "perSubMin": 250, "achieved": false }
@@ -11,7 +11,7 @@
     "INTEGRITAS": 25,
     "BELA_NEGARA": 25,
     "EMPAT_KONSENSUS": 25,
-    "BAHASA_INDONESIA": 22,
+    "BAHASA_INDONESIA": 21,
     "PELAYANAN_PUBLIK": 24,
     "JEJARING_KERJA": 24,
     "SOSIAL_BUDAYA": 24,
@@ -20,21 +20,39 @@
     "ANTI_RADIKALISME": 24
   },
   "acceptedGeneratorCounts": {
-    "SILOGISME": 6,
-    "INDUKTIF": 6,
-    "ANALITIS": 6,
-    "BERHITUNG": 7,
-    "DERET_ANGKA": 7,
-    "PERBANDINGAN_KUANTITATIF": 6,
-    "SOAL_CERITA": 16,
-    "FIGURAL_SERIAL": 4,
-    "FIGURAL_ANALOGI": 3,
-    "FIGURAL_MATRIKS": 3
+    "SILOGISME": 13,
+    "INDUKTIF": 10,
+    "ANALITIS": 8,
+    "BERHITUNG": 10,
+    "DERET_ANGKA": 15,
+    "PERBANDINGAN_KUANTITATIF": 10,
+    "SOAL_CERITA": 25,
+    "FIGURAL_SERIAL": 8,
+    "FIGURAL_ANALOGI": 8,
+    "FIGURAL_MATRIKS": 10
   },
-  "rejectedHistory": [],
-  "batchesCompleted": [],
+  "uniqueTiuVariations": {
+    "ANALITIS": 4503,
+    "BERHITUNG": 3733,
+    "DERET_ANGKA": 2368,
+    "FIGURAL_ANALOGI": 3934,
+    "FIGURAL_MATRIKS": 3174,
+    "FIGURAL_SERIAL": 3190,
+    "INDUKTIF": 2204,
+    "PERBANDINGAN_KUANTITATIF": 1814,
+    "SILOGISME": 1865,
+    "SOAL_CERITA": 10553,
+    "TOTAL": 37338
+  },
+  "rejectedHistory": [
+    { "item": "bakuPairs: alpa/alfa, bus/bis, formal/formil", "reason": "Homonim baku / istilah hukum teknis di KBBI; diganti kuesioner/kuisioner, masjid/mesjid, saksama/seksama" }
+  ],
+  "batchesCompleted": [
+    { "batch": "R2-STATIC-REWRITE", "accepted": 271, "notes": "12 file paket statis dirapikan mengikuti PANDUAN_SOAL.md; 18/18 submateri lulus checkBank (heuristik + Naive Bayes)" },
+    { "batch": "R2-TIU-EXPAND", "accepted": 37338, "notes": "10/10 generator TIU memenuhi batas minimum jenis & >= 1.814 variasi unik/submateri (total 37.338)" }
+  ],
   "nextBatch": {
-    "stage": "R1_FIX_AND_QUALITY_GATE",
-    "target": "Perbaiki C1-C12, bangun Tebak Curang & checkBank, lalu perluas generator TIU (R2)"
+    "stage": "R3_LEARNING_SYSTEM_AND_M1",
+    "target": "Isian tanggal ujian 2 Feb 2027, Diagnostik awal, Latihan Hari Ini, Yakin/Ragu/Tebak, Buku Kesalahan, pembahasan terstruktur, dan pabrik soal TWK/TKP menuju M1 (TWK>=750, TKP>=900)"
   }
 }

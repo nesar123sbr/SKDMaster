@@ -74,7 +74,7 @@ interface QuestionRepository {
     suspend fun markQuestionReportedWrong(questionId: String)
     suspend fun clearQuestionReportedWrong(questionId: String)
     suspend fun getReportedWrongIds(): List<String>
-    suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String)
+    suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String, reason: String = "")
     suspend fun getReportedVariationFingerprints(): Set<String>
     suspend fun getReportedVariations(): List<ReportedVariationRecord>
     suspend fun clearReportedVariation(fingerprint: String)
@@ -111,6 +111,7 @@ interface AttemptRepository {
 
     suspend fun toggleFlag(itemId: String, flagged: Boolean)
     suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long)
+    suspend fun markItemDisplayed(attemptId: String, itemId: String)
     suspend fun updateCurrentPosition(attemptId: String, position: Int)
     suspend fun createConfiguredPracticeAttempt(request: PracticeAttemptRequest): String
     suspend fun createWrongRetryAttempt(sourceAttemptId: String): String

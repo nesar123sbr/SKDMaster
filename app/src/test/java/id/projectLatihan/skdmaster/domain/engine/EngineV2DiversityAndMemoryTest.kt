@@ -176,8 +176,8 @@ class EngineV2DiversityAndMemoryTest {
         val fig3 = (0 until 30).mapNotNull {
             figGen.generate(RawQuestionJson("f3", "GENERATOR", "TIU", "FIGURAL_SERIAL", difficulty = 3, generator = "figural.serial"), it.toLong())
         }
-        assertTrue(fig1.none { it.explanation.contains("lingkaran kecil") })
-        assertTrue(fig3.any { it.explanation.contains("lingkaran kecil") })
+        assertTrue(fig1.none { it.explanation.contains("kecil bergerak") })
+        assertTrue(fig3.any { it.explanation.contains("kecil bergerak") })
 
         // 4. Inductive diff 3 includes quadratic tables
         val indGen = InductiveGenerator(rngProvider, facts)
@@ -252,7 +252,7 @@ class EngineV2DiversityAndMemoryTest {
     }
 
     @Test
-    fun variationMemoryAvoidsLast10SessionsAndFallsBackToLeastRecentlySeen() {
+    fun variationMemoryAvoidsSeenVariationsAndRefusesSilentRecycling() {
         val candidate = StoredQuestion(
             id = "gen-x",
             packId = "p1",
@@ -282,7 +282,7 @@ class EngineV2DiversityAndMemoryTest {
         val fp1 = vars[1].variationFingerprint()
         val fp2 = vars[2].variationFingerprint()
 
-        // Case A: fp0 & fp1 seen within last 10 sessions (seq 18 and 15 at currentSeq=20), fp2 NOT seen -> MUST pick fp2!
+        // Case A: fp0 & fp1 already seen, fp2 fresh -> MUST pick fp2!
         val partialSeen = mapOf(
             fp0 to SeenVariationInfo(fp0, lastSessionSeq = 18, lastSeenAt = 1800L),
             fp1 to SeenVariationInfo(fp1, lastSessionSeq = 15, lastSeenAt = 1500L),
@@ -300,13 +300,13 @@ class EngineV2DiversityAndMemoryTest {
         assertNotNull(pickedFresh)
         assertEquals(fp2, pickedFresh!!.second.variationFingerprint())
 
-        // Case B: ALL 3 seen within last 10 sessions (seq 18, 12, 16) -> MUST fall back to least-recently-seen (fp1, seq 12)!
+        // Case B (V4 Section 7): ALL 3 seen -> MUST return null (honest exhaustion), NEVER silently recycle!
         val allRecent = mapOf(
             fp0 to SeenVariationInfo(fp0, lastSessionSeq = 18, lastSeenAt = 1800L),
             fp1 to SeenVariationInfo(fp1, lastSessionSeq = 12, lastSeenAt = 1200L),
             fp2 to SeenVariationInfo(fp2, lastSessionSeq = 16, lastSeenAt = 1600L),
         )
-        val pickedOldest = VariationMemoryResolver.resolveWithMemory(
+        val pickedExhausted = VariationMemoryResolver.resolveWithMemory(
             candidate = candidate,
             attemptId = "a-20",
             position = 0,
@@ -316,8 +316,21 @@ class EngineV2DiversityAndMemoryTest {
             currentSessionSeq = 20,
             resolve = { _, seed -> vars[(seed.toULong() % 3UL).toInt()] },
         )
-        assertNotNull(pickedOldest)
-        assertEquals(fp1, pickedOldest!!.second.variationFingerprint())
+        assertTrue("Expected null on exhausted variation pool (no silent recycling)", pickedExhausted == null)
+
+        // Explicit repeat (allowRepeat = true) still works when user taps "Kerjakan soal yang sama lagi"
+        val explicitRepeat = VariationMemoryResolver.resolveWithMemory(
+            candidate = candidate,
+            attemptId = "a-20",
+            position = 0,
+            seenRendered = emptySet(),
+            blockedVariationFingerprints = emptySet(),
+            seenVariations = allRecent,
+            currentSessionSeq = 20,
+            allowRepeat = true,
+            resolve = { _, seed -> vars[(seed.toULong() % 3UL).toInt()] },
+        )
+        assertNotNull(explicitRepeat)
     }
 
     @Test

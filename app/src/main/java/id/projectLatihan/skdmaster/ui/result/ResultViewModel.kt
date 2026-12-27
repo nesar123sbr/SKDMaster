@@ -163,10 +163,15 @@ class ResultViewModel @Inject constructor(
         }
     }
 
-    fun reportItemWrong(item: AttemptItemRecord) {
+    fun reportItemWrong(item: AttemptItemRecord, reason: String = "") {
         viewModelScope.launch {
             if (item.resolved.kind == QuestionKind.STATIC) {
                 questionRepository.markQuestionReportedWrong(item.questionId)
+                // Always record reason snapshot for static reports too so export carries the reason
+                val snapshotJson = json.encodeToString(ResolvedQuestion.serializer(), item.resolved)
+                if (reason.isNotBlank()) {
+                    questionRepository.reportVariationWrong(item.resolved, snapshotJson, reason)
+                }
                 _uiState.update {
                     it.copy(
                         reportedItemIds = it.reportedItemIds + item.id,
@@ -175,7 +180,7 @@ class ResultViewModel @Inject constructor(
                 }
             } else {
                 val snapshotJson = json.encodeToString(ResolvedQuestion.serializer(), item.resolved)
-                questionRepository.reportVariationWrong(item.resolved, snapshotJson)
+                questionRepository.reportVariationWrong(item.resolved, snapshotJson, reason)
                 _uiState.update {
                     it.copy(
                         reportedVariationItemIds = it.reportedVariationItemIds + item.id,
@@ -198,6 +203,7 @@ class ResultViewModel @Inject constructor(
                 kind = v.kind.name,
                 subCategory = v.subCategory.name,
                 reportedAt = v.reportedAt,
+                reason = v.reason,
                 snapshot = snapshot,
             )
         }

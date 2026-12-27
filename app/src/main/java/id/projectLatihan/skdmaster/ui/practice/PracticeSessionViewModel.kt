@@ -70,6 +70,7 @@ class PracticeSessionViewModel @Inject constructor(
 
     private var questionEnteredAtMs: Long = clock.nowEpochMs()
     private var isForegroundActive = true
+    private var lastDisplayedItemId: String? = null
     private var hasSyncedInitialPosition = false
     private var timerStarted = false
     private var hasTriggeredResultNavigation = false
@@ -114,6 +115,11 @@ class PracticeSessionViewModel @Inject constructor(
                 if (endMs != null && attempt.status == AttemptStatus.IN_PROGRESS && !timerStarted) {
                     timerStarted = true
                     startCountdownLoop(endMs)
+                }
+                val shownItem = _uiState.value.currentItem
+                if (attempt?.status == AttemptStatus.IN_PROGRESS && shownItem != null && shownItem.id != lastDisplayedItemId) {
+                    lastDisplayedItemId = shownItem.id
+                    viewModelScope.launch { attemptRepository.markItemDisplayed(attemptId, shownItem.id) }
                 }
             }
         }

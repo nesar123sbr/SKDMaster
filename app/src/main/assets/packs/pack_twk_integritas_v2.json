@@ -3,22 +3,45 @@
   "syllabus": "2026",
   "packId": "pack_twk_integritas_v2",
   "title": "Paket TWK V2 — Integritas",
-  "version": 1,
+  "version": 2,
   "questions": [
     {
       "id": "twk-v2-int-01",
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["konsistensi", "konsep"],
+      "tags": [
+        "konsistensi",
+        "konsep"
+      ],
       "difficulty": 1,
       "stem": "Makna hakiki integritas bagi seorang aparatur sipil negara paling tepat tercermin dari...",
       "options": [
-        {"id": "a", "text": "Keselarasan antara perkataan, hati nurani, aturan hukum, dan tindakan nyata.", "score": 5},
-        {"id": "b", "text": "Kepatuhan formal di depan pimpinan namun bebas melonggarkan aturan saat sendiri.", "score": 0},
-        {"id": "c", "text": "Kemampuan menuntaskan target angka laporan meski sebagian data harus dipoles.", "score": 0},
-        {"id": "d", "text": "Kesetiaan mutlak kepada kelompok pertemanan di atas ketentuan perundang-undangan.", "score": 0},
-        {"id": "e", "text": "Kecepatan menyelesaikan urusan administrasi dengan memotong prosedur verifikasi.", "score": 0}
+        {
+          "id": "a",
+          "text": "Keselarasan ucapan, nurani, hukum, perilaku kerja di kantor.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Kepatuhan formal di kantor saat diawasi oleh pimpinan unit.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Capaian target angka laporan lewat polesan sebagian data riil.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Loyalitas penuh kepada rekan dekat di atas aturan hukum negara.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kecepatan layanan masyarakat dengan memotong tahap verifikasi.",
+          "score": 0
+        }
       ],
       "explanation": "Integritas berarti utuh dan konsisten antara nilai moral, aturan hukum, ucapan, dan perbuatan dalam segala keadaan.",
       "reviewed": false
@@ -28,15 +51,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["gratifikasi", "pelaporan"],
+      "tags": [
+        "gratifikasi",
+        "pelaporan"
+      ],
       "difficulty": 2,
       "stem": "Jika seorang pegawai menerima kiriman parsel bernilai besar dari mitra kerja di rumah saat ia sedang tidak berada di tempat, langkah paling berintegritas adalah...",
       "options": [
-        {"id": "a", "text": "Melaporkannya ke unit pengendali gratifikasi resmi untuk ditetapkan statusnya.", "score": 5},
-        {"id": "b", "text": "Membagikannya kepada tetangga sekitar agar tidak dipakai oleh keluarga sendiri.", "score": 0},
-        {"id": "c", "text": "Menyimpannya di kantor tanpa pencatatan karena tidak pernah diminta sebelumnya.", "score": 0},
-        {"id": "d", "text": "Menerimanya selama tidak ada perjanjian khusus untuk memenangkan tender proyek.", "score": 0},
-        {"id": "e", "text": "Menganggapnya hadiah pribadi yang wajar karena dikirim di luar jam kerja kantor.", "score": 0}
+        {
+          "id": "a",
+          "text": "Melaporkannya pada unit pengendali gratifikasi sesuai aturan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Membagikannya ke tetangga agar jauh dari pemakaian keluarga.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menyimpannya di kantor tanpa catatan sebab kiriman dari mitra.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menerimanya selama tidak disertai janji pemenangan tender itu.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menilainya sebagai kado pribadi karena tiba luar jam kantor.",
+          "score": 0
+        }
       ],
       "explanation": "Pemberian terkait jabatan yang tidak sempat ditolak langsung wajib dilaporkan melalui mekanisme pengendalian gratifikasi.",
       "reviewed": false
@@ -46,15 +92,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["konflik_kepentingan", "keputusan"],
+      "tags": [
+        "konflik_kepentingan",
+        "keputusan"
+      ],
       "difficulty": 2,
       "stem": "Ketika panitia seleksi mengetahui salah satu peserta memiliki hubungan keluarga langsung dengan anggota tim penilai, tindakan berintegritas adalah...",
       "options": [
-        {"id": "a", "text": "Mengungkapkan hubungan tersebut terbuka dan menarik diri dari penilaian peserta itu.", "score": 5},
-        {"id": "b", "text": "Tetap menilai diam-diam sambil berusaha meyakinkan diri bisa bersikap objektif.", "score": 0},
-        {"id": "c", "text": "Memberi nilai lebih rendah secara sengaja agar tidak dituduh memihak keluarga.", "score": 0},
-        {"id": "d", "text": "Membantu peserta tersebut memahami kisi soal asalkan tidak memberi kunci jawaban.", "score": 0},
-        {"id": "e", "text": "Meminta anggota panitia lain menjaga kerahasiaan hubungan keluarga selama proses.", "score": 0}
+        {
+          "id": "a",
+          "text": "Mengungkap kaitan keluarga terbuka sebelum mundur di panitia.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Tetap menilai peserta sembari yakin bisa bertindak objektif.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Memberi skor rendah sengaja agar publik melihat tidak memihak.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Membantu memahami kisi ujian tanpa memberi lembar kunci resmi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Meminta rekan panitia menjaga rahasia tentang kaitan keluarga.",
+          "score": 0
+        }
       ],
       "explanation": "Deklarasi benturan kepentingan dan penarikan diri menjaga keadilan serta kredibilitas hasil seleksi.",
       "reviewed": false
@@ -64,15 +133,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["transparansi_anggaran", "akuntabilitas"],
+      "tags": [
+        "transparansi_anggaran",
+        "akuntabilitas"
+      ],
       "difficulty": 2,
       "stem": "Prinsip utama pengelolaan anggaran publik yang mencerminkan integritas dan anti-korupsi adalah...",
       "options": [
-        {"id": "a", "text": "Tepat guna, sesuai bukti riil, dapat diaudit, dan dipertanggungjawabkan terbuka.", "score": 5},
-        {"id": "b", "text": "Menghabiskan seluruh pagu akhir tahun meski kegiatan belum benar-benar dibutuhkan.", "score": 0},
-        {"id": "c", "text": "Menyederhanakan pencatatan belanja tanpa bukti nota agar pelaporan lebih cepat.", "score": 0},
-        {"id": "d", "text": "Mengalihkan dana layanan masyarakat untuk bonus tambahan internal tanpa aturan.", "score": 0},
-        {"id": "e", "text": "Menutup rincian realisasi anggaran dari pengawasan inspektorat maupun publik.", "score": 0}
+        {
+          "id": "a",
+          "text": "Belanja tepat guna, bukti riil, dapat diaudit tidak tertutup.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menyerap pagu akhir tahun meski kegiatan belum tergolong perlu.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Meringkas catatan belanja tanpa nota agar laporan segera beres.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengalihkan anggaran publik bagi bonus internal tanpa izin sah.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menutup rincian anggaran dari inspektorat maupun publik luas.",
+          "score": 0
+        }
       ],
       "explanation": "Akuntabilitas anggaran memastikan setiap rupiah uang rakyat dipakai sesuai peruntukan dan bukti sah.",
       "reviewed": false
@@ -82,15 +174,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["keberanian", "whistleblowing"],
+      "tags": [
+        "keberanian",
+        "whistleblowing"
+      ],
       "difficulty": 3,
       "stem": "Seorang pegawai menemukan pola pemalsuan kuitansi berulang di unit kerjanya dengan bukti kuat. Sikap yang mencerminkan nilai keberanian dalam integritas adalah...",
       "options": [
-        {"id": "a", "text": "Melaporkan temuan beserta bukti melalui sistem pengaduan pelanggaran resmi.", "score": 5},
-        {"id": "b", "text": "Menutup mata demi menjaga kenyamanan hubungan dengan rekan satu ruangan.", "score": 0},
-        {"id": "c", "text": "Menyebarkan rumor tanpa bukti di kantin agar pelakunya merasa takut sendiri.", "score": 0},
-        {"id": "d", "text": "Meminta bagian dari selisih dana tersebut sebagai imbalan agar tetap diam.", "score": 0},
-        {"id": "e", "text": "Menghapus dokumen kuitansi mencurigakan supaya unit aman saat pemeriksaan audit.", "score": 0}
+        {
+          "id": "a",
+          "text": "Melapor temuan warga berbukti ke kanal pengaduan resmi kantor.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Berdiam diri demi menjaga suasana nyaman bersama anggota tim.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menyebar rumor di kantin agar pelaku merasa cemas oleh dirinya.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Meminta bagian selisih dana sebagai imbalan menjaga rahasia.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menghilangkan kuitansi janggal demi keamanan unit saat diperiksa.",
+          "score": 0
+        }
       ],
       "explanation": "Keberanian menegakkan kebenaran disalurkan lewat mekanisme pelaporan resmi (whistleblowing) berbasis bukti.",
       "reviewed": false
@@ -100,15 +215,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["nepotisme", "kkn"],
+      "tags": [
+        "nepotisme",
+        "kkn"
+      ],
       "difficulty": 1,
       "stem": "Tindakan pejabat yang menunjuk kerabat dekat menduduki jabatan strategis tanpa melalui penilaian kompetensi dan syarat sah merupakan bentuk penyimpangan berupa...",
       "options": [
-        {"id": "a", "text": "Nepotisme yang merusak sistem merit dan kesempatan setara bagi pegawai lain.", "score": 5},
-        {"id": "b", "text": "Delegasi kewenangan yang sah demi mempercepat koordinasi kerja antarunit.", "score": 0},
-        {"id": "c", "text": "Pembinaan karier berjenjang berbasis rekam jejak prestasi dan integritas.", "score": 0},
-        {"id": "d", "text": "Diskresi administratif darurat yang diatur ketat oleh undang-undang.", "score": 0},
-        {"id": "e", "text": "Kolaborasi tim lintas generasi untuk memperkuat solidaritas ruang kerja.", "score": 0}
+        {
+          "id": "a",
+          "text": "Nepotisme yang merugikan sistem merit maupun peluang setara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Delegasi wewenang resmi demi mempercepat koordinasi antarunit.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pembinaan karier berbasis prestasi kerja maupun rekam integritas.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Diskresi administratif darurat sesuai ketentuan hukum negara.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kolaborasi lintas generasi guna pererat solidaritas di kantor.",
+          "score": 0
+        }
       ],
       "explanation": "Nepotisme mendahulukan ikatan kekerabatan di atas kelayakan objektif, merugikan mutu pelayanan publik.",
       "reviewed": false
@@ -118,15 +256,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["kesederhanaan", "gaya_hidup"],
+      "tags": [
+        "kesederhanaan",
+        "gaya_hidup"
+      ],
       "difficulty": 1,
       "stem": "Nilai kesederhanaan dalam karakter antikorupsi penting dimiliki aparatur negara karena...",
       "options": [
-        {"id": "a", "text": "Mencegah gaya hidup konsumtif berlebihan yang memicu godaan menyalahgunakan jabatan.", "score": 5},
-        {"id": "b", "text": "Melarang pegawai meningkatkan keterampilan maupun kesejahteraan secara sah.", "score": 0},
-        {"id": "c", "text": "Mengharuskan aparatur menolak gaji dan tunjangan resmi sesuai hak jabatannya.", "score": 0},
-        {"id": "d", "text": "Membatasi pegawai membeli buku dan sarana belajar untuk pengembangan profesi.", "score": 0},
-        {"id": "e", "text": "Menghilangkan standar kerapian berpakaian saat melayani masyarakat di loket.", "score": 0}
+        {
+          "id": "a",
+          "text": "Meredam gaya konsumtif agar tidak muncul celah salah wewenang.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Membatasi pegawai meningkatkan keahlian maupun nafkah resmi.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Meminta aparatur melepaskan gaji resmi sesuai hak jabatannya.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menahan pegawai membeli buku guna pengembangan kompetensi diri.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menghapus standar kerapian pakaian saat bertugas di loket itu.",
+          "score": 0
+        }
       ],
       "explanation": "Hidup wajar sesuai kemampuan menjaga kemandirian finansial dan membentengi diri dari suap maupun korupsi.",
       "reviewed": false
@@ -136,15 +297,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["suap", "pemerasan"],
+      "tags": [
+        "suap",
+        "pemerasan"
+      ],
       "difficulty": 2,
       "stem": "Perbedaan mendasar antara tindak pidana suap dan pemerasan dalam layanan publik terletak pada...",
       "options": [
-        {"id": "a", "text": "Pemerasan mengandung unsur paksaan dari pejabat, sedangkan suap atas kesepakatan timbal balik.", "score": 5},
-        {"id": "b", "text": "Suap hanya terjadi di sektor swasta, sedangkan pemerasan khusus pada lembaga desa.", "score": 0},
-        {"id": "c", "text": "Pemerasan diperbolehkan bila nilainya kecil, sedangkan suap dilarang pada nominal besar.", "score": 0},
-        {"id": "d", "text": "Suap tidak melibatkan penyalahgunaan wewenang, sedangkan pemerasan selalu bersifat sukarela.", "score": 0},
-        {"id": "e", "text": "Keduanya bukan pelanggaran hukum sepanjang layanan masyarakat tetap diselesaikan cepat.", "score": 0}
+        {
+          "id": "a",
+          "text": "Pemerasan unsur paksa pejabat, suap kesepakatan kedua pihak.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Suap terjadi di sektor swasta, pemerasan khusus tingkat desa.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pemerasan boleh bernilai kecil, suap dilarang bernilai besar.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Suap bebas salah wewenang, pemerasan bersifat sukarela warga.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Keduanya sah apabila urusan warga bisa tuntas dengan segera.",
+          "score": 0
+        }
       ],
       "explanation": "Pemerasan bersifat sepihak memaksa warga memberi imbalan, sementara suap melibatkan kesepakatan terlarang dua pihak.",
       "reviewed": false
@@ -154,15 +338,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["kejujuran_data", "evaluasi"],
+      "tags": [
+        "kejujuran_data",
+        "evaluasi"
+      ],
       "difficulty": 2,
       "stem": "Ketika hasil survei lapangan menunjukkan program bantuan di satu wilayah belum mencapai target, tindakan yang mencerminkan kejujuran dan tanggung jawab adalah...",
       "options": [
-        {"id": "a", "text": "Menyajikan data apa adanya beserta analisis kendala dan usulan langkah perbaikan.", "score": 5},
-        {"id": "b", "text": "Mengganti sampel responden tertentu agar persentase capaian tampak melampaui target.", "score": 0},
-        {"id": "c", "text": "Menghapus laporan wilayah yang rendah dari ringkasan eksekutif untuk pimpinan.", "score": 0},
-        {"id": "d", "text": "Menyalahkan masyarakat penerima bantuan semata tanpa mengevaluasi pelaksanaan.", "score": 0},
-        {"id": "e", "text": "Menunda penyerahan data evaluasi hingga periode anggaran berikutnya berganti.", "score": 0}
+        {
+          "id": "a",
+          "text": "Menyajikan data riil apa adanya agar evaluasi berjalan tepat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mengganti sampel responden supaya capaian lampaui target awal.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mencoret data capaian rendah dari ringkasan kepada pimpinan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menuding penerima bantuan tanpa evaluasi pelaksanaan kegiatan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menggeser jadwal penyerahan evaluasi pada periode berikutnya.",
+          "score": 0
+        }
       ],
       "explanation": "Data evaluasi yang jujur memungkinkan pengambilan keputusan tepat sasaran demi memperbaiki layanan publik.",
       "reviewed": false
@@ -172,15 +379,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["waktu_kerja", "korupsi_waktu"],
+      "tags": [
+        "waktu_kerja",
+        "korupsi_waktu"
+      ],
       "difficulty": 1,
       "stem": "Kebiasaan menunda pekerjaan kantor untuk mengurus bisnis pribadi di jam dinas lalu tetap mengisi daftar hadir penuh merupakan bentuk pelanggaran integritas berupa...",
       "options": [
-        {"id": "a", "text": "Korupsi waktu yang merugikan kinerja organisasi dan hak layanan masyarakat.", "score": 5},
-        {"id": "b", "text": "Fleksibilitas kerja modern yang wajar sepanjang atasan tidak sedang melihat.", "score": 0},
-        {"id": "c", "text": "Kemandirian ekonomi pegawai yang tidak berhubungan dengan etika pelayanan.", "score": 0},
-        {"id": "d", "text": "Efisiensi pribadi yang patut ditiru selama presensi digital tercatat tepat waktu.", "score": 0},
-        {"id": "e", "text": "Hak istirahat tambahan di luar ketentuan jam kerja resmi instansi pemerintah.", "score": 0}
+        {
+          "id": "a",
+          "text": "Korupsi waktu yang menghambat kinerja maupun layanan warga.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Keluwesan kerja modern yang wajar saat tanpa pengawasan ketat.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kemandirian ekonomi yang terpisah dari etika kerja pegawai.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Efisiensi pribadi yang patut dicontoh bila hadir tepat waktu.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Hak istirahat tambahan di luar ketentuan jam dinas instansi.",
+          "score": 0
+        }
       ],
       "explanation": "Integritas dimulai dari disiplin hal kecil, termasuk memanfaatkan jam kerja secara jujur untuk tugas negara.",
       "reviewed": false
@@ -190,15 +420,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["kolusi", "pengadaan"],
+      "tags": [
+        "kolusi",
+        "pengadaan"
+      ],
       "difficulty": 2,
       "stem": "Kesepakatan rahasia antara oknum panitia lelang dan satu peserta tender untuk merancang spesifikasi teknis mengarah pada merek tertentu merupakan praktik...",
       "options": [
-        {"id": "a", "text": "Kolusi yang merusak persaingan sehat dan merugikan keuangan negara.", "score": 5},
-        {"id": "b", "text": "Standarisasi mutu wajar agar proses pemilihan penyedia menjadi lebih singkat.", "score": 0},
-        {"id": "c", "text": "Koordinasi teknis terbuka untuk memperjelas spesifikasi barang kebutuhan kantor.", "score": 0},
-        {"id": "d", "text": "Efisiensi anggaran negara dengan memilih rekanan yang sudah saling mengenal.", "score": 0},
-        {"id": "e", "text": "Inovasi pengadaan cepat yang bebas dari kewajiban prinsip transparansi publik.", "score": 0}
+        {
+          "id": "a",
+          "text": "Kolusi yang merusak persaingan sehat maupun anggaran negara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Standarisasi mutu wajar demi singkatnya seleksi para penyedia.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Koordinasi teknis terbuka untuk memperjelas spesifikasi barang.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Efisiensi belanja melalui pemilihan mitra yang sudah dikenal.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Inovasi lelang cepat yang terbebas dari kewajiban transparansi.",
+          "score": 0
+        }
       ],
       "explanation": "Kolusi adalah persekongkolan terlarang yang menyingkirkan peserta lain secara tidak adil dan rawan mark-up.",
       "reviewed": false
@@ -208,15 +461,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["keadilan", "layanan"],
+      "tags": [
+        "keadilan",
+        "layanan"
+      ],
       "difficulty": 1,
       "stem": "Penerapan nilai keadilan dalam integritas pelayanan publik berarti petugas wajib...",
       "options": [
-        {"id": "a", "text": "Memberikan layanan sesuai urutan dan aturan objektif tanpa memandang status sosial.", "score": 5},
-        {"id": "b", "text": "Mendahulukan pemohon yang mengenal pejabat kantor agar urusan lebih lancar.", "score": 0},
-        {"id": "c", "text": "Membedakan keramahan berdasarkan penampilan pakaian dan kendaraan pemohon.", "score": 0},
-        {"id": "d", "text": "Menetapkan syarat tambahan tak tertulis bagi pemohon dari luar daerah setempat.", "score": 0},
-        {"id": "e", "text": "Memberi kelonggaran syarat khusus hanya kepada kenalan dekat petugas loket.", "score": 0}
+        {
+          "id": "a",
+          "text": "Memberi layanan sesuai antrean maupun aturan tanpa lihat status.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mendahulukan pemohon kenalan pejabat supaya berkasnya beres.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Membedakan keramahan dari pakaian maupun kendaraan sang tamu.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menambah syarat khusus bagi pemohon dari luar area setempat.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Memberi kelonggaran berkas khusus kepada kenalan dekat petugas.",
+          "score": 0
+        }
       ],
       "explanation": "Keadilan menuntut perlakuan setara dan objektif bagi seluruh warga negara tanpa diskriminasi.",
       "reviewed": false
@@ -226,15 +502,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["tanggung_jawab", "kesalahan"],
+      "tags": [
+        "tanggung_jawab",
+        "kesalahan"
+      ],
       "difficulty": 1,
       "stem": "Ketika menyadari kesalahan perhitungan dalam draf usulan kegiatan yang sudah terlanjur dikirim ke bagian perencanaan, sikap pegawai berintegritas adalah...",
       "options": [
-        {"id": "a", "text": "Segera mengakui kekeliruan secara terbuka dan mengirim perbaikan data secepatnya.", "score": 5},
-        {"id": "b", "text": "Membiarkannya berharap bagian perencanaan tidak memeriksa rincian angka itu.", "score": 0},
-        {"id": "c", "text": "Menyalahkan pegawai lain yang sebelumnya sempat membantu mengetikkan tabel.", "score": 0},
-        {"id": "d", "text": "Mengubah diam-diam angka pendukung lain agar hasil total tampak sama saja.", "score": 0},
-        {"id": "e", "text": "Menghapus salinan berkas awal agar tidak ada jejak siapa penyusun pertamanya.", "score": 0}
+        {
+          "id": "a",
+          "text": "Mengakui salah terbuka supaya revisi data segera diteruskan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Berdiam berharap bagian perencana melewati rincian angka itu.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menuding rekan pengetik tabel sebagai penyebab kekeliruan data.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengubah angka lain diam-diam agar nilai total tampak serupa.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Meniadakan draf awal agar jejak penyusun tidak mudah terbaca.",
+          "score": 0
+        }
       ],
       "explanation": "Berani mengakui kesalahan dan memperbaikinya mencegah kerugian lebih besar sekaligus menjaga kepercayaan tim.",
       "reviewed": false
@@ -244,15 +543,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["kemandirian", "tekanan"],
+      "tags": [
+        "kemandirian",
+        "tekanan"
+      ],
       "difficulty": 2,
       "stem": "Nilai kemandirian dalam sembilan nilai integritas antikorupsi berperan penting agar aparatur...",
       "options": [
-        {"id": "a", "text": "Teguh mengambil keputusan objektif tanpa bergantung pada pemberian pihak luar.", "score": 5},
-        {"id": "b", "text": "Bekerja sendirian dan menolak berkoordinasi dengan unit kerja maupun rekan tim.", "score": 0},
-        {"id": "c", "text": "Mengabaikan masukan masyarakat karena merasa paling paham seluruh kebijakan.", "score": 0},
-        {"id": "d", "text": "Membuat aturan sendiri di luar pedoman resmi instansi sesuai selera pribadi.", "score": 0},
-        {"id": "e", "text": "Menolak evaluasi atasan karena menganggap pekerjaan adalah urusan perseorangan.", "score": 0}
+        {
+          "id": "a",
+          "text": "Keputusan objektif tidak bergantung pada imbalan pihak luar.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Bekerja sendiri tanpa perlu berdiskusi dengan tim di kantor.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menutup telinga dari saran warga sebab merasa paling paham.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Membuat aturan sendiri di luar pedoman resmi milik instansi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Keberatan atas evaluasi pimpinan sebab tugas bersifat pribadi.",
+          "score": 0
+        }
       ],
       "explanation": "Kemandirian membuat keputusan aparatur tidak mudah disetir oleh tekanan, balas budi, maupun kepentingan sempit.",
       "reviewed": false
@@ -262,15 +584,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["kepedulian", "antikorupsi"],
+      "tags": [
+        "kepedulian",
+        "antikorupsi"
+      ],
       "difficulty": 2,
       "stem": "Mengapa nilai kepedulian termasuk salah satu pilar penting dalam pencegahan korupsi di lingkungan pemerintahan?",
       "options": [
-        {"id": "a", "text": "Rasa peduli membuat aparatur sadar korupsi merampas hak dasar masyarakat luas.", "score": 5},
-        {"id": "b", "text": "Kepedulian berarti melindungi rekan yang melanggar aturan agar tidak kena sanksi.", "score": 0},
-        {"id": "c", "text": "Sikap peduli cukup diwujudkan lewat sumbangan pribadi tanpa membenahi sistem.", "score": 0},
-        {"id": "d", "text": "Kepedulian memperbolehkan petugas melonggarkan aturan verifikasi demi rasa iba.", "score": 0},
-        {"id": "e", "text": "Nilai peduli hanya berkaitan dengan kegiatan sosial dan bukan tata kelola bersih.", "score": 0}
+        {
+          "id": "a",
+          "text": "Kesadaran bahwa korupsi merampas hak dasar masyarakat negara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Perlindungan bagi rekan melanggar aturan demi terbebas sanksi.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pemberian sedekah pribadi tanpa membenahi sistem organisasi.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pelonggaran syarat verifikasi dokumen demi rasa kasihan saja.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kegiatan sosial semata di luar tata kelola birokrasi bersih.",
+          "score": 0
+        }
       ],
       "explanation": "Empati pada dampak korupsi terhadap rakyat mendorong aparatur menjaga kebersihan anggaran dan layanan.",
       "reviewed": false
@@ -280,15 +625,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["kerja_keras", "integritas"],
+      "tags": [
+        "kerja_keras",
+        "integritas"
+      ],
       "difficulty": 1,
       "stem": "Hubungan erat antara nilai kerja keras dan pencegahan perilaku koruptif ditunjukkan oleh sikap...",
       "options": [
-        {"id": "a", "text": "Meraih prestasi dan penghasilan melalui usaha halal, tekun, serta tanpa jalan pintas.", "score": 5},
-        {"id": "b", "text": "Bekerja berlebihan sambil mengabaikan aturan keselamatan dan prosedur resmi.", "score": 0},
-        {"id": "c", "text": "Menghalalkan segala cara termasuk manipulasi capaian demi promosi jabatan cepat.", "score": 0},
-        {"id": "d", "text": "Menuntut imbalan tambahan dari pemohon layanan sebagai ganti kerja lembur.", "score": 0},
-        {"id": "e", "text": "Mengambil pekerjaan orang lain secara sepihak agar terlihat paling sibuk di kantor.", "score": 0}
+        {
+          "id": "a",
+          "text": "Meraih capaian di kantor lewat usaha tekun tanpa jalan pintas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Bekerja melebihi batas dengan melonggarkan prosedur kantor.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menghalalkan aneka cara demi mengejar promosi jabatan segera.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Meminta imbalan warga sebagai pengganti waktu lembur kantor.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengambil porsi kerja rekan supaya tampak sibuk di ruangan.",
+          "score": 0
+        }
       ],
       "explanation": "Etos kerja keras menumbuhkan mental berproses jujur dan menolak cara instan yang melanggar hukum.",
       "reviewed": false
@@ -298,15 +666,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["keteladanan", "pimpinan"],
+      "tags": [
+        "keteladanan",
+        "pimpinan"
+      ],
       "difficulty": 2,
       "stem": "Upaya paling efektif membangun budaya integritas di sebuah unit kerja dibandingkan sekadar memasang poster slogan antikorupsi adalah...",
       "options": [
-        {"id": "a", "text": "Keteladanan nyata pimpinan, sistem transparan, dan penegakan aturan yang konsisten.", "score": 5},
-        {"id": "b", "text": "Memperbanyak spanduk imbauan tanpa memperbaiki celah prosedur layanan berbelit.", "score": 0},
-        {"id": "c", "text": "Menghukum tegas staf bawahan namun memaklumi pelanggaran oleh pejabat senior.", "score": 0},
-        {"id": "d", "text": "Menutup akses informasi layanan dari publik agar kesalahan tidak mudah terlihat.", "score": 0},
-        {"id": "e", "text": "Menyerahkan pengawasan sepenuhnya kepada aparat luar tanpa kontrol internal.", "score": 0}
+        {
+          "id": "a",
+          "text": "Keteladanan pimpinan, sistem terbuka, aturan yang konsisten.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Perbanyak poster slogan tanpa mengubah alur layanan berbelit.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Tindak keras staf bawah tetapi longgar terhadap staf senior.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Batasi informasi layanan agar kelemahan tidak mudah terlihat.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Serahkan pengawasan pada pihak luar tanpa kendali di kantor.",
+          "score": 0
+        }
       ],
       "explanation": "Budaya integritas tumbuh dari keteladanan pemimpin, sistem kerja terbuka, dan keadilan penegakan aturan.",
       "reviewed": false
@@ -316,15 +707,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["fasilitas_negara", "inventaris"],
+      "tags": [
+        "fasilitas_negara",
+        "inventaris"
+      ],
       "difficulty": 1,
       "stem": "Menggunakan kertas, tinta printer, dan perlengkapan inventaris kantor untuk mencetak ratusan selebaran usaha pribadi melanggar nilai integritas karena...",
       "options": [
-        {"id": "a", "text": "Menyalahgunakan aset negara yang dibiayai uang publik untuk keuntungan pribadi.", "score": 5},
-        {"id": "b", "text": "Merupakan hal sepele yang wajar selama sisa stok gudang kantor masih banyak.", "score": 0},
-        {"id": "c", "text": "Diperbolehkan bila dilakukan setelah jam kerja selesai dan tidak mengganggu rekan.", "score": 0},
-        {"id": "d", "text": "Hanya menjadi pelanggaran apabila nilainya melebihi gaji bulanan pegawai.", "score": 0},
-        {"id": "e", "text": "Termasuk fasilitas tambahan tidak tertulis yang otomatis melekat pada pegawai.", "score": 0}
+        {
+          "id": "a",
+          "text": "Memakai aset negara di kantor bagi kepentingan usaha pribadi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Hal wajar selama persediaan gudang kantor masih cukup banyak.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Boleh dikerjakan usai jam dinas tanpa mengganggu rekan kerja.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pelanggaran terjadi bila nilainya melebihi gaji tiap bulannya.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Fasilitas tambahan tidak tertulis bagi setiap aparatur aktif.",
+          "score": 0
+        }
       ],
       "explanation": "Integritas menolak penyalahgunaan aset negara sekecil apa pun karena menyangkut amanah keuangan publik.",
       "reviewed": false
@@ -334,15 +748,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["zona_integritas", "reformasi"],
+      "tags": [
+        "zona_integritas",
+        "reformasi"
+      ],
       "difficulty": 2,
       "stem": "Salah satu ciri utama unit layanan publik yang sungguh-sungguh membangun zona bebas dari korupsi adalah...",
       "options": [
-        {"id": "a", "text": "Prosedur sederhana, biaya dan waktu pasti, serta kanal pengaduan ditindaklanjuti.", "score": 5},
-        {"id": "b", "text": "Banyaknya penghargaan pajangan walau antrean dan biaya masih tidak transparan.", "score": 0},
-        {"id": "c", "text": "Menghapus kotak pengaduan warga supaya tidak ada laporan keluhan yang tercatat.", "score": 0},
-        {"id": "d", "text": "Menambah meja perantara tidak resmi untuk mempercepat pengurusan berkas tertentu.", "score": 0},
-        {"id": "e", "text": "Membatasi keterbukaan informasi syarat layanan hanya saat warga datang langsung.", "score": 0}
+        {
+          "id": "a",
+          "text": "Alur cepat jelas, biaya terukur, aduan warga ditindaklanjuti.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Banyak piala pajangan meski antrean warga belum transparan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Tutup kotak saran warga supaya keluhan tidak perlu tercatat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Tambah jalur perantara guna mempercepat berkas warga tertentu.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Informasi syarat layanan dibuka khusus saat warga telah hadir.",
+          "score": 0
+        }
       ],
       "explanation": "Kepastian prosedur, transparansi biaya/waktu, dan respons atas aduan menutup ruang terjadinya pungutan liar.",
       "reviewed": false
@@ -352,15 +789,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["integritas_akademik", "plagiarisme"],
+      "tags": [
+        "integritas_akademik",
+        "plagiarisme"
+      ],
       "difficulty": 2,
       "stem": "Dalam menyusun naskah kajian kebijakan resmi instansi, menyalin utuh analisis penelitian orang lain tanpa mencantumkan sumber rujukan merupakan pelanggaran integritas karena...",
       "options": [
-        {"id": "a", "text": "Termasuk plagiarisme yang mengabaikan kejujuran ilmiah dan hak karya penulis asli.", "score": 5},
-        {"id": "b", "text": "Hal lazim selama kajian tersebut dipakai untuk kepentingan internal pemerintahan.", "score": 0},
-        {"id": "c", "text": "Diperbolehkan asalkan beberapa kata di paragraf awal sudah diubah susunannya.", "score": 0},
-        {"id": "d", "text": "Tidak melanggar etika selama penulis asli berasal dari luar lingkungan instansi.", "score": 0},
-        {"id": "e", "text": "Merupakan cara cerdas mempercepat penyusunan dokumen tanpa mengurangi mutu.", "score": 0}
+        {
+          "id": "a",
+          "text": "Plagiarisme yang tidak menghormati etika ilmiah hak penulis.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Hal lumrah selama dipakai untuk dokumen internal pemerintah.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Boleh asalkan susunan kalimat awal sudah diganti bahasanya.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Etis apabila penulis asli berasal dari luar lingkup instansi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Langkah singkat susun naskah tanpa menurunkan mutu kajiannya.",
+          "score": 0
+        }
       ],
       "explanation": "Kejujuran intelektual mewajibkan pengutipan sumber sah dan penyusunan analisis orisinal yang dapat dipertanggungjawabkan.",
       "reviewed": false
@@ -370,15 +830,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["perjalanan_dinas", "fiktif"],
+      "tags": [
+        "perjalanan_dinas",
+        "fiktif"
+      ],
       "difficulty": 3,
       "stem": "Mengajukan klaim biaya perjalanan dinas untuk kegiatan yang sebenarnya tidak dihadiri atau sudah dibiayai penuh oleh panitia penyelenggara termasuk bentuk penyimpangan berupa...",
       "options": [
-        {"id": "a", "text": "Klaim fiktif dan pembiayaan ganda yang merugikan keuangan negara.", "score": 5},
-        {"id": "b", "text": "Kompensasi wajar atas kelelahan pegawai selama mengikuti agenda dinas.", "score": 0},
-        {"id": "c", "text": "Kesalahan administratif ringan yang tidak berdampak pada akuntabilitas anggaran.", "score": 0},
-        {"id": "d", "text": "Hak otomatis pegawai setiap kali surat tugas telah ditandatangani pimpinan.", "score": 0},
-        {"id": "e", "text": "Strategi mempercepat realisasi serapan anggaran perjalanan di akhir triwulan.", "score": 0}
+        {
+          "id": "a",
+          "text": "Klaim fiktif pembiayaan ganda yang merugikan keuangan negara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Ganti rugi wajar atas kelelahan pegawai jalani agenda dinas.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Galat tata usaha ringan tanpa dampak terhadap mutu anggaran.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Hak otomatis pegawai tiap kali surat tugas resmi diterbitkan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Langkah percepat serapan dana perjalanan tiap akhir triwulan.",
+          "score": 0
+        }
       ],
       "explanation": "Pertanggungjawaban perjalanan dinas wajib berdasarkan pengeluaran riil dan dilarang keras melakukan klaim ganda.",
       "reviewed": false
@@ -388,15 +871,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "INTEGRITAS",
-      "tags": ["digitalisasi_transparan", "pencegahan"],
+      "tags": [
+        "digitalisasi_transparan",
+        "pencegahan"
+      ],
       "difficulty": 2,
       "stem": "Mengapa sistem pembayaran retribusi non-tunai langsung ke kas negara efektif memperkuat integritas layanan publik?",
       "options": [
-        {"id": "a", "text": "Meminimalkan transaksi tunai langsung serta menciptakan jejak audit transparan.", "score": 5},
-        {"id": "b", "text": "Menghilangkan kebutuhan petugas melayani pertanyaan dan keluhan masyarakat.", "score": 0},
-        {"id": "c", "text": "Menjamin tidak perlu lagi dilakukan pemeriksaan berkala oleh pengawas internal.", "score": 0},
-        {"id": "d", "text": "Membolehkan penambahan biaya tidak resmi di luar kode tagihan sistem.", "score": 0},
-        {"id": "e", "text": "Menyulitkan warga melacak riwayat pembayaran retribusi yang telah disetorkan.", "score": 0}
+        {
+          "id": "a",
+          "text": "Menekan transaksi tunai lewat rekam jejak audit yang jelas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menghilangkan tugas staf menjawab pertanyaan warga di loket.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Meniadakan perlunya audit berkala dari tim pengawas internal.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengizinkan biaya lain di luar kode tagihan resmi sistem kas.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menyulitkan warga memeriksa riwayat setoran retribusi daerah.",
+          "score": 0
+        }
       ],
       "explanation": "Pembayaran non-tunai dengan kode tagihan resmi mengurangi peluang pungli dan mempermudah verifikasi audit.",
       "reviewed": false

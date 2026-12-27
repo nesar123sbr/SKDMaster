@@ -121,5 +121,24 @@ class RoomSchemaAndMigrationTest {
         assertTrue(SkdMigrations.ADD_QUESTION_STATS_REVIEW_STAGE_SQL.contains("`reviewStage`"))
         assertTrue(SkdMigrations.CREATE_QUESTION_DECK_SEEN_SQL.contains("`question_deck_seen`"))
         assertTrue(SkdMigrations.CREATE_SEEN_VARIATIONS_SQL.contains("`seen_variations`"))
+
+        // Verify v6 -> v7 (V4 permanent anti-repeat + Buku Kesalahan preparation)
+        val v7Json = Json.parseToJsonElement(schemaFile(7).readText()).jsonObject
+        val v7Entities = v7Json["database"]!!.jsonObject["entities"]!!.jsonArray
+        val v7Tables = v7Entities.map { it.jsonObject["tableName"]!!.jsonPrimitive.content }.toSet()
+        assertEquals(setOf("exposure_ledger", "mistake_entries"), v7Tables - v6Tables)
+        assertTrue(SkdMigrations.MIGRATION_6_7.startVersion == 6 && SkdMigrations.MIGRATION_6_7.endVersion == 7)
+        val expCols = v7Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "exposure_ledger"
+        }.jsonObject["fields"]!!.jsonArray.map { it.jsonObject["columnName"]!!.jsonPrimitive.content }
+        for (col in expCols) {
+            assertTrue("MIGRATION_6_7 missing exposure_ledger column `$col`", SkdMigrations.CREATE_EXPOSURE_LEDGER_SQL.contains("`$col`"))
+        }
+        val mistakeCols = v7Entities.first {
+            it.jsonObject["tableName"]!!.jsonPrimitive.content == "mistake_entries"
+        }.jsonObject["fields"]!!.jsonArray.map { it.jsonObject["columnName"]!!.jsonPrimitive.content }
+        for (col in mistakeCols) {
+            assertTrue("MIGRATION_6_7 missing mistake_entries column `$col`", SkdMigrations.CREATE_MISTAKE_ENTRIES_SQL.contains("`$col`"))
+        }
     }
 }

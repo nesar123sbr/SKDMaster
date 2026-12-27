@@ -139,6 +139,10 @@ class PackImporterService @Inject constructor(
                         reviewed = false, // Always forced false until user taps "Sudah kucek"
                         active = true,
                         reportedWrong = false,
+                        familyId = q.familyId.ifBlank { q.id },
+                        conceptId = q.conceptId.ifBlank { q.subCategory },
+                        sealedForTryOut = q.sealedForTryOut,
+                        verificationLevel = "UNVERIFIED",
                     ),
                 )
             }
@@ -270,6 +274,10 @@ class PackImporterService @Inject constructor(
                     reviewed = item.reviewed,
                     active = item.active,
                     reportedWrong = item.reportedWrong,
+                    familyId = item.familyId,
+                    conceptId = item.conceptId,
+                    sealedForTryOut = item.sealedForTryOut,
+                    verificationLevel = item.verificationLevel,
                 )
             }
             database.withTransaction {

@@ -72,18 +72,25 @@ class FiguralSerialGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
             val built = when (diff) {
-                1 -> when (rng.nextInt(2)) {
+                1 -> when (rng.nextInt(4)) {
                     0 -> buildRotateAndFillSeries(rng)
-                    else -> buildCountAndFillSeries(rng)
+                    1 -> buildCountAndFillSeries(rng)
+                    2 -> FiguralExtraBuilders.buildSerialExtra(1, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildSerialExtra(2, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                 }
-                2 -> when (rng.nextInt(3)) {
+                2 -> when (rng.nextInt(5)) {
                     0 -> buildRotateAndFillSeries(rng)
                     1 -> buildPerimeterOrbitSeries(rng)
-                    else -> buildCountAndFillSeries(rng)
+                    2 -> buildCountAndFillSeries(rng)
+                    3 -> FiguralExtraBuilders.buildSerialExtra(0, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildSerialExtra(1, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                 }
-                else -> when (rng.nextInt(2)) {
+                else -> when (rng.nextInt(5)) {
                     0 -> buildDualElementSeries(rng)
-                    else -> buildPerimeterOrbitSeries(rng)
+                    1 -> buildPerimeterOrbitSeries(rng)
+                    2 -> FiguralExtraBuilders.buildSerialExtra(0, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
+                    3 -> FiguralExtraBuilders.buildSerialExtra(2, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildSerialExtra(3, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                 }
             }
             val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
@@ -118,16 +125,19 @@ class FiguralSerialGenerator(
         val startRot = listOf(0, 90, 180, 270)[rng.nextInt(4)]
         val stepDeg = if (rng.nextBoolean()) 90 else -90
         val startFill = rng.nextInt(FillPattern.entries.size)
+        val fillStep = listOf(1, 2, 3)[rng.nextInt(3)]
+        val size = listOf(FigureSize.MEDIUM, FigureSize.LARGE)[rng.nextInt(2)]
+        val slot = listOf(GridSlot.CENTER, GridSlot.TOP_CENTER, GridSlot.BOTTOM_CENTER)[rng.nextInt(3)]
         val fills = FillPattern.entries
 
         fun atStep(i: Int): Figure = Figure(
             listOf(
                 FigureElement(
                     shape = shape,
-                    slot = GridSlot.CENTER,
-                    size = FigureSize.LARGE,
+                    slot = slot,
+                    size = size,
                     rotationDeg = ((startRot + i * stepDeg) % 360 + 360) % 360,
-                    fill = fills[(startFill + i) % fills.size],
+                    fill = fills[(startFill + i * fillStep) % fills.size],
                 ),
             ),
         )
@@ -146,14 +156,16 @@ class FiguralSerialGenerator(
             sequence = seq,
             target = target,
             distractors = distractors,
-            explanation = "Setiap langkah, ${shape.labelId} berputar $dirWord sekaligus mengganti pola isian secara berurutan (kosong → arsir → titik → penuh).",
+            explanation = "Setiap langkah, ${shape.labelId} berputar $dirWord sekaligus menggeser pola isian $fillStep tingkat (kosong → arsir → titik → penuh).",
         )
     }
 
     private fun buildPerimeterOrbitSeries(rng: Random): BuiltSerial {
         val shape = ORIENTED_SHAPES[rng.nextInt(ORIENTED_SHAPES.size)]
         val startSlot = GridSlot.PERIMETER_RING[rng.nextInt(GridSlot.PERIMETER_RING.size)]
-        val moveStep = if (rng.nextBoolean()) 1 else 2
+        val moveStep = listOf(1, 2, -1, -2)[rng.nextInt(4)]
+        val startRot = listOf(0, 90, 180, 270)[rng.nextInt(4)]
+        val rotStep = if (rng.nextBoolean()) 90 else -90
         val fill = FillPattern.entries[rng.nextInt(FillPattern.entries.size)]
 
         fun atStep(i: Int): Figure = Figure(
@@ -162,7 +174,7 @@ class FiguralSerialGenerator(
                     shape = shape,
                     slot = startSlot.movePerimeterCw(i * moveStep),
                     size = FigureSize.SMALL,
-                    rotationDeg = (i * 90) % 360,
+                    rotationDeg = ((startRot + i * rotStep) % 360 + 360) % 360,
                     fill = fill,
                 ),
             ),
@@ -176,27 +188,33 @@ class FiguralSerialGenerator(
         val bothWrong = FigureTransforms.movePerimeterCw(wrongRot, 1)
         val extra = FigureTransforms.movePerimeterCw(FigureTransforms.rotateFigureCw(target, 180), -1)
         val distractors = listOf(wrongSlot, wrongRot, bothWrong, extra)
+        val dirPos = if (moveStep > 0) "${moveStep} posisi searah jarum jam" else "${-moveStep} posisi berlawanan arah jarum jam"
+        val dirRot = if (rotStep > 0) "90° searah jarum jam" else "90° berlawanan arah jarum jam"
         return BuiltSerial(
             sequence = seq,
             target = target,
             distractors = distractors,
-            explanation = "Elemen berpindah $moveStep posisi searah jarum jam di tepi kotak sambil berputar 90° searah jarum jam setiap langkah.",
+            explanation = "Elemen berpindah $dirPos di tepi kotak sambil berputar $dirRot setiap langkah.",
         )
     }
 
     private fun buildCountAndFillSeries(rng: Random): BuiltSerial {
-        val shape = listOf(ShapeType.CIRCLE, ShapeType.SQUARE, ShapeType.TRIANGLE)[rng.nextInt(3)]
+        val shape = listOf(ShapeType.CIRCLE, ShapeType.SQUARE, ShapeType.TRIANGLE, ShapeType.PLUS, ShapeType.RECTANGLE)[rng.nextInt(5)]
+        val startCount = rng.nextInt(1, 3)
         val startFill = rng.nextInt(FillPattern.entries.size)
+        val fillStep = listOf(1, 2, 3)[rng.nextInt(3)]
+        val size = listOf(FigureSize.SMALL, FigureSize.MEDIUM)[rng.nextInt(2)]
+        val slot = listOf(GridSlot.CENTER, GridSlot.TOP_CENTER, GridSlot.BOTTOM_CENTER)[rng.nextInt(3)]
         val fills = FillPattern.entries
 
         fun atStep(i: Int): Figure = Figure(
             listOf(
                 FigureElement(
                     shape = shape,
-                    count = i + 1,
-                    slot = GridSlot.CENTER,
-                    size = FigureSize.MEDIUM,
-                    fill = fills[(startFill + i) % fills.size],
+                    count = startCount + i,
+                    slot = slot,
+                    size = size,
+                    fill = fills[(startFill + i * fillStep) % fills.size],
                 ),
             ),
         )
@@ -213,13 +231,18 @@ class FiguralSerialGenerator(
             sequence = seq,
             target = target,
             distractors = distractors,
-            explanation = "Jumlah ${shape.labelId} bertambah +1 setiap gambar (1, 2, 3, 4, lalu 5) dan pola isiannya berganti satu tingkat per langkah.",
+            explanation = "Jumlah ${shape.labelId} bertambah +1 setiap gambar ($startCount → ${startCount + 4}) dan pola isiannya bergeser $fillStep tingkat per langkah.",
         )
     }
 
     private fun buildDualElementSeries(rng: Random): BuiltSerial {
         val orbitSlot = GridSlot.PERIMETER_RING[rng.nextInt(GridSlot.PERIMETER_RING.size)]
+        val orbitShape = listOf(ShapeType.CIRCLE, ShapeType.SQUARE, ShapeType.TRIANGLE, ShapeType.PLUS)[rng.nextInt(4)]
+        val orbitStep = listOf(1, 2, -1, -2)[rng.nextInt(4)]
         val centerShape = ORIENTED_SHAPES[rng.nextInt(ORIENTED_SHAPES.size)]
+        val startRot = listOf(0, 90, 180, 270)[rng.nextInt(4)]
+        val startFill = rng.nextInt(FillPattern.entries.size)
+        val orbitFill = FillPattern.entries[rng.nextInt(FillPattern.entries.size)]
         val fills = FillPattern.entries
 
         fun atStep(i: Int): Figure = Figure(
@@ -228,14 +251,14 @@ class FiguralSerialGenerator(
                     shape = centerShape,
                     slot = GridSlot.CENTER,
                     size = FigureSize.MEDIUM,
-                    rotationDeg = (i * 90) % 360,
-                    fill = fills[i % fills.size],
+                    rotationDeg = (startRot + i * 90) % 360,
+                    fill = fills[(startFill + i) % fills.size],
                 ),
                 FigureElement(
-                    shape = ShapeType.CIRCLE,
-                    slot = orbitSlot.movePerimeterCw(i * 2),
+                    shape = orbitShape,
+                    slot = orbitSlot.movePerimeterCw(i * orbitStep),
                     size = FigureSize.SMALL,
-                    fill = FillPattern.SOLID,
+                    fill = orbitFill,
                 ),
             ),
         )
@@ -246,8 +269,8 @@ class FiguralSerialGenerator(
         val oEl = target.elements[1]
         // Orthogonal 2x2+1 across center element & orbit element
         val wrongCenter = FigureTransforms.rotateElementCw(cEl, 90)
-        val wrongOrbit = oEl.copy(slot = oEl.slot.movePerimeterCw(2))
-        val altCenter = FigureTransforms.rotateElementCw(cEl, 180).copy(fill = fills[2])
+        val wrongOrbit = oEl.copy(slot = oEl.slot.movePerimeterCw(if (orbitStep == 1) 2 else 1))
+        val altCenter = FigureTransforms.rotateElementCw(cEl, 180).copy(fill = fills[(cEl.fill.ordinal + 2) % fills.size])
         val altOrbit = oEl.copy(slot = oEl.slot.movePerimeterCw(-2))
         val distractors = listOf(
             Figure(listOf(wrongCenter, oEl)),
@@ -259,7 +282,7 @@ class FiguralSerialGenerator(
             sequence = seq,
             target = target,
             distractors = distractors,
-            explanation = "Bentuk tengah berputar 90° searah jarum jam dan mengganti pola isian tiap langkah, sementara lingkaran kecil bergerak 2 langkah searah jarum jam.",
+            explanation = "Bentuk tengah berputar 90° searah jarum jam dan mengganti pola isian tiap langkah, sementara ${orbitShape.labelId} kecil bergerak ${kotlin.math.abs(orbitStep)} langkah ${if (orbitStep > 0) "searah" else "berlawanan"} jarum jam.",
         )
     }
 }
@@ -275,18 +298,24 @@ class FiguralAnalogyGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
             val built = when (diff) {
-                1 -> when (rng.nextInt(2)) {
-                    0 -> buildRotateAndFillAnalogy(rng)
-                    else -> buildCountAndInvertAnalogy(rng)
-                }
-                2 -> when (rng.nextInt(3)) {
+                1 -> when (rng.nextInt(4)) {
                     0 -> buildRotateAndFillAnalogy(rng)
                     1 -> buildCountAndInvertAnalogy(rng)
-                    else -> buildPositionAndFillAnalogy(rng)
+                    2 -> FiguralExtraBuilders.buildAnalogyExtra(0, rng).let { BuiltAnalogy(it.a, it.b, it.c, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildAnalogyExtra(2, rng).let { BuiltAnalogy(it.a, it.b, it.c, it.target, it.distractors, it.explanation) }
                 }
-                else -> when (rng.nextInt(2)) {
+                2 -> when (rng.nextInt(5)) {
+                    0 -> buildRotateAndFillAnalogy(rng)
+                    1 -> buildCountAndInvertAnalogy(rng)
+                    2 -> buildPositionAndFillAnalogy(rng)
+                    3 -> FiguralExtraBuilders.buildAnalogyExtra(0, rng).let { BuiltAnalogy(it.a, it.b, it.c, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildAnalogyExtra(3, rng).let { BuiltAnalogy(it.a, it.b, it.c, it.target, it.distractors, it.explanation) }
+                }
+                else -> when (rng.nextInt(4)) {
                     0 -> buildMirrorAnalogy(rng)
-                    else -> buildPositionAndFillAnalogy(rng)
+                    1 -> buildPositionAndFillAnalogy(rng)
+                    2 -> FiguralExtraBuilders.buildAnalogyExtra(1, rng).let { BuiltAnalogy(it.a, it.b, it.c, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildAnalogyExtra(3, rng).let { BuiltAnalogy(it.a, it.b, it.c, it.target, it.distractors, it.explanation) }
                 }
             }
             val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
@@ -321,10 +350,14 @@ class FiguralAnalogyGenerator(
     private fun buildRotateAndFillAnalogy(rng: Random): BuiltAnalogy {
         val shapes = ORIENTED_SHAPES.shuffled(rng)
         val rotStep = listOf(90, 180, 270)[rng.nextInt(3)]
-        val fillStep = listOf(1, 2)[rng.nextInt(2)]
-        val a = Figure(listOf(FigureElement(shapes[0], size = FigureSize.LARGE, rotationDeg = listOf(0, 90)[rng.nextInt(2)], fill = FillPattern.EMPTY)))
+        val fillStep = listOf(1, 2, 3)[rng.nextInt(3)]
+        val rots = listOf(0, 90, 180, 270)
+        val fills = FillPattern.entries
+        val sizeA = listOf(FigureSize.MEDIUM, FigureSize.LARGE)[rng.nextInt(2)]
+        val sizeC = listOf(FigureSize.MEDIUM, FigureSize.LARGE)[rng.nextInt(2)]
+        val a = Figure(listOf(FigureElement(shape = shapes[0], size = sizeA, rotationDeg = rots[rng.nextInt(4)], fill = fills[rng.nextInt(4)])))
         val b = FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(a, rotStep), fillStep)
-        val c = Figure(listOf(FigureElement(shapes[1], size = FigureSize.LARGE, rotationDeg = listOf(90, 180)[rng.nextInt(2)], fill = FillPattern.STRIPED)))
+        val c = Figure(listOf(FigureElement(shape = shapes[1], size = sizeC, rotationDeg = rots[rng.nextInt(4)], fill = fills[rng.nextInt(4)])))
         val d = FigureTransforms.cycleFill(FigureTransforms.rotateFigureCw(c, rotStep), fillStep)
         // Orthogonal 2x2+1: (wrong rotation) x (wrong fill) + distinct corner
         val wRot = FigureTransforms.rotateFigureCw(d, 90)
@@ -336,56 +369,68 @@ class FiguralAnalogyGenerator(
     }
 
     private fun buildMirrorAnalogy(rng: Random): BuiltAnalogy {
-        val rot1 = listOf(0, 90, 180)[rng.nextInt(3)]
-        val rot2 = (rot1 + 90) % 360
-        val slot1 = listOf(GridSlot.TOP_LEFT, GridSlot.BOTTOM_LEFT)[rng.nextInt(2)]
-        val slot2 = if (slot1 == GridSlot.TOP_LEFT) GridSlot.BOTTOM_LEFT else GridSlot.TOP_LEFT
-        val a = Figure(listOf(FigureElement(ShapeType.L_SHAPE, slot = slot1, size = FigureSize.MEDIUM, rotationDeg = rot1, fill = FillPattern.SOLID)))
+        val rots = listOf(0, 90, 180, 270)
+        val rot1 = rots[rng.nextInt(4)]
+        val rot2 = rots[rng.nextInt(4)]
+        val sideSlots = listOf(GridSlot.TOP_LEFT, GridSlot.MID_LEFT, GridSlot.BOTTOM_LEFT, GridSlot.TOP_RIGHT, GridSlot.MID_RIGHT, GridSlot.BOTTOM_RIGHT)
+        val slot1 = sideSlots[rng.nextInt(sideSlots.size)]
+        val slot2 = sideSlots.filter { it != slot1 }[rng.nextInt(sideSlots.size - 1)]
+        val fills = FillPattern.entries
+        val a = Figure(listOf(FigureElement(shape = ShapeType.L_SHAPE, slot = slot1, size = FigureSize.MEDIUM, rotationDeg = rot1, fill = fills[rng.nextInt(4)])))
         val b = FigureTransforms.mirrorHorizontal(a)
-        val c = Figure(listOf(FigureElement(ShapeType.L_SHAPE, slot = slot2, size = FigureSize.MEDIUM, rotationDeg = rot2, fill = FillPattern.STRIPED)))
+        val c = Figure(listOf(FigureElement(shape = ShapeType.L_SHAPE, slot = slot2, size = FigureSize.MEDIUM, rotationDeg = rot2, fill = fills[rng.nextInt(4)])))
         val d = FigureTransforms.mirrorHorizontal(c)
         // Orthogonal 2x2+1: (wrong mirror/rot) x (wrong fill) + distinct slot/rot
         val wOrient = FigureTransforms.rotateFigureCw(d, 90)
         val wFill = FigureTransforms.cycleFill(d, 1)
         val bothW = FigureTransforms.cycleFill(wOrient, 1)
-        val extra = FigureTransforms.cycleFill(c.copy(elements = c.elements.map { it.copy(slot = it.slot.mirrorHorizontal()) }), 2)
+        val extra = FigureTransforms.cycleFill(d.copy(elements = d.elements.map { it.copy(slot = it.slot.mirrorVertical(), rotationDeg = (it.rotationDeg + 180) % 360) }), 2)
         val distractors = listOf(wOrient, wFill, bothW, extra)
         return BuiltAnalogy(a, b, c, d, distractors, "Gambar B adalah pencerminan horizontal (kiri↔kanan) dari A beserta posisi sudutnya. Menerapkan pencerminan horizontal pada C menghasilkan jawaban yang tepat.")
     }
 
     private fun buildCountAndInvertAnalogy(rng: Random): BuiltAnalogy {
-        val shapes = listOf(ShapeType.CIRCLE, ShapeType.SQUARE, ShapeType.TRIANGLE, ShapeType.PLUS).shuffled(rng)
-        val n1 = rng.nextInt(1, 3)
-        val n2 = rng.nextInt(2, 4)
-        val a = Figure(listOf(FigureElement(shapes[0], count = n1, size = FigureSize.MEDIUM, fill = FillPattern.EMPTY)))
-        val b = Figure(listOf(FigureElement(shapes[0], count = n1 + 2, size = FigureSize.MEDIUM, fill = FillPattern.SOLID)))
-        val c = Figure(listOf(FigureElement(shapes[1], count = n2, size = FigureSize.MEDIUM, fill = FillPattern.EMPTY)))
-        val d = Figure(listOf(FigureElement(shapes[1], count = n2 + 2, size = FigureSize.MEDIUM, fill = FillPattern.SOLID)))
+        val shapes = listOf(ShapeType.CIRCLE, ShapeType.SQUARE, ShapeType.TRIANGLE, ShapeType.PLUS, ShapeType.RECTANGLE).shuffled(rng)
+        val n1 = rng.nextInt(1, 4)
+        val n2 = rng.nextInt(1, 4)
+        val delta = listOf(1, 2)[rng.nextInt(2)]
+        val fillA = FillPattern.entries[rng.nextInt(4)]
+        val fillB = FillPattern.entries[(fillA.ordinal + 2) % 4]
+        val fillC = FillPattern.entries[rng.nextInt(4)]
+        val fillD = FillPattern.entries[(fillC.ordinal + 2) % 4]
+        val a = Figure(listOf(FigureElement(shape = shapes[0], count = n1, size = FigureSize.MEDIUM, fill = fillA)))
+        val b = Figure(listOf(FigureElement(shape = shapes[0], count = n1 + delta, size = FigureSize.MEDIUM, fill = fillB)))
+        val c = Figure(listOf(FigureElement(shape = shapes[1], count = n2, size = FigureSize.MEDIUM, fill = fillC)))
+        val d = Figure(listOf(FigureElement(shape = shapes[1], count = n2 + delta, size = FigureSize.MEDIUM, fill = fillD)))
         // Orthogonal 2x2+1: (wrong count) x (wrong fill) + distinct pair
+        val wCount = n2 + if (delta == 2) 1 else 2
         val distractors = listOf(
-            Figure(listOf(FigureElement(shapes[1], count = n2 + 1, size = FigureSize.MEDIUM, fill = FillPattern.SOLID))),
-            Figure(listOf(FigureElement(shapes[1], count = n2 + 2, size = FigureSize.MEDIUM, fill = FillPattern.EMPTY))),
-            Figure(listOf(FigureElement(shapes[1], count = n2 + 1, size = FigureSize.MEDIUM, fill = FillPattern.EMPTY))),
-            Figure(listOf(FigureElement(shapes[1], count = n2 + 3, size = FigureSize.MEDIUM, fill = FillPattern.STRIPED))),
+            Figure(listOf(FigureElement(shape = shapes[1], count = wCount, size = FigureSize.MEDIUM, fill = fillD))),
+            Figure(listOf(FigureElement(shape = shapes[1], count = n2 + delta, size = FigureSize.MEDIUM, fill = fillC))),
+            Figure(listOf(FigureElement(shape = shapes[1], count = wCount, size = FigureSize.MEDIUM, fill = fillC))),
+            Figure(listOf(FigureElement(shape = shapes[1], count = (n2 + delta + 1).coerceAtMost(6), size = FigureSize.MEDIUM, fill = FillPattern.entries[(fillD.ordinal + 1) % 4]))),
         )
-        return BuiltAnalogy(a, b, c, d, distractors, "Dari A ke B, jumlah elemen bertambah +2 dan isiannya berubah dari kosong menjadi penuh gelap.")
+        return BuiltAnalogy(a, b, c, d, distractors, "Dari A ke B, jumlah elemen bertambah +$delta dan isiannya bergeser 2 tingkat.")
     }
 
     private fun buildPositionAndFillAnalogy(rng: Random): BuiltAnalogy {
         val shapes = ALL_SHAPES.shuffled(rng)
         val slotA = GridSlot.PERIMETER_RING[rng.nextInt(GridSlot.PERIMETER_RING.size)]
-        val slotC = slotA.movePerimeterCw(2)
-        val a = Figure(listOf(FigureElement(shapes[0], slot = slotA, size = FigureSize.SMALL, fill = FillPattern.DOTTED)))
-        val b = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(a, 4), 1)
-        val c = Figure(listOf(FigureElement(shapes[1], slot = slotC, size = FigureSize.SMALL, fill = FillPattern.EMPTY)))
-        val d = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(c, 4), 1)
+        val slotC = GridSlot.PERIMETER_RING.filter { it != slotA }[rng.nextInt(GridSlot.PERIMETER_RING.size - 1)]
+        val moveStep = listOf(2, 3, 4, 5)[rng.nextInt(4)]
+        val fillStep = listOf(1, 2, 3)[rng.nextInt(3)]
+        val fills = FillPattern.entries
+        val a = Figure(listOf(FigureElement(shape = shapes[0], slot = slotA, size = FigureSize.SMALL, fill = fills[rng.nextInt(4)])))
+        val b = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(a, moveStep), fillStep)
+        val c = Figure(listOf(FigureElement(shape = shapes[1], slot = slotC, size = FigureSize.SMALL, fill = fills[rng.nextInt(4)])))
+        val d = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(c, moveStep), fillStep)
         // Orthogonal 2x2+1: (wrong slot) x (wrong fill) + distinct pair
         val wSlot = FigureTransforms.movePerimeterCw(d, 2)
         val wFill = FigureTransforms.cycleFill(d, 1)
         val bothW = FigureTransforms.cycleFill(wSlot, 1)
         val extra = FigureTransforms.cycleFill(FigureTransforms.movePerimeterCw(d, -2), 2)
         val distractors = listOf(wSlot, wFill, bothW, extra)
-        return BuiltAnalogy(a, b, c, d, distractors, "Dari A ke B, posisi elemen berpindah ke sisi berseberangan (4 langkah keliling) dan pola isian bergeser satu tingkat.")
+        return BuiltAnalogy(a, b, c, d, distractors, "Dari A ke B, posisi elemen berpindah $moveStep langkah searah jarum jam di tepi kotak dan pola isian bergeser $fillStep tingkat.")
     }
 }
 
@@ -400,14 +445,26 @@ class FiguralMatrixGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
             val built = when (diff) {
-                1 -> buildRowRotationAndFillMatrix(rng)
-                2 -> when (rng.nextInt(2)) {
-                    0 -> buildLatinSquareMatrix(rng)
-                    else -> buildRowRotationAndFillMatrix(rng)
+                1 -> when (rng.nextInt(3)) {
+                    0 -> buildRowRotationAndFillMatrix(rng)
+                    1 -> FiguralExtraBuilders.buildMatrixExtra(0, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildMatrixExtra(4, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
                 }
-                else -> when (rng.nextInt(2)) {
+                2 -> when (rng.nextInt(6)) {
+                    0 -> buildLatinSquareMatrix(rng)
+                    1 -> buildRowRotationAndFillMatrix(rng)
+                    2 -> FiguralExtraBuilders.buildMatrixExtra(1, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                    3 -> FiguralExtraBuilders.buildMatrixExtra(2, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                    4 -> FiguralExtraBuilders.buildMatrixExtra(4, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildMatrixExtra(5, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                }
+                else -> when (rng.nextInt(6)) {
                     0 -> buildElementUnionMatrix(rng)
-                    else -> buildLatinSquareMatrix(rng)
+                    1 -> buildLatinSquareMatrix(rng)
+                    2 -> FiguralExtraBuilders.buildMatrixExtra(2, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                    3 -> FiguralExtraBuilders.buildMatrixExtra(3, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                    4 -> FiguralExtraBuilders.buildMatrixExtra(5, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
+                    else -> FiguralExtraBuilders.buildMatrixExtra(6, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
                 }
             }
             val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat

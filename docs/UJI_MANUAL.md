@@ -107,3 +107,10 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Di **Pengaturan**, ketuk **Cadangkan Progres (JSON)** dan simpan berkas `skd_master_backup.json`.
 - [ ] Uji **Reset Seluruh Progres**; pastikan muncul **2 langkah dialog konfirmasi berurutan** (tidak langsung terhapus pada ketukan pertama), setelah dikonfirmasi semua riwayat & statistik kosong sementara bank soal tetap utuh.
 - [ ] Ketuk **Pulihkan Progres (JSON)** dan pilih kembali `skd_master_backup.json`; pastikan seluruh riwayat, statistik, bookmark, progres materi, dan pengaturan kembali utuh.
+
+### V4 R2 — Anti-Ulang Room v7, Gerbang Mutu & Perluasan TIU
+- [ ] Pasang `rilis/skd-master-r2.apk` di atas versi lama **tanpa uninstall** (`adb install -r` atau ketuk APK); pastikan streak, target harian, `Lanjutkan Terakhir`, dan riwayat tetap utuh.
+- [ ] Buka tab **Live Test**; pastikan tampil **`Try Out segar tersisa: N (berdasarkan submateri paling tipis)`** dan label **`Perkiraan Kuota Simulasi`**.
+- [ ] Buka hasil sebuah sesi → ketuk **Laporkan soal salah**; pastikan muncul dialog pilihan alasan, soal langsung dikarantina, dan tombol ekspor JSON laporan memuat alasan tersebut.
+- [ ] Pada hasil sesi TKP, pastikan tampil catatan **`Skor TKP adalah penilaian latihan, bukan kunci resmi panitia`**.
+- [ ] Kerjakan 2 sesi latihan/Try Out berurutan; pastikan soal statis yang sudah tampil tidak muncul lagi.

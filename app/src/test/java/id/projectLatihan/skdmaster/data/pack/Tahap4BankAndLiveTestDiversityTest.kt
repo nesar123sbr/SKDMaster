@@ -170,6 +170,7 @@ class Tahap4BankAndLiveTestDiversityTest {
         val resolver = buildResolutionService()
 
         val deckSeenStaticIds = mutableSetOf<String>()
+        val permanentlyExposed = mutableSetOf<String>()
         val seenVariations = mutableMapOf<String, SeenVariationInfo>()
         val testIdentitySets = mutableListOf<Set<String>>()
         val staticIdSets = mutableListOf<Set<String>>()
@@ -188,6 +189,7 @@ class Tahap4BankAndLiveTestDiversityTest {
                 deckSeenStaticIds = deckSeenStaticIds.toSet(),
                 seenVariations = seenVariations.toMap(),
                 currentSessionSeq = runIdx,
+                permanentlyExposedKeys = permanentlyExposed.toSet(),
                 resolve = { q, seed -> resolver.resolve(q, seed, ResolveContext(isLiveTest = true)) },
             )
             assertTrue("Run #$runIdx expected full Live Test Ready, got $result", result is LiveTestCompositionResult.Ready)
@@ -205,9 +207,11 @@ class Tahap4BankAndLiveTestDiversityTest {
                     ids.add("STATIC:${item.questionId}")
                     statics.add(item.questionId)
                     deckSeenStaticIds.add(item.questionId)
+                    permanentlyExposed.add("STATIC:${item.questionId}")
                 } else {
                     val fp = item.resolved.variationFingerprint()
                     ids.add("VAR:$fp")
+                    permanentlyExposed.add("VAR:$fp")
                     seenVariations[fp] = SeenVariationInfo(fp, lastSessionSeq = runIdx, lastSeenAt = 1_000_000L * runIdx)
                 }
             }
@@ -215,19 +219,21 @@ class Tahap4BankAndLiveTestDiversityTest {
             staticIdSets.add(statics)
         }
 
-        // Every pair among the 3 consecutive full 110-question Live Tests must share <= 20% (<= 22 / 110)!
+        // V4 Section 7: tighten overlap from old 20% allowance to STRICTLY 0% across consecutive fresh Live Tests!
+        // Note: current starter static bank has 24-25 TWK/TKP statics per subCategory (3 full fresh Try Outs before M1 expansion).
         val pairs = listOf(0 to 1, 0 to 2, 1 to 2)
         for ((i, j) in pairs) {
-            val shared = testIdentitySets[i].intersect(testIdentitySets[j]).size
-            val ratio = shared.toDouble() / 110.0
-            assertTrue(
-                "Tests #${i + 1} and #${j + 1} share $shared/110 (${(ratio * 100).toInt()}%) > 20% limit",
-                ratio <= 0.20,
+            val sharedKeys = testIdentitySets[i].intersect(testIdentitySets[j])
+            assertEquals(
+                "Tests #${i + 1} and #${j + 1} MUST share 0 questions/variations (got ${sharedKeys.size}: $sharedKeys)",
+                0,
+                sharedKeys.size,
             )
-            val sharedStatic = staticIdSets[i].intersect(staticIdSets[j]).size
-            assertTrue(
-                "Tests #${i + 1} and #${j + 1} share $sharedStatic static questions (expected <= 10)",
-                sharedStatic <= 10,
+            val sharedStatic = staticIdSets[i].intersect(staticIdSets[j])
+            assertEquals(
+                "Tests #${i + 1} and #${j + 1} MUST share 0 static questions (got ${sharedStatic.size}: $sharedStatic)",
+                0,
+                sharedStatic.size,
             )
         }
     }

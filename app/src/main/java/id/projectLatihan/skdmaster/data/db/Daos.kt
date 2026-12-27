@@ -40,19 +40,19 @@ interface QuestionDao {
     suspend fun getActiveByPack(packId: String): List<QuestionEntity>
 
     @Query(
-        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong " +
+        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong, familyId, conceptId, sealedForTryOut, verificationLevel " +
             "FROM questions WHERE active = 1 AND reportedWrong = 0",
     )
     suspend fun getAllActiveEligibleMeta(): List<QuestionMetaRow>
 
     @Query(
-        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong " +
+        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong, familyId, conceptId, sealedForTryOut, verificationLevel " +
             "FROM questions WHERE active = 1 AND reportedWrong = 0 AND category = :category",
     )
     suspend fun getActiveMetaByCategory(category: String): List<QuestionMetaRow>
 
     @Query(
-        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong " +
+        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong, familyId, conceptId, sealedForTryOut, verificationLevel " +
             "FROM questions WHERE active = 1 AND reportedWrong = 0 AND packId = :packId",
     )
     suspend fun getActiveMetaByPack(packId: String): List<QuestionMetaRow>
@@ -124,6 +124,10 @@ data class QuestionMetaRow(
     val reviewed: Boolean,
     val active: Boolean,
     val reportedWrong: Boolean,
+    val familyId: String = "",
+    val conceptId: String = "",
+    val sealedForTryOut: Boolean = false,
+    val verificationLevel: String = "UNVERIFIED",
 )
 
 data class QuestionBrowseRow(
@@ -571,4 +575,49 @@ interface QuestionMemoryDao {
 
     @Query("DELETE FROM seen_variations")
     suspend fun clearAllSeenVariations()
+}
+
+@Dao
+interface ExposureLedgerDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(entry: ExposureLedgerEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAllIgnore(entries: List<ExposureLedgerEntity>)
+
+    @Query("SELECT exposureKey FROM exposure_ledger")
+    suspend fun getAllKeys(): List<String>
+
+    @Query("SELECT * FROM exposure_ledger ORDER BY displayedAt ASC")
+    suspend fun getAll(): List<ExposureLedgerEntity>
+
+    @Query("SELECT exposureKey FROM exposure_ledger WHERE exposureKey LIKE 'VAR:%'")
+    suspend fun getAllVariationKeys(): List<String>
+
+    @Query("DELETE FROM exposure_ledger")
+    suspend fun clearAll()
+}
+
+@Dao
+interface MistakeEntryDao {
+    @Upsert
+    suspend fun upsert(entry: MistakeEntryEntity)
+
+    @Upsert
+    suspend fun upsertAll(entries: List<MistakeEntryEntity>)
+
+    @Query("SELECT * FROM mistake_entries ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<MistakeEntryEntity>>
+
+    @Query("SELECT * FROM mistake_entries ORDER BY createdAt ASC")
+    suspend fun getAll(): List<MistakeEntryEntity>
+
+    @Query("UPDATE mistake_entries SET cause = :cause WHERE attemptItemId = :attemptItemId")
+    suspend fun updateCause(attemptItemId: String, cause: String)
+
+    @Query("UPDATE mistake_entries SET resolved = :resolved WHERE attemptItemId = :attemptItemId")
+    suspend fun setResolved(attemptItemId: String, resolved: Boolean)
+
+    @Query("DELETE FROM mistake_entries")
+    suspend fun clearAll()
 }

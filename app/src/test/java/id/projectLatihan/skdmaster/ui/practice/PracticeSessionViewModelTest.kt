@@ -338,6 +338,8 @@ private class FakeAttemptRepository(
         }
     }
 
+    override suspend fun markItemDisplayed(attemptId: String, itemId: String) = Unit
+
     override suspend fun updateCurrentPosition(attemptId: String, position: Int) {
         attemptFlow.value = attemptFlow.value.copy(currentPosition = position)
     }

@@ -29,6 +29,10 @@ data class PreparedQuestionWrite(
     val reviewed: Boolean,
     val active: Boolean,
     val reportedWrong: Boolean,
+    val familyId: String = "",
+    val conceptId: String = "",
+    val sealedForTryOut: Boolean = false,
+    val verificationLevel: String = "UNVERIFIED",
 )
 
 interface PackStorageTarget {
@@ -154,6 +158,10 @@ class PackImportProcessor(
                         reviewed = q.reviewed,
                         active = prev?.active ?: true,
                         reportedWrong = prev?.reportedWrong ?: false,
+                        familyId = q.familyId.ifBlank { q.id },
+                        conceptId = q.conceptId.ifBlank { q.subCategory.trim().uppercase() },
+                        sealedForTryOut = q.sealedForTryOut,
+                        verificationLevel = q.verificationLevel.ifBlank { "UNVERIFIED" },
                     ),
                 )
             }

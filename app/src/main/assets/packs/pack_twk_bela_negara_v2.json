@@ -3,22 +3,45 @@
   "syllabus": "2026",
   "packId": "pack_twk_bela_negara_v2",
   "title": "Paket TWK V2 — Bela Negara",
-  "version": 1,
+  "version": 2,
   "questions": [
     {
       "id": "twk-v2-bn-01",
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["konsep", "nonmiliter"],
+      "tags": [
+        "konsep",
+        "nonmiliter"
+      ],
       "difficulty": 1,
       "stem": "Pemahaman bela negara modern tidak lagi terbatas pada mengangkat senjata, melainkan juga mencakup...",
       "options": [
-        {"id": "a", "text": "Pengabdian sesuai profesi, menjaga ketahanan sosial, dan mematuhi hukum negara.", "score": 5},
-        {"id": "b", "text": "Keterlibatan khusus prajurit militer tanpa peran aktif warga negara sipil.", "score": 0},
-        {"id": "c", "text": "Penutupan hubungan ekonomi serta pendidikan dengan seluruh negara sahabat.", "score": 0},
-        {"id": "d", "text": "Penghapusan kebebasan menyampaikan pendapat di ruang demokrasi konstitusional.", "score": 0},
-        {"id": "e", "text": "Kewajiban mengikuti latihan tempur bersenjata setiap akhir pekan bagi pelajar.", "score": 0}
+        {
+          "id": "a",
+          "text": "Pengabdian profesi, ketahanan nasional, patuh terhadap hukum.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Keterlibatan khusus prajurit militer di luar peran warga sipil.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Penutupan relasi ekonomi terhadap negara sahabat pada kawasan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pembatasan kebebasan warga berpendapat dalam ruang demokrasi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Latihan tempur bersenjata tiap pekan bagi para pelajar sekolah.",
+          "score": 0
+        }
       ],
       "explanation": "Bela negara modern mencakup kontribusi nyata warga sipil di bidang profesi, sosial, ekonomi, lingkungan, dan hukum.",
       "reviewed": false
@@ -28,15 +51,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["ancaman_siber", "keamanan_digital"],
+      "tags": [
+        "ancaman_siber",
+        "keamanan_digital"
+      ],
       "difficulty": 2,
       "stem": "Serangan peretasan terhadap sistem layanan publik dan pencurian data kependudukan merupakan contoh ancaman terhadap ketahanan nasional di bidang...",
       "options": [
-        {"id": "a", "text": "Keamanan siber nonmiliter yang menuntut kesiapan teknologi dan literasi aparatur.", "score": 5},
-        {"id": "b", "text": "Agresi militer darat konvensional di kawasan perbatasan antarnegara.", "score": 0},
-        {"id": "c", "text": "Gangguan teknis biasa yang tidak berpengaruh terhadap kepercayaan masyarakat.", "score": 0},
-        {"id": "d", "text": "Persaingan bisnis internal yang hanya menjadi tanggung jawab penyedia internet.", "score": 0},
-        {"id": "e", "text": "Masalah administrasi ringan yang cukup diatasi dengan kembali ke berkas kertas.", "score": 0}
+        {
+          "id": "a",
+          "text": "Ancaman siber nonmiliter yang menguji kapasitas aparat negara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Agresi militer darat konvensional di area perbatasan negara.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Gangguan teknis biasa yang jauh dari pengaruh kepercayaan warga.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Persaingan usaha menjadi tanggung jawab penyedia jasa internet.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Isu tata usaha ringan yang cukup diatasi memakai berkas kertas.",
+          "score": 0
+        }
       ],
       "explanation": "Ancaman siber merupakan ancaman nonmiliter strategis yang harus dihadapi dengan keamanan sistem dan disiplin digital.",
       "reviewed": false
@@ -46,15 +92,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["ketahanan_pangan", "kemandirian"],
+      "tags": [
+        "ketahanan_pangan",
+        "kemandirian"
+      ],
       "difficulty": 2,
       "stem": "Mengapa upaya memperkuat ketahanan pangan nasional dan mengurangi ketergantungan impor bahan pokok termasuk bagian penting bela negara?",
       "options": [
-        {"id": "a", "text": "Kemandirian pangan menjaga stabilitas sosial dan kedaulatan bangsa saat krisis global.", "score": 5},
-        {"id": "b", "text": "Program pangan semata-mata hanya berkaitan dengan keuntungan pedagang besar.", "score": 0},
-        {"id": "c", "text": "Ketahanan pangan tidak memiliki kaitan apa pun dengan ketahanan nasional.", "score": 0},
-        {"id": "d", "text": "Ketersediaan pangan lokal meniadakan kebutuhan pengawasan mutu makanan.", "score": 0},
-        {"id": "e", "text": "Kemandirian pangan hanya diperlukan oleh negara yang sedang mengalami perang.", "score": 0}
+        {
+          "id": "a",
+          "text": "Stabilitas sosial terjaga agar kedaulatan bangsa makin kokoh.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Program pangan berkaitan erat pada laba pedagang skala besar.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pasokan pangan terpisah dari ketahanan nasional milik negara.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pangan lokal meniadakan uji mutu kelayakan konsumsi masyarakat.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Swasembada pangan penting khusus pada kondisi perang terbuka.",
+          "score": 0
+        }
       ],
       "explanation": "Ketahanan pangan merupakan pilar strategis ketahanan nasional agar bangsa tidak rentan terhadap guncangan luar.",
       "reviewed": false
@@ -64,15 +133,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["kesiapan_bencana", "ketangguhan"],
+      "tags": [
+        "kesiapan_bencana",
+        "ketangguhan"
+      ],
       "difficulty": 1,
       "stem": "Keterlibatan aktif warga dalam pelatihan siaga bencana, penghijauan lereng rawan longsor, dan penataan drainase lingkungan mencerminkan nilai bela negara berupa...",
       "options": [
-        {"id": "a", "text": "Kemampuan awal bela negara dan kepedulian melindungi keselamatan sesama warga.", "score": 5},
-        {"id": "b", "text": "Pengambilalihan seluruh tugas lembaga penanggulangan bencana secara sepihak.", "score": 0},
-        {"id": "c", "text": "Kegiatan hobi lingkungan yang tidak berpengaruh pada ketahanan wilayah.", "score": 0},
-        {"id": "d", "text": "Kewajiban khusus warga pesisir sehingga masyarakat perkotaan tidak perlu ikut.", "score": 0},
-        {"id": "e", "text": "Bentuk ketergantungan penuh pada bantuan luar negeri setiap kali hujan turun.", "score": 0}
+        {
+          "id": "a",
+          "text": "Kemampuan awal bela negara saat melindungi sesama masyarakat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pengambilalihan tugas resmi badan bencana oleh warga setempat.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Aktivitas hobi lingkungan yang lepas dari ketahanan di kota.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Kewajiban warga pesisir bukan tanggung jawab masyarakat kota.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Ketergantungan bantuan luar setiap kali curah hujan meningkat.",
+          "score": 0
+        }
       ],
       "explanation": "Ketangguhan menghadapi bencana alam menjaga keselamatan rakyat dan keberlanjutan kehidupan berbangsa.",
       "reviewed": false
@@ -82,15 +174,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["anti_narkoba", "generasi"],
+      "tags": [
+        "anti_narkoba",
+        "generasi"
+      ],
       "difficulty": 1,
       "stem": "Penyalahgunaan narkotika menjadi ancaman serius bagi ketahanan nasional karena dapat...",
       "options": [
-        {"id": "a", "text": "Merusak kualitas kesehatan, produktivitas, dan masa depan generasi penerus bangsa.", "score": 5},
-        {"id": "b", "text": "Hanya menimbulkan persoalan kesehatan individu tanpa dampak sosial luas.", "score": 0},
-        {"id": "c", "text": "Menjadi masalah ringan yang cukup ditangani aparat tanpa peran keluarga.", "score": 0},
-        {"id": "d", "text": "Berdampak terbatas di kota besar dan tidak mungkin menyentuh daerah lain.", "score": 0},
-        {"id": "e", "text": "Diatasi cukup dengan hukuman tanpa program pencegahan dan rehabilitasi.", "score": 0}
+        {
+          "id": "a",
+          "text": "Merusak kesehatan, produktivitas, masa depan generasi penerus.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menimbulkan isu kesehatan pribadi kurang berdampak bagi sosial.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Masalah ringan yang cukup diatasi aparat di luar peran keluarga.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Berdampak pada kota besar saja kurang menyentuh area terpencil.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Cukup diselesaikan lewat vonis pidana lepas dari rehabilitasi.",
+          "score": 0
+        }
       ],
       "explanation": "Menolak dan mencegah peredaran narkotika melindungi kualitas sumber daya manusia sebagai kekuatan utama bangsa.",
       "reviewed": false
@@ -100,15 +215,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["disinformasi", "literasi"],
+      "tags": [
+        "disinformasi",
+        "literasi"
+      ],
       "difficulty": 2,
       "stem": "Dalam menghadapi ancaman disinformasi yang dirancang memecah belah kepercayaan publik terhadap negara, wujud bela negara setiap warga adalah...",
       "options": [
-        {"id": "a", "text": "Memverifikasi kebenaran berita sebelum berbagi serta mengedukasi lingkungan sekitar.", "score": 5},
-        {"id": "b", "text": "Langsung meneruskan setiap pesan heboh agar orang lain menilainya sendiri.", "score": 0},
-        {"id": "c", "text": "Memblokir seluruh media berita resmi dan hanya percaya grup percakapan tertutup.", "score": 0},
-        {"id": "d", "text": "Membalas unggahan hoaks dengan makian kasar demi mempertahankan pendapat.", "score": 0},
-        {"id": "e", "text": "Menjauh dari segala informasi publik sehingga tidak tahu isu yang berkembang.", "score": 0}
+        {
+          "id": "a",
+          "text": "Menahan berita ramai apabila sumber resmi belum mengonfirmasi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Meneruskan pesan ramai agar para pembaca bisa menilai sendiri.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menutup portal berita resmi demi grup percakapan yang tertutup.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Membalas hoaks memakai cacian keras guna membela sudut pandang.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menjauhi kabar publik agar jauh dari isu hangat yang beredar.",
+          "score": 0
+        }
       ],
       "explanation": "Ketahanan informasi menuntut literasi digital kritis agar masyarakat tidak mudah diadu domba oleh disinformasi.",
       "reviewed": false
@@ -118,15 +256,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["sishankamrata", "konsep"],
+      "tags": [
+        "sishankamrata",
+        "konsep"
+      ],
       "difficulty": 2,
       "stem": "Dalam sistem pertahanan dan keamanan rakyat semesta (Sishankamrata), kedudukan warga negara sipil adalah sebagai...",
       "options": [
-        {"id": "a", "text": "Kekuatan pendukung yang bersinergi dengan TNI dan Polri sebagai kekuatan utama.", "score": 5},
-        {"id": "b", "text": "Pengganti penuh tugas komando pertahanan dan penegakan hukum sehari-hari.", "score": 0},
-        {"id": "c", "text": "Pihak pasif yang tidak memiliki peran apa pun dalam menjaga ketahanan wilayah.", "score": 0},
-        {"id": "d", "text": "Kelompok terpisah yang dibebaskan dari kewajiban menaati ketertiban umum.", "score": 0},
-        {"id": "e", "text": "Satu-satunya unsur penjaga perbatasan fisik tanpa dukungan aparat negara.", "score": 0}
+        {
+          "id": "a",
+          "text": "Unsur pendukung bersinergi bersama aparat TNI beserta Polri.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pengganti penuh tugas komando tempur di area perbatasan negara.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pihak pasif yang minim peran dalam menjaga keamanan masyarakat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Kelompok bebas dari kewajiban menjaga ketertiban di lingkungan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Satu unsur penjaga batas fisik tanpa dukungan aparat nasional.",
+          "score": 0
+        }
       ],
       "explanation": "Sishankamrata memosisikan TNI dan Polri sebagai komponen utama serta seluruh rakyat dan sumber daya nasional sebagai pendukung.",
       "reviewed": false
@@ -136,15 +297,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["asn_profesi", "pengabdian"],
+      "tags": [
+        "asn_profesi",
+        "pengabdian"
+      ],
       "difficulty": 1,
       "stem": "Bagi seorang aparatur sipil negara yang bekerja di unit pelayanan administrasi, wujud bela negara paling nyata dalam tugas harian adalah...",
       "options": [
-        {"id": "a", "text": "Bekerja jujur, kompeten, cepat melayani warga, dan menjaga rahasia data negara.", "score": 5},
-        {"id": "b", "text": "Memakai atribut serba militer di kantor walaupun melayani administrasi sipil.", "score": 0},
-        {"id": "c", "text": "Hanya hadir saat apel pagi tanpa memperbaiki kualitas penyelesaian berkas warga.", "score": 0},
-        {"id": "d", "text": "Menunda layanan demi menunggu perintah tertulis baru di setiap langkah kecil.", "score": 0},
-        {"id": "e", "text": "Mengutamakan proyek seremonial dibandingkan pelayanan langsung masyarakat.", "score": 0}
+        {
+          "id": "a",
+          "text": "Bekerja jujur, cakap layani warga, menjaga arsip rahasia dinas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Memakai atribut militer saat melayani berkas administrasi sipil.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Fokus hadir apel pagi kurang memperbaiki kualitas berkas warga.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menahan proses layanan guna menunggu arahan tertulis baru dulu.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Fokus pada acara seremonial di atas layanan masyarakat langsung.",
+          "score": 0
+        }
       ],
       "explanation": "Pengabdian profesional sesuai bidang tugas merupakan bentuk bela negara paling konkret dan berdampak luas.",
       "reviewed": false
@@ -154,15 +338,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["kesehatan_jasmani", "kemampuan_awal"],
+      "tags": [
+        "kesehatan_jasmani",
+        "kemampuan_awal"
+      ],
       "difficulty": 1,
       "stem": "Mengapa menjaga kebugaran fisik, kesehatan mental, dan etos disiplin masuk dalam indikator kemampuan awal bela negara?",
       "options": [
-        {"id": "a", "text": "Warga yang sehat jasmani dan rohani lebih tangguh mengabdi serta menghadapi krisis.", "score": 5},
-        {"id": "b", "text": "Setiap warga negara wajib memenangkan kejuaraan olahraga tingkat internasional.", "score": 0},
-        {"id": "c", "text": "Kesehatan pribadi tidak ada hubungannya dengan produktivitas pembangunan nasional.", "score": 0},
-        {"id": "d", "text": "Hanya pegawai muda yang perlu menjaga kesehatan dalam bekerja di pemerintahan.", "score": 0},
-        {"id": "e", "text": "Kemampuan awal bela negara semata diukur dari kekuatan fisik tanpa kecerdasan.", "score": 0}
+        {
+          "id": "a",
+          "text": "Jasmani rohani yang sehat mendukung ketangguhan hadapi krisis.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Tiap warga diwajibkan menang kejuaraan olahraga tingkat dunia.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kebugaran pribadi bukan bagian produktivitas kerja nasional.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pegawai muda saja yang perlu menjaga stamina saat sedang kerja.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Indikator bela negara diukur kekuatan otot mengalahkan akal.",
+          "score": 0
+        }
       ],
       "explanation": "Kesiapan jasmani, mental, dan kecerdasan emosional menjadi modal dasar ketangguhan warga negara.",
       "reviewed": false
@@ -172,15 +379,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["hemat_energi", "lingkungan"],
+      "tags": [
+        "hemat_energi",
+        "lingkungan"
+      ],
       "difficulty": 1,
       "stem": "Kebiasaan mematikan perangkat listrik kantor yang tidak dipakai, mengurangi limbah plastik, dan menghemat air bersih termasuk bentuk bela negara karena...",
       "options": [
-        {"id": "a", "text": "Menjaga kelestarian lingkungan serta efisiensi sumber daya energi nasional.", "score": 5},
-        {"id": "b", "text": "Sekadar aturan penghematan rumah tangga tanpa manfaat bagi keuangan negara.", "score": 0},
-        {"id": "c", "text": "Mengurangi kenyamanan kerja pegawai sehingga sebaiknya tidak diterapkan.", "score": 0},
-        {"id": "d", "text": "Menjadi tugas petugas kebersihan saja untuk memeriksa lampu dan keran air.", "score": 0},
-        {"id": "e", "text": "Hanya relevan dilakukan saat terjadi pemadaman listrik berskala besar.", "score": 0}
+        {
+          "id": "a",
+          "text": "Merawat kelestarian alam, menghemat pasokan energi nasional.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Aturan rumah tangga biasa yang jauh dari anggaran milik negara.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengurangi kenyamanan kerja sehingga kurang sesuai diterapkan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Tugas petugas kebersihan untuk memeriksa lampu bersama keran.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Cocok diterapkan khusus saat terjadi pemadaman listrik meluas.",
+          "score": 0
+        }
       ],
       "explanation": "Efisiensi energi dan kepedulian ekologis menjaga daya dukung lingkungan dan ketahanan sumber daya negara.",
       "reviewed": false
@@ -190,15 +420,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["taat_hukum", "lalu_lintas"],
+      "tags": [
+        "taat_hukum",
+        "lalu_lintas"
+      ],
       "difficulty": 1,
       "stem": "Mematuhi rambu lalu lintas dan aturan ketertiban umum meskipun tidak ada petugas yang berjaga mencerminkan nilai bela negara yaitu...",
       "options": [
-        {"id": "a", "text": "Sadar berbangsa dan bernegara dengan menjunjung supremasi hukum secara mandiri.", "score": 5},
-        {"id": "b", "text": "Kepatuhan terpaksa yang hanya muncul ketika takut terkena tilang elektronik.", "score": 0},
-        {"id": "c", "text": "Sikap kaku yang memperlambat mobilitas warga ketika jalanan sedang lengang.", "score": 0},
-        {"id": "d", "text": "Urusan teknis transportasi yang terpisah dari kesadaran kewarganegaraan.", "score": 0},
-        {"id": "e", "text": "Kebiasaan khusus pengemudi kendaraan dinas bukan seluruh pengguna jalan.", "score": 0}
+        {
+          "id": "a",
+          "text": "Kesadaran warga menegakkan aturan dalam kehidupan bernegara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Kepatuhan semu akibat khawatir terkena tilang kamera otomatis.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Sikap kaku penghambat arus gerak ketika jalanan sedang lengang.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Urusan teknis transportasi yang lepas dari jiwa nasionalisme.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kebiasaan khusus pengemudi dinas di luar pengguna jalan umum.",
+          "score": 0
+        }
       ],
       "explanation": "Kesadaran hukum tanpa perlu diawasi mencerminkan kedewasaan berbangsa serta melindungi keselamatan bersama.",
       "reviewed": false
@@ -208,15 +461,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["anti_korupsi", "ketahanan_ekonomi"],
+      "tags": [
+        "anti_korupsi",
+        "ketahanan_ekonomi"
+      ],
       "difficulty": 2,
       "stem": "Korupsi dianggap sebagai ancaman nyata terhadap ketahanan nasional dan bertentangan dengan semangat bela negara karena...",
       "options": [
-        {"id": "a", "text": "Menggerogoti anggaran pembangunan, memperlebar ketimpangan, dan melemahkan negara.", "score": 5},
-        {"id": "b", "text": "Hanya merugikan instansi tempat pelakunya bekerja tanpa dampak bagi masyarakat.", "score": 0},
-        {"id": "c", "text": "Tidak memengaruhi kualitas infrastruktur publik maupun layanan pendidikan.", "score": 0},
-        {"id": "d", "text": "Dapat ditutupi dengan mudah selama pertumbuhan ekonomi makro masih positif.", "score": 0},
-        {"id": "e", "text": "Merupakan persoalan etika ringan yang tidak berkaitan dengan kedaulatan bangsa.", "score": 0}
+        {
+          "id": "a",
+          "text": "Mengurangi dana proyek publik, memperlebar kesenjangan sosial.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Merugikan satu kantor saja tanpa efek luas bagi masyarakat.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Tidak mengganggu mutu infrastruktur maupun layanan pendidikan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Tertutupi otomatis bila laju ekonomi makro nasional membaik.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Isu etika kecil yang tidak terkait kedaulatan milik negara.",
+          "score": 0
+        }
       ],
       "explanation": "Memberantas korupsi adalah wujud bela negara untuk menjaga daya tahan ekonomi dan kepercayaan rakyat.",
       "reviewed": false
@@ -226,15 +502,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["setia_pancasila", "ideologi"],
+      "tags": [
+        "setia_pancasila",
+        "ideologi"
+      ],
       "difficulty": 2,
       "stem": "Wujud konkret nilai 'Setia pada Pancasila sebagai Ideologi Negara' dalam menghadapi paham intoleran di lingkungan masyarakat adalah...",
       "options": [
-        {"id": "a", "text": "Menjaga ruang dialog damai, menghormati perbedaan, dan menolak ajakan kekerasan.", "score": 5},
-        {"id": "b", "text": "Memaksa seluruh tetangga memiliki gaya hidup dan pandangan seragam tanpa kecuali.", "score": 0},
-        {"id": "c", "text": "Menghafalkan teks sila-sila tanpa menerapkannya dalam interaksi sehari-hari.", "score": 0},
-        {"id": "d", "text": "Membalas intoleransi dengan pengucilan sosial terhadap seluruh keluarga pelaku.", "score": 0},
-        {"id": "e", "text": "Membiarkan paham kekerasan berkembang karena dianggap urusan keyakinan pribadi.", "score": 0}
+        {
+          "id": "a",
+          "text": "Dialog damai menghargai perbedaan tanpa aksi kekerasan warga.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menyeragamkan gaya hidup masyarakat tanpa keragaman budaya.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menghafalkan teks sila-sila tanpa menerapkan di hidup harian.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Membalas intoleransi melalui pengucilan bagi keluarga pelaku.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menganggap paham keras urusan privat yang boleh terus tumbuh.",
+          "score": 0
+        }
       ],
       "explanation": "Kesetiaan pada Pancasila diwujudkan lewat penghayatan nilai toleransi, musyawarah, dan penolakan kekerasan.",
       "reviewed": false
@@ -244,15 +543,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["rela_berkorban", "tugas"],
+      "tags": [
+        "rela_berkorban",
+        "tugas"
+      ],
       "difficulty": 2,
       "stem": "Nilai 'Rela Berkorban untuk Bangsa dan Negara' bagi tenaga pelayanan publik ketika terjadi lonjakan kebutuhan warga saat keadaan darurat tampak dari...",
       "options": [
-        {"id": "a", "text": "Kesediaan mencurahkan waktu dan tenaga ekstra secara tulus demi keselamatan warga.", "score": 5},
-        {"id": "b", "text": "Menuntut insentif tinggi di muka sebelum bersedia membantu korban darurat.", "score": 0},
-        {"id": "c", "text": "Menutup kantor lebih cepat agar petugas terhindar dari beban antrean darurat.", "score": 0},
-        {"id": "d", "text": "Menyerahkan seluruh penanganan darurat kepada sukarelawan warga setempat.", "score": 0},
-        {"id": "e", "text": "Mengabaikan keselamatan diri sendiri tanpa mengikuti prosedur tanggap darurat.", "score": 0}
+        {
+          "id": "a",
+          "text": "Mencurahkan tenaga ekstra tulus bagi keselamatan publik luas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Meminta insentif tinggi di muka saat membantu warga terdampak.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menutup kantor lebih awal supaya staf tidak kewalahan antrean.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengalihkan penanganan darurat pada relawan warga di sekitar.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengesampingkan prosedur aman diri ketika situasi jadi genting.",
+          "score": 0
+        }
       ],
       "explanation": "Rela berkorban berarti tulus mendahulukan kepentingan umum saat dibutuhkan, tetap dengan prosedur keselamatan terukur.",
       "reviewed": false
@@ -262,15 +584,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["ekonomi_digital", "umkm"],
+      "tags": [
+        "ekonomi_digital",
+        "umkm"
+      ],
       "difficulty": 2,
       "stem": "Membantu pelaku usaha mikro lokal memasarkan produknya secara digital agar mampu bersaing dengan barang impor mencerminkan bela negara di sektor...",
       "options": [
-        {"id": "a", "text": "Ketahanan ekonomi kerakyatan melalui peningkatan kapasitas produsen dalam negeri.", "score": 5},
-        {"id": "b", "text": "Penghapusan peran pasar tradisional dari kehidupan ekonomi masyarakat daerah.", "score": 0},
-        {"id": "c", "text": "Pelarangan seluruh warga membeli produk teknologi yang dibuat di luar negeri.", "score": 0},
-        {"id": "d", "text": "Pemberian modal tanpa pendampingan mutu sehingga produk sulit bertahan lama.", "score": 0},
-        {"id": "e", "text": "Monopoli perdagangan oleh satu kelompok usaha besar di tingkat provinsi.", "score": 0}
+        {
+          "id": "a",
+          "text": "Ketahanan ekonomi rakyat bagi kemajuan produsen dalam negeri.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Penggeseran pasar tradisional dari ekonomi masyarakat daerah.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Larangan bagi warga membeli alat buatan negara di kawasan luar.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Bantuan modal tanpa pendampingan mutu bagi produk usaha lokal.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Monopoli dagang oleh satu korporasi besar di tingkat provinsi.",
+          "score": 0
+        }
       ],
       "explanation": "Penguatan daya saing UMKM menjaga ketahanan ekonomi nasional di tengah arus perdagangan global.",
       "reviewed": false
@@ -280,15 +625,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["diplomasi_publik", "citra_bangsa"],
+      "tags": [
+        "diplomasi_publik",
+        "citra_bangsa"
+      ],
       "difficulty": 2,
       "stem": "Mahasiswa dan pekerja Indonesia yang menempuh studi atau berkarya di luar negeri dapat menjalankan bela negara secara nyata dengan cara...",
       "options": [
-        {"id": "a", "text": "Menjaga perilaku terpuji, menaati hukum setempat, dan mengharumkan karya bangsa.", "score": 5},
-        {"id": "b", "text": "Menghindari pergaulan dengan warga negara lain selama tinggal di luar negeri.", "score": 0},
-        {"id": "c", "text": "Menjelekkan negara lain di forum daring agar Indonesia terlihat lebih unggul.", "score": 0},
-        {"id": "d", "text": "Melupakan kewarganegaraan dan tidak peduli lagi pada perkembangan tanah air.", "score": 0},
-        {"id": "e", "text": "Mengabaikan peraturan negara tuan rumah atas nama kebanggaan identitas asal.", "score": 0}
+        {
+          "id": "a",
+          "text": "Menjaga etika terpuji, taat hukum, harumkan identitas bangsa.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mengurangi interaksi bersama warga setempat selama masa studi.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Merendahkan negara lain daring supaya kita tampak lebih unggul.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Melepas identitas asal tanpa peduli kemajuan tanah air kita.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengesampingkan aturan setempat demi bangga budaya daerahnya.",
+          "score": 0
+        }
       ],
       "explanation": "Menjaga nama baik bangsa melalui prestasi, etika, dan diplomasi budaya merupakan wujud cinta tanah air.",
       "reviewed": false
@@ -298,15 +666,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["penyelundupan", "perbatasan"],
+      "tags": [
+        "penyelundupan",
+        "perbatasan"
+      ],
       "difficulty": 3,
       "stem": "Perdagangan barang selundupan tanpa cukai dan bea masuk merugikan upaya bela negara karena...",
       "options": [
-        {"id": "a", "text": "Mengurangi penerimaan negara, memukul industri lokal legal, dan melemahkan hukum.", "score": 5},
-        {"id": "b", "text": "Menguntungkan masyarakat luas dalam jangka panjang lewat harga murah sesaat.", "score": 0},
-        {"id": "c", "text": "Tidak berpengaruh terhadap kedaulatan pengawasan wilayah perbatasan negara.", "score": 0},
-        {"id": "d", "text": "Hanya merugikan produsen luar negeri tanpa dampak bagi pekerja Indonesia.", "score": 0},
-        {"id": "e", "text": "Dapat dibiarkan selama barang tersebut banyak diminati konsumen perkotaan.", "score": 0}
+        {
+          "id": "a",
+          "text": "Menggerus pajak negara, menekan industri legal di dalam negeri.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menguntungkan warga luas lewat harga jual murah untuk sesaat.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Tidak membawa dampak bagi pengawasan wilayah batas di negara.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Merugikan produsen asing tanpa dampak terhadap pekerja lokal.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Wajar dibiarkan selama barang laku di berbagai pasar kota ini.",
+          "score": 0
+        }
       ],
       "explanation": "Menolak barang ilegal melindungi penerimaan negara, tenaga kerja dalam negeri, dan wibawa hukum nasional.",
       "reviewed": false
@@ -316,15 +707,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["kesehatan_publik", "wabah"],
+      "tags": [
+        "kesehatan_publik",
+        "wabah"
+      ],
       "difficulty": 2,
       "stem": "Ketika terjadi wabah penyakit menular, kepatuhan masyarakat menerapkan protokol kesehatan dan saling membantu warga terdampak menunjukkan...",
       "options": [
-        {"id": "a", "text": "Kesadaran bela negara menjaga ketahanan kesehatan dan keselamatan kolektif.", "score": 5},
-        {"id": "b", "text": "Ketakutan berlebihan yang tidak perlu dilakukan oleh warga berusia muda.", "score": 0},
-        {"id": "c", "text": "Urusan rumah sakit semata sehingga masyarakat umum tidak perlu disiplin.", "score": 0},
-        {"id": "d", "text": "Pengabaian kegiatan ekonomi warga tanpa upaya penyesuaian protokol aman.", "score": 0},
-        {"id": "e", "text": "Sikap individualistis dengan menimbun obat-obatan untuk kebutuhan sendiri.", "score": 0}
+        {
+          "id": "a",
+          "text": "Kesiapan warga dalam menjaga ketahanan kesehatan masyarakat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Kecemasan berlebihan yang kurang cocok bagi warga usia muda.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Urusan rumah sakit semata sehingga publik tidak perlu patuh.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Penghentian roda ekonomi tanpa adaptasi protokol aman warga.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Sikap egois menimbun obat bagi kebutuhan diri secara pribadi.",
+          "score": 0
+        }
       ],
       "explanation": "Disiplin kesehatan publik dan solidaritas sosial mempercepat pemulihan bangsa dari ancaman nonmiliter biologi.",
       "reviewed": false
@@ -334,15 +748,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["perikanan_ilegal", "maritim"],
+      "tags": [
+        "perikanan_ilegal",
+        "maritim"
+      ],
       "difficulty": 2,
       "stem": "Pencurian sumber daya laut oleh kapal ilegal di perairan Indonesia merupakan ancaman nyata yang menguji kedaulatan negara di bidang...",
       "options": [
-        {"id": "a", "text": "Keamanan maritim, ekonomi nelayan lokal, dan kelestarian ekosistem perairan.", "score": 5},
-        {"id": "b", "text": "Hubungan budaya daerah pedalaman yang jauh dari kawasan pesisir laut.", "score": 0},
-        {"id": "c", "text": "Administrasi kependudukan darat tanpa kaitan dengan kekayaan alam negara.", "score": 0},
-        {"id": "d", "text": "Persaingan olahraga bahari antarnegara yang bersifat sementara saja.", "score": 0},
-        {"id": "e", "text": "Urusan perusahaan swasta perikanan sehingga negara tidak perlu menindak.", "score": 0}
+        {
+          "id": "a",
+          "text": "Sektor bahari, usaha nelayan lokal, keberlanjutan ekosistem.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Budaya pedalaman jauh dari kawasan pesisir samudra nasional.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Tata kependudukan darat berbeda dari kekayaan laut nasional.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Persaingan olahraga bahari yang sifatnya cukup sementara saja.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Urusan usaha swasta sehingga negara tidak perlu mengambil aksi.",
+          "score": 0
+        }
       ],
       "explanation": "Menjaga kekayaan laut merupakan inti pertahanan kedaulatan negara kepulauan dan kesejahteraan nelayan.",
       "reviewed": false
@@ -352,15 +789,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["pendidikan_karakter", "literasi"],
+      "tags": [
+        "pendidikan_karakter",
+        "literasi"
+      ],
       "difficulty": 1,
       "stem": "Peran guru dan tenaga pendidik dalam menumbuhkan semangat bela negara di sekolah paling tepat dilakukan melalui...",
       "options": [
-        {"id": "a", "text": "Pembiasaan jujur, toleran, berpikir kritis, gotong royong, dan mencintai tanah air.", "score": 5},
-        {"id": "b", "text": "Hafalan definisi semata tanpa keteladanan sikap sehari-hari di lingkungan sekolah.", "score": 0},
-        {"id": "c", "text": "Melarang siswa berdiskusi terbuka mengenai isu kebangsaan dan kemasyarakatan.", "score": 0},
-        {"id": "d", "text": "Menanamkan rasa benci terhadap budaya bangsa lain agar siswa merasa bangga.", "score": 0},
-        {"id": "e", "text": "Menyerahkan pendidikan karakter sepenuhnya ke keluarga tanpa peran sekolah.", "score": 0}
+        {
+          "id": "a",
+          "text": "Membiasakan jujur, toleran, kritis, cinta terhadap tanah air.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Hafalan teori semata tanpa keteladanan nyata di ruang sekolah.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menutup ruang diskusi isu kebangsaan bagi kalangan siswa muda.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menanamkan rasa benci budaya asing supaya siswa tampak bangga.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menyerahkan bina karakter ke rumah tanpa peran tenaga guru.",
+          "score": 0
+        }
       ],
       "explanation": "Pendidikan karakter melalui keteladanan membentuk warga negara kritis, jujur, toleran, dan berjiwa kebangsaan.",
       "reviewed": false
@@ -370,15 +830,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["keamanan_lingkungan", "siskamling"],
+      "tags": [
+        "keamanan_lingkungan",
+        "siskamling"
+      ],
       "difficulty": 1,
       "stem": "Partisipasi warga menjaga keamanan lingkungan tempat tinggal melalui komunikasi RT dan sistem ronda yang tertib merupakan cerminan bela negara karena...",
       "options": [
-        {"id": "a", "text": "Menciptakan rasa aman bersama dari tingkat komunitas terkecil secara preventif.", "score": 5},
-        {"id": "b", "text": "Memberi kewenangan warga menghukum pelaku pelanggaran tanpa proses hukum.", "score": 0},
-        {"id": "c", "text": "Menggantikan peran kepolisian sehingga laporan ke aparat tidak diperlukan lagi.", "score": 0},
-        {"id": "d", "text": "Membatasi tamu dari daerah lain berkunjung ke lingkungan perumahan warga.", "score": 0},
-        {"id": "e", "text": "Sekadar kegiatan kumpul malam yang tidak berhubungan dengan ketertiban umum.", "score": 0}
+        {
+          "id": "a",
+          "text": "Membangun rasa aman mulai dari lingkungan warga secara dini.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Memberi kuasa warga menghukum pelaku tanpa proses pengadilan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menggantikan peran kepolisian hingga melapor jadi tidak perlu.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Membatasi kunjungan tamu luar ke kawasan perumahan penduduk.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kegiatan kumpul malam biasa yang lepas dari ketertiban umum.",
+          "score": 0
+        }
       ],
       "explanation": "Ketahanan nasional dibangun mulai dari ketahanan keluarga dan ketertiban lingkungan yang bekerja sama dengan aparat.",
       "reviewed": false
@@ -388,15 +871,38 @@
       "kind": "STATIC",
       "category": "TWK",
       "subCategory": "BELA_NEGARA",
-      "tags": ["ketahanan_budaya", "identitas"],
+      "tags": [
+        "ketahanan_budaya",
+        "identitas"
+      ],
       "difficulty": 3,
       "stem": "Ketahanan nasional bersifat dinamis, artinya keuletan dan ketangguhan suatu bangsa harus terus dikembangkan agar mampu...",
       "options": [
-        {"id": "a", "text": "Menghadapi perubahan zaman serta berbagai ancaman militer maupun nonmiliter baru.", "score": 5},
-        {"id": "b", "text": "Mempertahankan seluruh cara kerja lama tanpa menyesuaikan perkembangan teknologi.", "score": 0},
-        {"id": "c", "text": "Mengandalkan satu sektor pertahanan saja sambil mengabaikan kesejahteraan rakyat.", "score": 0},
-        {"id": "d", "text": "Menolak kerja sama internasional demi menjaga kemandirian secara tertutup.", "score": 0},
-        {"id": "e", "text": "Menunggu krisis datang terlebih dahulu sebelum menyusun strategi pencegahan.", "score": 0}
+        {
+          "id": "a",
+          "text": "Adaptif hadapi ancaman militer maupun nonmiliter yang baru.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mempertahankan cara kerja lama tanpa adopsi teknologi terkini.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengandalkan satu sektor militer tanpa aspek kesejahteraan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menutup kerja sama global demi kemandirian negara yang tertutup.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menunggu krisis datang terlebih dahulu sebelum menyusun siaga.",
+          "score": 0
+        }
       ],
       "explanation": "Ketahanan nasional yang dinamis menuntut adaptasi berkelanjutan di seluruh aspek kehidupan berbangsa.",
       "reviewed": false

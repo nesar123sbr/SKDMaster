@@ -92,3 +92,33 @@ Diperbaiki pada Batch A R1 (`FiguralGenerators.kt`, `FiguralCanvas.kt`, `TextGen
 
 - **Bank soal statis lama**: masih **17/18 submateri GAGAL** (lihat Bagian 1.B); belum diubah di Batch A dan akan ditulis ulang/diganti pada R2–R3 tanpa melonggarkan batas.
 - `R1GeneratorRegressionTest`: **2/2 LULUS** (`algebraFormatterNeverEmitsPlusMinus`, `numericOptionBuilderDistributesCorrectRankUniformly`).
+
+## 3. SESUDAH Perbaikan Penuh R2 (`.\gradlew.bat checkBank` — **100% LULUS**)
+
+### A. Bank Soal Statis (18/18 submateri **LULUS**, termasuk Naive Bayes tanpa stem)
+
+Seluruh 12 file paket statis dirapikan mengikuti `docs/PANDUAN_SOAL.md` (panjang setara, nol konjungsi `dan`/`serta`/`sambil`/`lalu` berlebih, nol kata mutlak/negatif ekstrem pembocor, variasi struktur kalimat/suara aktif-pasif merata, tanpa melonggarkan batas). `LETTER_POSITION` pada soal statis ber-`shuffleOptions=true` diuji pada 50 pengacakan per soal + uji keseragaman `StaticQuestionResolverTest` (10.000 seed: A–E merata `18,5%–21,5%`).
+
+| Submateri | n | Pengklasifikasi Sebelum | Pengklasifikasi Sesudah | Status R2 |
+|---|---:|---:|---:|---|
+| `ADAPTASI_TIK` | 24 | 4,375 | **3,333** (≤ 3,60) | **LULUS** |
+| `ANTI_RADIKALISME` | 24 | 4,625 | **3,542** (≤ 3,60) | **LULUS** |
+| `JEJARING_KERJA` | 24 | 4,458 | **3,292** (≤ 3,60) | **LULUS** |
+| `PELAYANAN_PUBLIK` | 24 | 4,375 | **3,167** (≤ 3,60) | **LULUS** |
+| `PROFESIONALISME` | 24 | 4,833 | **3,333** (≤ 3,60) | **LULUS** |
+| `SOSIAL_BUDAYA` | 24 | 4,875 | **3,458** (≤ 3,60) | **LULUS** |
+| `BAHASA_INDONESIA` | 21 | 0,619 | **0,143** (≤ 0,35) | **LULUS** |
+| `BELA_NEGARA` | 25 | 0,880 | **0,280** (≤ 0,35) | **LULUS** |
+| `EMPAT_KONSENSUS` | 25 | 0,440 | **0,320** (≤ 0,35) | **LULUS** |
+| `INTEGRITAS` | 25 | 0,760 | **0,200** (≤ 0,35) | **LULUS** |
+| `NASIONALISME` | 25 | 0,480 | **0,160** (≤ 0,35) | **LULUS** |
+| 7 Submateri TIU statis (`n=3`/sub) | 21 | 6/7 gagal | **0,000** (semua heuristik ≤ batas) | **LULUS (7/7)** |
+
+### B. Generator TIU Diperluas, Meta-Test & Keunikan (`checkBank`)
+- **47/47 entri generator & template**: **LULUS** pada 2.000 seed/entri (termasuk perluasan `NumericExtraBuilders`, `WordProblemExtraBuilders`, `FiguralExtraBuilders`, `LogicExtraBuilders`, dan `buildMirrorAnalogy` yang diperbaiki agar `extra` tidak menumpuk `slot` kunci).
+- **C12 (`+ -` / `+ (-`)**: **0 temuan**.
+- **Meta-test gerbang (`PlantedDefectMetaTest`)**: **`caught=5/5 (100%) missed=[]`** (soal kembar, opsi bocor TWK/TKP, kunci salah numerik/logika, dua jawaban benar, kutipan sumber palsu).
+- **Skrip cek kutipan sumber (`scripts/verify_source_quotes.py --self-test`)**: **`defects_caught=5/5 (100%)`**.
+- **Keunikan TIU (`TiuUniquenessAuditTest`)**: **37.338 variasi unik** (target ≥ 30.000, tiap submateri ≥ 1.000):
+  - `ANALITIS`: 4.503 | `BERHITUNG`: 3.733 | `DERET_ANGKA`: 2.368 | `FIGURAL_ANALOGI`: 3.934 | `FIGURAL_MATRIKS`: 3.174
+  - `FIGURAL_SERIAL`: 3.190 | `INDUKTIF`: 2.204 | `PERBANDINGAN_KUANTITATIF`: 1.814 | `SILOGISME`: 1.865 | `SOAL_CERITA`: 10.553

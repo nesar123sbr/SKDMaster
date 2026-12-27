@@ -91,6 +91,31 @@ data class BackupReportedVariationRecord(
     val subCategory: String,
     val snapshotJson: String,
     val reportedAt: Long,
+    val reason: String = "",
+)
+
+@Serializable
+data class BackupExposureRecord(
+    val exposureKey: String,
+    val questionId: String,
+    val familyId: String = "",
+    val conceptId: String = "",
+    val kind: String,
+    val subCategory: String,
+    val displayedAt: Long,
+    val attemptId: String,
+    val mode: String,
+)
+
+@Serializable
+data class BackupMistakeRecord(
+    val attemptItemId: String,
+    val questionId: String,
+    val subCategory: String,
+    val conceptId: String,
+    val cause: String,
+    val createdAt: Long,
+    val resolved: Boolean = false,
 )
 
 @Serializable
@@ -137,6 +162,8 @@ data class ProgressBackupPayload(
     val reportedWrongQuestionIds: List<String> = emptyList(),
     val packs: List<BackupPackRecord> = emptyList(),
     val importedQuestions: List<BackupQuestionRecord> = emptyList(),
+    val exposureLedger: List<BackupExposureRecord> = emptyList(),
+    val mistakeEntries: List<BackupMistakeRecord> = emptyList(),
 ) {
     companion object {
         const val CURRENT_SCHEMA_VERSION = 2

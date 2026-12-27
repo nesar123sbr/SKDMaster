@@ -30,6 +30,9 @@ data class SelectionCriteria(
     val boostWeakSubCategories: Boolean = false,
     val applyStaticDeck: Boolean = false,
     val enableSpacedRepetition: Boolean = false,
+    val excludeSealedForTryOut: Boolean = false,
+    val permanentlyExposedKeys: Set<String> = emptySet(),
+    val allowRepeat: Boolean = false,
 )
 
 /**
@@ -74,8 +77,16 @@ object WeightedQuestionSelector {
         return candidates.filter { q ->
             if (!q.active || q.reportedWrong) return@filter false
             if (criteria.onlyReviewed && !q.reviewed) return@filter false
+            if (criteria.excludeSealedForTryOut && q.sealedForTryOut) return@filter false
             if (criteria.difficulties.isNotEmpty() && q.difficulty !in criteria.difficulties) return@filter false
             val stat = statsById[q.id]
+            // Permanent anti-repeat for STATIC questions across ALL modes unless user explicitly requests repeat/wrong/bookmark
+            val explicitRepeatFilter = criteria.allowRepeat ||
+                criteria.source == QuestionSourceFilter.WRONG_BEFORE ||
+                criteria.source == QuestionSourceFilter.BOOKMARKED
+            if (!explicitRepeatFilter && q.kind == QuestionKind.STATIC) {
+                if ("STATIC:${q.id}" in criteria.permanentlyExposedKeys) return@filter false
+            }
             when (criteria.source) {
                 QuestionSourceFilter.ALL -> true
                 QuestionSourceFilter.UNSEEN -> stat == null || stat.timesSeen == 0
@@ -167,7 +178,7 @@ object WeightedQuestionSelector {
             for (q in subItems) {
                 val isSpacedDue = criteria.enableSpacedRepetition && isDueForSpacedReview(statsById[q.id], nowEpochMs)
                 val isHeldBackByDeck = q.kind == QuestionKind.STATIC &&
-                    anyUnseenStatic &&
+                    (anyUnseenStatic || !criteria.allowRepeat) &&
                     q.id in deckSeenStaticIds &&
                     !isSpacedDue
                 if (isHeldBackByDeck) {
@@ -187,7 +198,7 @@ object WeightedQuestionSelector {
             limit = target,
             rng = rng,
         )
-        if (firstPick.size >= target || recycledTier.isEmpty()) return firstPick
+        if (firstPick.size >= target || recycledTier.isEmpty() || !criteria.allowRepeat) return firstPick
 
         val remainder = weightedShuffle(
             pool = recycledTier,

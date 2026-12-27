@@ -305,6 +305,13 @@ fun LiveTestScreen(
                                     ),
                                     style = MaterialTheme.typography.titleMedium,
                                 )
+                                Text(
+                                    text = stringResource(
+                                        R.string.livetest_fresh_remaining_fmt,
+                                        avail.freshTryOutsRemaining,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
                                 Button(
                                     onClick = { viewModel.startLiveTest(allowMiniProportional = false) },
                                     enabled = !state.isStarting,

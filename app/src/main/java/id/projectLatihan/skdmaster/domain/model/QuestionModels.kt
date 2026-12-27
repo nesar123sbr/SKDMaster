@@ -62,6 +62,11 @@ data class RawQuestionJson(
     // Generator fields (used in Phase 4-6)
     val generator: String? = null,
     val config: kotlinx.serialization.json.JsonObject? = null,
+    // V4 metadata (anti-repeat, sealed Try Out, honest verification labels)
+    val familyId: String = "",
+    val conceptId: String = "",
+    val sealedForTryOut: Boolean = false,
+    val verificationLevel: String = "UNVERIFIED",
 )
 
 @Serializable
@@ -98,6 +103,7 @@ data class ResolvedQuestion(
     val sourceNote: String? = null,
     val reviewed: Boolean = false,
     val legacySubCategoryLabel: String? = null,
+    val verificationLevel: String = "UNVERIFIED",
 ) {
     val displaySubCategoryTitle: String
         get() = legacySubCategoryLabel ?: subCategory.displayTitle
@@ -152,6 +158,7 @@ data class ReportedVariationRecord(
     val subCategory: SubCategory,
     val snapshotJson: String,
     val reportedAt: Long,
+    val reason: String = "",
 )
 
 @Serializable
@@ -161,6 +168,7 @@ data class ReportedVariationExportItem(
     val kind: String,
     val subCategory: String,
     val reportedAt: Long,
+    val reason: String = "",
     val snapshot: ResolvedQuestion? = null,
 )
 
@@ -180,6 +188,10 @@ interface SelectableQuestion {
     val reviewed: Boolean
     val active: Boolean
     val reportedWrong: Boolean
+    val familyId: String get() = id
+    val conceptId: String get() = subCategory.name
+    val sealedForTryOut: Boolean get() = false
+    val verificationLevel: String get() = "UNVERIFIED"
 }
 
 data class QuestionMeta(
@@ -194,6 +206,10 @@ data class QuestionMeta(
     override val reviewed: Boolean,
     override val active: Boolean,
     override val reportedWrong: Boolean,
+    override val familyId: String = id,
+    override val conceptId: String = subCategory.name,
+    override val sealedForTryOut: Boolean = false,
+    override val verificationLevel: String = "UNVERIFIED",
 ) : SelectableQuestion
 
 data class StoredQuestion(
@@ -209,6 +225,10 @@ data class StoredQuestion(
     override val reviewed: Boolean,
     override val active: Boolean,
     override val reportedWrong: Boolean,
+    override val familyId: String = id,
+    override val conceptId: String = subCategory.name,
+    override val sealedForTryOut: Boolean = false,
+    override val verificationLevel: String = "UNVERIFIED",
 ) : SelectableQuestion
 
 data class PackSummary(
@@ -252,4 +272,6 @@ data class AttemptItemRecord(
     val flagged: Boolean,
     val timeSpentMs: Long,
     val answeredAt: Long?,
+    val confidence: String = "",
+    val answerOrderIndex: Int = -1,
 )

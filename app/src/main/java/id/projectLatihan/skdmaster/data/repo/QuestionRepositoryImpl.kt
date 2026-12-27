@@ -144,7 +144,7 @@ class QuestionRepositoryImpl @Inject constructor(
         database.questionDao().getReportedWrongIds()
     }
 
-    override suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String) {
+    override suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String, reason: String) {
         withContext(dispatchers.io) {
             val fingerprint = resolved.variationFingerprint()
             database.reportedVariationDao().upsert(
@@ -155,6 +155,7 @@ class QuestionRepositoryImpl @Inject constructor(
                     subCategory = resolved.subCategory.name,
                     snapshotJson = snapshotJson,
                     reportedAt = clock.nowEpochMs(),
+                    reason = reason.trim(),
                 ),
             )
         }
@@ -258,6 +259,10 @@ private fun QuestionMetaRow.toDomainMeta(json: Json): QuestionMeta? {
         reviewed = reviewed,
         active = active,
         reportedWrong = reportedWrong,
+        familyId = familyId.ifBlank { id },
+        conceptId = conceptId.ifBlank { subEnum.name },
+        sealedForTryOut = sealedForTryOut,
+        verificationLevel = verificationLevel,
     )
 }
 
@@ -281,5 +286,9 @@ private fun QuestionEntity.toDomain(json: Json): StoredQuestion? {
         reviewed = reviewed,
         active = active,
         reportedWrong = reportedWrong,
+        familyId = familyId.ifBlank { id },
+        conceptId = conceptId.ifBlank { subEnum.name },
+        sealedForTryOut = sealedForTryOut,
+        verificationLevel = verificationLevel,
     )
 }

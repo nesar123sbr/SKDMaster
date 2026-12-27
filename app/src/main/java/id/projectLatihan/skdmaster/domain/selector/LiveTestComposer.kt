@@ -41,6 +41,7 @@ data class LiveTestAvailability(
     val miniByCategory: Map<TestCategory, Int>,
     val miniQuestionCount: Int,
     val miniDurationMinutes: Int,
+    val freshTryOutsRemaining: Int = 0,
 ) {
     val canRunFull: Boolean get() = shortages.isEmpty()
     val canRunMini: Boolean get() = miniQuestionCount > 0
@@ -77,18 +78,48 @@ object LiveTestComposer {
     private fun isLiveTestEligible(q: StoredQuestion): Boolean =
         q.active && !q.reportedWrong && !AiQuestionProcessor.isUnreviewedAiQuestion(q.packId, q.reviewed)
 
+    fun computeFreshTryOutsRemaining(
+        config: SkdConfig,
+        eligibleQuestions: List<StoredQuestion>,
+        permanentlyExposedKeys: Set<String>,
+    ): Int {
+        val activePool = eligibleQuestions.filter(::isLiveTestEligible)
+        if (activePool.isEmpty()) return 0
+        val quotas = config.allQuotas()
+        var minFresh = Int.MAX_VALUE
+        for ((sub, quota) in quotas) {
+            if (quota <= 0) continue
+            val inSub = activePool.filter { it.subCategory == sub }
+            val hasDynamic = inSub.any { it.kind != QuestionKind.STATIC }
+            if (hasDynamic) continue // Dynamic generators supply fresh variations beyond static count
+            val freshStatic = inSub.count {
+                it.kind == QuestionKind.STATIC && "STATIC:${it.id}" !in permanentlyExposedKeys
+            }
+            val runs = freshStatic / quota
+            if (runs < minFresh) minFresh = runs
+        }
+        return if (minFresh == Int.MAX_VALUE) 999 else minFresh.coerceAtLeast(0)
+    }
+
     fun inspectAvailability(
         config: SkdConfig,
         scope: LiveTestScope,
         eligibleQuestions: List<StoredQuestion>,
         useVisualImpairmentDuration: Boolean,
+        permanentlyExposedKeys: Set<String> = emptySet(),
     ): LiveTestAvailability {
         val targetCats = scope.targetCategories()
         val requiredByCat = targetCats.associateWith { config.categoryRule(it).questionCount }
-        val activePool = eligibleQuestions.filter(::isLiveTestEligible)
-        val availableByCat = targetCats.associateWith { cat ->
-            activePool.count { it.category == cat }
+        val activePool = eligibleQuestions.filter { q ->
+            isLiveTestEligible(q) && (q.kind != QuestionKind.STATIC || "STATIC:${q.id}" !in permanentlyExposedKeys)
         }
+        val availableByCat = targetCats.associateWith { cat ->
+            val catPool = activePool.filter { it.category == cat }
+            val hasDynamic = catPool.any { it.kind != QuestionKind.STATIC }
+            val req = requiredByCat[cat] ?: 0
+            if (hasDynamic) maxOf(catPool.size, req) else catPool.size
+        }
+        val freshRuns = computeFreshTryOutsRemaining(config, eligibleQuestions, permanentlyExposedKeys)
         val shortages = targetCats.mapNotNull { cat ->
             val avail = availableByCat[cat] ?: 0
             val req = requiredByCat[cat] ?: 0
@@ -137,6 +168,7 @@ object LiveTestComposer {
             miniByCategory = miniByCat,
             miniQuestionCount = miniCount,
             miniDurationMinutes = miniDur,
+            freshTryOutsRemaining = freshRuns,
         )
     }
 
@@ -154,6 +186,7 @@ object LiveTestComposer {
         deckSeenStaticIds: Set<String> = emptySet(),
         seenVariations: Map<String, SeenVariationInfo> = emptyMap(),
         currentSessionSeq: Int = 1,
+        permanentlyExposedKeys: Set<String> = emptySet(),
         resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
     ): LiveTestCompositionResult {
         val availability = inspectAvailability(
@@ -161,6 +194,7 @@ object LiveTestComposer {
             scope = scope,
             eligibleQuestions = eligibleQuestions,
             useVisualImpairmentDuration = useVisualImpairmentDuration,
+            permanentlyExposedKeys = permanentlyExposedKeys,
         )
         if (!availability.canRunFull && !allowMiniProportional) {
             return LiveTestCompositionResult.Shortage(availability)
@@ -202,6 +236,8 @@ object LiveTestComposer {
                         boostWeakSubCategories = false,
                         applyStaticDeck = true,
                         enableSpacedRepetition = false,
+                        permanentlyExposedKeys = permanentlyExposedKeys,
+                        allowRepeat = false,
                     ),
                     nowEpochMs = nowEpochMs,
                     maxCount = subPool.size,
@@ -209,30 +245,41 @@ object LiveTestComposer {
                     deckSeenStaticIds = deckSeenStaticIds,
                 )
                 var takenForSub = 0
-                for (cand in ordered) {
-                    if (takenForSub >= subQuota || catSelected.size >= catTarget) break
-                    if (cand.id in usedIds) continue
-                    val pos = composed.size + catSelected.size
-                    val picked = VariationMemoryResolver.resolveWithMemory(
-                        candidate = cand,
-                        attemptId = attemptId,
-                        position = pos,
-                        seenRendered = seenRendered,
-                        blockedVariationFingerprints = blockedVariationFingerprints,
-                        seenVariations = seenVariations,
-                        currentSessionSeq = currentSessionSeq,
-                        resolve = resolve,
-                    ) ?: continue
-                    usedIds.add(cand.id)
-                    seenRendered.add(picked.second.renderedDedupKey())
-                    catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
-                    takenForSub++
+                var round = 0
+                val maxRounds = (subQuota + 2).coerceAtLeast(3)
+                while (takenForSub < subQuota && catSelected.size < catTarget && round < maxRounds) {
+                    var progressInRound = false
+                    for (cand in ordered) {
+                        if (takenForSub >= subQuota || catSelected.size >= catTarget) break
+                        if (cand.kind == QuestionKind.STATIC && cand.id in usedIds) continue
+                        if (round > 0 && cand.kind == QuestionKind.STATIC) continue
+                        val pos = composed.size + catSelected.size
+                        val picked = VariationMemoryResolver.resolveWithMemory(
+                            candidate = cand,
+                            attemptId = if (round == 0) attemptId else "$attemptId#r$round",
+                            position = pos,
+                            seenRendered = seenRendered,
+                            blockedVariationFingerprints = blockedVariationFingerprints,
+                            seenVariations = seenVariations,
+                            currentSessionSeq = currentSessionSeq,
+                            permanentlyExposedKeys = permanentlyExposedKeys,
+                            allowRepeat = false,
+                            resolve = resolve,
+                        ) ?: continue
+                        if (cand.kind == QuestionKind.STATIC) usedIds.add(cand.id)
+                        seenRendered.add(picked.second.renderedDedupKey())
+                        catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
+                        takenForSub++
+                        progressInRound = true
+                    }
+                    if (!progressInRound) break
+                    round++
                 }
             }
 
             // Pass 2: fill any remaining slots in this category from sibling subcategories (zero duplicates!)
             if (catSelected.size < catTarget) {
-                val remainingPool = catCandidates.filter { it.id !in usedIds }
+                val remainingPool = catCandidates.filter { it.kind != QuestionKind.STATIC || it.id !in usedIds }
                 val ordered = WeightedQuestionSelector.selectOrdered(
                     candidates = remainingPool,
                     statsById = statsById,
@@ -241,29 +288,42 @@ object LiveTestComposer {
                         boostWeakSubCategories = false,
                         applyStaticDeck = true,
                         enableSpacedRepetition = false,
+                        permanentlyExposedKeys = permanentlyExposedKeys,
+                        allowRepeat = false,
                     ),
                     nowEpochMs = nowEpochMs,
                     maxCount = remainingPool.size,
                     rng = rng,
                     deckSeenStaticIds = deckSeenStaticIds,
                 )
-                for (cand in ordered) {
-                    if (catSelected.size >= catTarget) break
-                    if (cand.id in usedIds) continue
-                    val pos = composed.size + catSelected.size
-                    val picked = VariationMemoryResolver.resolveWithMemory(
-                        candidate = cand,
-                        attemptId = attemptId,
-                        position = pos,
-                        seenRendered = seenRendered,
-                        blockedVariationFingerprints = blockedVariationFingerprints,
-                        seenVariations = seenVariations,
-                        currentSessionSeq = currentSessionSeq,
-                        resolve = resolve,
-                    ) ?: continue
-                    usedIds.add(cand.id)
-                    seenRendered.add(picked.second.renderedDedupKey())
-                    catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
+                var round = 0
+                val maxRounds = (catTarget - catSelected.size + 2).coerceAtLeast(3)
+                while (catSelected.size < catTarget && round < maxRounds) {
+                    var progressInRound = false
+                    for (cand in ordered) {
+                        if (catSelected.size >= catTarget) break
+                        if (cand.kind == QuestionKind.STATIC && cand.id in usedIds) continue
+                        if (round > 0 && cand.kind == QuestionKind.STATIC) continue
+                        val pos = composed.size + catSelected.size
+                        val picked = VariationMemoryResolver.resolveWithMemory(
+                            candidate = cand,
+                            attemptId = if (round == 0) attemptId else "$attemptId#p2r$round",
+                            position = pos,
+                            seenRendered = seenRendered,
+                            blockedVariationFingerprints = blockedVariationFingerprints,
+                            seenVariations = seenVariations,
+                            currentSessionSeq = currentSessionSeq,
+                            permanentlyExposedKeys = permanentlyExposedKeys,
+                            allowRepeat = false,
+                            resolve = resolve,
+                        ) ?: continue
+                        if (cand.kind == QuestionKind.STATIC) usedIds.add(cand.id)
+                        seenRendered.add(picked.second.renderedDedupKey())
+                        catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
+                        progressInRound = true
+                    }
+                    if (!progressInRound) break
+                    round++
                 }
             }
 

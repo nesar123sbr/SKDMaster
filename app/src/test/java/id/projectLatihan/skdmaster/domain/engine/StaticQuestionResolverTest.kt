@@ -42,4 +42,34 @@ class StaticQuestionResolverTest {
         assertEquals("e", first.options.last().id)
         assertTrue(first.options.map { it.score }.sorted() == listOf(1, 2, 3, 4, 5))
     }
+
+    @Test
+    fun optionShuffleDistributesBestAnswerUniformlyAcrossLetters() {
+        val counts = IntArray(5)
+        val total = 10_000
+        for (i in 0 until total) {
+            val raw = RawQuestionJson(
+                id = "tkp-uni-${i % 24}",
+                kind = "STATIC",
+                category = "TKP",
+                subCategory = "PELAYANAN_PUBLIK",
+                stem = "Skenario layanan ke-$i.",
+                options = listOf(
+                    RawOptionJson("a", "Opsi lima", 5),
+                    RawOptionJson("b", "Opsi empat", 4),
+                    RawOptionJson("c", "Opsi tiga", 3),
+                    RawOptionJson("d", "Opsi dua", 2),
+                    RawOptionJson("e", "Opsi satu", 1),
+                ),
+                explanation = "Penjelasan.",
+            )
+            val resolved = resolver.resolve(raw, StableSeed.questionSeed(raw.id, "uniformity", i))
+            val bestIdx = resolved.options.indexOfFirst { it.score == 5 }
+            counts[bestIdx]++
+        }
+        for (i in 0 until 5) {
+            val ratio = counts[i].toDouble() / total
+            assertTrue("Letter ${'A' + i} out of uniform bounds: $ratio (${counts[i]}/$total)", ratio in 0.185..0.215)
+        }
+    }
 }

@@ -33,9 +33,9 @@ class SyllogismGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
 
         val allowedMoods = when (diff) {
-            1 -> listOf(0, 1, 2, 3) // Barbara, Celarent, Darii, Ferio (balanced universal & particular)
-            2 -> listOf(0, 1, 2, 3, 4) // + Camestres
-            else -> listOf(1, 2, 3, 4, 5) // + Baroco
+            1 -> listOf(0, 1, 2, 3, 6, 7) // Barbara, Celarent, Darii, Ferio, Cesare, Camenes
+            2 -> listOf(0, 1, 2, 3, 4, 6, 7, 8, 9, 11) // + Camestres, Disamis, Datisi, Festino
+            else -> listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) // + Baroco, Bocardo, Ferison (13 moods!)
         }
 
         repeat(80) {
@@ -69,11 +69,14 @@ class SyllogismGenerator(
                     CategoricalStmt(Quantifier.NO, 0, 2),
                     "Seluruh ${t.a} adalah ${t.b}, sementara tidak ada ${t.c} yang merupakan ${t.b}, sehingga tidak ada ${t.a} yang ${t.c}.",
                 )
-                else -> Triple( // Baroco: ALL(1,0), SOME_NOT(2,0) => SOME_NOT(2,1)
+                5 -> Triple( // Baroco: ALL(1,0), SOME_NOT(2,0) => SOME_NOT(2,1)
                     listOf(CategoricalStmt(Quantifier.ALL, 1, 0), CategoricalStmt(Quantifier.SOME_NOT, 2, 0)),
                     CategoricalStmt(Quantifier.SOME_NOT, 2, 1),
                     "Setiap ${t.b} adalah ${t.a}, sedangkan sebagian ${t.c} bukan ${t.a}, sehingga sebagian ${t.c} pasti bukan ${t.b}.",
                 )
+                else -> LogicExtraBuilders.buildExtraSyllogismMood(mood, t.a, t.b, t.c).let {
+                    Triple(it.premises, it.conclusion, it.explanation)
+                }
             }
             val premises = if (diff >= 2 && rng.nextBoolean()) basePremises.reversed() else basePremises
 
@@ -180,6 +183,12 @@ class AnalyticalGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
 
         repeat(100) {
+            if (diff >= 2 && rng.nextInt(8) == 0) {
+                LogicExtraBuilders.buildCircularSeating(raw, namesPool, rng, diff)?.let { return it }
+            }
+            if (rng.nextInt(8) == 0) {
+                LogicExtraBuilders.buildTwoTeamSplit(raw, namesPool, rng, diff)?.let { return it }
+            }
             val scenario = scenarios[rng.nextInt(scenarios.size)]
             val entityCount = 5
             val pickedNames = namesPool.shuffled(rng).take(entityCount)
@@ -351,10 +360,35 @@ class InductiveGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
 
         repeat(60) {
-            val result = when {
-                diff == 3 && rng.nextInt(3) == 0 -> buildQuadraticTable(raw, scenarios, rng)
-                rng.nextBoolean() -> buildAlphaNum(raw, rng, diff)
-                else -> buildLinearTable(raw, scenarios, rng, diff)
+            val result = when (diff) {
+                1 -> when (rng.nextInt(6)) {
+                    0 -> buildLinearTable(raw, scenarios, rng, diff)
+                    1 -> buildAlphaNum(raw, rng, diff)
+                    2 -> LogicExtraBuilders.buildInductiveExtra(0, raw, scenarios, rng, diff)
+                    3 -> LogicExtraBuilders.buildInductiveExtra(1, raw, scenarios, rng, diff)
+                    4 -> LogicExtraBuilders.buildInductiveExtra(3, raw, scenarios, rng, diff)
+                    else -> LogicExtraBuilders.buildInductiveExtra(6, raw, scenarios, rng, diff)
+                }
+                2 -> when (rng.nextInt(8)) {
+                    0 -> buildLinearTable(raw, scenarios, rng, diff)
+                    1 -> buildAlphaNum(raw, rng, diff)
+                    2 -> LogicExtraBuilders.buildInductiveExtra(0, raw, scenarios, rng, diff)
+                    3 -> LogicExtraBuilders.buildInductiveExtra(1, raw, scenarios, rng, diff)
+                    4 -> LogicExtraBuilders.buildInductiveExtra(2, raw, scenarios, rng, diff)
+                    5 -> LogicExtraBuilders.buildInductiveExtra(3, raw, scenarios, rng, diff)
+                    6 -> LogicExtraBuilders.buildInductiveExtra(4, raw, scenarios, rng, diff)
+                    else -> LogicExtraBuilders.buildInductiveExtra(6, raw, scenarios, rng, diff)
+                }
+                else -> when (rng.nextInt(8)) {
+                    0 -> buildQuadraticTable(raw, scenarios, rng)
+                    1 -> buildAlphaNum(raw, rng, diff)
+                    2 -> LogicExtraBuilders.buildInductiveExtra(1, raw, scenarios, rng, diff)
+                    3 -> LogicExtraBuilders.buildInductiveExtra(2, raw, scenarios, rng, diff)
+                    4 -> LogicExtraBuilders.buildInductiveExtra(3, raw, scenarios, rng, diff)
+                    5 -> LogicExtraBuilders.buildInductiveExtra(4, raw, scenarios, rng, diff)
+                    6 -> LogicExtraBuilders.buildInductiveExtra(5, raw, scenarios, rng, diff)
+                    else -> LogicExtraBuilders.buildInductiveExtra(6, raw, scenarios, rng, diff)
+                }
             }
             if (result != null) return result
         }

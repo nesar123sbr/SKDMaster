@@ -6,7 +6,9 @@ import id.projectLatihan.skdmaster.core.AppDispatchers
 import id.projectLatihan.skdmaster.data.db.AttemptEntity
 import id.projectLatihan.skdmaster.data.db.AttemptItemEntity
 import id.projectLatihan.skdmaster.data.db.BookmarkEntity
+import id.projectLatihan.skdmaster.data.db.ExposureLedgerEntity
 import id.projectLatihan.skdmaster.data.db.LessonProgressEntity
+import id.projectLatihan.skdmaster.data.db.MistakeEntryEntity
 import id.projectLatihan.skdmaster.data.db.PackEntity
 import id.projectLatihan.skdmaster.data.db.QuestionDeckSeenEntity
 import id.projectLatihan.skdmaster.data.db.QuestionEntity
@@ -18,7 +20,9 @@ import id.projectLatihan.skdmaster.domain.model.BackupAttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.BackupAttemptRecord
 import id.projectLatihan.skdmaster.domain.model.BackupBookmarkRecord
 import id.projectLatihan.skdmaster.domain.model.BackupDeckSeenRecord
+import id.projectLatihan.skdmaster.domain.model.BackupExposureRecord
 import id.projectLatihan.skdmaster.domain.model.BackupLessonProgressRecord
+import id.projectLatihan.skdmaster.domain.model.BackupMistakeRecord
 import id.projectLatihan.skdmaster.domain.model.BackupPackRecord
 import id.projectLatihan.skdmaster.domain.model.BackupQuestionRecord
 import id.projectLatihan.skdmaster.domain.model.BackupQuestionStatRecord
@@ -135,6 +139,31 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                     subCategory = r.subCategory,
                     snapshotJson = r.snapshotJson,
                     reportedAt = r.reportedAt,
+                    reason = r.reason,
+                )
+            }
+            val exposureLedger = database.exposureLedgerDao().getAll().map { e ->
+                BackupExposureRecord(
+                    exposureKey = e.exposureKey,
+                    questionId = e.questionId,
+                    familyId = e.familyId,
+                    conceptId = e.conceptId,
+                    kind = e.kind,
+                    subCategory = e.subCategory,
+                    displayedAt = e.displayedAt,
+                    attemptId = e.attemptId,
+                    mode = e.mode,
+                )
+            }
+            val mistakeEntries = database.mistakeEntryDao().getAll().map { m ->
+                BackupMistakeRecord(
+                    attemptItemId = m.attemptItemId,
+                    questionId = m.questionId,
+                    subCategory = m.subCategory,
+                    conceptId = m.conceptId,
+                    cause = m.cause,
+                    createdAt = m.createdAt,
+                    resolved = m.resolved,
                 )
             }
             val reportedWrongIds = database.questionDao().getReportedWrongIds()
@@ -187,6 +216,8 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                 reportedWrongQuestionIds = reportedWrongIds,
                 packs = nonAssetPacks,
                 importedQuestions = importedQuestions,
+                exposureLedger = exposureLedger,
+                mistakeEntries = mistakeEntries,
             )
         }
         ProgressBackupSerializer.encode(payload, json)
@@ -320,6 +351,39 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                                 subCategory = r.subCategory,
                                 snapshotJson = r.snapshotJson,
                                 reportedAt = r.reportedAt,
+                                reason = r.reason,
+                            )
+                        },
+                    )
+                }
+                payload.exposureLedger.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.exposureLedgerDao().insertAllIgnore(
+                        chunk.map { e ->
+                            ExposureLedgerEntity(
+                                exposureKey = e.exposureKey,
+                                questionId = e.questionId,
+                                familyId = e.familyId,
+                                conceptId = e.conceptId,
+                                kind = e.kind,
+                                subCategory = e.subCategory,
+                                displayedAt = e.displayedAt,
+                                attemptId = e.attemptId,
+                                mode = e.mode,
+                            )
+                        },
+                    )
+                }
+                payload.mistakeEntries.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.mistakeEntryDao().upsertAll(
+                        chunk.map { m ->
+                            MistakeEntryEntity(
+                                attemptItemId = m.attemptItemId,
+                                questionId = m.questionId,
+                                subCategory = m.subCategory,
+                                conceptId = m.conceptId,
+                                cause = m.cause,
+                                createdAt = m.createdAt,
+                                resolved = m.resolved,
                             )
                         },
                     )
@@ -393,6 +457,8 @@ class ProgressBackupRepositoryImpl @Inject constructor(
         database.questionMemoryDao().clearAllDeck()
         database.questionMemoryDao().clearAllSeenVariations()
         database.reportedVariationDao().clearAll()
+        database.exposureLedgerDao().clearAll()
+        database.mistakeEntryDao().clearAll()
         database.questionDao().clearAllReportedWrong()
     }
 

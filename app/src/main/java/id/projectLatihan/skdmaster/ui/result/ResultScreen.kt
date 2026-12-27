@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -35,7 +36,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -65,6 +69,46 @@ fun ResultScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val exportDoneText = stringResource(R.string.result_export_reported_done)
+    var reportDialogItem by remember { mutableStateOf<id.projectLatihan.skdmaster.domain.model.AttemptItemRecord?>(null) }
+
+    reportDialogItem?.let { targetItem ->
+        val reasons = listOf(
+            "Kunci jawaban salah",
+            "Pembahasan keliru",
+            "Fakta tidak akurat",
+            "Pertanyaan ambigu",
+            "Duplikat / sudah pernah muncul",
+        )
+        AlertDialog(
+            onDismissRequest = { reportDialogItem = null },
+            title = { Text(stringResource(R.string.result_report_dialog_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = stringResource(R.string.result_report_dialog_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    reasons.forEach { reason ->
+                        TextButton(
+                            onClick = {
+                                viewModel.reportItemWrong(targetItem, reason)
+                                reportDialogItem = null
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(text = reason)
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { reportDialogItem = null }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
+    }
 
     val exportReportedLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json"),
@@ -266,6 +310,11 @@ fun ResultScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                            Text(
+                                text = stringResource(R.string.result_tkp_disclaimer),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 }
@@ -343,6 +392,17 @@ fun ResultScreen(
                             text = "#${item.position + 1} • ${resolved.category.name} • ${resolved.displaySubCategoryTitle} (+$earned)",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
+                        )
+                        val verifyText = when {
+                            resolved.reviewed -> stringResource(R.string.verify_label_human)
+                            resolved.verificationLevel == "AI_DUAL_CHECKED" -> stringResource(R.string.verify_label_ai_dual)
+                            resolved.verificationLevel == "OFFICIAL_SOURCE" -> stringResource(R.string.verify_label_official)
+                            else -> stringResource(R.string.verify_label_unverified)
+                        }
+                        Text(
+                            text = verifyText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         Text(text = resolved.stem, style = MaterialTheme.typography.bodyLarge)
                         resolved.figurePromptJson?.let { FiguralPromptView(promptJson = it) }
@@ -427,7 +487,7 @@ fun ResultScreen(
                                 )
                             }
                             TextButton(
-                                onClick = { viewModel.reportItemWrong(item) },
+                                onClick = { reportDialogItem = item },
                                 enabled = !isReported,
                             ) {
                                 Text(

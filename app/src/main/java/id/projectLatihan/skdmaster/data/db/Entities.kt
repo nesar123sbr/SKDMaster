@@ -12,6 +12,8 @@ import androidx.room.PrimaryKey
         Index(value = ["category", "subCategory", "active"]),
         Index(value = ["difficulty"]),
         Index(value = ["packId"]),
+        Index(value = ["familyId"]),
+        Index(value = ["conceptId"]),
     ],
 )
 data class QuestionEntity(
@@ -27,6 +29,10 @@ data class QuestionEntity(
     val reviewed: Boolean,
     val active: Boolean,
     val reportedWrong: Boolean,
+    @ColumnInfo(defaultValue = "") val familyId: String = "",
+    @ColumnInfo(defaultValue = "") val conceptId: String = "",
+    @ColumnInfo(defaultValue = "0") val sealedForTryOut: Boolean = false,
+    @ColumnInfo(defaultValue = "UNVERIFIED") val verificationLevel: String = "UNVERIFIED",
 )
 
 @Entity(tableName = "packs")
@@ -117,6 +123,8 @@ data class AttemptItemEntity(
     @ColumnInfo(defaultValue = "") val category: String = "",
     @ColumnInfo(defaultValue = "") val subCategory: String = "",
     @ColumnInfo(defaultValue = "5") val maxScore: Int = 5,
+    @ColumnInfo(defaultValue = "") val confidence: String = "",
+    @ColumnInfo(defaultValue = "-1") val answerOrderIndex: Int = -1,
 )
 
 @Entity(
@@ -173,6 +181,7 @@ data class ReportedVariationEntity(
     val subCategory: String,
     val snapshotJson: String,
     val reportedAt: Long,
+    @ColumnInfo(defaultValue = "") val reason: String = "",
 )
 
 @Entity(
@@ -199,4 +208,52 @@ data class SeenVariationEntity(
     val subCategory: String,
     val lastSessionSeq: Int,
     val lastSeenAt: Long,
+)
+
+/**
+ * Permanent anti-repeat ledger (TUGAS V4 Section 7).
+ * PRIMARY KEY(exposureKey) enforces uniqueness at the SQLite level:
+ * - STATIC questions: "STATIC:<questionId>"
+ * - Dynamic variations: "VAR:<variationFingerprint>"
+ * Only written when a question is ACTUALLY displayed (unshown reservations are never burned).
+ */
+@Entity(
+    tableName = "exposure_ledger",
+    indices = [
+        Index(value = ["subCategory"]),
+        Index(value = ["familyId"]),
+        Index(value = ["conceptId"]),
+    ],
+)
+data class ExposureLedgerEntity(
+    @PrimaryKey val exposureKey: String,
+    val questionId: String,
+    val familyId: String,
+    val conceptId: String,
+    val kind: String,
+    val subCategory: String,
+    val displayedAt: Long,
+    val attemptId: String,
+    val mode: String,
+)
+
+/**
+ * Buku Kesalahan entries (prepared in v7 for R3 zero-migration rollout).
+ */
+@Entity(
+    tableName = "mistake_entries",
+    indices = [
+        Index(value = ["subCategory"]),
+        Index(value = ["conceptId"]),
+        Index(value = ["resolved"]),
+    ],
+)
+data class MistakeEntryEntity(
+    @PrimaryKey val attemptItemId: String,
+    val questionId: String,
+    val subCategory: String,
+    val conceptId: String,
+    val cause: String,
+    val createdAt: Long,
+    @ColumnInfo(defaultValue = "0") val resolved: Boolean = false,
 )

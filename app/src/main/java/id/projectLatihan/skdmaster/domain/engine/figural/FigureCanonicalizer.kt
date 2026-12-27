@@ -76,15 +76,35 @@ object FigureTransforms {
     fun mirrorHorizontal(fig: Figure): Figure = Figure(
         fig.elements.map { el ->
             val newSlot = el.slot.mirrorHorizontal()
+            val normRot = ((el.rotationDeg % 360) + 360) % 360
             if (el.shape.hasVerticalAxisSymmetry) {
                 el.copy(
                     slot = newSlot,
-                    rotationDeg = (360 - ((el.rotationDeg % 360) + 360) % 360) % 360,
+                    rotationDeg = (360 - normRot) % 360,
                 )
             } else {
                 el.copy(
                     slot = newSlot,
-                    rotationDeg = (360 - ((el.rotationDeg % 360) + 360) % 360) % 360,
+                    rotationDeg = (360 - normRot) % 360,
+                    mirrored = !el.mirrored,
+                )
+            }
+        },
+    )
+
+    fun mirrorVertical(fig: Figure): Figure = Figure(
+        fig.elements.map { el ->
+            val newSlot = el.slot.mirrorVertical()
+            val normRot = ((el.rotationDeg % 360) + 360) % 360
+            if (el.shape.hasVerticalAxisSymmetry) {
+                el.copy(
+                    slot = newSlot,
+                    rotationDeg = (180 - normRot + 360) % 360,
+                )
+            } else {
+                el.copy(
+                    slot = newSlot,
+                    rotationDeg = (180 - normRot + 360) % 360,
                     mirrored = !el.mirrored,
                 )
             }

@@ -3,22 +3,45 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch2",
   "title": "Paket TKP Lengkap V2 — Bagian 2 (Jejaring Kerja & Sosial Budaya)",
-  "version": 1,
+  "version": 3,
   "questions": [
     {
       "id": "tkp-v2-jk-09",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["rapat_daring", "notula"],
+      "tags": [
+        "rapat_daring",
+        "notula"
+      ],
       "difficulty": 1,
       "stem": "Setelah rapat lintas unit yang panjang dan banyak keputusan teknis, beberapa peserta tampak masih berbeda penafsiran soal tenggat masing-masing. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengirim ringkasan poin keputusan dan penanggung jawab di grup bersama.", "score": 5},
-        {"id": "b", "text": "Menghubungi koordinator tiap unit untuk memastikan jadwal tugas mereka.", "score": 4},
-        {"id": "c", "text": "Menanyakan kembali kepada pimpinan rapat mengenai daftar kesepakatan utama.", "score": 3},
-        {"id": "d", "text": "Mengerjakan bagian unit Anda dulu sambil menunggu notula resmi sekretaris.", "score": 2},
-        {"id": "e", "text": "Menganggap peserta yang hadir seharusnya sudah mencatat tugasnya sendiri.", "score": 1}
+        {
+          "id": "a",
+          "text": "Rangkuman keputusan berikut penanggung jawab turut dikirim.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Koordinator tiap unit dikontak guna pastikan jadwal masing.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Daftar kesepakatan utama ditanya ke pimpinan jalannya rapat.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Bagian unit sendiri digarap dulu tunggu notula sekretaris unit.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Tiap peserta rapat dianggap sudah mencatat jadwal tugasnya masing.",
+          "score": 1
+        }
       ],
       "explanation": "Ringkasan keputusan tertulis mencegah salah paham dan menjaga keselarasan kerja lintas unit.",
       "reviewed": false
@@ -28,15 +51,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["bantuan_antarunit", "beban_kerja"],
+      "tags": [
+        "bantuan_antarunit",
+        "beban_kerja"
+      ],
       "difficulty": 2,
       "stem": "Unit sebelah kewalahan menuntaskan pendataan akhir tahun karena dua stafnya sakit, sementara beban tugas rutin Anda pekan ini sudah beres lebih awal. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Melapor ke atasan untuk menawarkan bantuan tenaga lintas unit sesuai arahan.", "score": 5},
-        {"id": "b", "text": "Menanyakan kepada koordinator unit sebelah bagian mana yang bisa dibantu.", "score": 4},
-        {"id": "c", "text": "Membagikan templat pengolahan data otomatis yang biasa dipakai unit Anda.", "score": 3},
-        {"id": "d", "text": "Menyemangati rekan di unit sebelah agar tetap menjaga kesehatan selama lembur.", "score": 2},
-        {"id": "e", "text": "Tidak ikut campur karena masing-masing unit memiliki target kinerja terpisah.", "score": 1}
+        {
+          "id": "a",
+          "text": "Arahan pimpinan dimohonkan guna menawarkan dukungan tenaga ke sebelah.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menanyakan bagian pendataan yang dapat dibantu ke koordinator unit sebelah.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Membagikan templat pengolahan data otomatis yang dipakai oleh tim sendiri.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Memberi dukungan semangat supaya rekan unit sebelah menjaga kesehatannya.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Fokus kerja diarahkan penuh pada target unit menurut tugas awalnya.",
+          "score": 1
+        }
       ],
       "explanation": "Inisiatif membantu lintas unit atas izin atasan memperkuat kinerja kolektif organisasi.",
       "reviewed": false
@@ -46,15 +92,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["vendor", "koordinasi"],
+      "tags": [
+        "vendor",
+        "koordinasi"
+      ],
       "difficulty": 2,
       "stem": "Penyedia jasa percetakan mitra kantor mengabarkan bahan kertas pesanan menipis sehingga pengiriman brosur layanan berpotensi mundur dua hari. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Berdiskusi mencari kertas setara yang sah dan memprioritaskan cetak bertahap.", "score": 5},
-        {"id": "b", "text": "Meminta rincian stok pasti lalu melaporkan opsi tindak lanjut ke pejabat terkait.", "score": 4},
-        {"id": "c", "text": "Meminta penyedia segera mengirim sebagian brosur yang sudah selesai dicetak.", "score": 3},
-        {"id": "d", "text": "Menegaskan isi kontrak agar mereka mencari sendiri solusi tanpa menunda jadwal.", "score": 2},
-        {"id": "e", "text": "Memutus hubungan kerja seketika dan menunda seluruh kegiatan sosialisasi.", "score": 1}
+        {
+          "id": "a",
+          "text": "Pilihan kertas setara dibahas; jadwal cetak diatur bertahap rapi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Rincian stok aktual diminta sebelum melapor jalan ke pihak pejabat.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Penyedia diminta mengirim sebagian brosur cetak yang telah rampung dahulu.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Isi kontrak ditegaskan supaya penyedia mencari solusi sendiri tepat waktu.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Kerja sama percetakan dihentikan; kegiatan sosialisasi dijadwalkan ulang.",
+          "score": 1
+        }
       ],
       "explanation": "Komunikasi solutif dengan mitra menjaga kelancaran acara tanpa mengorbankan kepatuhan kontrak.",
       "reviewed": false
@@ -64,15 +133,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["mentor", "magang"],
+      "tags": [
+        "mentor",
+        "magang"
+      ],
       "difficulty": 1,
       "stem": "Mahasiswa magang di ruang kerja Anda sering menganggur karena belum diberi arahan tugas yang jelas oleh penanggung jawab sebelumnya. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Berkoordinasi dengan koordinator untuk memberinya tugas terarah dan bimbingan.", "score": 5},
-        {"id": "b", "text": "Mengajaknya membantu pekerjaan ringan yang relevan sambil menjelaskan alurnya.", "score": 4},
-        {"id": "c", "text": "Memberinya dokumen pedoman unit agar ia membaca sendiri terlebih dahulu.", "score": 3},
-        {"id": "d", "text": "Mengingatkan penanggung jawab magang saat kebetulan bertemu di lorong.", "score": 2},
-        {"id": "e", "text": "Membiarkannya menunggu arahan karena pembinaan magang bukan tugas Anda.", "score": 1}
+        {
+          "id": "a",
+          "text": "Penugasan terarah dirakit bareng koordinator memuat bimbingan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pekerjaan ringan relevan diberikan sembari menerangkan alur kerja unit.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Pedoman unit diserahkan supaya mahasiswa bisa belajar mandiri.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Penanggung jawab magang diingat sewaktu jumpa di koridor unit.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pembinaan mahasiswa magang ditunggu arahan dari penanggung jawab.",
+          "score": 1
+        }
       ],
       "explanation": "Kolaborasi pembinaan membuat tenaga magang produktif sekaligus melatih kepemimpinan tim.",
       "reviewed": false
@@ -82,15 +174,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["salah_paham_email", "etika"],
+      "tags": [
+        "salah_paham_email",
+        "etika"
+      ],
       "difficulty": 2,
       "stem": "Pesan surel Anda mengenai revisi jadwal dibaca dengan nada tersinggung oleh rekan dari dinas mitra karena pilihan kata yang terlalu singkat. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menghubunginya langsung dengan ramah untuk meluruskan maksud dan berdiskusi.", "score": 5},
-        {"id": "b", "text": "Membalas surel dengan permintaan maaf atas gaya bahasa dan memperjelas poinnya.", "score": 4},
-        {"id": "c", "text": "Meminta bantuan koordinator penghubung agar menyampaikan maksud sebenarnya.", "score": 3},
-        {"id": "d", "text": "Membiarkannya tenang dulu karena secara isi pesan Anda sebenarnya sudah benar.", "score": 2},
-        {"id": "e", "text": "Membalas singkat bahwa ia terlalu sensitif terhadap pesan kerja profesional.", "score": 1}
+        {
+          "id": "a",
+          "text": "Rekan dikontak telepon agar maksud surel menjadi jelas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Balasan surel dikirim berisi maaf gaya bahasa mencakup rincian.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Koordinator penghubung diminta sampaikan maksud sebenarnya.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Jeda tenang diberi dahulu mengingat inti pesan telah akurat.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pesan singkat dibalas bahwa pola padat lazim dipakai pada dinas.",
+          "score": 1
+        }
       ],
       "explanation": "Klarifikasi langsung yang hangat meredam kesalahpahaman komunikasi teks dan menjaga relasi mitra.",
       "reviewed": false
@@ -100,15 +215,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["berbagi_referensi", "kolaborasi"],
+      "tags": [
+        "berbagi_referensi",
+        "kolaborasi"
+      ],
       "difficulty": 1,
       "stem": "Anda menemukan cara menyusun laporan bulanan yang jauh lebih ringkas dan akurat, sementara rekan satu tim masih memakai cara manual yang lama. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Membagikan templat tersebut dan mengadakan sesi belajar singkat bersama tim.", "score": 5},
-        {"id": "b", "text": "Mengunggah templat ke folder bersama disertai petunjuk singkat pemakaian.", "score": 4},
-        {"id": "c", "text": "Menawarkannya kepada rekan yang duduk berdekatan saat ia sedang menyusun laporan.", "score": 3},
-        {"id": "d", "text": "Memberitahu cara tersebut hanya jika ada rekan yang bertanya kepada Anda.", "score": 2},
-        {"id": "e", "text": "Menyimpannya untuk dipakai sendiri agar kinerja pribadi terlihat paling menonjol.", "score": 1}
+        {
+          "id": "a",
+          "text": "Templat dibagikan ke rekan unit dilengkapi latihan pakai singkat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Templat diunggah ke folder tim lengkap panduan ringkas pakai.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Templat ditawarkan ke rekan dekat sewaktu susun laporan sama.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Cara ringkas itu dibagi bila ada rekan datang menanyakannya.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Cara cepat itu disimpan sendiri guna menghemat waktu pengolahan data.",
+          "score": 1
+        }
       ],
       "explanation": "Berbagi praktik kerja baik meningkatkan kecepatan dan mutu seluruh tim secara bersamaan.",
       "reviewed": false
@@ -118,15 +256,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["panitia_gabungan", "kompromi"],
+      "tags": [
+        "panitia_gabungan",
+        "kompromi"
+      ],
       "difficulty": 3,
       "stem": "Dalam panitia acara tingkat daerah, perwakilan organisasi pemuda menginginkan format interaktif sementara perwakilan dinas menginginkan susunan seremonial ketat. Peran Anda sebagai moderator adalah...",
       "options": [
-        {"id": "a", "text": "Memadukan sesi pembukaan resmi singkat dengan sesi dialog interaktif utama.", "score": 5},
-        {"id": "b", "text": "Menampung kedua usulan lalu menyusun perbandingan manfaat bagi peserta.", "score": 4},
-        {"id": "c", "text": "Mengajak peserta rapat melakukan pemungutan suara agar keputusan cepat diambil.", "score": 3},
-        {"id": "d", "text": "Mengikuti format seremonial dinas karena anggaran berasal dari instansi pemerintah.", "score": 2},
-        {"id": "e", "text": "Menunda keputusan rapat hingga kedua pihak saling mengalah terlebih dahulu.", "score": 1}
+        {
+          "id": "a",
+          "text": "Bukaan singkat dipadu bagian dialog interaktif utama acara.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Kedua usulan ditampung guna perbandingan manfaat bagi tiap peserta.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Peserta rapat diajak pemungutan suara agar putusan cepat ada.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Format seremonial dipilih ikut sumber anggaran acara instansi.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Keputusan panitia ditahan bila kedua wakil belum saling sepakat.",
+          "score": 1
+        }
       ],
       "explanation": "Sintesis jalan tengah memadukan formalitas kelembagaan dan partisipasi publik secara produktif.",
       "reviewed": false
@@ -136,15 +297,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["pergantian_pejabat", "koordinasi"],
+      "tags": [
+        "pergantian_pejabat",
+        "koordinasi"
+      ],
       "difficulty": 2,
       "stem": "Pejabat penghubung di instansi mitra yang biasa bekerja sama dengan Anda baru saja berganti orang sehingga beberapa program lanjutan terasa melambat. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menjadwalkan pertemuan perkenalan sambil membawa ringkasan progres kerja sama.", "score": 5},
-        {"id": "b", "text": "Mengirim surat perkenalan resmi dan daftar agenda terdekat melalui surel dinas.", "score": 4},
-        {"id": "c", "text": "Menghubungi staf pelaksana lama di instansi mitra untuk menanyakan kelanjutan.", "score": 3},
-        {"id": "d", "text": "Menunggu pejabat baru tersebut menghubungi unit Anda setelah selesai adaptasi.", "score": 2},
-        {"id": "e", "text": "Menghentikan sementara program bersama hingga tahun anggaran berikutnya dimulai.", "score": 1}
+        {
+          "id": "a",
+          "text": "Pertemuan kenal dijadwal bawa catatan progres kerja terbaru.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Surat kenal resmi berisi agenda terdekat dikirim lewat surel dinas.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Staf pelaksana lama mitra dikontak tanya kelanjutan program.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Pejabat baru ditunggu mengontak unit usai adaptasinya rampung.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Program lintas instansi diistirahatkan awal tahun anggaran baru.",
+          "score": 1
+        }
       ],
       "explanation": "Inisiatif membangun relasi dengan pejabat baru menjaga kesinambungan kolaborasi antarinstansi.",
       "reviewed": false
@@ -154,15 +338,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["perayaan_agama", "toleransi"],
+      "tags": [
+        "perayaan_agama",
+        "toleransi"
+      ],
       "difficulty": 1,
       "stem": "Rekan kerja Anda yang berbeda agama sedang merayakan hari raya keagamaannya sementara suasana kantor sedang sibuk mengejar laporan rutin. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menghormati hak cutinya, memberi ucapan tulus, dan menjaga kelancaran tim.", "score": 5},
-        {"id": "b", "text": "Mengucapkan selamat hari raya dengan sopan dan tidak menghubunginya saat cuti.", "score": 4},
-        {"id": "c", "text": "Mengirim pesan ucapan singkat di grup kantor bersama rekan-rekan lainnya.", "score": 3},
-        {"id": "d", "text": "Menghubunginya sebentar di hari libur untuk menanyakan letak file laporan.", "score": 2},
-        {"id": "e", "text": "Mengeluhkan cutinya di depan rekan lain karena menambah pekerjaan di ruang kerja.", "score": 1}
+        {
+          "id": "a",
+          "text": "Hak cuti dihormati; ucapan diberi kantor; target beres.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Ucapan dikirim rapi tanpa mengganggu waktu selama hari cuti.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Selamat ditulis singkat di grup pegawai mengikuti staf lain saja.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Pesan dikirim saat libur guna tanya letak berkas laporan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Kurang staf karena cuti disebut terbuka hadapan rekan unit.",
+          "score": 1
+        }
       ],
       "explanation": "Menghormati hari raya dan waktu cuti rekan memperkuat toleransi serta keharmonisan tempat kerja.",
       "reviewed": false
@@ -172,15 +379,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["adat_desa", "komunikasi"],
+      "tags": [
+        "adat_desa",
+        "komunikasi"
+      ],
       "difficulty": 2,
       "stem": "Saat Anda menyosialisasikan program layanan baru di desa terpencil, tokoh adat setempat lebih dihormati warga daripada pengumuman tertulis di papan kantor desa. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Bersilaturahmi ke tokoh adat untuk menjelaskan manfaat dan mengajak dukungan.", "score": 5},
-        {"id": "b", "text": "Mengundang tokoh adat dan perangkat desa dalam pertemuan dialog terbuka.", "score": 4},
-        {"id": "c", "text": "Meminta kepala desa menyampaikan isi pengumuman pada pertemuan rutin warga.", "score": 3},
-        {"id": "d", "text": "Tetap membagikan selebaran resmi ke rumah warga sesuai rencana kegiatan awal.", "score": 2},
-        {"id": "e", "text": "Menganggap warga setempat kurang modern karena tidak membaca papan informasi.", "score": 1}
+        {
+          "id": "a",
+          "text": "Tetua adat ditemui guna menerangkan manfaat program bagi warga desa.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Tetua adat maupun perangkat desa diundang ke forum warga terbuka.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Meminta kepala desa membacakan isi pengumuman saat rapat rutin warga.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Membagikan selebaran resmi ke rumah warga mengikuti rencana kerja awal.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Papan pengumuman kantor desa diandalkan mengikuti prosedur tertulis.",
+          "score": 1
+        }
       ],
       "explanation": "Pendekatan kultural melibatkan tokoh masyarakat lokal membuat pesan program lebih mudah diterima.",
       "reviewed": false
@@ -190,15 +420,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["gaya_bicara", "antarbudaya"],
+      "tags": [
+        "gaya_bicara",
+        "antarbudaya"
+      ],
       "difficulty": 2,
       "stem": "Anda memiliki rekan baru dari daerah lain yang terbiasa berbicara dengan intonasi keras dan lugas, sehingga sebagian pegawai mengira ia sedang marah. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menjelaskan latar budaya bicara ke tim dan berdialog santai dengan rekan baru.", "score": 5},
-        {"id": "b", "text": "Tetap berkomunikasi ramah dengannya agar rekan lain melihat niat baiknya.", "score": 4},
-        {"id": "c", "text": "Menyarankan rekan baru tersebut memelankan suara saat rapat berlangsung.", "score": 3},
-        {"id": "d", "text": "Mengurangi interaksi langsung dengannya supaya tidak menimbulkan salah paham.", "score": 2},
-        {"id": "e", "text": "Ikut membicarakan sikapnya di belakang karena dianggap kurang sopan di kantor.", "score": 1}
+        {
+          "id": "a",
+          "text": "Budaya tutur rekan diterangkan staf; obrolan akrab dijalin.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Komunikasi ramah dijaga agar rekan lihat niat baiknya.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Rekan baru disarankan pelankan suara saat forum rapat.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Interaksi dikurangi sementara cegah salah tafsir nada.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Gaya bicara rekan dibahas luar rapat menjadi catatan pegawai.",
+          "score": 1
+        }
       ],
       "explanation": "Kepekaan budaya menjembatani perbedaan gaya komunikasi tanpa menghakimi latar belakang daerah.",
       "reviewed": false
@@ -208,15 +461,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["puasa", "etika_kantor"],
+      "tags": [
+        "puasa",
+        "etika_kantor"
+      ],
       "difficulty": 1,
       "stem": "Pada bulan puasa, rapat evaluasi tim berlangsung hingga siang dan panitia biasa menyediakan jamuan ringan untuk peserta rapat yang tidak berpuasa. Usulan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menyediakan jamuan di ruang terpisah agar saling menghormati dengan nyaman.", "score": 5},
-        {"id": "b", "text": "Menanyakan preferensi seluruh peserta agar pengaturan konsumsi tetap bijak.", "score": 4},
-        {"id": "c", "text": "Mengganti jamuan rapat dengan bingkisan tertutup yang bisa dibawa pulang.", "score": 3},
-        {"id": "d", "text": "Menghapus konsumsi rapat sama sekali meski sebagian peserta tidak berpuasa.", "score": 2},
-        {"id": "e", "text": "Menyajikan makanan terbuka di meja rapat seperti biasa tanpa penyesuaian apa pun.", "score": 1}
+        {
+          "id": "a",
+          "text": "Jamuan pada ruang terpisah disiapkan agar pas peserta.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Preferensi peserta ditanya agar konsumsi proporsional.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Jamuan diganti bingkisan tertutup dapat dibawa pulang.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Jamuan siang ditiadakan supaya atur agenda ringkas.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Jamuan ditaruh meja rapat ikuti rutinitas biasanya.",
+          "score": 1
+        }
       ],
       "explanation": "Pengaturan ruang yang bijak menjaga kenyamanan baik bagi peserta yang berpuasa maupun tidak.",
       "reviewed": false
@@ -226,15 +502,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["bahasa_daerah", "inklusif"],
+      "tags": [
+        "bahasa_daerah",
+        "inklusif"
+      ],
       "difficulty": 1,
       "stem": "Dalam obrolan makan siang bersama tim yang beragam asal daerah, sebagian rekan asyik berbicara memakai bahasa daerah tertentu sehingga dua rekan lain hanya terdiam. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengalihkan obrolan ke bahasa Indonesia dengan hangat agar semua terlibat.", "score": 5},
-        {"id": "b", "text": "Menerjemahkan topik yang sedang dibahas supaya kedua rekan itu ikut nimbrung.", "score": 4},
-        {"id": "c", "text": "Mengajak kedua rekan yang diam mengobrol topik lain di meja yang sama.", "score": 3},
-        {"id": "d", "text": "Membiarkan saja karena suasana makan siang bersifat santai di luar rapat.", "score": 2},
-        {"id": "e", "text": "Ikut terus berbicara dalam bahasa daerah itu karena merasa paling akrab.", "score": 1}
+        {
+          "id": "a",
+          "text": "Obrolan diarahkan bahasa nasional agar peserta turut aktif.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Topik diterjemahkan supaya kedua rekan itu dapat ikut paham.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Kedua rekan diajak bahas topik ringan lain pada meja sama.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Suasana makan siang dibiarkan berjalan tanpa campur tangan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Obrolan bahasa daerah berlanjut ikut akrab rekan daerahnya.",
+          "score": 1
+        }
       ],
       "explanation": "Menggunakan bahasa Indonesia dalam pergaulan majemuk menumbuhkan rasa kebersamaan yang inklusif.",
       "reviewed": false
@@ -244,15 +543,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["pernikahan_adat", "tetangga"],
+      "tags": [
+        "pernikahan_adat",
+        "tetangga"
+      ],
       "difficulty": 2,
       "stem": "Tetangga di sekitar rumah dinas Anda menggelar hajatan adat hingga sore sehingga akses jalan masuk kendaraan agak menyempit selama satu hari. Respons Anda adalah...",
       "options": [
-        {"id": "a", "text": "Memaklumi, mengucapkan selamat, dan menyesuaikan parkir sementara dengan tertib.", "score": 5},
-        {"id": "b", "text": "Berkoordinasi ramah dengan panitia warga mengenai jalur keluar masuk kendaraan.", "score": 4},
-        {"id": "c", "text": "Memarkir kendaraan di luar gang sepanjang hari tanpa perlu banyak berkomentar.", "score": 3},
-        {"id": "d", "text": "Menanyakan kepada ketua RT apakah hajatan tersebut sudah memiliki izin resmi.", "score": 2},
-        {"id": "e", "text": "Memprotes keras di depan tamu karena merasa hak pengguna jalan sangat terganggu.", "score": 1}
+        {
+          "id": "a",
+          "text": "Acara dimaklumi, pesan baik disampaikan, parkir tertib.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Berbincang ramah dengan panitia warga soal jalur kendaraan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Kendaraan diparkir luar gang seharian tanpa komentar.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menanyakan status izin acara kepada ketua RT menurut aturan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Keberatan tegas diucapkan muka tamu demi lancar akses jalan.",
+          "score": 1
+        }
       ],
       "explanation": "Tenggang rasa terhadap tradisi warga sekitar membangun hubungan sosial harmonis di lingkungan tinggal.",
       "reviewed": false
@@ -262,15 +584,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["generasi", "kolaborasi"],
+      "tags": [
+        "generasi",
+        "kolaborasi"
+      ],
       "difficulty": 2,
       "stem": "Di kantor Anda terjadi gesekan kecil karena pegawai muda menyukai komunikasi cepat lewat pesan singkat, sementara pegawai senior lebih nyaman berdiskusi tatap muka. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menjembatani kedua gaya dengan tatap muka untuk hal penting dan pesan singkat rutin.", "score": 5},
-        {"id": "b", "text": "Menyesuaikan cara komunikasi mengikuti kenyamanan lawan bicara di tiap situasi.", "score": 4},
-        {"id": "c", "text": "Mengajak rekan muda tetap menyapa langsung pegawai senior sebelum mengirim pesan.", "score": 3},
-        {"id": "d", "text": "Menggunakan salah satu cara saja yang menurut Anda paling cepat bagi pekerjaan.", "score": 2},
-        {"id": "e", "text": "Menyalahkan pegawai senior karena dianggap lambat mengikuti pola kerja masa kini.", "score": 1}
+        {
+          "id": "a",
+          "text": "Tatap muka buat hal penting; pesan singkat buat hal rutin.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Cara komunikasi disesuaikan ikut selera rekan dalam situasi.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Rekan muda diajak menyapa senior sebelum mengirim pesan itu.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Saluran paling praktis dipakai sendiri guna percepat jawaban.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pegawai senior disarankan mengikuti pola pesan singkat kini.",
+          "score": 1
+        }
       ],
       "explanation": "Adaptasi lintas generasi memadukan efisiensi komunikasi modern dan penghormatan budaya tatap muka.",
       "reviewed": false
@@ -280,15 +625,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["seragam_budaya", "identitas"],
+      "tags": [
+        "seragam_budaya",
+        "identitas"
+      ],
       "difficulty": 1,
       "stem": "Kantor mengadakan hari busana nusantara untuk memperingati hari budaya, namun beberapa rekan khawatir salah memilih motif daerah lain. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengajak mencari tahu makna motif daerah secara benar agar saling menghargai.", "score": 5},
-        {"id": "b", "text": "Mengenakan busana daerah sendiri atau nusantara dengan rapi dan sopan.", "score": 4},
-        {"id": "c", "text": "Mengusulkan panitia memberi panduan singkat tata cara berpakaian yang pantas.", "score": 3},
-        {"id": "d", "text": "Memakai kemeja batik kantor seperti biasa karena tidak ingin repot mencari.", "score": 2},
-        {"id": "e", "text": "Menganggap acara busana nusantara hanya formalitas yang kurang berkaitan kerja.", "score": 1}
+        {
+          "id": "a",
+          "text": "Makna motif daerah dipelajari agar penghormatan budaya tetap tumbuh.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Busana daerah sendiri dikenakan rapi saat agenda peringatan kantor.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Mengusulkan panitia menyusun panduan singkat tata cara busana pantas.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Kemeja batik unit dikenakan agar tak menyita waktu persiapan pagi.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Memandang acara busana daerah sekadar kegiatan seremonial pelengkap.",
+          "score": 1
+        }
       ],
       "explanation": "Mempelajari makna budaya nusantara menumbuhkan kebanggaan serta penghormatan terhadap keragaman.",
       "reviewed": false
@@ -298,15 +666,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["empati_duka", "solidaritas"],
+      "tags": [
+        "empati_duka",
+        "solidaritas"
+      ],
       "difficulty": 1,
       "stem": "Orang tua dari seorang rekan kerja di bidang lain yang tidak terlalu dekat dengan Anda meninggal dunia di luar kota. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengirim ucapan belasungkawa tulus dan ikut iuran duka bersama rekan kantor.", "score": 5},
-        {"id": "b", "text": "Menyampaikan doa dan simpati lewat pesan pribadi yang hangat dan sopan.", "score": 4},
-        {"id": "c", "text": "Turut menyampaikan ucapan belasungkawa di grup percakapan umum kantor.", "score": 3},
-        {"id": "d", "text": "Menitipkan salam duka melalui rekan yang kebetulan satu bidang dengannya.", "score": 2},
-        {"id": "e", "text": "Tidak mengirim ucapan apa pun karena jarang berinteraksi langsung dengannya.", "score": 1}
+        {
+          "id": "a",
+          "text": "Belasungkawa disampaikan; iuran duka diikuti dengan sejawat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Doa beserta simpati dikirim lewat pesan pribadi ke ponsel kerabat.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Ungkapan duka ditulis pada grup obrolan umum di lingkungan kerja.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Salam duka dititip lewat rekan kebetulan sebidang kerja.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Aktivitas kerja berlanjut biasa melihat jarang berinteraksi.",
+          "score": 1
+        }
       ],
       "explanation": "Kepedulian sosial saat rekan berduka mempererat rasa kekeluargaan di lingkungan kerja.",
       "reviewed": false
@@ -316,15 +707,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["menu_acara", "inklusif"],
+      "tags": [
+        "menu_acara",
+        "inklusif"
+      ],
       "difficulty": 2,
       "stem": "Anda menjadi panitia konsumsi lokakarya nasional yang pesertanya berasal dari berbagai provinsi dengan pantangan makanan dan keyakinan berbeda. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menyediakan menu halal, opsi nabati, dan label bahan jelas di setiap hidangan.", "score": 5},
-        {"id": "b", "text": "Mencantumkan pertanyaan pantangan makanan pada formulir pendaftaran peserta.", "score": 4},
-        {"id": "c", "text": "Memilih menu umum nusantara yang lazim dikonsumsi sebagian besar peserta.", "score": 3},
-        {"id": "d", "text": "Meminta peserta yang memiliki pantangan khusus melapor sendiri ke pihak katering.", "score": 2},
-        {"id": "e", "text": "Menyamakan seluruh paket makanan agar pengelolaan anggaran jauh lebih mudah.", "score": 1}
+        {
+          "id": "a",
+          "text": "Menu halal, pilihan nabati, label jelas tertera disiapkan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Kolom pantang makanan dicantumkan di formulir daftar peserta.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menu umum nusantara dipilih ikut kebiasaan mayoritas peserta.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Peserta berpantang diminta mengabari langsung pihak katering.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Paket konsumsi diseragamkan agar urus anggaran kian mudah.",
+          "score": 1
+        }
       ],
       "explanation": "Kepekaan terhadap kebutuhan konsumsi peserta mencerminkan pelayanan sosial yang inklusif.",
       "reviewed": false
@@ -334,15 +748,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["konflik_warga", "fasilitas"],
+      "tags": [
+        "konflik_warga",
+        "fasilitas"
+      ],
       "difficulty": 3,
       "stem": "Di wilayah tugas baru, dua kelompok warga dari dusun berbeda berselisih mengenai giliran pemanfaatan lapangan olahraga desa. Sebagai aparatur pembina wilayah, langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengajak perwakilan kedua dusun dan tokoh desa menyusun jadwal adil bersama.", "score": 5},
-        {"id": "b", "text": "Mendengarkan keluhan kedua pihak dulu sebelum mengusulkan pertemuan mediasi.", "score": 4},
-        {"id": "c", "text": "Menyarankan kepala desa menerbitkan aturan tertulis pembagian jam lapangan.", "score": 3},
-        {"id": "d", "text": "Menutup sementara lapangan hingga kedua dusun berdamai sendiri tanpa ribut.", "score": 2},
-        {"id": "e", "text": "Memberi prioritas kepada dusun yang letaknya paling dekat dengan lapangan itu.", "score": 1}
+        {
+          "id": "a",
+          "text": "Wakil dua dusun beserta sesepuh susun jadwal giliran adil.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Keluhan dua pihak disimak sebelum usulkan mediasi.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Kepala desa disarankan susun aturan giliran pakai.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Akses lapangan ditutup menanti warga bersepakat.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Prioritas pakai diberi pada dusun berlokasi paling dekat.",
+          "score": 1
+        }
       ],
       "explanation": "Musyawarah terbuka dan netral menghasilkan kesepakatan adil yang menjaga kerukunan antarwarga.",
       "reviewed": false
@@ -352,15 +789,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["gender", "kesetaraan"],
+      "tags": [
+        "gender",
+        "kesetaraan"
+      ],
       "difficulty": 2,
       "stem": "Dalam pembentukan tim survei lapangan ke wilayah pegunungan, seorang rekan meragukan kemampuan pegawai perempuan ikut serta meski ia memenuhi syarat teknis. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menegaskan pemilihan berdasar kompetensi serta menyiapkan dukungan keselamatan tim.", "score": 5},
-        {"id": "b", "text": "Menyampaikan bahwa setiap pegawai kompeten berhak ikut tanpa bias gender.", "score": 4},
-        {"id": "c", "text": "Menanyakan langsung kesiapan pegawai perempuan tersebut di hadapan koordinator.", "score": 3},
-        {"id": "d", "text": "Mengusulkan ia ditugaskan mengolah data di posko agar risiko lapangan lebih kecil.", "score": 2},
-        {"id": "e", "text": "Menyetujui kekhawatiran rekan tersebut demi menghindari kendala selama perjalanan.", "score": 1}
+        {
+          "id": "a",
+          "text": "Seleksi ditegaskan berbasis keahlian dilengkapi bekal keselamatan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Setiap pegawai mahir berhak ikut kegiatan tanpa bias gender.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Kesiapan pegawai ditanyakan di muka ketua pelaksana kegiatan.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Penugasan olah data posko diusulkan guna cegah risiko jalan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Usulan rekan disetujui guna meminimalkan kendala dalam perjalanan.",
+          "score": 1
+        }
       ],
       "explanation": "Kesempatan setara berdasar kompetensi dan keselamatan kerja menolak stereotip berbasis gender.",
       "reviewed": false
@@ -370,15 +830,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["rumor_sara", "lingkungan"],
+      "tags": [
+        "rumor_sara",
+        "lingkungan"
+      ],
       "difficulty": 3,
       "stem": "Di grup warga perumahan muncul pesan berantai yang menyudutkan kelompok pendatang baru sebagai penyebab masalah kebersihan lingkungan tanpa bukti. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengajak memeriksa fakta bersama dan mengusulkan kerja bakti semua warga.", "score": 5},
-        {"id": "b", "text": "Mengingatkan dengan sejuk agar tidak menyimpulkan masalah berdasarkan asal warga.", "score": 4},
-        {"id": "c", "text": "Menghubungi pengurus RT secara pribadi agar segera meluruskan situasi di grup.", "score": 3},
-        {"id": "d", "text": "Memilih diam di grup agar tidak memicu perdebatan berkepanjangan dengan tetangga.", "score": 2},
-        {"id": "e", "text": "Ikut berkomentar bahwa pendatang baru memang perlu diberi peringatan tegas.", "score": 1}
+        {
+          "id": "a",
+          "text": "Fakta ditelusuri berdua; agenda kerja bakti warga diusulkan terbuka.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pengingat halus ditulis agar warga tak menilai dari daerah asalnya.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Pengurus RT dikontak langsung guna meluruskan obrolan grup itu.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Tanggapan ditahan pada grup agar debat antarwarga cepat reda.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pesan itu didukung sebagian agar warga pendatang lekas berbenah.",
+          "score": 1
+        }
       ],
       "explanation": "Menggeser prasangka menjadi aksi gotong royong meredakan gesekan sosial secara konstruktif.",
       "reviewed": false
@@ -388,15 +871,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["kearifan_lokal", "lingkungan"],
+      "tags": [
+        "kearifan_lokal",
+        "lingkungan"
+      ],
       "difficulty": 2,
       "stem": "Program penataan taman kantor daerah akan memotong pohon rindang tua yang selama ini dianggap warga sekitar sebagai peneduh dan penanda sejarah kawasan. Usulan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengajak dialog warga dan mengkaji rancangan taman yang mempertahankan pohon.", "score": 5},
-        {"id": "b", "text": "Menyampaikan aspirasi warga kepada perancang proyek sebelum pekerjaan dimulai.", "score": 4},
-        {"id": "c", "text": "Mengusulkan penanaman beberapa pohon pengganti di sisi lain halaman kantor.", "score": 3},
-        {"id": "d", "text": "Menjelaskan bahwa gambar kerja sudah disetujui sehingga sulit diubah kembali.", "score": 2},
-        {"id": "e", "text": "Mengabaikan keberatan warga karena pohon tersebut berada di lahan milik kantor.", "score": 1}
+        {
+          "id": "a",
+          "text": "Dialog warga digelar; desain taman tetap mempertahankan pohon tua.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Aspirasi warga disampaikan kepada perancang proyek dari awal.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Mengusulkan penanaman pohon pengganti di bagian lain halaman kantor.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menjelaskan gambar kerja sudah disetujui sehingga sulit diubah ulang.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Penataan lahan dilanjutkan sesuai gambar kerja disahkan itu.",
+          "score": 1
+        }
       ],
       "explanation": "Menghargai nilai sejarah lokal melalui dialog menghasilkan penataan ruang yang didukung masyarakat.",
       "reviewed": false
@@ -406,15 +912,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["disabilitas_rekan", "rekan_kerja"],
+      "tags": [
+        "disabilitas_rekan",
+        "rekan_kerja"
+      ],
       "difficulty": 2,
       "stem": "Seorang pegawai baru penyandang disabilitas fisik bergabung di ruangan kerja Anda yang tata letak kursinya masih cukup sempit. Inisiatif Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengajak tim menata ulang jalur ruangan agar leluasa diakses dengan nyaman.", "score": 5},
-        {"id": "b", "text": "Menanyakan kebutuhan penyesuaian meja kerja kepadanya secara ramah dan wajar.", "score": 4},
-        {"id": "c", "text": "Menawarkan bantuan mendorong kursi atau mengambilkan berkas setiap ia melintas.", "score": 3},
-        {"id": "d", "text": "Mengusulkan bagian umum memindahkannya ke ruangan lantai dasar yang kosong.", "score": 2},
-        {"id": "e", "text": "Membiarkan tata ruang tetap sama agar tidak mengganggu kebiasaan pegawai lama.", "score": 1}
+        {
+          "id": "a",
+          "text": "Jalur ruang ditata ulang agar kursi roda leluasa lewat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Penyesuaian meja kerja ditanyakan kepadanya secara wajar.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Bantu dorong kursi ditawarkan kepada rekan saat ia melintas.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Bagian umum diusulkan pindah ruang ke lantai dasar kosong.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Tata ruang dijaga guna rawat alur kerja rekan berjalan.",
+          "score": 1
+        }
       ],
       "explanation": "Penataan aksesibilitas ruang kerja mendukung kemandirian dan kesetaraan rekan penyandang disabilitas.",
       "reviewed": false
@@ -424,15 +953,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["gotong_royong", "bencana"],
+      "tags": [
+        "gotong_royong",
+        "bencana"
+      ],
       "difficulty": 1,
       "stem": "Wilayah kecamatan tetangga mengalami tanah longsor kecil pada akhir pekan dan komunitas pegawai kantor menggalang bantuan logistik darurat. Respons Anda adalah...",
       "options": [
-        {"id": "a", "text": "Berpartisipasi menyumbang kebutuhan pokok dan membantu koordinasi penyaluran.", "score": 5},
-        {"id": "b", "text": "Menyisihkan donasi sesuai kemampuan dan membagikan info resmi penggalangan.", "score": 4},
-        {"id": "c", "text": "Menitipkan sumbangan pakaian layak pakai melalui panitia di kantor pada Senin.", "score": 3},
-        {"id": "d", "text": "Mendoakan para korban dari rumah karena akhir pekan sudah ada acara pribadi.", "score": 2},
-        {"id": "e", "text": "Menganggap penanganan bencana sepenuhnya menjadi tugas instansi penanggulangan.", "score": 1}
+        {
+          "id": "a",
+          "text": "Pangan disumbangkan dilengkapi bantu tata alur distribusi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Donasi disisihkan sesuai daya; info resmi kegiatan disebarluaskan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Sumbangan pakaian layak dititipkan panitia kantor hari Senin.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Doa dikirimkan saat akhir pekan terisi agenda keluarga terjadwal.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Logistik darurat diserahkan penuh kepada badan kebencanaan.",
+          "score": 1
+        }
       ],
       "explanation": "Empati dan aksi gotong royong cepat memperkuat kepedulian sosial aparatur terhadap masyarakat.",
       "reviewed": false

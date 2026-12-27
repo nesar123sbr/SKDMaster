@@ -3,22 +3,45 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch1",
   "title": "Paket TKP Lengkap V2 — Bagian 1 (Pelayanan Publik & Jejaring Kerja)",
-  "version": 1,
+  "version": 3,
   "questions": [
     {
       "id": "tkp-v2-pel-01",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["ibu_hamil", "prioritas"],
+      "tags": [
+        "ibu_hamil",
+        "prioritas"
+      ],
       "difficulty": 1,
       "stem": "Saat antrean loket cukup panjang, seorang ibu hamil tua berdiri sambil tampak kelelahan menunggu giliran panggilan. Tindakan Anda sebagai petugas adalah...",
       "options": [
-        {"id": "a", "text": "Mengarahkannya ke kursi prioritas dan mendahulukan layanan sesuai prosedur.", "score": 5},
-        {"id": "b", "text": "Menawarkan kursi duduk khusus lalu meminta izin warga di antrean depan.", "score": 4},
-        {"id": "c", "text": "Menyarankan petugas keamanan mencarikan tempat duduk di ruang tunggu samping.", "score": 3},
-        {"id": "d", "text": "Meminta yang bersangkutan tetap menunggu giliran agar adil bagi semua pemohon.", "score": 2},
-        {"id": "e", "text": "Menyarankan agar berkasnya diurus besok pagi ketika ruang loket masih lengang.", "score": 1}
+        {
+          "id": "a",
+          "text": "Membimbing ibu menuju kursi prioritas agar layanan loket dapat didahulukan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menyediakan kursi khusus bagi ibu usai meminta izin warga barisan terdepan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Meminta bantuan petugas pengaman mengarahkan ibu menuju kursi ruang samping.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Mengajak ibu tetap bertahan di urutan panggil demi ketertiban alur antrean.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menawarkan pengurusan berkas esok pagi saat suasana ruang loket agak sepi.",
+          "score": 1
+        }
       ],
       "explanation": "Layanan ramah kelompok rentan mendahulukan kenyamanan dan prioritas layanan sesuai standar pelayanan publik.",
       "reviewed": false
@@ -28,15 +51,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["salah_cetak", "tanggung_jawab"],
+      "tags": [
+        "salah_cetak",
+        "tanggung_jawab"
+      ],
       "difficulty": 2,
       "stem": "Seorang warga kembali ke loket karena ejaan nama pada surat keterangan yang baru diterbitkan tim Anda keliru satu huruf. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Meminta maaf, memverifikasi data, dan mencetak ulang surat tanpa biaya.", "score": 5},
-        {"id": "b", "text": "Memeriksa bukti formulir awal lalu segera menjadwalkan pencetakan ulang.", "score": 4},
-        {"id": "c", "text": "Meminta pemohon mengambil nomor antrean baru agar tertib secara administrasi.", "score": 3},
-        {"id": "d", "text": "Mencoret huruf yang keliru lalu membubuhkan paraf petugas di sampingnya.", "score": 2},
-        {"id": "e", "text": "Menjelaskan bahwa kesalahan itu akibat tulisan tangan pemohon kurang jelas.", "score": 1}
+        {
+          "id": "a",
+          "text": "Permohonan maaf disampaikan, data diperiksa ulang, surat dicetak ulang.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Bukti formulir awal ditinjau ulang untuk menjadwalkan pencetakan surat baru.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Warga diminta mengambil nomor antrean baru demi kerapian catatan berkas.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Huruf keliru diperbaiki lewat coretan tipis disertai paraf petugas samping.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Kekeliruan ejaan dikaitkan pada tulisan tangan pemohon di lembaran formulir.",
+          "score": 1
+        }
       ],
       "explanation": "Petugas bertanggung jawab memperbaiki kesalahan cetak secara cepat, sopan, dan tanpa membebani pemohon.",
       "reviewed": false
@@ -46,15 +92,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["pungli", "gratifikasi"],
+      "tags": [
+        "pungli",
+        "gratifikasi"
+      ],
       "difficulty": 2,
       "stem": "Seorang pemohon menyelipkan uang terima kasih di dalam map berkas sambil meminta agar proses verifikasinya dipercepat. Respons Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengembalikan uang secara sopan dan menjelaskan layanan bebas pungutan.", "score": 5},
-        {"id": "b", "text": "Menolak uang tersebut dengan tegas lalu melanjutkan pemeriksaan berkas.", "score": 4},
-        {"id": "c", "text": "Menyisihkan amplop uang di meja dan memintanya mengambil seusai layanan.", "score": 3},
-        {"id": "d", "text": "Menyarankan uang tersebut dimasukkan ke kotak sumbangan di sudut ruangan.", "score": 2},
-        {"id": "e", "text": "Menerima uangnya sekadar menghargai niat baik tanpa mengubah urutan antrean.", "score": 1}
+        {
+          "id": "a",
+          "text": "Amplop dikembalikan secara wajar; alur layanan tanpa biaya diterangkan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menggeser balik amplop tanpa membuka isinya; meneruskan pemeriksaan berkas.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Meletakkan amplop di sudut meja supaya warga mengambil seusai berkas beres.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Mengarahkan warga memasukkan amplop itu ke kotak amal pada sudut ruang tunggu.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menyimpan amplop itu sebagai ucapan terima kasih tanpa mengubah urutan loket.",
+          "score": 1
+        }
       ],
       "explanation": "Layanan publik harus bersih dari gratifikasi dengan penolakan santun serta edukasi transparansi biaya.",
       "reviewed": false
@@ -64,15 +133,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["informasi_tarif", "transparansi"],
+      "tags": [
+        "informasi_tarif",
+        "transparansi"
+      ],
       "difficulty": 1,
       "stem": "Beberapa warga menanyakan kepastian biaya retribusi dan lama penyelesaian layanan karena papan informasi di dinding sudah pudar. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menjelaskan rincian resmi lalu mengusulkan pembaruan papan standar layanan.", "score": 5},
-        {"id": "b", "text": "Memberikan selebaran tarif resmi dan mencatat masukan warga untuk evaluasi.", "score": 4},
-        {"id": "c", "text": "Menjawab pertanyaan tarif secara lisan setiap kali ada warga yang bertanya.", "score": 3},
-        {"id": "d", "text": "Mengarahkan warga mencari informasi tarif melalui situs resmi pemerintah daerah.", "score": 2},
-        {"id": "e", "text": "Menunggu bagian umum mengganti papan informasi pada pengadaan tahun depan.", "score": 1}
+        {
+          "id": "a",
+          "text": "Rincian tarif resmi dijelaskan langsung; pembaruan papan layanan diusulkan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Selebaran tarif resmi dibagikan ke warga disertai catatan masukan evaluasi.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Pertanyaan biaya dijawab secara lisan setiap kali ada warga yang menanyakan.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Warga diarahkan memeriksa daftar tarif melalui situs resmi pemerintah daerah.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Penggantian papan tarif dijadwalkan mengikuti agenda pengadaan tahun depan.",
+          "score": 1
+        }
       ],
       "explanation": "Keterbukaan standar biaya dan waktu layanan perlu dijelaskan langsung sekaligus diperbaiki medianya.",
       "reviewed": false
@@ -82,15 +174,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["tuli", "inklusif"],
+      "tags": [
+        "tuli",
+        "inklusif"
+      ],
       "difficulty": 2,
       "stem": "Seorang pemohon penyandang disabilitas rungu datang ke meja layanan tanpa pendamping dan terlihat kesulitan mengikuti penjelasan lisan Anda. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Berkomunikasi melalui tulisan jelas atau teks di layar sambil tetap ramah.", "score": 5},
-        {"id": "b", "text": "Menulis langkah syarat layanan di kertas lalu menunjuk bagian formulir.", "score": 4},
-        {"id": "c", "text": "Berbicara lebih pelan dan jelas sambil berhadapan langsung dengannya.", "score": 3},
-        {"id": "d", "text": "Meminta bantuan rekan loket sebelah untuk menjelaskan persyaratan layanan.", "score": 2},
-        {"id": "e", "text": "Meminta pemohon pulang terlebih dahulu untuk membawa anggota keluarga.", "score": 1}
+        {
+          "id": "a",
+          "text": "Tulisan ringkas di layar tablet meja layanan dipakai menerangkan syarat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menuliskan tahapan syarat di kertas kosong sembari menunjuk kolom formulir.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Melafalkan penjelasan lisan agak pelan dengan posisi wajah menghadap pemohon.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Meminta rekan loket sebelah membantu mengulangi penjelasan syarat pelayanan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pemohon dianjurkan pulang dahulu agar hadir kembali bersama kerabatnya.",
+          "score": 1
+        }
       ],
       "explanation": "Komunikasi adaptif berbasis tulisan/visual memastikan akses setara bagi penyandang disabilitas rungu.",
       "reviewed": false
@@ -100,15 +215,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["berkas_kurang", "solusi"],
+      "tags": [
+        "berkas_kurang",
+        "solusi"
+      ],
       "difficulty": 1,
       "stem": "Warga dari kecamatan jauh datang mengurus izin, namun satu dokumen pendukungnya tertinggal dan sebenarnya bisa diakses lewat salinan digital resmi. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Memeriksa apakah salinan digital resmi sah diterima sesuai aturan layanan.", "score": 5},
-        {"id": "b", "text": "Mencatat berkas yang sudah ada dan memberi panduan melengkapi sisanya.", "score": 4},
-        {"id": "c", "text": "Menyarankan pemohon mencetak dokumen digital di tempat fotokopi terdekat.", "score": 3},
-        {"id": "d", "text": "Menolak seluruh berkas hingga pemohon membawa fotokopi fisik lengkap.", "score": 2},
-        {"id": "e", "text": "Menyampaikan bahwa pemeriksaan hanya dilakukan jika semua map sudah utuh.", "score": 1}
+        {
+          "id": "a",
+          "text": "Keabsahan salinan digital dicek mengikuti ketentuan supaya berkas maju.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Berkas yang tersedia dicatat terlebih dulu; panduan pelengkapan diberikan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Pemohon diarahkan mencetak berkas digital itu di kios percetakan sekitar.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Pemohon diminta melengkapi kembali fotokopi fisik sebelum berkas diproses.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pemeriksaan berkas dijadwalkan ulang setelah kelengkapan fisik terkumpul.",
+          "score": 1
+        }
       ],
       "explanation": "Petugas berorientasi solusi mengecek fleksibilitas dokumen digital resmi agar warga tidak bolak-balik.",
       "reviewed": false
@@ -118,15 +256,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["pengaduan_medsos", "responsif"],
+      "tags": [
+        "pengaduan_medsos",
+        "responsif"
+      ],
       "difficulty": 2,
       "stem": "Akun resmi instansi menerima komentar keluhan warga mengenai lambatnya penerbitan dokumen yang ternyata memang tersendat di unit Anda. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menelusuri status berkas, mempercepat tindak lanjut, dan memberi jawaban jelas.", "score": 5},
-        {"id": "b", "text": "Melaporkan kendala ke atasan lalu menyiapkan klarifikasi singkat bagi warga.", "score": 4},
-        {"id": "c", "text": "Meminta warga mengirim ulang nomor registrasi melalui kanal pesan resmi.", "score": 3},
-        {"id": "d", "text": "Membiarkan tim humas membalas komentar sesuai naskah jawaban standar.", "score": 2},
-        {"id": "e", "text": "Menyembunyikan komentar tersebut supaya citra unit kerja tetap terjaga baik.", "score": 1}
+        {
+          "id": "a",
+          "text": "Letak berkas dilacak, penanganan dipercepat, pemohon menerima kabar baru.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Melaporkan hambatan pada pimpinan unit untuk menyiapkan klarifikasi warga.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Meminta warga mengirim ulang nomor registrasi lewat kanal pesan pengaduan.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menyerahkan jawaban komentar pada tim humas memakai format tanggapan umum.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Komentar keluhan disembunyikan supaya tampilan halaman akun tetap rapi.",
+          "score": 1
+        }
       ],
       "explanation": "Keluhan publik ditangani dengan verifikasi akar masalah, penyelesaian konkret, dan komunikasi terbuka.",
       "reviewed": false
@@ -136,15 +297,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["ruang_tunggu", "kenyamanan"],
+      "tags": [
+        "ruang_tunggu",
+        "kenyamanan"
+      ],
       "difficulty": 1,
       "stem": "Pendingin udara di ruang tunggu layanan rusak saat cuaca sangat panas sementara perbaikan teknisi baru bisa dilakukan sore hari. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Membuka ventilasi, menambah kipas angin, dan mempercepat alur layanan.", "score": 5},
-        {"id": "b", "text": "Memasang pemberitahuan perbaikan dan menyediakan air minum bagi pemohon.", "score": 4},
-        {"id": "c", "text": "Menghubungi ulang bagian sarana agar jadwal perbaikan bisa dipercepat.", "score": 3},
-        {"id": "d", "text": "Tetap melayani seperti biasa sambil meminta warga bersabar menunggu.", "score": 2},
-        {"id": "e", "text": "Menutup loket lebih awal karena kondisi ruangan tidak nyaman bagi petugas.", "score": 1}
+        {
+          "id": "a",
+          "text": "Ventilasi udara dibuka, kipas ditambah, kecepatan pelayanan ditingkatkan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pengumuman perbaikan dipasang; persediaan air minum disiapkan bagi warga.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Bagian sarana dihubungi ulang guna memohon percepatan kedatangan teknisi.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Layanan loket berjalan biasa dengan imbauan agar warga bersabar menunggu.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pelayanan loket ditutup agak awal supaya ruangan kembali nyaman digunakan.",
+          "score": 1
+        }
       ],
       "explanation": "Mitigasi cepat menjaga kenyamanan warga sekaligus mempertahankan keberlangsungan pelayanan.",
       "reviewed": false
@@ -154,15 +338,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["calo", "edukasi"],
+      "tags": [
+        "calo",
+        "edukasi"
+      ],
       "difficulty": 2,
       "stem": "Anda melihat seorang warga tampak ragu di depan loket setelah ditawari jasa perantara tidak resmi untuk mengurus berkasnya. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menyapa warga, memandu pengurusan mandiri, dan melapor ke keamanan.", "score": 5},
-        {"id": "b", "text": "Menjelaskan langsung kepada warga bahwa pengurusan mandiri mudah dan gratis.", "score": 4},
-        {"id": "c", "text": "Menunjuk poster larangan perantara yang terpasang di dekat pintu masuk.", "score": 3},
-        {"id": "d", "text": "Menunggu warga tersebut mendekat ke meja loket sebelum memberi bantuan.", "score": 2},
-        {"id": "e", "text": "Tidak mencampuri urusan di luar meja loket karena bukan tugas langsung Anda.", "score": 1}
+        {
+          "id": "a",
+          "text": "Menyapa warga, memandu urus mandiri, memberi tahu petugas pengaman gedung.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menerangkan pada warga bahwa pengurusan mandiri mudah tanpa biaya tambahan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menunjuk poster larangan jasa perantara dekat pintu supaya terbaca warga.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menunggu warga menghampiri meja loket sebelum memberi bantuan informasi.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menganggap situasi di luar meja loket bukan bagian pengawasan petugas.",
+          "score": 1
+        }
       ],
       "explanation": "Sikap proaktif melindungi warga dari pungutan liar dan memperkuat layanan langsung yang transparan.",
       "reviewed": false
@@ -172,15 +379,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["layanan_daring", "error"],
+      "tags": [
+        "layanan_daring",
+        "error"
+      ],
       "difficulty": 2,
       "stem": "Banyak warga mengeluhkan formulir pengajuan daring sering gagal unggah pada ponsel tertentu sehingga mereka datang berbondong-bondong ke kantor. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menyediakan meja bantu pendaftaran sekaligus melaporkan bug ke tim TI.", "score": 5},
-        {"id": "b", "text": "Membantu pemohon mengunggah berkas di loket memakai komputer kantor.", "score": 4},
-        {"id": "c", "text": "Mencatat keluhan kendala teknis untuk disampaikan saat rapat evaluasi rutin.", "score": 3},
-        {"id": "d", "text": "Menyarankan warga mencoba ulang lewat peramban lain dari rumah masing-masing.", "score": 2},
-        {"id": "e", "text": "Menolak pendaftaran tatap muka karena aturan kantor mewajibkan jalur daring.", "score": 1}
+        {
+          "id": "a",
+          "text": "Meja bantu pendaftaran dibuka; laporan kendala dikirim ke unit pengelola.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Berkas warga diunggah langsung melalui perangkat komputer meja pelayanan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Catatan keluhan teknis dihimpun untuk agenda bahasan rapat evaluasi rutin.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Warga diarahkan mencoba unggah ulang memakai peramban berbeda dari rumah.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pendaftaran tatap muka dialihkan penuh ke kanal daring sesuai ketentuan.",
+          "score": 1
+        }
       ],
       "explanation": "Layanan hibrida sementara disertai laporan perbaikan sistem menjaga warga tetap terlayani tuntas.",
       "reviewed": false
@@ -190,15 +420,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["antrean_darurat", "krisis"],
+      "tags": [
+        "antrean_darurat",
+        "krisis"
+      ],
       "difficulty": 3,
       "stem": "Pasca hujan deras dan banjir lokal, puluhan warga serentak mengurus ulang surat penting yang rusak sehingga loket penuh sesak. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengusulkan loket khusus darurat bencana dengan alur verifikasi ringkas.", "score": 5},
-        {"id": "b", "text": "Mengelompokkan jenis berkas rusak dan menambah jam layanan atas izin atasan.", "score": 4},
-        {"id": "c", "text": "Membagikan jadwal kedatangan bertahap agar ruang tunggu tidak terlalu padat.", "score": 3},
-        {"id": "d", "text": "Melayani sesuai kuota harian biasa lalu meminta sisanya datang minggu depan.", "score": 2},
-        {"id": "e", "text": "Menunggu surat edaran resmi pemerintah daerah sebelum mengubah pola layanan.", "score": 1}
+        {
+          "id": "a",
+          "text": "Mengusulkan loket darurat bencana memakai verifikasi berkas lebih ringkas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mengelompokkan berkas rusak disertai tambahan jam layanan izin pimpinan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Membagikan jadwal kedatangan bertahap supaya ruang tunggu tetap teratur.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Melayani sesuai kuota harian biasa; sisanya dijadwalkan pada pekan depan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menunggu terbitnya surat edaran resmi daerah sebelum mengubah pola layanan.",
+          "score": 1
+        }
       ],
       "explanation": "Situasi darurat menuntut inovasi prosedur layanan yang responsif dan berpihak pada warga terdampak.",
       "reviewed": false
@@ -208,15 +461,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["kerahasiaan", "layanan"],
+      "tags": [
+        "kerahasiaan",
+        "layanan"
+      ],
       "difficulty": 2,
       "stem": "Seseorang mengaku kerabat pemohon menanyakan status dan salinan dokumen pribadi pemohon tanpa membawa surat kuasa tertulis. Respons Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menolak sopan demi privasi data dan menjelaskan syarat surat kuasa resmi.", "score": 5},
-        {"id": "b", "text": "Hanya memberi tahu alur umum tanpa membuka informasi pribadi pemohon.", "score": 4},
-        {"id": "c", "text": "Meminta yang bersangkutan menghubungi pemohon agar datang langsung ke loket.", "score": 3},
-        {"id": "d", "text": "Menyebutkan status singkat secara lisan asalkan nama lengkapnya sama persis.", "score": 2},
-        {"id": "e", "text": "Menyerahkan salinan berkas setelah melihat foto kartu identitas di ponselnya.", "score": 1}
+        {
+          "id": "a",
+          "text": "Permohonan dijaga privasinya; ketentuan surat kuasa tertulis diterangkan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Alur umum layanan disampaikan tanpa membuka catatan pribadi milik pemohon.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Pengunjung diminta menghubungi pemohon agar hadir langsung pada meja loket.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Status singkat disebutkan lisan selama nama lengkap cocok pada data berkas.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Salinan berkas diberikan usai melihat foto kartu identitas di layar ponsel.",
+          "score": 1
+        }
       ],
       "explanation": "Pelayanan ramah tetap wajib menjaga perlindungan data pribadi dan kepatuhan pada syarat kuasa.",
       "reviewed": false
@@ -226,15 +502,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["survei_kepuasan", "evaluasi"],
+      "tags": [
+        "survei_kepuasan",
+        "evaluasi"
+      ],
       "difficulty": 1,
       "stem": "Hasil survei kepuasan masyarakat menunjukkan nilai keramahan petugas tinggi, tetapi kecepatan antrean dinilai masih kurang memuaskan. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Memetakan titik hambatan alur berkas dan mengusulkan perbaikan proses.", "score": 5},
-        {"id": "b", "text": "Berdiskusi dengan rekan loket untuk mempercepat tahap pemeriksaan awal.", "score": 4},
-        {"id": "c", "text": "Menambahkan penjelasan estimasi waktu tunggu agar warga lebih maklum.", "score": 3},
-        {"id": "d", "text": "Mempertahankan keramahan karena nilai keseluruhannya sudah cukup baik.", "score": 2},
-        {"id": "e", "text": "Menganggap penilaian warga kurang objektif karena jumlah pemohon memang tinggi.", "score": 1}
+        {
+          "id": "a",
+          "text": "Titik perlambatan berkas dipetakan guna bahan perbaikan alur kerja loket.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Berdiskusi bersama rekan loket guna mempercepat proses pemeriksaan awal.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menambahkan info perkiraan waktu tunggu supaya warga lebih siap menanti.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Mempertahankan standar ramah mengingat capaian umum sudah cukup memadai.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Angka survei dinilai lumrah mengingat volume pemohon harian sedang padat.",
+          "score": 1
+        }
       ],
       "explanation": "Survei kepuasan menjadi dasar perbaikan berkelanjutan tepat pada indikator yang paling lemah.",
       "reviewed": false
@@ -244,15 +543,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["warga_asing", "bahasa"],
+      "tags": [
+        "warga_asing",
+        "bahasa"
+      ],
       "difficulty": 2,
       "stem": "Seorang pengunjung berbahasa Inggris datang menanyakan prosedur administrasi dasar di meja informasi sementara Anda tidak sepenuhnya fasih. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Tetap ramah, memakai bahasa sederhana serta panduan visual atau rekan fasih.", "score": 5},
-        {"id": "b", "text": "Meminta rekan yang lebih mahir membantu sambil tetap mendampingi prosesnya.", "score": 4},
-        {"id": "c", "text": "Menggunakan aplikasi kamus di meja layanan untuk menjelaskan syarat pokok.", "score": 3},
-        {"id": "d", "text": "Menyerahkan brosur berbahasa Indonesia dan berharap ia memahaminya sendiri.", "score": 2},
-        {"id": "e", "text": "Menghindar dari meja informasi dan membiarkan pengunjung bertanya ke petugas lain.", "score": 1}
+        {
+          "id": "a",
+          "text": "Kosakata mudah, panduan gambar, bantuan rekan fasih disiapkan utuh.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Rekan yang lebih fasih dimintai bantuan; petugas tetap mendampingi warga.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Aplikasi kamus pada komputer meja dipakai untuk menerangkan syarat pokok.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Brosur berbahasa Indonesia diberikan supaya warga memahami alur mandiri.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Petugas bergeser sejenak agar pengunjung bertanya kepada rekan sebelahnya.",
+          "score": 1
+        }
       ],
       "explanation": "Sikap tenang, ramah, dan kolaboratif memastikan setiap pengunjung tetap mendapat informasi akurat.",
       "reviewed": false
@@ -262,15 +584,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["salah_instansi", "rujukan"],
+      "tags": [
+        "salah_instansi",
+        "rujukan"
+      ],
       "difficulty": 1,
       "stem": "Seorang warga mengantre cukup lama, tetapi saat tiba giliran ternyata jenis izin yang diurusnya merupakan kewenangan dinas lain. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menjelaskan sopan, memberi alamat jelas, dan menyarankan rambu depan pintu.", "score": 5},
-        {"id": "b", "text": "Menjelaskan dinas tujuan beserta syarat umumnya agar ia tidak bingung lagi.", "score": 4},
-        {"id": "c", "text": "Memberitahu nama dinas yang berwenang lalu memanggil nomor antrean berikutnya.", "score": 3},
-        {"id": "d", "text": "Menyarankan warga bertanya kepada petugas keamanan di lobi mengenai lokasi dinas.", "score": 2},
-        {"id": "e", "text": "Menyampaikan singkat bahwa ia salah kantor dan memintanya segera keluar antrean.", "score": 1}
+        {
+          "id": "a",
+          "text": "Kewenangan diterangkan, alamat ditulis jelas, papan arah baru diajukan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menjelaskan dinas tujuan berikut syarat pokok agar warga tidak kebingungan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menyebut nama dinas berwenang sebelum memanggil nomor antrean berikutnya.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Mengarahkan warga menanyakan lokasi gedung dinas kepada petugas jaga lobi.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Kekeliruan alamat disebut ringkas agar laju antrean berikutnya terjaga.",
+          "score": 1
+        }
       ],
       "explanation": "Rujukan informatif plus perbaikan papan petunjuk mencegah warga lain mengalami kesalahan serupa.",
       "reviewed": false
@@ -280,15 +625,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["janji_waktu", "komitmen"],
+      "tags": [
+        "janji_waktu",
+        "komitmen"
+      ],
       "difficulty": 3,
       "stem": "Dokumen yang dijanjikan selesai dalam 3 hari kerja terancam mundur karena pejabat penanda tangan sedang dinas luar mendadak. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Berkoordinasi soal pelimpahan wewenang dan mengabari pemohon secara proaktif.", "score": 5},
-        {"id": "b", "text": "Menghubungi pemohon sebelum tenggat untuk memberi kepastian jadwal terbaru.", "score": 4},
-        {"id": "c", "text": "Menyiapkan seluruh berkas rapi agar langsung ditandatangani saat pejabat kembali.", "score": 3},
-        {"id": "d", "text": "Menunggu pemohon datang menanyakan lalu baru menjelaskan alasan keterlambatan.", "score": 2},
-        {"id": "e", "text": "Menyampaikan bahwa keterlambatan di luar kendali petugas loket sama sekali.", "score": 1}
+        {
+          "id": "a",
+          "text": "Pelimpahan wewenang dikoordinasikan; warga dikabari sebelum batas waktu.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pemohon dihubungi sebelum tenggat guna memberi kepastian jadwal terbaru.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Berkas yang tersedia ditata rapi agar siap diteken saat pejabat kembali.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Penjelasan keterlambatan disampaikan saat pemohon datang bertanya status.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Keterlambatan disebut berasal dari kondisi eksternal luar kendali loket.",
+          "score": 1
+        }
       ],
       "explanation": "Mencari opsi solusi struktural sambil berkomunikasi lebih awal menjaga kepercayaan publik.",
       "reviewed": false
@@ -298,15 +666,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["lintas_bidang", "komunikasi"],
+      "tags": [
+        "lintas_bidang",
+        "komunikasi"
+      ],
       "difficulty": 1,
       "stem": "Unit Anda membutuhkan data rutin dari bidang keuangan, tetapi format tabel yang mereka kirim sering berbeda dengan kebutuhan analisis tim Anda. Langkah Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengajak diskusi santun untuk menyepakati templat data bersama yang praktis.", "score": 5},
-        {"id": "b", "text": "Mengirim contoh format kebutuhan unit Anda dan menanyakan kendala mereka.", "score": 4},
-        {"id": "c", "text": "Menyesuaikan ulang format tabel tersebut sendiri setiap kali data diterima.", "score": 3},
-        {"id": "d", "text": "Melaporkan ke pimpinan agar bidang keuangan ditegur soal kerapian data.", "score": 2},
-        {"id": "e", "text": "Menolak menerima berkas data sebelum mereka merombak ulang sesuai format Anda.", "score": 1}
+        {
+          "id": "a",
+          "text": "Bincang santun digagas guna susun format tabel kerja praktis.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Contoh format unit dikirim sembari menanyakan kendala mereka.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Format tabel diolah ulang mandiri tiap kali kiriman data itu diterima.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Melapor kepada pimpinan agar penyajian data bidang terkait dievaluasi.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Berkas dikembalikan sampai disusun ulang ikut format tim kita.",
+          "score": 1
+        }
       ],
       "explanation": "Menyepakati standar kerja bersama membangun sinergi jangka panjang dan mengurangi kerja ulang.",
       "reviewed": false
@@ -316,15 +707,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["konflik_tim", "mediasi"],
+      "tags": [
+        "konflik_tim",
+        "mediasi"
+      ],
       "difficulty": 2,
       "stem": "Dua anggota tim proyek bersitegang soal pembagian tugas dokumentasi sehingga komunikasi grup menjadi kaku menjelang rapat penting. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Memfasilitasi obrolan tenang untuk menyepakati batas tugas yang objektif.", "score": 5},
-        {"id": "b", "text": "Mendengarkan pendapat keduanya secara terpisah lalu menawarkan opsi pembagian.", "score": 4},
-        {"id": "c", "text": "Menawarkan mengambil sebagian tugas dokumentasi agar ketegangan mereda.", "score": 3},
-        {"id": "d", "text": "Membiarkan keduanya menyelesaikan sendiri karena mereka sudah dewasa.", "score": 2},
-        {"id": "e", "text": "Mendukung rekan yang lebih dekat dengan Anda agar keputusan cepat selesai.", "score": 1}
+        {
+          "id": "a",
+          "text": "Percakapan netral dipandu agar bagi tugas amat objektif.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pendapat keduanya disimak terpisah sebelum ajukan skema baru tim.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Sebagian tugas dokumentasi diambil alih menurunkan ketegangan.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Keduanya diberi ruang merundingkan bagi tugas itu berdua saja.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pendapat rekan paling dikenal didukung agar keputusan lekas ada.",
+          "score": 1
+        }
       ],
       "explanation": "Mediasi netral memulihkan keharmonisan tim dan menjaga fokus pada target bersama.",
       "reviewed": false
@@ -334,15 +748,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["mitra_eksternal", "komitmen"],
+      "tags": [
+        "mitra_eksternal",
+        "komitmen"
+      ],
       "difficulty": 2,
       "stem": "Instansi mitra meminta penyesuaian jadwal sosialisasi bersama tiga hari sebelum hari pelaksanaan karena kegiatan mendesak di tempat mereka. Respons Anda adalah...",
       "options": [
-        {"id": "a", "text": "Mengecek ketersediaan tim dan menawarkan alternatif tanggal yang saling cocok.", "score": 5},
-        {"id": "b", "text": "Mendiskusikan dampak perubahan jadwal bersama ketua panitia terlebih dahulu.", "score": 4},
-        {"id": "c", "text": "Menanyakan kepastian tanggal pengganti dari mitra sebelum memberi jawaban.", "score": 3},
-        {"id": "d", "text": "Mempertahankan jadwal lama karena undangan peserta sudah mulai disiapkan.", "score": 2},
-        {"id": "e", "text": "Membatalkan kerja sama kegiatan tahun ini karena mitra dianggap tidak konsisten.", "score": 1}
+        {
+          "id": "a",
+          "text": "Jadwal luang tim dicek guna tawari tanggal ganti yang pas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Dampak ubah jadwal dibahas dulu bareng ketua panitia.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Usulan tanggal pengganti mitra ditanyakan sebelum jawaban.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Jadwal semula dipertahankan melihat undangan sudah siap.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Kerja sama tahun ini ditangguhkan tunggu siap kedua pihak.",
+          "score": 1
+        }
       ],
       "explanation": "Kemitraan efektif mengedepankan fleksibilitas terukur dan pencarian jadwal solusi bersama.",
       "reviewed": false
@@ -352,15 +789,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["mutasi", "serah_terima"],
+      "tags": [
+        "mutasi",
+        "serah_terima"
+      ],
       "difficulty": 2,
       "stem": "Anda mendapat tugas mutasi ke unit baru pekan depan, sementara pegawai pengganti Anda belum terlalu mengenal daftar kontak mitra lama. Tindakan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menyusun catatan serah terima lengkap dan memperkenalkannya ke mitra kunci.", "score": 5},
-        {"id": "b", "text": "Membuat daftar kontak mitra beserta status kegiatan yang sedang berjalan.", "score": 4},
-        {"id": "c", "text": "Menjelaskan alur pekerjaan secara lisan pada hari terakhir Anda di unit lama.", "score": 3},
-        {"id": "d", "text": "Mempersilakan pengganti menghubungi Anda nanti jika menemui kendala kerja.", "score": 2},
-        {"id": "e", "text": "Fokus menyiapkan adaptasi di unit baru karena unit lama bukan tanggung jawab lagi.", "score": 1}
+        {
+          "id": "a",
+          "text": "Catatan serah terima disusun rinci mencakup pengenalan mitra kunci.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Daftar kontak mitra disiapkan beserta status kegiatan jalan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Alur pekerjaan dijelaskan lisan pada hari kerja terakhir di unit lama.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Pegawai pengganti dipersilakan mengontak kelak saat menemui hambatan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Fokus diarahkan pada adaptasi unit baru demi menjaga kelancaran awal.",
+          "score": 1
+        }
       ],
       "explanation": "Serah terima terstruktur dan perkenalan mitra menjaga kesinambungan jejaring kerja organisasi.",
       "reviewed": false
@@ -370,15 +830,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["kritik_rekan", "keterbukaan"],
+      "tags": [
+        "kritik_rekan",
+        "keterbukaan"
+      ],
       "difficulty": 1,
       "stem": "Dalam rapat koordinasi, rekan dari divisi lain menilai draf panduan yang Anda susun terlalu teknis bagi petugas lapangan. Tanggapan Anda adalah...",
       "options": [
-        {"id": "a", "text": "Berterima kasih atas masukan dan mengajaknya menyederhanakan bagian terkait.", "score": 5},
-        {"id": "b", "text": "Mencatat poin yang dianggap rumit untuk segera direvisi setelah rapat.", "score": 4},
-        {"id": "c", "text": "Menjelaskan dasar penyusunan draf sambil meminta contoh bahasa yang diharapkan.", "score": 3},
-        {"id": "d", "text": "Mempertahankan istilah teknis karena memang sesuai pedoman baku profesi.", "score": 2},
-        {"id": "e", "text": "Meminta divisi lain menyusun sendiri panduannya jika merasa kurang sesuai.", "score": 1}
+        {
+          "id": "a",
+          "text": "Masukan diterima lapang; bagian rumit diringkas bersama tim.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Bagian dianggap rumit dicatat agar direvisi tidak lama selesai rapat.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menjelaskan dasar penyusunan draf; meminta contoh kalimat lebih mudah.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Mempertahankan istilah teknis mengikuti pedoman baku profesi terkait.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Divisi lapangan disarankan menyusun sendiri panduan tugasnya.",
+          "score": 1
+        }
       ],
       "explanation": "Keterbukaan menerima masukan lintas bidang menghasilkan panduan yang benar-benar bermanfaat di lapangan.",
       "reviewed": false
@@ -388,15 +871,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["rekan_pendiam", "partisipasi"],
+      "tags": [
+        "rekan_pendiam",
+        "partisipasi"
+      ],
       "difficulty": 1,
       "stem": "Saat rapat curah gagasan kelompok, satu anggota tim yang baru bergabung tampak ragu menyampaikan idenya meski catatannya cukup rinci. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Memberi ruang khusus dengan mempersilakannya memaparkan gagasannya santai.", "score": 5},
-        {"id": "b", "text": "Menanyakan pandangannya pada topik tertentu agar ia merasa dilibatkan.", "score": 4},
-        {"id": "c", "text": "Mengajaknya berbincang seusai rapat untuk mengetahui masukan yang ia miliki.", "score": 3},
-        {"id": "d", "text": "Melanjutkan diskusi dengan anggota aktif agar rapat selesai tepat waktu.", "score": 2},
-        {"id": "e", "text": "Menganggap pegawai baru wajar menyimak saja selama beberapa bulan pertama.", "score": 1}
+        {
+          "id": "a",
+          "text": "Ruang bicara dibuka luang buat gagasan rekan paling mutakhir.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pandangannya ditanyakan pada topik tertentu agar catatan idenya masuk.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Obrolan singkat dilakukan usai rapat untuk menghimpun catatan idenya.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Diskusi diteruskan lewat anggota aktif agar rapat rampung tepat waktu.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Anggota baru diminta menyimak jalannya diskusi di awal bulan.",
+          "score": 1
+        }
       ],
       "explanation": "Kolaborasi inklusif menggali potensi semua anggota tim tanpa memandang masa kerja.",
       "reviewed": false
@@ -406,15 +912,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["komunitas_profesi", "jejaring"],
+      "tags": [
+        "komunitas_profesi",
+        "jejaring"
+      ],
       "difficulty": 2,
       "stem": "Anda diundang menghadiri forum diskusi praktisi pelayanan antarinstansi daerah di luar jam rapat internal yang kebetulan sedang tidak padat. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Meminta izin atasan untuk hadir, bertukar praktik baik, dan merangkum hasilnya.", "score": 5},
-        {"id": "b", "text": "Menghadiri forum tersebut untuk memperluas relasi kerja lintas instansi.", "score": 4},
-        {"id": "c", "text": "Mengikuti sesi pembukaan saja lalu meminta salinan materi kepada panitia.", "score": 3},
-        {"id": "d", "text": "Mengusulkan rekan lain yang hadir agar Anda bisa menyelesaikan berkas rutin.", "score": 2},
-        {"id": "e", "text": "Menolak undangan karena forum lintas instansi jarang berdampak langsung.", "score": 1}
+        {
+          "id": "a",
+          "text": "Izin pimpinan diminta; praktik baik lintas instansi turut dirangkum.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menghadiri agenda penuh guna memperluas relasi antarinstansi.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Mengikuti sesi pembukaan; meminta salinan bahan paparan pada panitia.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Rekan lain diusul hadir agar tugas berkas rutin tepat waktu.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Tidak menghadiri undangan demi menuntaskan pekerjaan rutin unit kerja.",
+          "score": 1
+        }
       ],
       "explanation": "Partisipasi aktif di forum lintas instansi memperluas jejaring sekaligus membawa inovasi bagi unit.",
       "reviewed": false
@@ -424,15 +953,38 @@
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["apresiasi", "kredit_tim"],
+      "tags": [
+        "apresiasi",
+        "kredit_tim"
+      ],
       "difficulty": 2,
       "stem": "Program perbaikan layanan yang berhasil Anda pimpin dipuji pimpinan, padahal keberhasilannya sangat ditopang oleh dua staf pendukung di belakang layar. Sikap Anda adalah...",
       "options": [
-        {"id": "a", "text": "Menyebut kontribusi spesifik kedua staf tersebut secara terbuka di forum.", "score": 5},
-        {"id": "b", "text": "Menyampaikan bahwa keberhasilan itu merupakan hasil kerja sama seluruh tim.", "score": 4},
-        {"id": "c", "text": "Mengucapkan terima kasih secara pribadi kepada kedua staf selepas rapat.", "score": 3},
-        {"id": "d", "text": "Menerima pujian pimpinan dulu lalu membagikan salinan penghargaan di grup.", "score": 2},
-        {"id": "e", "text": "Menganggap wajar pimpinan memuji ketua tim sebagai penanggung jawab utama.", "score": 1}
+        {
+          "id": "a",
+          "text": "Kontribusi kedua staf belakang disebut terbuka saat evaluasi rapat.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menyampaikan keberhasilan itu merupakan buah kerja kolektif satu tim.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Ucapan terima kasih pribadi disampaikan ke kedua staf seusai.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menerima apresiasi dahulu sebelum mengirim salinan piagam ke grup tim.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menerima pujian menurut peran ketua tim penanggung jawab utama.",
+          "score": 1
+        }
       ],
       "explanation": "Mengakui kontribusi anggota tim secara terbuka menumbuhkan kepercayaan dan solidaritas kerja.",
       "reviewed": false

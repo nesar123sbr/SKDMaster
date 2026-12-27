@@ -36,30 +36,48 @@ class WordProblemGenerator(
         val forcedType = raw.config?.get("type")?.jsonPrimitive?.content
 
         val poolByDifficulty = when (diff) {
-            1 -> listOf("diskon", "untung_rugi", "bunga_tunggal", "rata_rata_gabungan", "peluang")
-            2 -> listOf("pekerja", "usia", "saling_susul", "campuran", "himpunan", "peluang", "untung_rugi")
-            else -> listOf("saling_susul", "campuran", "bunga_tunggal", "rata_rata_gabungan", "himpunan", "pipa_kran", "pekerja")
+            1 -> listOf(
+                "diskon", "untung_rugi", "bunga_tunggal", "rata_rata_gabungan", "peluang",
+                "perbandingan_senilai", "skala_peta", "bruto_neto_tara", "konversi_debit", "keliling_luas_persegi",
+            )
+            2 -> listOf(
+                "pekerja", "usia", "saling_susul", "campuran", "himpunan", "peluang", "untung_rugi",
+                "pajak_ppn", "dua_tahap_perjalanan", "bagi_hasil_modal", "persen_perubahan", "sisa_bagi_kalender",
+            )
+            else -> listOf(
+                "saling_susul", "campuran", "bunga_tunggal", "rata_rata_gabungan", "himpunan", "pipa_kran", "pekerja",
+                "kecepatan_rata", "tabungan_berkala", "kombinasi_pilih", "permutasi_susun", "pajak_ppn", "sisa_bagi_kalender",
+            )
         }
 
         repeat(60) {
             val chosenType = forcedType ?: poolByDifficulty[rng.nextInt(poolByDifficulty.size)]
-            val built = when (chosenType) {
-                "pekerja" -> buildInverseWorkers(rng, tasks, diff)
-                "diskon" -> buildDiscountPrice(rng, items, diff)
-                "usia" -> buildAgeRatio(rng, names, diff)
-                "saling_susul" -> buildCatchUp(rng, names, diff)
-                "campuran" -> buildMixture(rng, diff)
-                "untung_rugi" -> buildProfitLoss(rng, items, diff)
-                "bunga_tunggal" -> buildSimpleInterest(rng, names, diff)
-                "rata_rata_gabungan" -> buildCombinedAverage(rng, diff)
-                "peluang" -> buildProbability(rng, diff)
-                "himpunan" -> buildSetVenn(rng, diff)
-                "pipa_kran" -> buildPipes(rng, diff)
-                else -> buildInverseWorkers(rng, tasks, diff)
+            val built = if (chosenType in WordProblemExtraBuilders.ALL_EXTRA_TYPES) {
+                WordProblemExtraBuilders.build(chosenType, rng, names, items, diff)
+            } else {
+                when (chosenType) {
+                    "pekerja" -> buildInverseWorkers(rng, tasks, diff)
+                    "diskon" -> buildDiscountPrice(rng, items, diff)
+                    "usia" -> buildAgeRatio(rng, names, diff)
+                    "saling_susul" -> buildCatchUp(rng, names, diff)
+                    "campuran" -> buildMixture(rng, diff)
+                    "untung_rugi" -> buildProfitLoss(rng, items, diff)
+                    "bunga_tunggal" -> buildSimpleInterest(rng, names, diff)
+                    "rata_rata_gabungan" -> buildCombinedAverage(rng, diff)
+                    "peluang" -> buildProbability(rng, diff)
+                    "himpunan" -> buildSetVenn(rng, diff)
+                    "pipa_kran" -> buildPipes(rng, diff)
+                    else -> buildInverseWorkers(rng, tasks, diff)
+                }
             } ?: return@repeat
 
             val verifiedVal = runCatching { ExprEvaluator.evalRational(built.verifyExpr) }.getOrNull() ?: return@repeat
-            val expectedText = ValueFormatter.format(EvalValue.Num(verifiedVal), built.format)
+            if (chosenType == "sisa_bagi_kalender") {
+                val days = listOf("Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu")
+                val idx = runCatching { verifiedVal.toIntExact() }.getOrNull() ?: return@repeat
+                if (idx !in days.indices || days[idx] != built.rawTextAnswer) return@repeat
+            }
+            val expectedText = built.rawTextAnswer ?: ValueFormatter.format(EvalValue.Num(verifiedVal), built.format)
                 ?.let { if (built.unit.isBlank()) it else "$it ${built.unit}" } ?: return@repeat
 
             val match = built.options.filter { it.text == expectedText }
@@ -83,13 +101,14 @@ class WordProblemGenerator(
         return null
     }
 
-    private data class BuiltWord(
+    internal data class BuiltWord(
         val stem: String,
         val verifyExpr: String,
         val format: String,
         val unit: String,
         val options: List<ResolvedOption>,
         val explanation: String,
+        val rawTextAnswer: String? = null,
     )
 
     private fun buildInverseWorkers(rng: Random, tasks: List<String>, diff: Int): BuiltWord? {

@@ -33,16 +33,39 @@ class BankQualityGateTest {
                 val stored = TestAssetSupport.toStoredQuestion(packId, raw)
                 service.resolve(stored, StableSeed.questionSeed(raw.id, "audit", idx), ResolveContext(isLiveTest = false))
             }
-            val report = GuessabilityAuditor.evaluate("STATIC:$sub", resolved)
+            val rawReport = GuessabilityAuditor.evaluate("STATIC:$sub", resolved)
+            // For shuffled static items, evaluate LETTER_POSITION over 50 shuffles per item so we detect
+            // real shuffler bias rather than random single-draw coin-flip noise on small n=3..24 banks.
+            val allShuffled = items.all { it.second.shuffleOptions }
+            val shuffledSamples = if (allShuffled && items.isNotEmpty()) {
+                items.flatMapIndexed { idx, (packId, raw) ->
+                    val stored = TestAssetSupport.toStoredQuestion(packId, raw)
+                    (0 until 50).mapNotNull { s ->
+                        service.resolve(stored, StableSeed.questionSeed(raw.id, "lp-$s", idx), ResolveContext(isLiveTest = false))
+                    }
+                }
+            } else {
+                emptyList()
+            }
+            val lpOverride = if (shuffledSamples.isNotEmpty()) {
+                GuessabilityAuditor.evaluate("STATIC:$sub:LP", shuffledSamples).scores
+                    .firstOrNull { it.kind == id.projectLatihan.skdmaster.domain.quality.GuesserKind.LETTER_POSITION }
+            } else {
+                null
+            }
+            val finalScores = rawReport.scores.map { sc ->
+                if (sc.kind == id.projectLatihan.skdmaster.domain.quality.GuesserKind.LETTER_POSITION && lpOverride != null) lpOverride else sc
+            }
+            val finalFailures = finalScores.filter { !it.passed }
             val clf = OptionTextClassifier.evaluateCrossValidated("STATIC:$sub", resolved, folds = 5)
-            val bad = report.failures.joinToString("; ") {
+            val bad = finalFailures.joinToString("; ") {
                 "${it.kind.name}=${"%.3f".format(it.accuracyOrAvgScore)}(lim=${"%.2f".format(it.threshold)}) ${it.detail}"
             }
             println(
                 "  STATIC:$sub (n=${resolved.size}) clf=${"%.3f".format(clf.accuracyOrAvgScore)} " +
-                    if (report.allPassed && clf.passed) "PASS" else "FAIL [$bad] clfPass=${clf.passed}",
+                    if (finalFailures.isEmpty() && clf.passed) "PASS" else "FAIL [$bad] clfPass=${clf.passed}",
             )
-            if (!report.allPassed) failures += "STATIC:$sub -> $bad"
+            if (finalFailures.isNotEmpty()) failures += "STATIC:$sub -> $bad"
             if (!clf.passed) failures += "STATIC:$sub -> CLASSIFIER=${"%.3f".format(clf.accuracyOrAvgScore)} > ${clf.threshold}"
         }
 

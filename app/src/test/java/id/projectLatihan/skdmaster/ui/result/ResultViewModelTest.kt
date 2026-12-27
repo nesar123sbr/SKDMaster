@@ -207,7 +207,7 @@ private class FakeResultQuestionRepo : QuestionRepository {
         reportedStaticIds.remove(questionId)
     }
     override suspend fun getReportedWrongIds(): List<String> = reportedStaticIds.toList()
-    override suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String) {
+    override suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String, reason: String) {
         val fp = resolved.variationFingerprint()
         reportedVariations.removeAll { it.fingerprint == fp }
         reportedVariations.add(
@@ -218,6 +218,7 @@ private class FakeResultQuestionRepo : QuestionRepository {
                 subCategory = resolved.subCategory,
                 snapshotJson = snapshotJson,
                 reportedAt = 99_000L,
+                reason = reason,
             ),
         )
     }
@@ -301,6 +302,7 @@ private class FakeResultAttemptRepo(
     ) = Unit
     override suspend fun toggleFlag(itemId: String, flagged: Boolean) = Unit
     override suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long) = Unit
+    override suspend fun markItemDisplayed(attemptId: String, itemId: String) = Unit
     override suspend fun updateCurrentPosition(attemptId: String, position: Int) = Unit
     override suspend fun finishAttempt(attemptId: String): AttemptRecord = attemptFlow.value
     override fun observeRecentAttempts(limit: Int): Flow<List<AttemptRecord>> = flowOf(listOf(attemptFlow.value))

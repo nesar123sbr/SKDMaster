@@ -29,24 +29,35 @@ class ArithmeticGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
         repeat(60) {
             val built = when (diff) {
-                1 -> when (rng.nextInt(3)) {
+                1 -> when (rng.nextInt(6)) {
                     0 -> buildFractionSum(rng, diff)
                     1 -> buildPercentSum(rng, diff)
-                    else -> buildMixedOps(rng, diff)
+                    2 -> buildMixedOps(rng, diff)
+                    3 -> NumericExtraBuilders.buildArithExtra(1, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    4 -> NumericExtraBuilders.buildArithExtra(2, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    else -> NumericExtraBuilders.buildArithExtra(5, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
                 }
-                2 -> when (rng.nextInt(4)) {
+                2 -> when (rng.nextInt(8)) {
                     0 -> buildFractionSum(rng, diff)
                     1 -> buildPercentSum(rng, diff)
                     2 -> buildDistributive(rng, diff)
-                    else -> buildMixedOps(rng, diff)
+                    3 -> buildMixedOps(rng, diff)
+                    4 -> NumericExtraBuilders.buildArithExtra(0, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    5 -> NumericExtraBuilders.buildArithExtra(2, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    6 -> NumericExtraBuilders.buildArithExtra(3, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    else -> NumericExtraBuilders.buildArithExtra(4, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
                 }
-                else -> when (rng.nextInt(4)) {
+                else -> when (rng.nextInt(8)) {
                     0 -> buildThreeTermFraction(rng)
                     1 -> buildPercentSum(rng, diff)
                     2 -> buildDistributive(rng, diff)
-                    else -> buildMixedOps(rng, diff)
+                    3 -> buildMixedOps(rng, diff)
+                    4 -> NumericExtraBuilders.buildArithExtra(0, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    5 -> NumericExtraBuilders.buildArithExtra(1, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    6 -> NumericExtraBuilders.buildArithExtra(3, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
+                    else -> NumericExtraBuilders.buildArithExtra(4, rng, diff)?.let { BuiltArith(it.visibleExpr, it.displayExpr, it.answer, it.format, it.distractors, it.explanation) }
                 }
-            }
+            } ?: return@repeat
 
             val options = buildUniqueNumericOptions(built.answer, built.format, built.distractors, rng) ?: return@repeat
             if (!ArithmeticVerifier.verify(built.visibleExpr, options)) return@repeat
@@ -270,22 +281,33 @@ class NumberSeriesGenerator(
         val diff = raw.difficulty.coerceIn(1, 3)
         repeat(80) {
             val built = when (diff) {
-                1 -> when (rng.nextInt(3)) {
+                1 -> when (rng.nextInt(6)) {
                     0 -> buildArithmetic(rng, diff)
                     1 -> buildGeometric(rng)
-                    else -> buildAlternatingAdd(rng, diff)
+                    2 -> buildAlternatingAdd(rng, diff)
+                    3 -> NumericExtraBuilders.buildSeriesExtra(0, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    4 -> NumericExtraBuilders.buildSeriesExtra(3, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    else -> NumericExtraBuilders.buildSeriesExtra(7, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
                 }
-                2 -> when (rng.nextInt(4)) {
+                2 -> when (rng.nextInt(8)) {
                     0 -> buildArithmetic(rng, diff)
                     1 -> buildSecondOrder(rng, diff)
                     2 -> buildAlternatingAdd(rng, diff)
-                    else -> buildAlternatingMulSub(rng)
+                    3 -> buildAlternatingMulSub(rng)
+                    4 -> NumericExtraBuilders.buildSeriesExtra(0, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    5 -> NumericExtraBuilders.buildSeriesExtra(2, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    6 -> NumericExtraBuilders.buildSeriesExtra(4, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    else -> NumericExtraBuilders.buildSeriesExtra(5, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
                 }
-                else -> when (rng.nextInt(4)) {
+                else -> when (rng.nextInt(8)) {
                     0 -> buildSecondOrder(rng, diff)
                     1 -> buildAlternatingMulSub(rng)
                     2 -> buildInterleaved(rng)
-                    else -> buildFibonacciLike(rng)
+                    3 -> buildFibonacciLike(rng)
+                    4 -> NumericExtraBuilders.buildSeriesExtra(1, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    5 -> NumericExtraBuilders.buildSeriesExtra(2, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    6 -> NumericExtraBuilders.buildSeriesExtra(5, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
+                    else -> NumericExtraBuilders.buildSeriesExtra(6, rng).let { BuiltSeries(it.terms, it.nextVal, it.stepHint, it.explanation) }
                 }
             }
             val options = buildOptions(built.nextVal, built.stepHint, rng) ?: return@repeat
@@ -426,23 +448,31 @@ class QuantCompareGenerator(
                 desiredRelation == QuantRelation.EQUAL && attempt < 120 -> buildBalancedEqualSpec(rng, diff)
                 desiredRelation == QuantRelation.INDETERMINATE && attempt < 120 -> buildBalancedIndeterminateSpec(rng, diff)
                 else -> when (diff) {
-                    1 -> when (rng.nextInt(4)) {
+                    1 -> when (rng.nextInt(6)) {
                         0 -> buildConcreteComparison(rng)
                         1 -> buildLinearPositiveDomain(rng)
                         2 -> buildNegativeDomainVaried(rng)
-                        else -> buildQuadraticVariedDomain(rng)
+                        3 -> buildQuadraticVariedDomain(rng)
+                        4 -> NumericExtraBuilders.buildQuantExtra(0, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
+                        else -> NumericExtraBuilders.buildQuantExtra(2, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
                     }
-                    2 -> when (rng.nextInt(4)) {
+                    2 -> when (rng.nextInt(7)) {
                         0 -> buildConcreteComparison(rng)
                         1 -> buildNegativeDomainVaried(rng)
                         2 -> buildThreeDataComparison(rng, allowNegative = true)
-                        else -> buildQuadraticVariedDomain(rng)
+                        3 -> buildQuadraticVariedDomain(rng)
+                        4 -> NumericExtraBuilders.buildQuantExtra(0, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
+                        5 -> NumericExtraBuilders.buildQuantExtra(1, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
+                        else -> NumericExtraBuilders.buildQuantExtra(2, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
                     }
-                    else -> when (rng.nextInt(4)) {
+                    else -> when (rng.nextInt(7)) {
                         0 -> buildNegativeDomainVaried(rng)
                         1 -> buildQuadraticVariedDomain(rng)
                         2 -> buildThreeDataComparison(rng, allowNegative = true)
-                        else -> buildShiftedLinearDomain(rng)
+                        3 -> buildShiftedLinearDomain(rng)
+                        4 -> NumericExtraBuilders.buildQuantExtra(0, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
+                        5 -> NumericExtraBuilders.buildQuantExtra(1, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
+                        else -> NumericExtraBuilders.buildQuantExtra(3, rng).let { QuantSpec(it.stem, it.pExpr, it.qExpr, it.domain, it.explanation) }
                     }
                 }
             }

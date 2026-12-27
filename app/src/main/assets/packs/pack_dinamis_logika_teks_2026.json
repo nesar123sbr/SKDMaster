@@ -3,51 +3,381 @@
   "syllabus": "2026",
   "packId": "pack_dinamis_logika_teks_2026",
   "title": "Paket Dinamis Logika, TWK Fakta & TKP Variasi 2026",
-  "version": 1,
+  "version": 2,
   "questions": [
-    {"id": "tiu-sil-gen-01", "kind": "GENERATOR", "category": "TIU", "subCategory": "SILOGISME", "tags": ["dinamis", "venn"], "difficulty": 1, "generator": "logic.syllogism", "reviewed": true},
-    {"id": "tiu-sil-gen-02", "kind": "GENERATOR", "category": "TIU", "subCategory": "SILOGISME", "tags": ["dinamis", "venn"], "difficulty": 2, "generator": "logic.syllogism", "reviewed": true},
-    {"id": "tiu-sil-gen-03", "kind": "GENERATOR", "category": "TIU", "subCategory": "SILOGISME", "tags": ["dinamis", "venn"], "difficulty": 3, "generator": "logic.syllogism", "reviewed": true},
-
-    {"id": "tiu-ana-gen-01", "kind": "GENERATOR", "category": "TIU", "subCategory": "ANALITIS", "tags": ["dinamis", "urutan"], "difficulty": 1, "generator": "logic.analytical", "reviewed": true},
-    {"id": "tiu-ana-gen-02", "kind": "GENERATOR", "category": "TIU", "subCategory": "ANALITIS", "tags": ["dinamis", "jadwal"], "difficulty": 2, "generator": "logic.analytical", "reviewed": true},
-    {"id": "tiu-ana-gen-03", "kind": "GENERATOR", "category": "TIU", "subCategory": "ANALITIS", "tags": ["dinamis", "posisi"], "difficulty": 3, "generator": "logic.analytical", "reviewed": true},
-
-    {"id": "tiu-ind-gen-01", "kind": "GENERATOR", "category": "TIU", "subCategory": "INDUKTIF", "tags": ["dinamis", "pola"], "difficulty": 1, "generator": "logic.inductive", "reviewed": true},
-    {"id": "tiu-ind-gen-02", "kind": "GENERATOR", "category": "TIU", "subCategory": "INDUKTIF", "tags": ["dinamis", "pola"], "difficulty": 2, "generator": "logic.inductive", "reviewed": true},
-    {"id": "tiu-ind-gen-03", "kind": "GENERATOR", "category": "TIU", "subCategory": "INDUKTIF", "tags": ["dinamis", "pola"], "difficulty": 2, "generator": "logic.inductive", "reviewed": true},
-
-    {"id": "twk-nas-gen-01", "kind": "GENERATOR", "category": "TWK", "subCategory": "NASIONALISME", "tags": ["fakta"], "difficulty": 1, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-nas-gen-02", "kind": "GENERATOR", "category": "TWK", "subCategory": "NASIONALISME", "tags": ["fakta"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-nas-gen-03", "kind": "GENERATOR", "category": "TWK", "subCategory": "NASIONALISME", "tags": ["fakta"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-nas-gen-04", "kind": "GENERATOR", "category": "TWK", "subCategory": "NASIONALISME", "tags": ["fakta"], "difficulty": 3, "generator": "twk.fact_table", "reviewed": true},
-
-    {"id": "twk-int-gen-01", "kind": "GENERATOR", "category": "TWK", "subCategory": "INTEGRITAS", "tags": ["fakta"], "difficulty": 1, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-int-gen-02", "kind": "GENERATOR", "category": "TWK", "subCategory": "INTEGRITAS", "tags": ["fakta"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-int-gen-03", "kind": "GENERATOR", "category": "TWK", "subCategory": "INTEGRITAS", "tags": ["fakta"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-int-gen-04", "kind": "GENERATOR", "category": "TWK", "subCategory": "INTEGRITAS", "tags": ["fakta"], "difficulty": 3, "generator": "twk.fact_table", "reviewed": true},
-
-    {"id": "twk-bn-gen-01", "kind": "GENERATOR", "category": "TWK", "subCategory": "BELA_NEGARA", "tags": ["fakta"], "difficulty": 1, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-bn-gen-02", "kind": "GENERATOR", "category": "TWK", "subCategory": "BELA_NEGARA", "tags": ["fakta"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-bn-gen-03", "kind": "GENERATOR", "category": "TWK", "subCategory": "BELA_NEGARA", "tags": ["fakta"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-bn-gen-04", "kind": "GENERATOR", "category": "TWK", "subCategory": "BELA_NEGARA", "tags": ["fakta"], "difficulty": 3, "generator": "twk.fact_table", "reviewed": true},
-
-    {"id": "twk-ek-gen-01", "kind": "GENERATOR", "category": "TWK", "subCategory": "EMPAT_KONSENSUS", "tags": ["fakta", "pancasila"], "difficulty": 1, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-ek-gen-02", "kind": "GENERATOR", "category": "TWK", "subCategory": "EMPAT_KONSENSUS", "tags": ["fakta", "pancasila"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-ek-gen-03", "kind": "GENERATOR", "category": "TWK", "subCategory": "EMPAT_KONSENSUS", "tags": ["fakta", "lambang"], "difficulty": 2, "generator": "twk.fact_table", "reviewed": true},
-    {"id": "twk-ek-gen-04", "kind": "GENERATOR", "category": "TWK", "subCategory": "EMPAT_KONSENSUS", "tags": ["fakta", "pancasila"], "difficulty": 3, "generator": "twk.fact_table", "reviewed": true},
-
-    {"id": "twk-bi-gen-01", "kind": "GENERATOR", "category": "TWK", "subCategory": "BAHASA_INDONESIA", "tags": ["kbbi", "baku"], "difficulty": 1, "generator": "twk.bahasa_indonesia", "reviewed": true},
-    {"id": "twk-bi-gen-02", "kind": "GENERATOR", "category": "TWK", "subCategory": "BAHASA_INDONESIA", "tags": ["imbuhan", "baku"], "difficulty": 2, "generator": "twk.bahasa_indonesia", "reviewed": true},
-    {"id": "twk-bi-gen-03", "kind": "GENERATOR", "category": "TWK", "subCategory": "BAHASA_INDONESIA", "tags": ["kalimat_efektif"], "difficulty": 2, "generator": "twk.bahasa_indonesia", "reviewed": true},
-    {"id": "twk-bi-gen-04", "kind": "GENERATOR", "category": "TWK", "subCategory": "BAHASA_INDONESIA", "tags": ["kbbi", "eyd"], "difficulty": 3, "generator": "twk.bahasa_indonesia", "reviewed": true},
-
+    {
+      "id": "tiu-sil-gen-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SILOGISME",
+      "tags": [
+        "dinamis",
+        "venn"
+      ],
+      "difficulty": 1,
+      "generator": "logic.syllogism",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-sil-gen-02",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SILOGISME",
+      "tags": [
+        "dinamis",
+        "venn"
+      ],
+      "difficulty": 2,
+      "generator": "logic.syllogism",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-sil-gen-03",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SILOGISME",
+      "tags": [
+        "dinamis",
+        "venn"
+      ],
+      "difficulty": 3,
+      "generator": "logic.syllogism",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-ana-gen-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "ANALITIS",
+      "tags": [
+        "dinamis",
+        "urutan"
+      ],
+      "difficulty": 1,
+      "generator": "logic.analytical",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-ana-gen-02",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "ANALITIS",
+      "tags": [
+        "dinamis",
+        "jadwal"
+      ],
+      "difficulty": 2,
+      "generator": "logic.analytical",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-ana-gen-03",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "ANALITIS",
+      "tags": [
+        "dinamis",
+        "posisi"
+      ],
+      "difficulty": 3,
+      "generator": "logic.analytical",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-ind-gen-01",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "INDUKTIF",
+      "tags": [
+        "dinamis",
+        "pola"
+      ],
+      "difficulty": 1,
+      "generator": "logic.inductive",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-ind-gen-02",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "INDUKTIF",
+      "tags": [
+        "dinamis",
+        "pola"
+      ],
+      "difficulty": 2,
+      "generator": "logic.inductive",
+      "reviewed": true
+    },
+    {
+      "id": "tiu-ind-gen-03",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "INDUKTIF",
+      "tags": [
+        "dinamis",
+        "pola"
+      ],
+      "difficulty": 2,
+      "generator": "logic.inductive",
+      "reviewed": true
+    },
+    {
+      "id": "twk-nas-gen-01",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 1,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-nas-gen-02",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-nas-gen-03",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-nas-gen-04",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 3,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-int-gen-01",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 1,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-int-gen-02",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-int-gen-03",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-int-gen-04",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 3,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bn-gen-01",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 1,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bn-gen-02",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bn-gen-03",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bn-gen-04",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "fakta"
+      ],
+      "difficulty": 3,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-ek-gen-01",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "fakta",
+        "pancasila"
+      ],
+      "difficulty": 1,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-ek-gen-02",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "fakta",
+        "pancasila"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-ek-gen-03",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "fakta",
+        "lambang"
+      ],
+      "difficulty": 2,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-ek-gen-04",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "fakta",
+        "pancasila"
+      ],
+      "difficulty": 3,
+      "generator": "twk.fact_table",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bi-gen-01",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "kbbi",
+        "baku"
+      ],
+      "difficulty": 1,
+      "generator": "twk.bahasa_indonesia",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bi-gen-02",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "imbuhan",
+        "baku"
+      ],
+      "difficulty": 2,
+      "generator": "twk.bahasa_indonesia",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bi-gen-03",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "kalimat_efektif"
+      ],
+      "difficulty": 2,
+      "generator": "twk.bahasa_indonesia",
+      "reviewed": true
+    },
+    {
+      "id": "twk-bi-gen-04",
+      "kind": "GENERATOR",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "kbbi",
+        "eyd"
+      ],
+      "difficulty": 3,
+      "generator": "twk.bahasa_indonesia",
+      "reviewed": true
+    },
     {
       "id": "tkp-var-pel-001",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PELAYANAN_PUBLIK",
-      "tags": ["informasi", "transparansi"],
+      "tags": [
+        "informasi",
+        "transparansi"
+      ],
       "difficulty": 2,
       "stem": "Banyak pemohon layanan {unit} kebingungan mengenai syarat berkas sehingga bolak-balik ke meja informasi. Tindakan terbaik Anda adalah...",
       "stemVariants": [
@@ -55,137 +385,296 @@
         "Antrean informasi di loket {unit} menumpuk akibat pemohon menanyakan daftar persyaratan yang berulang. Tindakan Anda adalah..."
       ],
       "slots": {
-        "unit": ["administrasi kependudukan", "perizinan usaha", "layanan pajak daerah"]
+        "unit": [
+          "administrasi kependudukan",
+          "perizinan usaha",
+          "layanan pajak daerah"
+        ]
       },
       "options": [
-        {"id": "a", "text": "Menyusun daftar periksa syarat yang mudah dibaca di ruang tunggu dan kanal resmi.", "score": 5},
-        {"id": "b", "text": "Menjelaskan syarat satu per satu secara lisan dengan sabar kepada setiap warga yang bertanya.", "score": 4},
-        {"id": "c", "text": "Mengusulkan penambahan petugas jaga di meja informasi agar antrean pertanyaan lebih cepat.", "score": 3},
-        {"id": "d", "text": "Meminta pemohon membaca peraturan lengkap di papan pengumuman tanpa panduan ringkas.", "score": 2},
-        {"id": "e", "text": "Memulangkan berkas yang kurang lengkap begitu saja agar warga mencari tahu sendiri syaratnya.", "score": 1}
+        {
+          "id": "a",
+          "text": "Daftar periksa singkat dipasang di meja info maupun situs.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Syarat diulas satu per satu lisan saat ada warga bertanya.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Tambahan petugas meja info diajukan agar antrean lekas urai.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Pemohon diarahkan membaca syarat lengkap di papan dinding.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Berkas kurang dikembalikan langsung agar dilengkapi warga.",
+          "score": 1
+        }
       ],
       "explanation": "Penyediaan panduan persyaratan yang ringkas, jelas, dan mudah diakses menyelesaikan akar masalah secara berkelanjutan.",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "tkp-var-jk-001",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "JEJARING_KERJA",
-      "tags": ["koordinasi", "mitra"],
+      "tags": [
+        "koordinasi",
+        "mitra"
+      ],
       "difficulty": 2,
       "stem": "Kegiatan {acara} melibatkan tiga instansi daerah, tetapi jadwal rapat persiapan sering bentrok. Langkah Anda adalah...",
       "stemVariants": [
         "Tim lintas instansi kesulitan menyamakan jadwal rapat persiapan {acara}. Tindakan paling efektif adalah..."
       ],
       "slots": {
-        "acara": ["pelayanan terpadu keliling", "sosialisasi layanan publik", "pelatihan literasi digital warga"]
+        "acara": [
+          "pelayanan terpadu keliling",
+          "sosialisasi layanan publik",
+          "pelatihan literasi digital warga"
+        ]
       },
       "options": [
-        {"id": "a", "text": "Mengirim jajak waktu bersama dan menawarkan opsi rapat hibrida agar semua terwakili.", "score": 5},
-        {"id": "b", "text": "Menetapkan jadwal paling awal lalu mengirimkan notulen bagi instansi yang berhalangan hadir.", "score": 4},
-        {"id": "c", "text": "Menghubungi masing-masing perwakilan secara terpisah tanpa mengadakan pertemuan bersama.", "score": 3},
-        {"id": "d", "text": "Menunda seluruh persiapan kegiatan sampai semua instansi mengirimkan jadwal kosongnya sendiri.", "score": 2},
-        {"id": "e", "text": "Menjalankan kegiatan hanya oleh unit sendiri tanpa lagi mengundang dua instansi mitra lain.", "score": 1}
+        {
+          "id": "a",
+          "text": "Jajak waktu dibuka opsi hibrida bagi perwakilan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Jadwal awal dipilih; notulen dibagi ke berhalangan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Tiap wakil dihubungi terpisah tanpa rapat bersama.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Persiapan diundur tunggu jadwal luang mitra.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Agenda dipegang sendiri tanpa ikut dua mitra lain.",
+          "score": 1
+        }
       ],
       "explanation": "Koordinasi inklusif menggunakan jajak waktu dan opsi hibrida menjaga keterlibatan seluruh mitra sekaligus menjaga ketepatan jadwal.",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "tkp-var-sb-001",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "SOSIAL_BUDAYA",
-      "tags": ["kearifan_lokal", "inklusi"],
+      "tags": [
+        "kearifan_lokal",
+        "inklusi"
+      ],
       "difficulty": 1,
       "stem": "Saat bertugas menyosialisasikan program {program} di wilayah pedesaan, sebagian warga lebih nyaman berdialog dengan bahasa daerah. Sikap Anda adalah...",
       "stemVariants": [
         "Dalam pertemuan sosialisasi {program}, warga setempat tampak canggung jika hanya disampaikan dengan istilah teknis resmi. Tindakan Anda adalah..."
       ],
       "slots": {
-        "program": ["kesehatan lingkungan", "pengarsipan desa", "layanan administrasi warga"]
+        "program": [
+          "kesehatan lingkungan",
+          "pengarsipan desa",
+          "layanan administrasi warga"
+        ]
       },
       "options": [
-        {"id": "a", "text": "Menggandeng tokoh setempat sebagai pendamping bahasa dan memakai contoh keseharian warga.", "score": 5},
-        {"id": "b", "text": "Menyampaikan materi dalam bahasa Indonesia sederhana secara perlahan agar mudah dipahami.", "score": 4},
-        {"id": "c", "text": "Membagikan brosur cetak berbahasa formal lalu mempersilakan warga membacanya di rumah.", "score": 3},
-        {"id": "d", "text": "Meminta kepala desa saja yang hadir agar penyampaian istilah teknis tidak perlu diulang.", "score": 2},
-        {"id": "e", "text": "Tetap membacakan naskah presentasi resmi cepat-cepat agar acara segera selesai sesuai jadwal.", "score": 1}
+        {
+          "id": "a",
+          "text": "Tokoh lokal diajak damping bahasa memakai contoh harian.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Materi diulas dalam bahasa Indonesia ringkas secara pelan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Brosur cetak berbahasa baku dibagikan guna dibaca di rumah.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Kepala desa saja diundang guna mewakili uraian istilah.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Naskah dibacakan cepat mengejar jadwal penutupan acara.",
+          "score": 1
+        }
       ],
       "explanation": "Pendekatan komunikatif yang menghormati kearifan lokal dan melibatkan tokoh masyarakat membuat pesan layanan diterima hangat.",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "tkp-var-tik-001",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "ADAPTASI_TIK",
-      "tags": ["backup", "digitalisasi"],
+      "tags": [
+        "backup",
+        "digitalisasi"
+      ],
       "difficulty": 2,
       "stem": "Komputer layanan {bagian} pernah kehilangan berkas karena listrik padam mendadak tanpa cadangan data. Usulan Anda adalah...",
       "stemVariants": [
         "Unit {bagian} mengalami kehilangan dokumen kerja harian akibat kerusakan cakram keras tanpa salinan cadangan. Langkah Anda adalah..."
       ],
       "slots": {
-        "bagian": ["pencatatan sipil", "keuangan unit", "administrasi kepegawaian"]
+        "bagian": [
+          "pencatatan sipil",
+          "keuangan unit",
+          "administrasi kepegawaian"
+        ]
       },
       "options": [
-        {"id": "a", "text": "Menyusun jadwal pencadangan otomatis terenkripsi sesuai kebijakan TI dan melatih rekan tim.", "score": 5},
-        {"id": "b", "text": "Rutin menyalin dokumen penting Anda sendiri ke media penyimpanan resmi setiap sore.", "score": 4},
-        {"id": "c", "text": "Mencetak seluruh dokumen setiap jam ke dalam map kertas sebagai cadangan fisik darurat.", "score": 3},
-        {"id": "d", "text": "Menunggu bagian perlengkapan menyediakan perangkat baru sebelum mulai menata ulang berkas.", "score": 2},
-        {"id": "e", "text": "Membiarkan kebiasaan lama karena menganggap gangguan listrik atau perangkat jarang terjadi.", "score": 1}
+        {
+          "id": "a",
+          "text": "Cadangan terenkripsi dirutinkan disertai pelatihan staf.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Berkas penting pribadi disalin rutin sore hari ke peladen.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Dokumen dicetak tiap jam dalam map guna arsip cadangan fisik.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Komputer baru sarana ditunggu sebelum penataan file mulai.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Pola kerja awal berlanjut ketika listrik jarang padam.",
+          "score": 1
+        }
       ],
       "explanation": "Penerapan pencadangan otomatis yang aman dan terstandar bersama tim melindungi kesinambungan layanan publik.",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "tkp-var-pro-001",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "PROFESIONALISME",
-      "tags": ["standar_mutu", "audit"],
+      "tags": [
+        "standar_mutu",
+        "audit"
+      ],
       "difficulty": 2,
       "stem": "Menjelang tenggat pengumpulan berkas {laporan}, Anda menemukan satu lampiran belum diverifikasi kebenaran angkanya. Tindakan Anda adalah...",
       "stemVariants": [
         "Satu jam sebelum batas pengumpulan {laporan}, tampak ada data tabel yang belum dicocokkan dengan sumber aslinya. Langkah Anda adalah..."
       ],
       "slots": {
-        "laporan": ["laporan realisasi triwulan", "rekap kinerja bulanan", "dokumen evaluasi layanan"]
+        "laporan": [
+          "laporan realisasi triwulan",
+          "rekap kinerja bulanan",
+          "dokumen evaluasi layanan"
+        ]
       },
       "options": [
-        {"id": "a", "text": "Segera memverifikasi data ke sumber resmi dan melaporkan status akurat bila butuh tambahan waktu singkat.", "score": 5},
-        {"id": "b", "text": "Memeriksa angka itu sendiri secepatnya lalu mengirim berkas tepat pada batas waktu pengumpulan.", "score": 4},
-        {"id": "c", "text": "Mengirim berkas dengan catatan kaki bahwa satu tabel masih bersifat angka sementara.", "score": 3},
-        {"id": "d", "text": "Menghapus sementara tabel tersebut agar berkas terlihat rapi dan tidak dipertanyakan.", "score": 2},
-        {"id": "e", "text": "Langsung mengirim laporan tanpa pengecekan karena percaya penyusun sebelumnya tidak keliru.", "score": 1}
+        {
+          "id": "a",
+          "text": "Rujukan asli dicek dulu; kabar dikirim bila perlu waktu.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Rincian dicek mandiri; dokumen diantar tepat tenggat.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Berkas dikirim disertai catatan bahwa satu tabel sementara.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Tabel diragukan dilepas singkat demi rapi naskah.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Laporan dikirim bertumpu pada keyakinan penyusun pertama.",
+          "score": 1
+        }
       ],
       "explanation": "Akurasi data dan transparansi status merupakan standar profesionalisme yang tidak boleh dikorbankan demi sekadar mengejar cepat.",
-      "reviewed": true
+      "reviewed": false
     },
     {
       "id": "tkp-var-rad-001",
       "kind": "STATIC",
       "category": "TKP",
       "subCategory": "ANTI_RADIKALISME",
-      "tags": ["moderasi", "media_sosial"],
+      "tags": [
+        "moderasi",
+        "media_sosial"
+      ],
       "difficulty": 2,
       "stem": "Anda melihat unggahan di media sosial yang menyebarkan ajakan kebencian terhadap kelompok masyarakat di wilayah {wilayah}. Tindakan bijak Anda adalah...",
       "stemVariants": [
         "Sebuah pesan berantai berisi provokasi pemecah belah warga di {wilayah} masuk ke ponsel Anda. Langkah Anda adalah..."
       ],
       "slots": {
-        "wilayah": ["kabupaten setempat", "lingkungan kerja", "kecamatan sekitar"]
+        "wilayah": [
+          "kabupaten setempat",
+          "lingkungan kerja",
+          "kecamatan sekitar"
+        ]
       },
       "options": [
-        {"id": "a", "text": "Tidak meneruskannya, melaporkannya lewat fitur pengaduan resmi, dan menyebarkan pesan sejuk.", "score": 5},
-        {"id": "b", "text": "Menghapus pesan tersebut dan mengingatkan pengirim agar berhati-hati terhadap kabar provokatif.", "score": 4},
-        {"id": "c", "text": "Langsung menghapus pesan tersebut tanpa perlu memberi tanggapan apa pun kepada pengirim.", "score": 3},
-        {"id": "d", "text": "Membagikannya ke beberapa teman dekat sekadar untuk menanyakan kebenaran isi pesan itu.", "score": 2},
-        {"id": "e", "text": "Menuliskan komentar balasan bernada marah secara terbuka agar pengunggah merasa malu.", "score": 1}
+        {
+          "id": "a",
+          "text": "Konten dilewati, aduan dikirim kanal, pesan damai dibagi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pesan dihapus; pengirim ditegur soal kabar miring itu.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Pesan dihapus dari grup tanpa tanggapan apa pun ke akun.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Tautan dikirim ke teman guna menanyakan kebenaran isi.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Balasan nada keras ditulis terbuka guna menegur pengunggah.",
+          "score": 1
+        }
       ],
       "explanation": "Memutus rantai provokasi, memanfaatkan kanal pelaporan resmi, dan menebarkan narasi moderat membantu menjaga persatuan masyarakat.",
-      "reviewed": true
+      "reviewed": false
     }
   ]
 }

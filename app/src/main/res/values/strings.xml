@@ -146,6 +146,13 @@
     <string name="result_report_wrong">Laporkan soal salah</string>
     <string name="result_reported_done">Dilaporkan &amp; disembunyikan</string>
     <string name="result_reported_variation_done">Variasi dilaporkan &amp; diblokir</string>
+    <string name="result_report_dialog_title">Laporkan Soal Salah</string>
+    <string name="result_report_dialog_desc">Pilih alasan laporan. Soal langsung dikarantina dan alasannya disertakan saat ekspor.</string>
+    <string name="result_tkp_disclaimer">Skor TKP adalah penilaian latihan, bukan kunci resmi panitia.</string>
+    <string name="verify_label_human">Ditinjau manusia</string>
+    <string name="verify_label_ai_dual">Diperiksa ganda oleh AI</string>
+    <string name="verify_label_official">Sumber resmi dicek</string>
+    <string name="verify_label_unverified">Belum ditinjau</string>
     <string name="result_duration_fmt">Waktu pengerjaan: %1$d menit %2$02d detik</string>
     <string name="result_done_button">Selesai</string>
 
@@ -163,6 +170,7 @@
     <string name="livetest_profile_title">Profil Ambang Batas</string>
     <string name="livetest_special_duration_title">Durasi Disabilitas Netra (130 Menit)</string>
     <string name="livetest_ready_summary_fmt">Siap dimulai: %1$d soal • Durasi %2$d menit</string>
+    <string name="livetest_fresh_remaining_fmt">Try Out segar tersisa: %1$d (berdasarkan submateri paling tipis)</string>
     <string name="livetest_start_button">Mulai Live Test CAT</string>
     <string name="livetest_shortage_title">Bank Soal Belum Mencukupi Kuota Penuh</string>
     <string name="livetest_shortage_item_fmt">• Soal %1$s baru %2$d dari %3$d</string>

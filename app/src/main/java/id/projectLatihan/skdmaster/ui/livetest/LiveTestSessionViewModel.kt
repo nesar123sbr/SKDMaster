@@ -62,6 +62,7 @@ class LiveTestSessionViewModel @Inject constructor(
     private var timerJob: Job? = null
     private var enteredQuestionAtMs = clock.nowEpochMs()
     private var isForegroundActive = true
+    private var lastDisplayedItemId: String? = null
 
     init {
         viewModelScope.launch {
@@ -102,6 +103,11 @@ class LiveTestSessionViewModel @Inject constructor(
                     } else {
                         startCountdown(endMs)
                     }
+                }
+                val shownItem = _uiState.value.currentItem
+                if (attempt?.status == AttemptStatus.IN_PROGRESS && shownItem != null && shownItem.id != lastDisplayedItemId) {
+                    lastDisplayedItemId = shownItem.id
+                    viewModelScope.launch { attemptRepository.markItemDisplayed(attemptId, shownItem.id) }
                 }
             }
         }

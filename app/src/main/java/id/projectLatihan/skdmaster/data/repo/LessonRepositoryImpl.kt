@@ -148,21 +148,40 @@ class LessonRepositoryImpl @Inject constructor(
         withContext(dispatchers.io) {
             packBootstrap.ensureLoaded()
             val anchor = database.questionDao().getById(questionId) ?: return@withContext null
+            val exposedKeys = database.exposureLedgerDao().getAllKeys().toSet()
             val siblings = database.questionDao()
                 .getActiveBySubCategory(anchor.subCategory)
+                .filter { !it.sealedForTryOut }
                 .mapNotNull { it.toStored(json) }
-            val anchorStored = anchor.toStored(json) ?: return@withContext null
+            val anchorStored = anchor.toStored(json)?.takeIf { !it.sealedForTryOut }
             val ordered = buildList {
-                add(anchorStored)
-                siblings.filter { it.id != anchorStored.id }.forEach { add(it) }
+                if (anchorStored != null) add(anchorStored)
+                siblings.filter { it.id != anchorStored?.id }.forEach { add(it) }
             }
             if (ordered.isEmpty()) return@withContext null
             val startIdx = ((variantIndex % ordered.size) + ordered.size) % ordered.size
             for (offset in ordered.indices) {
                 val chosen = ordered[(startIdx + offset) % ordered.size]
+                if (chosen.kind == QuestionKind.STATIC && "STATIC:${chosen.id}" in exposedKeys) continue
                 val seed = StableSeed.questionSeed(chosen.id, "lesson-example", variantIndex + offset)
-                val resolved = resolutionService.resolve(chosen, seed)
-                if (resolved != null) return@withContext resolved
+                val resolved = resolutionService.resolve(chosen, seed) ?: continue
+                val fp = resolved.variationFingerprint()
+                if (chosen.kind != QuestionKind.STATIC && "VAR:$fp" in exposedKeys) continue
+                val key = if (chosen.kind == QuestionKind.STATIC) "STATIC:${chosen.id}" else "VAR:$fp"
+                database.exposureLedgerDao().insertIgnore(
+                    id.projectLatihan.skdmaster.data.db.ExposureLedgerEntity(
+                        exposureKey = key,
+                        questionId = chosen.id,
+                        familyId = chosen.familyId.ifBlank { chosen.id },
+                        conceptId = chosen.conceptId.ifBlank { chosen.subCategory.name },
+                        kind = chosen.kind.name,
+                        subCategory = chosen.subCategory.name,
+                        displayedAt = clock.nowEpochMs(),
+                        attemptId = "lesson-example",
+                        mode = "LESSON_EXAMPLE",
+                    ),
+                )
+                return@withContext resolved
             }
             null
         }

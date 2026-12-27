@@ -17,8 +17,10 @@ import androidx.room.RoomDatabase
         ReportedVariationEntity::class,
         QuestionDeckSeenEntity::class,
         SeenVariationEntity::class,
+        ExposureLedgerEntity::class,
+        MistakeEntryEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
 )
 abstract class SkdDatabase : RoomDatabase() {
@@ -32,6 +34,8 @@ abstract class SkdDatabase : RoomDatabase() {
     abstract fun reportedVariationDao(): ReportedVariationDao
     abstract fun statsDao(): StatsDao
     abstract fun questionMemoryDao(): QuestionMemoryDao
+    abstract fun exposureLedgerDao(): ExposureLedgerDao
+    abstract fun mistakeEntryDao(): MistakeEntryDao
 
     companion object {
         const val DB_NAME = "skd_master.db"
