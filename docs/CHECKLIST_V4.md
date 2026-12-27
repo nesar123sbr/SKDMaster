@@ -1,0 +1,55 @@
+# CHECKLIST V4 — SKD Master
+
+Status yang sah: `BELUM`, `SELESAI`, `TERBLOKIR`. Setiap `SELESAI` wajib punya bukti konkret (perintah, nama tes, file, atau screenshot).
+
+| ID | Rilis | Butir | Status | Bukti |
+|---|---|---|---|---|
+| V4-00.1 | 0 | Salin utuh prompt ke `docs/TUGAS_V4.md` | SELESAI | `docs/TUGAS_V4.md` ditulis kata per kata |
+| V4-00.2 | 0 | Pastikan branch `main` di worktree utama | SELESAI | `git branch --show-current` = `main`, `git worktree list` = `C:/Users/nesar/Documents/SKDMaster bec5def [main]` |
+| V4-00.3 | 0 | Commit pekerjaan tertunda & `git tag sebelum-v4` | SELESAI | Commit `451f39e`, tag `sebelum-v4`, APK cadangan di `rilis/sebelum-v4.apk` (73.076.511 byte) |
+| V4-00.4 | 0 | Perbarui `AGENTS.md` (<4.000 kar) & buat `.agents/skills/lanjut-skd/SKILL.md` | SELESAI | `AGENTS.md` & `.agents/skills/lanjut-skd/SKILL.md` dibuat |
+| V4-00.5 | 0 | Baca `AGENTS.md`, `docs/SPEC.md`, `docs/PROGRESS.md` & audit sumber resmi KepmenPANRB 674/2026 | SELESAI | Dibaca penuh; `content/sources/kepmenpanrb_674_2026_ringkasan.md` (PDF mentah DNS blocked di shell, dicocokkan via web search) |
+| V4-00.6 | 0 | Tulis `docs/PLAN_V4.md` & `docs/CHECKLIST_V4.md` | SELESAI | `docs/PLAN_V4.md`, `docs/CHECKLIST_V4.md`, `content/STATE.json` dibuat |
+| V4-R1.DATA1 | R1 | Simpan `rilis/sebelum-v4.apk` (jangan di-commit) & cek tanda tangan tetap sama | SELESAI | `rilis/sebelum-v4.apk` tersimpan; `rilis/` masuk `.gitignore` |
+| V4-R1.DATA2 | R1 | Cadangan/restore memuat progres, paparan, dan soal impor/AI (uji pemulihan) | BELUM | — |
+| V4-R1.KISI1 | R1 | Perbarui `skd_config.json`, tambah `OLAHRAGAWAN_BERPRESTASI`, label "perkiraan" kuota | BELUM | — |
+| V4-R1.KISI2 | R1 | Pastikan analogi kata & ketidaksamaan gambar keluar dari alur aktif, riwayat lama terbaca | BELUM | — |
+| V4-R1.KISI3 | R1 | Penalaran induktif & penalaran matriks aktif dan memenuhi standar | BELUM | — |
+| V4-R1.GATE | R1 | Task Gradle `checkBank` + alat Tebak Curang (baseline sebelum perbaikan di `docs/AUDIT_V4.md`) | BELUM | — |
+| V4-R1.C1 | R1 | Fix `FiguralGenerators.kt`: distraktor salah nalar & hapus bias `shapes[2]` Matriks Latin | BELUM | — |
+| V4-R1.C2 | R1 | Fix `buildBakuQuestion` (`TextGenerators.kt`): hapus bias kata ke-3 selalu salah | BELUM | — |
+| V4-R1.C3 | R1 | Fix `buildOptions` (`NumericGenerators.kt`, `WordProblemGenerator.kt`, `TemplateEngine.kt`): hapus bias nilai tengah | BELUM | — |
+| V4-R1.C4 | R1 | Fix `FiguralCanvas.kt`: lengan `L_SHAPE` ≈ 2:1 | BELUM | — |
+| V4-R1.C5 | R1 | Fix tes parsial/mini tidak memakai ambang penuh; grafik tren hanya SKD penuh | BELUM | — |
+| V4-R1.C6 | R1 | Fix `finishAttempt` idempoten & atomik `IN_PROGRESS` + tes konkurensi | BELUM | — |
+| V4-R1.C7 | R1 | Fix waktu per soal saat pindah tanpa menjawab & saat ke background (`ON_STOP`) | BELUM | — |
+| V4-R1.C8 | R1 | Fix statistik pisahkan mini-kuis/latihan dari Try Out penuh 110 soal | BELUM | — |
+| V4-R1.C9 | R1 | Fix muat metadata ringan tanpa `payloadJson` & seleksi O(n log n) | BELUM | — |
+| V4-R1.C10 | R1 | Fix impor: kembar antarpaket, cegah timpa diam-diam ID beda paket, nonaktifkan soal yang dihapus | BELUM | — |
+| V4-R1.C11 | R1 | Fix cadangan memuat soal impor & AI (`schemaVersion = 2`, kompatibel v1) | BELUM | — |
+| V4-R1.C12 | R1 | Fix format aljabar `"5x + -12"` | BELUM | — |
+| V4-R1.AUDIT | R1 | Audit semua mode (skor, rotasi, background, peringatan soal kosong, pembahasan tanpa huruf opsi) | BELUM | — |
+| V4-R1.REL | R1 | Gerbang penuh R1 + uji upgrade emulator dari `rilis/sebelum-v4.apk` | BELUM | — |
+| V4-R2.ANTI1 | R2 | Room v7: `exposure_ledger` permanen (constraint unik) + `familyId`/`conceptId`/`sealedForTryOut` + migrasi dari riwayat lama | BELUM | — |
+| V4-R2.ANTI2 | R2 | Anti-ulang di semua mode (termasuk Mini-Kuis & "Contoh lain"), pengembalian reservasi tak tampil, tanpa daur ulang diam-diam | BELUM | — |
+| V4-R2.ANTI3 | R2 | Try Out bersegel + tampilan `"Try Out segar tersisa: N"` | BELUM | — |
+| V4-R2.ANTI4 | R2 | Benchmark 50.000 soal < 1 detik JVM + 50 sesi latihan & 10 Try Out 0 pengulangan + uji acak urutan aksi | BELUM | — |
+| V4-R2.GATE1 | R2 | Gerbang Tebak Curang lengkap (11 heuristik + pengklasifikasi teks opsi) + catat sebelum/sesudah `docs/AUDIT_V4.md` | BELUM | — |
+| V4-R2.GATE2 | R2 | Meta-test gerbang: tanam soal cacat buatan, tangkap 100% | BELUM | — |
+| V4-R2.KEY1 | R2 | Audit ulang fakta, materi, & kata baku rawan (`alfa`, `formil`, `bis`) + `content/sources/` + skrip cek kutipan persis | BELUM | — |
+| V4-R2.KEY2 | R2 | Label verifikasi jujur & "Laporkan soal salah" dengan pilihan alasan + karantina + ekspor | BELUM | — |
+| V4-R2.GEN | R2 | Perluas generator TIU (silogisme ≥10, induktif ≥10, analitis ≥8, berhitung ≥10, deret ≥15, perbandingan ≥10, cerita ≥25, serial ≥8, analogi gambar ≥8, matriks ≥10 aturan) → ≥1.000/submateri & total ≥30.000 unik | BELUM | — |
+| V4-R2.REL | R2 | Gerbang penuh R2 | BELUM | — |
+| V4-R3.DIAG | R3 | Isian tanggal ujian bawaan 2 Feb 2027 + Diagnostik awal → peta penguasaan (soal baru saja) | BELUM | — |
+| V4-R3.TODAY | R3 | Tombol "Latihan Hari Ini" + Yakin/Ragu/Tebak | BELUM | — |
+| V4-R3.BOOK | R3 | Buku Kesalahan (sebab 1 ketukan, tautan materi, soal saudara) + pembahasan lengkap & cara tercepat | BELUM | — |
+| V4-R3.M1 | R3 | Pabrik soal TWK/TKP mencapai M1 (TWK ≥ 750, TKP ≥ 900, tiap submateri ≥ 150) | BELUM | — |
+| V4-R3.REL | R3 | Gerbang penuh R3 | BELUM | — |
+| V4-R4.TEMPO | R4 | Tempo ±54 dtk/soal (bisa dimatikan), laporan jenis lambat, latihan "lewati dulu", banding urutan | BELUM | — |
+| V4-R4.ANAL | R4 | Analisis ambang vs target 440 (110/135/195) + indikator "Siap" (3 Try Out penuh berturut-turut) | BELUM | — |
+| V4-R4.AUTO | R4 | Cadangan otomatis tiap selesai sesi ke folder SAF pilihan pengguna | BELUM | — |
+| V4-R4.MAT | R4 | Materi belajar ringkas bersumber per konsep + cek ilustrasi batch 1 & 2 terang/gelap | BELUM | — |
+| V4-R4.REL | R4 | Gerbang penuh R4 | BELUM | — |
+| V4-R5.M2 | R5 | Lanjutkan pabrik soal menuju M2 (TWK ≥ 1.500, TKP ≥ 1.800) | BELUM | — |
+| V4-R5.AUD | R5 | Audit independen subagent bersih (≥ 200 soal acak, anti-ulang, tebakan, data, skor) & perbaiki temuan kritis/tinggi | BELUM | — |
+| V4-R5.FINAL | R5 | Gerbang penuh R5, uji perangkat lengkap, APK final, dan laporan akhir jujur | BELUM | — |

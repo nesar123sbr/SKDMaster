@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27",
+  "phase": "R1",
+  "milestones": {
+    "M1": { "twkTarget": 750, "tkpTarget": 900, "perSubMin": 150, "achieved": false },
+    "M2": { "twkTarget": 1500, "tkpTarget": 1800, "perSubMin": 250, "achieved": false }
+  },
+  "acceptedStaticCounts": {
+    "NASIONALISME": 25,
+    "INTEGRITAS": 25,
+    "BELA_NEGARA": 25,
+    "EMPAT_KONSENSUS": 25,
+    "BAHASA_INDONESIA": 22,
+    "PELAYANAN_PUBLIK": 24,
+    "JEJARING_KERJA": 24,
+    "SOSIAL_BUDAYA": 24,
+    "ADAPTASI_TIK": 24,
+    "PROFESIONALISME": 24,
+    "ANTI_RADIKALISME": 24
+  },
+  "acceptedGeneratorCounts": {
+    "SILOGISME": 6,
+    "INDUKTIF": 6,
+    "ANALITIS": 6,
+    "BERHITUNG": 7,
+    "DERET_ANGKA": 7,
+    "PERBANDINGAN_KUANTITATIF": 6,
+    "SOAL_CERITA": 16,
+    "FIGURAL_SERIAL": 4,
+    "FIGURAL_ANALOGI": 3,
+    "FIGURAL_MATRIKS": 3
+  },
+  "rejectedHistory": [],
+  "batchesCompleted": [],
+  "nextBatch": {
+    "stage": "R1_FIX_AND_QUALITY_GATE",
+    "target": "Perbaiki C1-C12, bangun Tebak Curang & checkBank, lalu perluas generator TIU (R2)"
+  }
+}
