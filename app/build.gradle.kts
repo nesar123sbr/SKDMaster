@@ -57,6 +57,31 @@ tasks.withType<Test>().configureEach {
     }
 }
 
+// Normal testDebugUnitTest runs fast tests; heavy bank/fuzz/guessability audits run in checkBank!
+afterEvaluate {
+    val unitTestTask = tasks.named<Test>("testDebugUnitTest")
+    unitTestTask.configure {
+        filter {
+            excludeTestsMatching("id.projectLatihan.skdmaster.bank.*")
+        }
+    }
+    tasks.register<Test>("checkBank") {
+        group = "verification"
+        description = "Runs full SKD question bank quality gate, 2000+ seed guessability audit, anti-repeat stress, and 50k benchmark."
+        val target = unitTestTask.get()
+        testClassesDirs = target.testClassesDirs
+        classpath = target.classpath
+        timeout.set(Duration.ofMinutes(10))
+        filter {
+            includeTestsMatching("id.projectLatihan.skdmaster.bank.*")
+        }
+        testLogging {
+            events("started", "passed", "failed", "standardOut")
+        }
+        dependsOn("compileDebugUnitTestKotlin")
+    }
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
