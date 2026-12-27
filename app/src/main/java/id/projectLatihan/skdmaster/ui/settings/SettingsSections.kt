@@ -235,6 +235,7 @@ internal fun ExamAndTargetSettingsCard(
 internal fun BackupAndResetCards(
     isBusy: Boolean,
     autoBackupTreeUri: String?,
+    lastAutoBackupStatus: String,
     onPickAutoBackupFolder: () -> Unit,
     onClearAutoBackupFolder: () -> Unit,
     onExportClick: () -> Unit,
@@ -283,6 +284,14 @@ internal fun BackupAndResetCards(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (!autoBackupTreeUri.isNullOrBlank() && lastAutoBackupStatus.isNotBlank()) {
+                val isFailed = lastAutoBackupStatus.startsWith("Gagal")
+                Text(
+                    text = lastAutoBackupStatus,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (isFailed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_twk_r5_batch1",
   "title": "Paket Latihan TWK V4 R5 Batch 1",
-  "version": 1,
+  "version": 2,
   "questions": [
     {
       "id": "twk-r5-b1-001",
@@ -1310,7 +1310,7 @@
       "conceptId": "bi-ejaan-baku-kbbi-eyd",
       "sourceFile": "kbbi_eyd_verifikasi.md",
       "sourceRef": "Bagian 2 — Pasangan Pengganti",
-      "sourceQuote": "Kandidat cadangan lain yang juga ikut dicek dan tidak memiliki homonim baku: `kuantitas` / `kwantitas` (9 / 9) dan `februari` / `pebruari` (8 / 8).",
+      "sourceQuote": "| `kuesioner` | `kuisioner` | 9 / 9 | `kuesioner` baku (daftar pertanyaan alat riset/survei); `kuisioner` bentuk tidak baku. |",
       "passage": "Panitia survei layanan masyarakat membagikan 'kuisioner' kepada warga yang beribadah di sekitar 'mesjid' kecamatan pada bulan 'pebruari' lalu. Hasil pengisian tersebut kemudian diperiksa secara 'seksama' oleh tim evaluasi sebelum laporan 'kwantitas' pengunjung disahkan. Redaktur bahasa diminta memperbaiki ejaan kata yang bertanda petik sesuai kaidah KBBI dan EYD.",
       "stem": "Perbaikan bentuk baku kelima kata bertanda petik pada bacaan secara berurutan sesuai KBBI dan EYD adalah...",
       "options": [

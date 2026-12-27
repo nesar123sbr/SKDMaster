@@ -67,6 +67,9 @@ data class RawQuestionJson(
     val conceptId: String = "",
     val sealedForTryOut: Boolean = false,
     val verificationLevel: String = "UNVERIFIED",
+    val sourceFile: String? = null,
+    val sourceRef: String? = null,
+    val sourceQuote: String? = null,
 )
 
 @Serializable

@@ -178,6 +178,7 @@ interface UserPreferencesRepository {
     suspend fun setOnlyReviewedQuestions(onlyReviewed: Boolean)
     suspend fun setShowTempoIndicator(enabled: Boolean)
     suspend fun setAutoBackupTreeUri(uriString: String?)
+    suspend fun setLastAutoBackupStatus(status: String)
     suspend fun replacePreferences(preferences: UserPreferences)
 }
 

@@ -87,6 +87,8 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                     category = i.category,
                     subCategory = i.subCategory,
                     maxScore = i.maxScore,
+                    confidence = i.confidence,
+                    answerOrderIndex = i.answerOrderIndex,
                 )
             }
             val lessons = database.lessonDao().getAllProgress().map { l ->
@@ -196,6 +198,10 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                             reviewed = q.reviewed,
                             active = q.active,
                             reportedWrong = q.reportedWrong,
+                            familyId = q.familyId,
+                            conceptId = q.conceptId,
+                            sealedForTryOut = q.sealedForTryOut,
+                            verificationLevel = q.verificationLevel,
                         )
                     }
                 }
@@ -226,7 +232,10 @@ class ProgressBackupRepositoryImpl @Inject constructor(
     override suspend fun restoreProgressJson(rawJson: String): RestoreProgressSummary =
         withContext(dispatchers.io) {
             val payload = ProgressBackupSerializer.decodeAndValidate(rawJson, json)
+            val isLegacyV1 = payload.schemaVersion < 2
             database.withTransaction {
+                val existingExposure = if (isLegacyV1) database.exposureLedgerDao().getAll() else emptyList()
+                val existingMistakes = if (isLegacyV1) database.mistakeEntryDao().getAll() else emptyList()
                 clearProgressTablesLocked()
 
                 val attemptDao = database.attemptDao()
@@ -275,6 +284,8 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                                 category = i.category.ifBlank { fallbackMeta?.category.orEmpty() },
                                 subCategory = i.subCategory.ifBlank { fallbackMeta?.subCategory.orEmpty() },
                                 maxScore = if (i.maxScore > 0) i.maxScore else (fallbackMeta?.maxScore ?: 5),
+                                confidence = i.confidence,
+                                answerOrderIndex = i.answerOrderIndex,
                             )
                         },
                     )
@@ -356,37 +367,65 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                         },
                     )
                 }
-                payload.exposureLedger.chunked(BATCH_SIZE).forEach { chunk ->
-                    database.exposureLedgerDao().insertAllIgnore(
-                        chunk.map { e ->
-                            ExposureLedgerEntity(
-                                exposureKey = e.exposureKey,
-                                questionId = e.questionId,
-                                familyId = e.familyId,
-                                conceptId = e.conceptId,
-                                kind = e.kind,
-                                subCategory = e.subCategory,
-                                displayedAt = e.displayedAt,
-                                attemptId = e.attemptId,
-                                mode = e.mode,
+                val exposureToInsert = if (payload.exposureLedger.isNotEmpty()) {
+                    payload.exposureLedger.map { e ->
+                        ExposureLedgerEntity(
+                            exposureKey = e.exposureKey,
+                            questionId = e.questionId,
+                            familyId = e.familyId,
+                            conceptId = e.conceptId,
+                            kind = e.kind,
+                            subCategory = e.subCategory,
+                            displayedAt = e.displayedAt,
+                            attemptId = e.attemptId,
+                            mode = e.mode,
+                        )
+                    }
+                } else if (isLegacyV1) {
+                    val existingKeys = existingExposure.map { it.exposureKey }.toHashSet()
+                    val backfilled = payload.attemptItems
+                        .filter { it.resolvedJson.contains("\"STATIC\"") }
+                        .mapNotNull { item ->
+                            val key = "STATIC:${item.questionId}"
+                            if (!existingKeys.add(key)) null
+                            else ExposureLedgerEntity(
+                                exposureKey = key,
+                                questionId = item.questionId,
+                                familyId = item.questionId,
+                                conceptId = item.subCategory,
+                                kind = "STATIC",
+                                subCategory = item.subCategory,
+                                displayedAt = item.answeredAt ?: 0L,
+                                attemptId = item.attemptId,
+                                mode = "RESTORED_V1",
                             )
-                        },
-                    )
+                        }
+                    existingExposure + backfilled
+                } else {
+                    emptyList()
                 }
-                payload.mistakeEntries.chunked(BATCH_SIZE).forEach { chunk ->
-                    database.mistakeEntryDao().upsertAll(
-                        chunk.map { m ->
-                            MistakeEntryEntity(
-                                attemptItemId = m.attemptItemId,
-                                questionId = m.questionId,
-                                subCategory = m.subCategory,
-                                conceptId = m.conceptId,
-                                cause = m.cause,
-                                createdAt = m.createdAt,
-                                resolved = m.resolved,
-                            )
-                        },
-                    )
+                exposureToInsert.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.exposureLedgerDao().insertAllIgnore(chunk)
+                }
+                val mistakesToInsert = if (payload.mistakeEntries.isNotEmpty()) {
+                    payload.mistakeEntries.map { m ->
+                        MistakeEntryEntity(
+                            attemptItemId = m.attemptItemId,
+                            questionId = m.questionId,
+                            subCategory = m.subCategory,
+                            conceptId = m.conceptId,
+                            cause = m.cause,
+                            createdAt = m.createdAt,
+                            resolved = m.resolved,
+                        )
+                    }
+                } else if (isLegacyV1) {
+                    existingMistakes
+                } else {
+                    emptyList()
+                }
+                mistakesToInsert.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.mistakeEntryDao().upsertAll(chunk)
                 }
                 if (payload.packs.isNotEmpty()) {
                     database.packDao().upsertAll(
@@ -419,6 +458,10 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                                 reviewed = q.reviewed,
                                 active = q.active,
                                 reportedWrong = q.reportedWrong,
+                                familyId = q.familyId.ifBlank { q.id },
+                                conceptId = q.conceptId.ifBlank { q.subCategory },
+                                sealedForTryOut = q.sealedForTryOut,
+                                verificationLevel = q.verificationLevel.ifBlank { "UNVERIFIED" },
                             )
                         },
                     )

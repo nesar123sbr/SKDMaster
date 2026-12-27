@@ -528,4 +528,29 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
   - **`checkBank`**: **18/18 submateri statis PASS**, **47/47 generator & template PASS** (2.000 seed/entri), **C12 `'+ -'` = 0**, **`PlantedDefectMetaTest` 5/5**, **`TiuUniquenessAuditTest` 37.338 variasi unik TIU**.
 - `apksigner verify --print-certs` → SHA-256 sama persis (`bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) antara `rilis\sebelum-v4.apk` dan `rilis\skd-master-r4.apk` (**74.666.535 byte**).
 - Uji upgrade in-place `sebelum-v4.apk` → `skd-master-r4.apk` di `Pixel_7_Pro` (Android 17 AVD): progres utuh (`1 hari beruntun`, `1 / 20 soal hari ini`, `H-37 hari`, `2 Feb 2027`), rotasi landscape OK, process death di tengah Try Out kembali tepat ke soal #1 & sisa waktu aktual, huruf besar 1,3× tanpa teks terpotong, screenshot terang & gelap terverifikasi (`r4_home_light.png`, `r4_ltsession_fixed_dark.png`, `r4_stats_light.png`, `r4_home_largefont.png`, `r4_settings_real_light.png`, `r4_settings_real_dark.png`), Logcat **0 crash/exception** `skdmaster`. *Catatan: tangkapan layar ulang bilah bawah Live Test pasca-perbaikan (`r4_lt_bottom_fixed.png`) sempat tertahan di layar Pengaturan sehingga akan diverifikasi visual kembali pada uji akhir R5; temuan mutu soal lama (pengecoh terlalu jelas negatif pada 2 soal TWK yang tampil di screenshot) dicatat untuk diaudit/ditulis ulang di R5.*
-- **Lanjut ke R5**: tambah batch pabrik soal TWK/TKP bermutu (pengecoh masuk akal!) menuju M1/M2, audit independen ≥ 200 soal acak oleh subagent bersih, perbaiki temuan kritis/tinggi, uji perangkat final (termasuk verifikasi visual bilah bawah Live Test terbaru), APK final, dan Laporan Bagian 14.
+- **Lanjut ke R5**: Selesai sebagian (audit independen, perbaikan 5 temuan `TINGGI`, +60 soal baru & APK final R5 selesai; target pabrik soal M1/M2 masih `BELUM` — lihat di bawah).
+
+---
+
+## V4 R5 — Batch Soal Baru, Pembersihan Kebocoran Lama, Audit Independen 220 Soal & APK Final (R5 SELESAI; M1/M2 BELUM)
+
+### Yang Dikerjakan
+- **Batch Pabrik Soal R5 (+60 soal baru, `reviewed: false`)**:
+  - `pack_twk_r5_batch1.json` (**30 soal TWK**: 6 per submateri, kasus terapan & bacaan Bahasa Indonesia 3–5 kalimat, pengecoh masuk akal tanpa kata negatif ekstrem, 3 kutipan terverifikasi di `content/sources/` via `verify_source_quotes.py`).
+  - `pack_tkp_r5_batch1.json` (**30 soal TKP**: 5 per submateri, isu ASN modern: layanan digital, privasi data, AI bertanggung jawab, hoaks, netralitas digital).
+- **Perbaikan `checkBank` & Kebocoran Klasifikasi Lintas Batch**:
+  - Menambahkan `inputs.dir(layout.projectDirectory.dir("src/main/assets"))` ke task `checkBank` di `app/build.gradle.kts` agar perubahan JSON tidak pernah terlewat sebagai `UP-TO-DATE`.
+  - Merapikan 22 soal `pack_twk_bela_negara_v2.json` (`BELA_NEGARA`: `0,387 → 0,258`) dan 32 soal `pack_tkp_v2_batch1/3/4.json` (`PELAYANAN_PUBLIK`: `3,966 → 2,724`, `PROFESIONALISME`: `3,793 → 3,000`).
+- **Audit Independen Subagent Baru (`V4-R5.AUD`, 220 soal acak `seed=20261227`)**:
+  - **0 `KRITIS`**, **5 `TINGGI` (seluruhnya diperbaiki)**, **7 `SEDANG` (perbaikan utama diterapkan)**.
+  - Memperbaiki backup/restore (`confidence`, `answerOrderIndex`, `familyId`, `conceptId`, `sealedForTryOut`, `verificationLevel`, filter yatim `mistakeEntries`, perlindungan/backfill backup v1), status terlihat `AutoBackupTrigger` (`lastAutoBackupStatus` di Pengaturan), kepatuhan `TEBAK` di `finishAttempt`, transaksi + penjaga `IN_PROGRESS` di `recordAnswer`, penulisan `recordQuestionMemory` hanya saat tampil (`markItemDisplayed`, `sessionSeq` per sesi), `RawQuestionJson` (`sourceFile`/`sourceRef`/`sourceQuote`), serta mutu `tkp-r5-b1-020`, `tkp-r5-b1-028`, `tkp-ext-pro-03`, dan kutipan `twk-r5-b1-030`.
+
+### Bukti Gerbang Final R5
+- `python scripts/verify_source_quotes.py app/src/main/assets/packs/pack_twk_r5_batch1.json` → `OK: checked=3 quotes, issues=0`.
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug checkBank` → **BUILD SUCCESSFUL in 2m 53s**:
+  - **91/91 unit test** lulus (termasuk `StarterPackValidationTest` ketat dan `ProgressBackupSerializerTest` yang diperluas).
+  - **`lintDebug`**: **0 error** (`91 Warning, 2 Hint`).
+  - **`checkBank`**: **18/18 submateri statis PASS**, **47/47 generator & template PASS**, **C12 `'+ -'` = 0**, **`PlantedDefectMetaTest` 5/5 (100%)**, **`TiuUniquenessAuditTest` 37.338 variasi unik TIU**.
+- `apksigner verify --print-certs` → SHA-256 sama persis (`bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) antara `rilis\sebelum-v4.apk` dan `rilis\skd-master-r5.apk` (**74.675.499 byte**).
+- Uji emulator `Pixel_7_Pro` (install `-r` di atas R4): auto-submit banner muncul nyata (`"Live Test Sebelumnya Dikumpulkan Otomatis"`), **`Try Out segar tersisa: 3`** (naik dari 2), `Buku Kesalahan (1)`, `1 hari beruntun`, `2 / 20 soal hari ini`, `H-37 hari`, terang/gelap OK (`r5_ltsession_light.png`, `r5_ltsession_dark.png`), Logcat **0 crash/exception** `skdmaster`.
+- **Target yang belum tuntas (jujur)**: `V4-R3.M1` (TWK 151/750, TKP 174/900) dan `V4-R5.M2` (151/1.500, 174/1.800) belum tercapai; sumber PDF/HTML primer belum terunduh (DNS sandbox diblokir); 346/346 soal statis masih `reviewed: false` (menunggu tinjauan manusia); tangkapan ulang layar sesi aktif Live Test (bilah bawah 3 tombol) akan terlihat langsung saat pengguna memulai Try Out baru.

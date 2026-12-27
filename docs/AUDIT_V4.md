@@ -122,3 +122,41 @@ Seluruh 12 file paket statis dirapikan mengikuti `docs/PANDUAN_SOAL.md` (panjang
 - **Keunikan TIU (`TiuUniquenessAuditTest`)**: **37.338 variasi unik** (target ≥ 30.000, tiap submateri ≥ 1.000):
   - `ANALITIS`: 4.503 | `BERHITUNG`: 3.733 | `DERET_ANGKA`: 2.368 | `FIGURAL_ANALOGI`: 3.934 | `FIGURAL_MATRIKS`: 3.174
   - `FIGURAL_SERIAL`: 3.190 | `INDUKTIF`: 2.204 | `PERBANDINGAN_KUANTITATIF`: 1.814 | `SILOGISME`: 1.865 | `SOAL_CERITA`: 10.553
+
+## 4. SESUDAH R5 — Batch Baru (+60 Soal), Pembersihan `BELA_NEGARA`/`PELAYANAN_PUBLIK`/`PROFESIONALISME`, & Audit Independen 220 Soal
+
+### A. Bank Soal Statis Final R5 (**346 STATIC + 63 DYNAMIC = 409 item**, `checkBank` **18/18 LULUS**)
+| Submateri | n | Pengklasifikasi R2 | Pengklasifikasi R5 (Final) | Status |
+|---|---:|---:|---:|---|
+| `ADAPTASI_TIK` | 29 | 3,333 | **3,552** (≤ 3,60) | **LULUS** |
+| `ANTI_RADIKALISME` | 29 | 3,542 | **3,414** (≤ 3,60) | **LULUS** |
+| `JEJARING_KERJA` | 29 | 3,292 | **3,586** (≤ 3,60) | **LULUS** |
+| `PELAYANAN_PUBLIK` | 29 | 3,167 → *(3,966 pasca-gabung)* | **2,724** (≤ 3,60) | **LULUS** |
+| `PROFESIONALISME` | 29 | 3,333 → *(3,793 pasca-gabung)* | **3,000** (≤ 3,60) | **LULUS** |
+| `SOSIAL_BUDAYA` | 29 | 3,458 | **3,345** (≤ 3,60) | **LULUS** |
+| `BAHASA_INDONESIA` | 27 | 0,143 | **0,185** (≤ 0,35) | **LULUS** |
+| `BELA_NEGARA` | 31 | 0,280 → *(0,387 pasca-gabung)* | **0,258** (≤ 0,35) | **LULUS** |
+| `EMPAT_KONSENSUS` | 31 | 0,320 | **0,258** (≤ 0,35) | **LULUS** |
+| `INTEGRITAS` | 31 | 0,200 | **0,258** (≤ 0,35) | **LULUS** |
+| `NASIONALISME` | 31 | 0,160 | **0,258** (≤ 0,35) | **LULUS** |
+| 7 Submateri TIU statis (`n=3`/sub) | 21 | 0,000 | **0,000** | **LULUS (7/7)** |
+
+*Catatan: `checkBank` di `app/build.gradle.kts` diperbaiki dengan `inputs.dir(layout.projectDirectory.dir("src/main/assets"))` agar perubahan aset JSON selalu memicu audit ulang.*
+
+### B. Ringkasan Audit Independen Subagent Baru (220 soal acak, seed `20261227`)
+- **Temuan `KRITIS`**: **0**.
+- **Temuan `TINGGI` (5/5 DIPERBAIKI di R5)**:
+  1. Backup/restore kehilangan `confidence` (`TEBAK`) & `answerOrderIndex` → ditambahkan ke `BackupAttemptItemRecord` + export/restore + unit test `ProgressBackupSerializerTest`.
+  2. Backup/restore kehilangan `familyId`, `conceptId`, `sealedForTryOut`, `verificationLevel` soal impor/AI → ditambahkan ke `BackupQuestionRecord` + export/restore + unit test.
+  3. `AutoBackupTrigger` menelan error diam-diam → menyimpan `lastAutoBackupStatus` (`Berhasil • ...` / `Gagal (...): ...`) dan ditampilkan di layar Pengaturan.
+  4. `finishAttempt` mengabaikan `confidence == "TEBAK"` saat mencatat `question_stats` untuk `LIVE_TEST`/`PRACTICE_PACK` → kini memakai `statScore = 0` bila `TEBAK`.
+  5. `recordQuestionMemory` dipanggil terlalu dini saat `startLiveTestAttempt` & `createWrongRetryAttempt` → dihapus, mengandalkan `markItemDisplayed` (dengan `sessionSeq` per sesi).
+- **Temuan `SEDANG` utama (diperbaiki di R5)**:
+  - Filter yatim `mistakeEntries` di `ProgressBackupSerializer.decodeAndValidate`; restore backup `schemaVersion = 1` menjaga `exposure_ledger`/`mistake_entries` lokal & mem-backfill paparan `STATIC` lama.
+  - `recordAnswer` dijalankan dalam transaksi dengan penjaga `IN_PROGRESS`, dan mode `LIVE_TEST`/`PRACTICE_PACK` menunda penulisan `mistake_entries` sampai `finishAttempt`.
+  - Kutipan `twk-r5-b1-030` diperbaiki ke baris tabel KBBI (`verify_source_quotes.py`: `3/3` cocok); opsi `tkp-r5-b1-020`, `tkp-r5-b1-028`, dan kalimat terpotong `tkp-ext-pro-03` dirapikan; field `sourceFile`/`sourceRef`/`sourceQuote` ditambahkan ke `RawQuestionJson`.
+- **Sisa temuan `SEDANG`/`RENDAH` jujur (belum dituntaskan seluruhnya)**:
+  - Hanya 3/346 soal statis memuat `sourceFile`/`sourceQuote` langsung; berkas `content/sources/` masih berupa ringkasan `search_web` karena sandbox tidak punya DNS keluar ke JDIH/KBBI.
+  - `packs` non-asset lama di Room tidak dihapus saat restore backup (hybrid merge), `import_reports` belum dicadangkan, dan `replacePreferences` berada di luar transaksi DB.
+  - Seluruh 346 soal statis tetap berstatus `reviewed: false` (hanya manusia yang boleh menandai `reviewed: true`).
+  - Posisi opsi kunci di JSON mentah dominan `a` (dimitigasi penuh saat runtime oleh `shuffleOptions = true` + uji 10.000 seed merata `18,5%–21,5%`).

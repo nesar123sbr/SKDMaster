@@ -39,6 +39,8 @@ data class BackupAttemptItemRecord(
     val category: String = "",
     val subCategory: String = "",
     val maxScore: Int = 5,
+    val confidence: String = "",
+    val answerOrderIndex: Int = -1,
 )
 
 @Serializable
@@ -143,6 +145,10 @@ data class BackupQuestionRecord(
     val reviewed: Boolean,
     val active: Boolean,
     val reportedWrong: Boolean,
+    val familyId: String = "",
+    val conceptId: String = "",
+    val sealedForTryOut: Boolean = false,
+    val verificationLevel: String = "UNVERIFIED",
 )
 
 @Serializable
@@ -206,6 +212,8 @@ object ProgressBackupSerializer {
         }
         val validAttemptIds = decoded.attempts.map { it.id }.toHashSet()
         val safeItems = decoded.attemptItems.filter { it.attemptId in validAttemptIds }
+        val validItemIds = safeItems.map { it.id }.toHashSet()
+        val safeMistakes = decoded.mistakeEntries.filter { it.attemptItemId in validItemIds }
         val validPackIds = decoded.packs.map { it.packId }.toHashSet()
         val safeImportedQuestions = decoded.importedQuestions.filter {
             it.packId in validPackIds || it.packId.startsWith("ai-")
@@ -213,6 +221,7 @@ object ProgressBackupSerializer {
         return decoded.copy(
             preferences = decoded.preferences.sanitized(),
             attemptItems = safeItems,
+            mistakeEntries = safeMistakes,
             importedQuestions = safeImportedQuestions,
             reportedWrongQuestionIds = decoded.reportedWrongQuestionIds
                 .map { it.trim() }

@@ -140,6 +140,10 @@ private class FakeUserPrefsRepo : UserPreferencesRepository {
         state.value = state.value.copy(autoBackupTreeUri = uriString)
     }
 
+    override suspend fun setLastAutoBackupStatus(status: String) {
+        state.value = state.value.copy(lastAutoBackupStatus = status)
+    }
+
     override suspend fun replacePreferences(preferences: UserPreferences) {
         state.value = preferences.sanitized()
     }

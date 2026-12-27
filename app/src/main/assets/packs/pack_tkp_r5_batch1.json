@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_r5_batch1",
   "title": "Paket Latihan TKP V4 R5 Batch 1",
-  "version": 1,
+  "version": 2,
   "questions": [
     {
       "id": "tkp-r5-b1-001",
@@ -817,12 +817,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Identitas dianonimkan sebelum masuk peringkas resmi.",
+          "text": "Identitas disamarkan penuh pada sistem resmi.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Nama maupun nomor dihapus sebelum diolah aplikasi.",
+          "text": "Nama disamarkan sebelum diolah alat kantor.",
           "score": 4
         },
         {
@@ -837,11 +837,11 @@
         },
         {
           "id": "e",
-          "text": "Peringkas populer dipilih berkat fitur hapus otomatis.",
+          "text": "Peringkas populer dipilih karena hapus otomatis.",
           "score": 1
         }
       ],
-      "explanation": "Keseimbangan efisiensi TIK dan perlindungan data tercapai lewat anonimisasi sebelum memakai alat resmi (5), penghapusan identitas dasar (4), olah lokal manual yang lambat (3), bagi baca manual tanpa otomasi (2), dan tetap mengunggah data sensitif ke layanan publik (1).",
+      "explanation": "Keseimbangan efisiensi TIK dan perlindungan data tercapai lewat penyamaran identitas penuh pada sistem resmi (5), penyamaran nama saja yang masih menyisakan risiko data lain (4), olah lokal manual yang lambat (3), bagi baca manual tanpa otomasi (2), dan tetap mengunggah data sensitif ke layanan publik (1).",
       "reviewed": false
     },
     {
@@ -1168,7 +1168,7 @@
         },
         {
           "id": "d",
-          "text": "Kaitan profil dilepas menjaga privasi lanjutan.",
+          "text": "Tanda akun dicabut disertai arsip bukti tangkapan.",
           "score": 5
         },
         {
@@ -1177,7 +1177,7 @@
           "score": 4
         }
       ],
-      "explanation": "Netralitas ASN di ruang digital menuntut pencabutan tanda akun dengan pengamanan privasi jangka panjang (5), pencabutan tanda akun (4), imbauan tanpa menghapus kaitan publik (3), memprivat akun tanpa melepas tanda (2), dan sekadar pasif (1).",
+      "explanation": "Netralitas ASN di ruang digital menuntut pencabutan tanda akun disertai pengarsipan bukti untuk perlindungan administratif (5), pencabutan tanda akun saja (4), imbauan tanpa menghapus kaitan publik (3), memprivat akun tanpa melepas tanda (2), dan sekadar pasif (1).",
       "reviewed": false
     },
     {

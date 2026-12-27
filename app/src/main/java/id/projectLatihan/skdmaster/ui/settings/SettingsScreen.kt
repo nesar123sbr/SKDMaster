@@ -202,6 +202,7 @@ fun SettingsScreen(
                     BackupAndResetCards(
                         isBusy = state.isBusy,
                         autoBackupTreeUri = state.preferences.autoBackupTreeUri,
+                        lastAutoBackupStatus = state.preferences.lastAutoBackupStatus,
                         onPickAutoBackupFolder = { autoBackupFolderLauncher.launch(null) },
                         onClearAutoBackupFolder = { viewModel.setAutoBackupTreeUri(null) },
                         onExportClick = { exportLauncher.launch("skd_master_backup.json") },

@@ -648,6 +648,9 @@ interface MistakeEntryDao {
     @Query("UPDATE mistake_entries SET resolved = :resolved WHERE attemptItemId = :attemptItemId")
     suspend fun setResolved(attemptItemId: String, resolved: Boolean)
 
+    @Query("DELETE FROM mistake_entries WHERE attemptItemId = :attemptItemId")
+    suspend fun deleteByAttemptItemId(attemptItemId: String)
+
     @Query("DELETE FROM mistake_entries")
     suspend fun clearAll()
 }

@@ -63,6 +63,8 @@ class ProgressBackupSerializerTest {
                     category = "TWK",
                     subCategory = "NASIONALISME",
                     maxScore = 5,
+                    confidence = "TEBAK",
+                    answerOrderIndex = 3,
                 ),
                 // Orphan item referencing missing attempt must be dropped cleanly
                 BackupAttemptItemRecord(
@@ -101,10 +103,14 @@ class ProgressBackupSerializerTest {
                 BackupPackRecord("pack_user", "Paket Pengguna", 2, "SAF:paket.json", 1, 6000L, true),
             ),
             importedQuestions = listOf(
-                BackupQuestionRecord("ai-twk-1-q1", "ai-twk-1", "STATIC", "TWK", "NASIONALISME", "[]", 2, "{}", "h1", false, true, false),
+                BackupQuestionRecord("ai-twk-1-q1", "ai-twk-1", "STATIC", "TWK", "NASIONALISME", "[]", 2, "{}", "h1", false, true, false, familyId = "fam-1", conceptId = "con-1", sealedForTryOut = true, verificationLevel = "AI_DUAL_CHECKED"),
                 BackupQuestionRecord("usr-q1", "pack_user", "STATIC", "TIU", "BERHITUNG", "[]", 1, "{}", "h2", true, true, false),
                 // Orphan question belonging to missing non-AI pack must be dropped safely
                 BackupQuestionRecord("orphan-q", "pack_missing", "STATIC", "TIU", "BERHITUNG", "[]", 1, "{}", "h3", false, true, false),
+            ),
+            mistakeEntries = listOf(
+                BackupMistakeRecord("att-1#0", "twk-nas-001", "NASIONALISME", "con-1", "TERJEBAK", 4200L, false),
+                BackupMistakeRecord("orphan#0", "twk-nas-002", "NASIONALISME", "con-2", "", 4200L, false),
             ),
         )
 
@@ -115,6 +121,10 @@ class ProgressBackupSerializerTest {
         assertEquals(1, restored.attempts.size)
         assertEquals(1, restored.attemptItems.size)
         assertEquals("att-1#0", restored.attemptItems.first().id)
+        assertEquals("TEBAK", restored.attemptItems.first().confidence)
+        assertEquals(3, restored.attemptItems.first().answerOrderIndex)
+        assertEquals(1, restored.mistakeEntries.size)
+        assertEquals("att-1#0", restored.mistakeEntries.first().attemptItemId)
         assertEquals(original.lessonProgress, restored.lessonProgress)
         assertEquals(original.bookmarks, restored.bookmarks)
         assertEquals(original.questionStats, restored.questionStats)
@@ -124,6 +134,9 @@ class ProgressBackupSerializerTest {
         assertEquals(listOf("twk-bad-1"), restored.reportedWrongQuestionIds)
         assertEquals(2, restored.packs.size)
         assertEquals(listOf("ai-twk-1-q1", "usr-q1"), restored.importedQuestions.map { it.id })
+        assertTrue(restored.importedQuestions.first().sealedForTryOut)
+        assertEquals("fam-1", restored.importedQuestions.first().familyId)
+        assertEquals("AI_DUAL_CHECKED", restored.importedQuestions.first().verificationLevel)
     }
 
     @Test

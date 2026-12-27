@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_lengkap_2026",
   "title": "Paket Pendalaman TKP SKD 2026",
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "tkp-ext-pel-01",
@@ -777,27 +777,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Layar dicek, cetak bolak, staf diajak.",
+          "text": "Naskah dikoreksi di layar sebelum cetak bolak-balik.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Cek layar diterapkan konsisten tugas.",
+          "text": "Koreksi naskah di layar diterapkan pada tugas sendiri.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Kertas draf dikumpul buat catatan saja.",
+          "text": "Sisa kertas draf dikumpulkan untuk bahan catatan meja.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Pakai kertas ikuti stok rumah tangga.",
+          "text": "Pemakaian kertas disesuaikan stok bagian rumah tangga.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Tiap revisi ringan dicetak ulang nyaman baca.",
+          "text": "Setiap revisi kecil dicetak ulang agar nyaman dibaca.",
           "score": 1
         }
       ],

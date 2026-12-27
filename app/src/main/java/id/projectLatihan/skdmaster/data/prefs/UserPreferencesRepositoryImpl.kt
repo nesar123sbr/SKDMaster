@@ -73,6 +73,13 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun setLastAutoBackupStatus(status: String) {
+        context.skdPreferencesDataStore.edit { prefs ->
+            if (status.isBlank()) prefs.remove(KEY_LAST_AUTO_BACKUP_STATUS)
+            else prefs[KEY_LAST_AUTO_BACKUP_STATUS] = status
+        }
+    }
+
     override suspend fun replacePreferences(preferences: UserPreferences) {
         val safe = preferences.sanitized()
         context.skdPreferencesDataStore.edit { prefs ->
@@ -91,6 +98,11 @@ class UserPreferencesRepositoryImpl @Inject constructor(
                 prefs.remove(KEY_AUTO_BACKUP_URI)
             } else {
                 prefs[KEY_AUTO_BACKUP_URI] = safe.autoBackupTreeUri
+            }
+            if (safe.lastAutoBackupStatus.isBlank()) {
+                prefs.remove(KEY_LAST_AUTO_BACKUP_STATUS)
+            } else {
+                prefs[KEY_LAST_AUTO_BACKUP_STATUS] = safe.lastAutoBackupStatus
             }
         }
     }
@@ -111,6 +123,7 @@ class UserPreferencesRepositoryImpl @Inject constructor(
             onlyReviewedQuestions = this[KEY_ONLY_REVIEWED] ?: false,
             showTempoIndicator = this[KEY_SHOW_TEMPO] ?: true,
             autoBackupTreeUri = this[KEY_AUTO_BACKUP_URI],
+            lastAutoBackupStatus = this[KEY_LAST_AUTO_BACKUP_STATUS].orEmpty(),
         ).sanitized()
     }
 
@@ -123,5 +136,6 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         private val KEY_ONLY_REVIEWED = booleanPreferencesKey("pref_only_reviewed_questions")
         private val KEY_SHOW_TEMPO = booleanPreferencesKey("pref_show_tempo_indicator")
         private val KEY_AUTO_BACKUP_URI = stringPreferencesKey("pref_auto_backup_tree_uri")
+        private val KEY_LAST_AUTO_BACKUP_STATUS = stringPreferencesKey("pref_last_auto_backup_status")
     }
 }

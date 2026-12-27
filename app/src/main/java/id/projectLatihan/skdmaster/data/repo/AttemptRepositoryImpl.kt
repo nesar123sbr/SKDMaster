@@ -374,14 +374,6 @@ class AttemptRepositoryImpl @Inject constructor(
         database.withTransaction {
             database.attemptDao().insertAttempt(attemptEntity)
             database.attemptDao().insertItems(items)
-            recordQuestionMemory(
-                resolvedQuestions = resolvedPairs.map { it.second },
-                eligibleStaticIdsBySub = emptyMap(),
-                prevDeckSeenIds = emptySet(),
-                recordStaticDeck = false,
-                currentSessionSeq = currentSessionSeq,
-                nowEpochMs = now,
-            )
         }
         attemptId
     }
@@ -538,18 +530,10 @@ class AttemptRepositoryImpl @Inject constructor(
                         maxScore = item.resolved.maxOptionScore,
                     )
                 }
+                // Memory & exposure_ledger are recorded only when items are actually displayed (markItemDisplayed)
                 database.withTransaction {
                     database.attemptDao().insertAttempt(attemptEntity)
                     database.attemptDao().insertItems(itemEntities)
-                    recordQuestionMemory(
-                        resolvedQuestions = result.items.map { it.resolved },
-                        eligibleStaticIdsBySub = eligible.filter { it.kind == QuestionKind.STATIC }
-                            .groupBy({ it.subCategory.name }, { it.id }),
-                        prevDeckSeenIds = deckSeenStaticIds,
-                        recordStaticDeck = true,
-                        currentSessionSeq = currentSessionSeq,
-                        nowEpochMs = now,
-                    )
                 }
                 StartLiveTestOutcome.Started(attemptId)
             }
@@ -596,18 +580,18 @@ class AttemptRepositoryImpl @Inject constructor(
         confidence: String,
     ) = withContext(dispatchers.io) {
         val dao = database.attemptDao()
-        val item = dao.getItem(itemId) ?: return@withContext
-        val resolved = json.decodeFromString(ResolvedQuestion.serializer(), item.resolvedJson)
-        val earned = resolved.scoreForOption(selectedOptionId)
         val now = clock.nowEpochMs()
-
-        val nextOrderIndex = if (selectedOptionId != null && item.answerOrderIndex < 0) {
-            dao.getMaxAnswerOrderIndex(attemptId) + 1
-        } else {
-            item.answerOrderIndex
-        }
-
         database.withTransaction {
+            val attempt = dao.getAttempt(attemptId) ?: return@withTransaction
+            if (attempt.status != AttemptStatus.IN_PROGRESS.name) return@withTransaction
+            val item = dao.getItem(itemId) ?: return@withTransaction
+            val resolved = json.decodeFromString(ResolvedQuestion.serializer(), item.resolvedJson)
+            val earned = resolved.scoreForOption(selectedOptionId)
+            val nextOrderIndex = if (selectedOptionId != null && item.answerOrderIndex < 0) {
+                dao.getMaxAnswerOrderIndex(attemptId) + 1
+            } else {
+                item.answerOrderIndex
+            }
             dao.updateItemAnswer(
                 itemId = itemId,
                 selectedOptionId = selectedOptionId,
@@ -622,20 +606,25 @@ class AttemptRepositoryImpl @Inject constructor(
                 val statScore = if (confidence == "TEBAK") 0 else earned
                 upsertStatForItem(item.questionId, statScore, resolved.maxOptionScore, now)
             }
-            if (selectedOptionId != null && (earned < resolved.maxOptionScore || confidence == "TEBAK")) {
-                val concept = database.questionDao().getById(item.questionId)?.conceptId
-                    ?.takeIf { it.isNotBlank() } ?: resolved.subCategory.name
-                database.mistakeEntryDao().upsert(
-                    id.projectLatihan.skdmaster.data.db.MistakeEntryEntity(
-                        attemptItemId = itemId,
-                        questionId = item.questionId,
-                        subCategory = resolved.subCategory.name,
-                        conceptId = concept,
-                        cause = "",
-                        createdAt = now,
-                        resolved = false,
-                    ),
-                )
+            val isDeferredMode = attempt.mode == AttemptMode.LIVE_TEST.name || attempt.mode == AttemptMode.PRACTICE_PACK.name
+            if (!isDeferredMode) {
+                if (selectedOptionId != null && (earned < resolved.maxOptionScore || confidence == "TEBAK")) {
+                    val concept = database.questionDao().getById(item.questionId)?.conceptId
+                        ?.takeIf { it.isNotBlank() } ?: resolved.subCategory.name
+                    database.mistakeEntryDao().upsert(
+                        id.projectLatihan.skdmaster.data.db.MistakeEntryEntity(
+                            attemptItemId = itemId,
+                            questionId = item.questionId,
+                            subCategory = resolved.subCategory.name,
+                            conceptId = concept,
+                            cause = "",
+                            createdAt = now,
+                            resolved = false,
+                        ),
+                    )
+                } else if (selectedOptionId != null && earned >= resolved.maxOptionScore && confidence != "TEBAK") {
+                    database.mistakeEntryDao().deleteByAttemptItemId(itemId)
+                }
             }
         }
     }
@@ -654,50 +643,55 @@ class AttemptRepositoryImpl @Inject constructor(
         }
     }
 
+    private val sessionSeqByAttempt = java.util.concurrent.ConcurrentHashMap<String, Int>()
+
     override suspend fun markItemDisplayed(attemptId: String, itemId: String) {
         withContext(dispatchers.io) {
-            val item = database.attemptDao().getItem(itemId) ?: return@withContext
-            val attempt = database.attemptDao().getAttempt(attemptId) ?: return@withContext
-            val resolved = runCatching {
-                json.decodeFromString(ResolvedQuestion.serializer(), item.resolvedJson)
-            }.getOrNull() ?: return@withContext
             val now = clock.nowEpochMs()
-            val exposureKey = if (resolved.kind == QuestionKind.STATIC) {
-                "STATIC:${item.questionId}"
-            } else {
-                "VAR:${resolved.variationFingerprint()}"
-            }
-            val meta = database.questionDao().getById(item.questionId)
-            database.exposureLedgerDao().insertIgnore(
-                id.projectLatihan.skdmaster.data.db.ExposureLedgerEntity(
-                    exposureKey = exposureKey,
-                    questionId = item.questionId,
-                    familyId = meta?.familyId?.ifBlank { item.questionId } ?: item.questionId,
-                    conceptId = meta?.conceptId?.ifBlank { resolved.subCategory.name } ?: resolved.subCategory.name,
-                    kind = resolved.kind.name,
-                    subCategory = resolved.subCategory.name,
-                    displayedAt = now,
-                    attemptId = attemptId,
-                    mode = attempt.mode,
-                ),
-            )
-            if (resolved.kind != QuestionKind.STATIC) {
-                val seq = database.questionMemoryDao().getMaxSessionSeq() + 1
-                database.questionMemoryDao().upsertSeenVariations(
-                    listOf(
-                        SeenVariationEntity(
-                            fingerprint = resolved.variationFingerprint(),
-                            questionId = item.questionId,
-                            subCategory = resolved.subCategory.name,
-                            lastSessionSeq = seq,
-                            lastSeenAt = now,
-                        ),
+            database.withTransaction {
+                val item = database.attemptDao().getItem(itemId) ?: return@withTransaction
+                val attempt = database.attemptDao().getAttempt(attemptId) ?: return@withTransaction
+                val resolved = runCatching {
+                    json.decodeFromString(ResolvedQuestion.serializer(), item.resolvedJson)
+                }.getOrNull() ?: return@withTransaction
+                val exposureKey = if (resolved.kind == QuestionKind.STATIC) {
+                    "STATIC:${item.questionId}"
+                } else {
+                    "VAR:${resolved.variationFingerprint()}"
+                }
+                val meta = database.questionDao().getById(item.questionId)
+                database.exposureLedgerDao().insertIgnore(
+                    id.projectLatihan.skdmaster.data.db.ExposureLedgerEntity(
+                        exposureKey = exposureKey,
+                        questionId = item.questionId,
+                        familyId = meta?.familyId?.ifBlank { item.questionId } ?: item.questionId,
+                        conceptId = meta?.conceptId?.ifBlank { resolved.subCategory.name } ?: resolved.subCategory.name,
+                        kind = resolved.kind.name,
+                        subCategory = resolved.subCategory.name,
+                        displayedAt = now,
+                        attemptId = attemptId,
+                        mode = attempt.mode,
                     ),
                 )
-            } else {
-                database.questionMemoryDao().upsertDeckSeen(
-                    listOf(QuestionDeckSeenEntity(resolved.subCategory.name, item.questionId, now)),
-                )
+                if (resolved.kind != QuestionKind.STATIC) {
+                    val seq = sessionSeqByAttempt[attemptId] ?: (database.questionMemoryDao().getMaxSessionSeq() + 1)
+                        .also { sessionSeqByAttempt[attemptId] = it }
+                    database.questionMemoryDao().upsertSeenVariations(
+                        listOf(
+                            SeenVariationEntity(
+                                fingerprint = resolved.variationFingerprint(),
+                                questionId = item.questionId,
+                                subCategory = resolved.subCategory.name,
+                                lastSessionSeq = seq,
+                                lastSeenAt = now,
+                            ),
+                        ),
+                    )
+                } else {
+                    database.questionMemoryDao().upsertDeckSeen(
+                        listOf(QuestionDeckSeenEntity(resolved.subCategory.name, item.questionId, now)),
+                    )
+                }
             }
         }
     }
@@ -736,11 +730,31 @@ class AttemptRepositoryImpl @Inject constructor(
             )
             val shouldCommitStatsAtFinish = mode == AttemptMode.LIVE_TEST || mode == AttemptMode.PRACTICE_PACK
             if (updatedRows == 1 && shouldCommitStatsAtFinish) {
+                val mistakeBatch = mutableListOf<id.projectLatihan.skdmaster.data.db.MistakeEntryEntity>()
                 for (item in items) {
                     if (item.selectedOptionId != null) {
                         val earned = item.resolved.scoreForOption(item.selectedOptionId)
-                        upsertStatForItem(item.questionId, earned, item.resolved.maxOptionScore, now)
+                        val statScore = if (item.confidence == "TEBAK") 0 else earned
+                        upsertStatForItem(item.questionId, statScore, item.resolved.maxOptionScore, now)
+                        if (earned < item.resolved.maxOptionScore || item.confidence == "TEBAK") {
+                            val concept = database.questionDao().getById(item.questionId)?.conceptId
+                                ?.takeIf { it.isNotBlank() } ?: item.resolved.subCategory.name
+                            mistakeBatch.add(
+                                id.projectLatihan.skdmaster.data.db.MistakeEntryEntity(
+                                    attemptItemId = item.id,
+                                    questionId = item.questionId,
+                                    subCategory = item.resolved.subCategory.name,
+                                    conceptId = concept,
+                                    cause = "",
+                                    createdAt = now,
+                                    resolved = false,
+                                ),
+                            )
+                        }
                     }
+                }
+                if (mistakeBatch.isNotEmpty()) {
+                    database.mistakeEntryDao().upsertAll(mistakeBatch)
                 }
             }
             val finalRecord = dao.getAttempt(attemptId)?.toDomain(isFullSkd = isFullSkd)

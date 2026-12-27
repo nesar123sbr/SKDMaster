@@ -1,6 +1,6 @@
 # Panduan Uji Manual di Perangkat — SKD Master
 
-Status saat ini: **R4 DIUJI DI EMULATOR `Pixel_7_Pro` (AVD Android 17)** — upgrade in-place dari `rilis\sebelum-v4.apk`, `connectedDebugAndroidTest` (3/3 lulus di R2), screenshot terang & gelap (Beranda, Statistik, Pengaturan, huruf besar 1,3×), rotasi, process death, dan Logcat 0 crash `skdmaster`. Perangkat HP fisik belum diuji.
+Status saat ini: **R5 DIUJI DI EMULATOR `Pixel_7_Pro` (AVD Android 17)** — upgrade in-place dari `rilis\sebelum-v4.apk` (R4) → `skd-master-r5.apk`, banner auto-submit Live Test kadaluarsa terbukti nyata, `Try Out segar tersisa: 3`, `Buku Kesalahan (1)`, terang/gelap, rotasi, process death, huruf besar 1,3×, Logcat 0 crash `skdmaster`. Perangkat HP fisik belum diuji.
 
 Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android Studio:
 
@@ -127,3 +127,8 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Buka **Statistik**; pastikan tampil kartu **`Status Kesiapan`** dengan target Total ≥ 440 (TWK ≥ 110, TIU ≥ 135, TKP ≥ 195), pesan `"Lolos ambang belum tentu lulus."`, dan kartu **`Laporan Tempo Lambat (>54 dtk/soal)`**.
 - [ ] Selesaikan 1 **Live Test** (≥ 4 soal dijawab); buka layar **Hasil** dan pastikan tampil kartu **`Perbandingan Skor Menurut Urutan Pengerjaan`** (Awal vs Akhir).
 - [ ] Buka **Pengaturan**; uji sakelar **`Tampilkan indikator tempo (±54 dtk/soal)`** serta tombol **`Pilih Folder`** pada **`Cadangan Otomatis (Folder SAF)`**, lalu selesaikan 1 sesi dan cek file `skd_master_auto_backup.json` di folder tersebut.
+
+### V4 R5 — Pemulihan Lengkap, Status Cadangan Otomatis & Batch Soal R5
+- [ ] Pasang `rilis/skd-master-r5.apk` di atas versi lama **tanpa uninstall**; cek `Try Out segar tersisa: 3` di tab Live Test.
+- [ ] Uji ekspor/pulihkan cadangan JSON sesudah menjawab soal bertanda **Tebak**; pastikan hitungan tebakan dikecualikan pada Beranda tetap sama setelah dipulihkan.
+- [ ] Atur folder SAF Cadangan Otomatis di Pengaturan, selesaikan 1 sesi singkat, lalu cek baris status **`Berhasil • ...`** (atau pesan error bila izin dicabut) di bawah tombol **Pilih Folder**.
