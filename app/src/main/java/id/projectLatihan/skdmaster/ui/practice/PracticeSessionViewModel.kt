@@ -7,6 +7,7 @@ import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import id.projectLatihan.skdmaster.core.AppClock
 import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
+import id.projectLatihan.skdmaster.domain.model.AnswerConfidence
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
@@ -30,6 +31,7 @@ data class PracticeSessionUiState(
     val items: List<AttemptItemRecord> = emptyList(),
     val currentIndex: Int = 0,
     val pendingOptionId: String? = null,
+    val selectedConfidence: AnswerConfidence? = null,
     val bookmarkedQuestionIds: Set<String> = emptySet(),
     val remainingSeconds: Long? = null,
     val isFinishing: Boolean = false,
@@ -159,6 +161,13 @@ class PracticeSessionViewModel @Inject constructor(
         }
     }
 
+    fun selectConfidence(confidence: AnswerConfidence) {
+        if (_uiState.value.isCurrentChecked) return
+        _uiState.update { prev ->
+            prev.copy(selectedConfidence = if (prev.selectedConfidence == confidence) null else confidence)
+        }
+    }
+
     fun checkAnswer() {
         val state = _uiState.value
         if (state.isPackWorkbookMode) return
@@ -167,6 +176,7 @@ class PracticeSessionViewModel @Inject constructor(
         if (item.selectedOptionId != null) return
 
         val elapsed = consumeElapsedTimeMs()
+        val confidenceName = state.selectedConfidence?.name.orEmpty()
         viewModelScope.launch {
             attemptRepository.recordAnswer(
                 attemptId = attemptId,
@@ -174,6 +184,7 @@ class PracticeSessionViewModel @Inject constructor(
                 selectedOptionId = chosen,
                 timeSpentDeltaMs = elapsed,
                 updateQuestionStat = true,
+                confidence = confidenceName,
             )
         }
     }
@@ -249,6 +260,7 @@ class PracticeSessionViewModel @Inject constructor(
             it.copy(
                 currentIndex = clamped,
                 pendingOptionId = nextSelected,
+                selectedConfidence = null,
             )
         }
         viewModelScope.launch {

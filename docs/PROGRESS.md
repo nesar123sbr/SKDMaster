@@ -491,3 +491,21 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
 - `apksigner verify --print-certs` → SHA-256 sama persis (`bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) antara `rilis\sebelum-v4.apk` dan `rilis\skd-master-r2.apk` (73.304.551 byte).
 - Uji upgrade in-place `sebelum-v4.apk` → `skd-master-r2.apk` di `Pixel_7_Pro`: progres utuh (`1 hari beruntun`, `1 / 20 soal hari ini`, `Lanjutkan Terakhir`, `TWK & TIU: Benar 1 • Akurasi 100.0%`), tab Live Test menampilkan **`Try Out segar tersisa: 3 (berdasarkan submateri paling tipis)`**, Logcat **0 crash/exception** `skdmaster`. *Catatan: PNG hasil redirect PowerShell `>` ter-encode UTF-16LE sehingga dihapus; verifikasi tampilan R2 memakai dump XML UI.*
 - **Lanjut ke R3**: tanggal ujian bawaan 2 Feb 2027, Diagnostik awal, tombol "Latihan Hari Ini", Yakin/Ragu/Tebak, Buku Kesalahan, pembahasan terstruktur + cara tercepat, dan pabrik soal TWK/TKP menuju M1 (TWK ≥ 750, TKP ≥ 900).
+
+---
+
+## V4 R3 — Diagnostik, Latihan Hari Ini, Yakin/Ragu/Tebak & Buku Kesalahan (SELESAI; M1 Pabrik Soal BELUM)
+
+### Yang Dikerjakan
+- **Tanggal ujian bawaan `2 Feb 2027`**: `UserPreferences.DEFAULT_EXAM_DATE_EPOCH_DAY` (memakai `LocalDate.of(2027, 2, 2).toEpochDay()`) dipakai di `HomeViewModel` bila pengguna belum memilih tanggal sendiri.
+- **Peta Penguasaan Jujur & `Yakin`/`Ragu`/`Tebak`**: `MasteryCalculator` hanya menghitung **kemunculan pertama** per soal/variasi dan mengecualikan jawaban bertanda `TEBAK` (termasuk di `QuestionStat` agar tebakan beruntung tidak meluluskan pengulangan berjarak).
+- **`Diagnostik Awal (21)` & `Latihan Hari Ini`**: `TodayPlanCalculator` menyusun campuran 15–20 soal dengan prioritas `(target - mastery) × bobot` (2 TWK + 2 TIU + 2 TKP terlemah), menganjurkan Try Out penuh saat H-21..H-2, dan otomatis beralih ke ulasan ringan 10 soal saat H-1.
+- **`Buku Kesalahan`**: `MistakeRepositoryImpl`, `MistakeBookViewModel`, `MistakeBookScreen` (`AppRoute.MistakeBook`) — auto-mencatat jawaban salah / TKP < 5 / `TEBAK`, chip sebab 1 ketukan (`Belum paham`, `Salah hitung`, `Terjebak`, `Kehabisan waktu`), tautan `Buka Materi`, tombol `Soal Saudara` (soal baru belum pernah tampil), dan toggle `Tandai Paham`.
+- **Disclaimer TKP**: ditambahkan pula pada kartu pembahasan `PracticeSessionScreen`.
+- **Pembersihan Git**: menghapus `scripts/__pycache__/check_static_pack.cpython-314.pyc` dari indeks dan menambah `__pycache__/` + `*.pyc` ke `.gitignore`.
+
+### Bukti Gerbang R3
+- `assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL in 2m 25s** (**87/87 unit test** lulus di 30 suite, `lintDebug` **0 error**, 88 Warning / 2 Hint).
+- `rilis\skd-master-r3.apk` tersimpan (73.984.811 byte).
+- **Catatan jujur M1 (`V4-R3.M1`)**: stok statis terverifikasi saat ini **TWK 121 (+26 fakta +152 data bahasa)** dan **TKP 144**; target M1 (TWK ≥ 750, TKP ≥ 900, ≥ 150/submateri) belum tercapai dan dicatat `BELUM` sampai batch pabrik soal berikutnya lolos penuh `checkBank` & verifikasi sumber.
+- **Lanjut ke R4**: tempo ±54 dtk/soal (bisa dimatikan), laporan submateri lambat, analisis target 440 (110/135/195) & indikator `"Siap"` (3 Try Out penuh berturut-turut), cadangan otomatis SAF tiap selesai sesi, dan audit 17 ilustrasi vektor.

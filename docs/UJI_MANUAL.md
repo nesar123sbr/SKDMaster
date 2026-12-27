@@ -114,3 +114,10 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Buka hasil sebuah sesi → ketuk **Laporkan soal salah**; pastikan muncul dialog pilihan alasan, soal langsung dikarantina, dan tombol ekspor JSON laporan memuat alasan tersebut.
 - [ ] Pada hasil sesi TKP, pastikan tampil catatan **`Skor TKP adalah penilaian latihan, bukan kunci resmi panitia`**.
 - [ ] Kerjakan 2 sesi latihan/Try Out berurutan; pastikan soal statis yang sudah tampil tidak muncul lagi.
+
+### V4 R3 — Diagnostik Awal, Latihan Hari Ini, Yakin/Ragu/Tebak & Buku Kesalahan
+- [ ] Buka **Beranda** tanpa mengatur tanggal ujian; pastikan tampil hitung mundur menuju **2 Feb 2027**.
+- [ ] Ketuk **Diagnostik Awal (21)** dan jawab beberapa soal; pastikan muncul 1 soal segar per submateri.
+- [ ] Pada mode Latihan, pilih opsi lalu pilih **Yakin** / **Ragu** / **Tebak** sebelum **Periksa Jawaban**; pastikan muncul catatan bahwa **Tebak** tidak dihitung sebagai penguasaan.
+- [ ] Buka **Buku Kesalahan** dari Beranda; tandai sebab 1 ketukan (`Belum paham`, `Salah hitung`, `Terjebak`, `Kehabisan waktu`), coba **Buka Materi**, **Soal Saudara**, dan **Tandai Paham**.
+- [ ] Ketuk **Mulai Latihan Hari Ini**; pastikan campuran soal mengutamakan submateri dengan jarak terbesar ke target.

@@ -36,6 +36,7 @@ import id.projectLatihan.skdmaster.ui.learn.LearnScreen
 import id.projectLatihan.skdmaster.ui.learn.LessonDetailScreen
 import id.projectLatihan.skdmaster.ui.livetest.LiveTestScreen
 import id.projectLatihan.skdmaster.ui.livetest.LiveTestSessionScreen
+import id.projectLatihan.skdmaster.ui.mistakes.MistakeBookScreen
 import id.projectLatihan.skdmaster.ui.practice.PracticeScreen
 import id.projectLatihan.skdmaster.ui.practice.PracticeSessionScreen
 import id.projectLatihan.skdmaster.ui.result.ResultScreen
@@ -128,6 +129,10 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
                         navController.navigate(AppRoute.LessonDetail(lessonId))
                     },
                     onOpenSettings = { navController.navigate(AppRoute.Settings) },
+                    onOpenMistakeBook = { navController.navigate(AppRoute.MistakeBook) },
+                    onOpenPracticeSession = { attemptId ->
+                        navController.navigate(AppRoute.PracticeSession(attemptId))
+                    },
                 )
             }
             composable<AppRoute.Learn> {
@@ -212,6 +217,17 @@ fun SkdMasterNavRoot(modifier: Modifier = Modifier) {
             composable<AppRoute.FiguralGallery> {
                 FiguralGalleryScreen(
                     onBack = { navController.popBackStack() },
+                )
+            }
+            composable<AppRoute.MistakeBook> {
+                MistakeBookScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenLesson = { lessonId ->
+                        navController.navigate(AppRoute.LessonDetail(lessonId))
+                    },
+                    onOpenPracticeSession = { attemptId ->
+                        navController.navigate(AppRoute.PracticeSession(attemptId))
+                    },
                 )
             }
         }

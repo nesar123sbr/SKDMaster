@@ -12,17 +12,25 @@ import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.StatsOverview
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.LessonRepository
+import id.projectLatihan.skdmaster.domain.repo.MistakeRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.domain.repo.StatsRepository
 import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import id.projectLatihan.skdmaster.domain.scoring.HomeDashboardCalculator
 import id.projectLatihan.skdmaster.domain.scoring.HomeDashboardMetrics
+import id.projectLatihan.skdmaster.domain.scoring.MasteryMap
 import id.projectLatihan.skdmaster.domain.scoring.ResumeKind
 import id.projectLatihan.skdmaster.domain.scoring.ResumeTarget
+import id.projectLatihan.skdmaster.domain.scoring.TodayPlan
+import id.projectLatihan.skdmaster.domain.scoring.TodayPlanCalculator
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.ZoneId
@@ -33,6 +41,10 @@ data class HomeUiState(
     val stats: StatsOverview = StatsOverview(),
     val dashboard: HomeDashboardMetrics = HomeDashboardMetrics(),
     val resumeTarget: ResumeTarget? = null,
+    val masteryMap: MasteryMap = MasteryMap(),
+    val todayPlan: TodayPlan? = null,
+    val unresolvedMistakeCount: Int = 0,
+    val actionMessage: String? = null,
 )
 
 @HiltViewModel
@@ -43,11 +55,15 @@ class HomeViewModel @Inject constructor(
     private val attemptRepository: AttemptRepository,
     private val questionRepository: QuestionRepository,
     private val lessonRepository: LessonRepository,
+    private val mistakeRepository: MistakeRepository,
     private val clock: AppClock,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState(config = config))
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+
+    private val _openAttemptEvents = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val openAttemptEvents: SharedFlow<String> = _openAttemptEvents.asSharedFlow()
 
     init {
         viewModelScope.launch {
@@ -69,15 +85,26 @@ class HomeViewModel @Inject constructor(
             ) { liveTest, anyAttempt, lessons ->
                 Triple(liveTest, anyAttempt, lessons)
             }
-            combine(metricsFlow, resumeFlow) { (overview, timestamps, prefs), (liveTest, anyAttempt, lessons) ->
+            val learningFlow = combine(
+                mistakeRepository.observeMasteryMap(),
+                mistakeRepository.observeMistakes(),
+            ) { mastery, mistakes ->
+                mastery to mistakes.count { !it.resolved }
+            }
+            combine(metricsFlow, resumeFlow, learningFlow) { (overview, timestamps, prefs), (liveTest, anyAttempt, lessons), (mastery, unresolvedCount) ->
                 val now = clock.nowEpochMs()
                 val dashboard = HomeDashboardCalculator.calculate(
                     nowEpochMs = now,
                     zoneId = ZoneId.systemDefault(),
-                    examDateEpochDay = prefs.examDateEpochDay,
+                    examDateEpochDay = prefs.effectiveExamDateEpochDay,
                     dailyTargetQuestions = prefs.dailyTargetQuestions,
                     answeredEpochMs = timestamps.answeredEpochMs,
                     lessonCompletedEpochMs = timestamps.lessonCompletedEpochMs,
+                )
+                val todayPlan = TodayPlanCalculator.build(
+                    masteryMap = mastery,
+                    daysUntilExam = dashboard.examCountdown?.daysRemaining,
+                    activeSubCategories = config.allQuotas().keys.toList(),
                 )
                 val resume = resolveResumeTarget(
                     liveTest = liveTest,
@@ -85,17 +112,61 @@ class HomeViewModel @Inject constructor(
                     lessons = lessons,
                     nowEpochMs = now,
                 )
-                Triple(overview, dashboard, resume)
-            }.collect { (overview, dashboard, resume) ->
-                _uiState.update {
-                    it.copy(
-                        stats = overview,
-                        dashboard = dashboard,
-                        resumeTarget = resume,
-                    )
-                }
+                HomeUiState(
+                    config = config,
+                    stats = overview,
+                    dashboard = dashboard,
+                    resumeTarget = resume,
+                    masteryMap = mastery,
+                    todayPlan = todayPlan,
+                    unresolvedMistakeCount = unresolvedCount,
+                    actionMessage = _uiState.value.actionMessage,
+                )
+            }.collect { next ->
+                _uiState.value = next
             }
         }
+    }
+
+    fun startDiagnostic() {
+        viewModelScope.launch {
+            val prefs = userPreferencesRepository.observePreferences().first()
+            runCatching {
+                attemptRepository.createDiagnosticAttempt(prefs.defaultThresholdProfile)
+            }.onSuccess { attemptId ->
+                _openAttemptEvents.tryEmit(attemptId)
+            }.onFailure { err ->
+                _uiState.update { it.copy(actionMessage = err.message ?: "Stok soal diagnostik habis.") }
+            }
+        }
+    }
+
+    fun startTodayPractice() {
+        val plan = _uiState.value.todayPlan ?: return
+        viewModelScope.launch {
+            val prefs = userPreferencesRepository.observePreferences().first()
+            val title = if (plan.isLightReviewHMinus1) {
+                "Ulasan Ringan H-1 (${plan.recommendedQuestionCount} Soal)"
+            } else {
+                "Latihan Hari Ini (${plan.recommendedQuestionCount} Soal)"
+            }
+            runCatching {
+                attemptRepository.createTodayPracticeAttempt(
+                    profile = prefs.defaultThresholdProfile,
+                    focusSubCategories = plan.focusSubCategories,
+                    questionCount = plan.recommendedQuestionCount,
+                    title = title,
+                )
+            }.onSuccess { attemptId ->
+                _openAttemptEvents.tryEmit(attemptId)
+            }.onFailure { err ->
+                _uiState.update { it.copy(actionMessage = err.message ?: "Stok soal baru untuk hari ini habis.") }
+            }
+        }
+    }
+
+    fun dismissActionMessage() {
+        _uiState.update { it.copy(actionMessage = null) }
     }
 
     internal fun resolveResumeTarget(

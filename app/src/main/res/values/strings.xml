@@ -345,4 +345,21 @@
     <string name="home_resume_livetest_sub_fmt">Live Test aktif • Soal #%1$d</string>
     <string name="home_resume_practice_sub_fmt">Latihan aktif • Soal #%1$d</string>
     <string name="home_resume_lesson_sub">Materi sedang dipelajari</string>
+
+    <!-- V4 R3: Diagnostik, Latihan Hari Ini, Yakin/Ragu/Tebak & Buku Kesalahan -->
+    <string name="home_today_title">Latihan Hari Ini</string>
+    <string name="home_today_button">Mulai Latihan Hari Ini</string>
+    <string name="home_diagnostic_button">Diagnostik Awal (21)</string>
+    <string name="home_mistake_book_fmt">Buku Kesalahan (%1$d)</string>
+    <string name="home_mastery_summary_fmt">Peta penguasaan: %1$d soal baru • %2$d tebakan dikecualikan</string>
+    <string name="practice_confidence_label">Seberapa yakin dengan jawabanmu?</string>
+    <string name="practice_confidence_guess_note">Jawaban yang ditandai Tebak tidak dihitung sebagai penguasaan materi.</string>
+    <string name="mistake_book_title">Buku Kesalahan</string>
+    <string name="mistake_book_count_fmt">%1$d catatan belum dituntaskan</string>
+    <string name="mistake_book_show_resolved">Tampilkan selesai</string>
+    <string name="mistake_book_empty">Belum ada catatan kesalahan aktif. Terus berlatih secara konsisten.</string>
+    <string name="mistake_book_open_lesson">Buka Materi</string>
+    <string name="mistake_book_sibling_button">Soal Saudara</string>
+    <string name="mistake_book_mark_resolved">Tandai Paham</string>
+    <string name="mistake_book_reopen">Buka Lagi</string>
 </resources>

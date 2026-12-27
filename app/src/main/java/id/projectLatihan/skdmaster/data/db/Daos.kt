@@ -191,7 +191,7 @@ interface AttemptDao {
 
     @Query(
         "UPDATE attempt_items SET selectedOptionId = :selectedOptionId, scoreEarned = :scoreEarned, " +
-            "timeSpentMs = timeSpentMs + :timeSpentDeltaMs, answeredAt = :answeredAt WHERE id = :itemId",
+            "timeSpentMs = timeSpentMs + :timeSpentDeltaMs, answeredAt = :answeredAt, confidence = :confidence WHERE id = :itemId",
     )
     suspend fun updateItemAnswer(
         itemId: String,
@@ -199,7 +199,18 @@ interface AttemptDao {
         scoreEarned: Int,
         timeSpentDeltaMs: Long,
         answeredAt: Long?,
+        confidence: String = "",
     )
+
+    @Query(
+        "SELECT ai.id AS id, ai.questionId AS questionId, ai.category AS category, ai.subCategory AS subCategory, " +
+            "ai.scoreEarned AS scoreEarned, ai.maxScore AS maxScore, ai.confidence AS confidence, " +
+            "ai.answeredAt AS answeredAt, ai.resolvedJson AS resolvedJson, COALESCE(q.kind, 'STATIC') AS kind " +
+            "FROM attempt_items ai LEFT JOIN questions q ON q.id = ai.questionId " +
+            "WHERE ai.selectedOptionId IS NOT NULL AND ai.category != '' AND ai.subCategory != '' " +
+            "ORDER BY COALESCE(ai.answeredAt, 0) ASC",
+    )
+    fun observeAllAnsweredItems(): Flow<List<AnsweredItemMasteryRow>>
 
     @Query("UPDATE attempt_items SET flagged = :flagged WHERE id = :itemId")
     suspend fun updateItemFlag(itemId: String, flagged: Boolean)
@@ -262,6 +273,19 @@ data class PackAttemptStatRow(
     val attemptCount: Int,
     val bestScore: Int,
     val lastFinishedAt: Long?,
+)
+
+data class AnsweredItemMasteryRow(
+    val id: String,
+    val questionId: String,
+    val category: String,
+    val subCategory: String,
+    val scoreEarned: Int,
+    val maxScore: Int,
+    val confidence: String,
+    val answeredAt: Long?,
+    val resolvedJson: String,
+    val kind: String,
 )
 
 @Dao

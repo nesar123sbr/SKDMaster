@@ -26,6 +26,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +53,8 @@ fun HomeScreen(
     onResumePractice: (String) -> Unit,
     onResumeLesson: (String) -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenMistakeBook: () -> Unit,
+    onOpenPracticeSession: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -59,6 +62,12 @@ fun HomeScreen(
     val config = state.config
     val stats = state.stats
     val semantic = LocalSemanticColors.current
+
+    LaunchedEffect(viewModel) {
+        viewModel.openAttemptEvents.collect { attemptId ->
+            onOpenPracticeSession(attemptId)
+        }
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         TopAppBar(
@@ -134,6 +143,67 @@ fun HomeScreen(
                     dashboard = state.dashboard,
                     onOpenSettings = onOpenSettings,
                 )
+            }
+
+            state.todayPlan?.let { plan ->
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        ),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.home_today_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            )
+                            Text(
+                                text = plan.subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            )
+                            if (state.masteryMap.hasDiagnosticData) {
+                                Text(
+                                    text = stringResource(
+                                        R.string.home_mastery_summary_fmt,
+                                        state.masteryMap.totalFirstSeen,
+                                        state.masteryMap.totalGuessedExcluded,
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                            }
+                            Button(
+                                onClick = viewModel::startTodayPractice,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(R.string.home_today_button))
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                OutlinedButton(
+                                    onClick = viewModel::startDiagnostic,
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Text(stringResource(R.string.home_diagnostic_button))
+                                }
+                                OutlinedButton(
+                                    onClick = onOpenMistakeBook,
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Text(stringResource(R.string.home_mistake_book_fmt, state.unresolvedMistakeCount))
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             state.resumeTarget?.let { resume ->

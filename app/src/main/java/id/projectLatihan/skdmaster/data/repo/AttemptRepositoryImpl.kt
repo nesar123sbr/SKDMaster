@@ -209,6 +209,108 @@ class AttemptRepositoryImpl @Inject constructor(
         attemptId
     }
 
+    override suspend fun createDiagnosticAttempt(profile: ThresholdProfile): String =
+        withContext(dispatchers.io) {
+            questionRepository.ensureBundledPacksLoaded()
+            val allMetas = questionRepository.getEligibleQuestionMetas()
+            val exposedKeys = database.exposureLedgerDao().getAllKeys().toSet()
+            val blockedFps = questionRepository.getReportedVariationFingerprints()
+            val seenVars = loadSeenVariations()
+            val seq = database.questionMemoryDao().getMaxSessionSeq() + 1
+            val now = clock.nowEpochMs()
+            val seed = randomProvider.nextSessionSeed(now, "diagnostic")
+            val attemptId = "diag-$now-${seed.toULong().toString(16)}"
+            val rng = randomProvider.create(seed)
+
+            val selectedMetas = mutableListOf<id.projectLatihan.skdmaster.domain.model.QuestionMeta>()
+            for (sub in skdConfig.allQuotas().keys) {
+                val pick = WeightedQuestionSelector.selectOrdered(
+                    candidates = allMetas.filter { it.subCategory == sub },
+                    statsById = emptyMap(),
+                    bookmarkedIds = emptySet(),
+                    criteria = SelectionCriteria(
+                        source = QuestionSourceFilter.ALL,
+                        excludeSealedForTryOut = true,
+                        permanentlyExposedKeys = exposedKeys,
+                        allowRepeat = false,
+                    ),
+                    nowEpochMs = now,
+                    maxCount = 1,
+                    rng = rng,
+                ).firstOrNull()
+                if (pick != null) selectedMetas.add(pick)
+            }
+            require(selectedMetas.isNotEmpty()) { "Stok soal baru habis untuk diagnostik awal." }
+            val byId = questionRepository.getQuestionsByIds(selectedMetas.map { it.id }).associateBy { it.id }
+            val ordered = selectedMetas.mapNotNull { byId[it.id] }
+            val resolvedPairs = resolveUniqueItems(
+                candidates = ordered,
+                attemptId = attemptId,
+                limit = ordered.size,
+                isLiveTest = false,
+                blockedVariationFingerprints = blockedFps,
+                seenVariations = seenVars,
+                currentSessionSeq = seq,
+                permanentlyExposedKeys = exposedKeys,
+                allowRepeat = false,
+            )
+            require(resolvedPairs.isNotEmpty()) { "Gagal menyusun soal diagnostik baru." }
+            val attemptEntity = AttemptEntity(
+                id = attemptId,
+                mode = AttemptMode.MINI_QUIZ.name,
+                title = "Diagnostik Awal (${resolvedPairs.size} Soal)",
+                startedAt = now,
+                endsAtEpochMs = null,
+                finishedAt = null,
+                status = AttemptStatus.IN_PROGRESS.name,
+                profile = profile.name,
+                thresholdsJson = json.encodeToString(ThresholdRule.serializer(), skdConfig.thresholdFor(profile)),
+                scoreTwk = 0,
+                scoreTiu = 0,
+                scoreTkp = 0,
+                total = 0,
+                passed = false,
+                currentPosition = 0,
+                packId = null,
+            )
+            database.withTransaction {
+                database.attemptDao().insertAttempt(attemptEntity)
+                database.attemptDao().insertItems(resolvedPairs.map { it.first })
+            }
+            attemptId
+        }
+
+    override suspend fun createTodayPracticeAttempt(
+        profile: ThresholdProfile,
+        focusSubCategories: List<SubCategory>,
+        questionCount: Int,
+        title: String,
+    ): String = createConfiguredPracticeAttempt(
+        PracticeAttemptRequest(
+            title = title,
+            mode = AttemptMode.PRACTICE_TOPIC,
+            profile = profile,
+            subCategories = focusSubCategories.toSet(),
+            questionCount = questionCount,
+            boostWeakSubCategories = true,
+        ),
+    )
+
+    override suspend fun createSiblingQuestionAttempt(
+        subCategory: SubCategory,
+        profile: ThresholdProfile,
+    ): String = createConfiguredPracticeAttempt(
+        PracticeAttemptRequest(
+            title = "Soal Saudara • ${subCategory.displayTitle}",
+            mode = AttemptMode.MINI_QUIZ,
+            profile = profile,
+            category = subCategory.category,
+            subCategories = setOf(subCategory),
+            questionCount = 1,
+            boostWeakSubCategories = false,
+        ),
+    )
+
     override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = withContext(dispatchers.io) {
         val sourceItems = getAttemptItems(sourceAttemptId)
         val wrongIds = sourceItems
@@ -489,6 +591,7 @@ class AttemptRepositoryImpl @Inject constructor(
         selectedOptionId: String?,
         timeSpentDeltaMs: Long,
         updateQuestionStat: Boolean,
+        confidence: String,
     ) = withContext(dispatchers.io) {
         val dao = database.attemptDao()
         val item = dao.getItem(itemId) ?: return@withContext
@@ -503,9 +606,27 @@ class AttemptRepositoryImpl @Inject constructor(
                 scoreEarned = earned,
                 timeSpentDeltaMs = timeSpentDeltaMs.coerceAtLeast(0L),
                 answeredAt = if (selectedOptionId != null) now else null,
+                confidence = confidence,
             )
             if (updateQuestionStat && selectedOptionId != null) {
-                upsertStatForItem(item.questionId, earned, resolved.maxOptionScore, now)
+                // Lucky guesses marked TEBAK never graduate mastery/spaced repetition!
+                val statScore = if (confidence == "TEBAK") 0 else earned
+                upsertStatForItem(item.questionId, statScore, resolved.maxOptionScore, now)
+            }
+            if (selectedOptionId != null && (earned < resolved.maxOptionScore || confidence == "TEBAK")) {
+                val concept = database.questionDao().getById(item.questionId)?.conceptId
+                    ?.takeIf { it.isNotBlank() } ?: resolved.subCategory.name
+                database.mistakeEntryDao().upsert(
+                    id.projectLatihan.skdmaster.data.db.MistakeEntryEntity(
+                        attemptItemId = itemId,
+                        questionId = item.questionId,
+                        subCategory = resolved.subCategory.name,
+                        conceptId = concept,
+                        cause = "",
+                        createdAt = now,
+                        resolved = false,
+                    ),
+                )
             }
         }
     }

@@ -271,6 +271,17 @@ private class FakeResultAttemptRepo(
         onlyReviewed: Boolean,
     ): String = attemptFlow.value.id
     override suspend fun createConfiguredPracticeAttempt(request: PracticeAttemptRequest): String = attemptFlow.value.id
+    override suspend fun createDiagnosticAttempt(profile: ThresholdProfile): String = "diag"
+    override suspend fun createTodayPracticeAttempt(
+        profile: ThresholdProfile,
+        focusSubCategories: List<SubCategory>,
+        questionCount: Int,
+        title: String,
+    ): String = "today"
+    override suspend fun createSiblingQuestionAttempt(
+        subCategory: SubCategory,
+        profile: ThresholdProfile,
+    ): String = "sibling"
     override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = "retry"
     override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = 0
     override fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>> = flowOf(emptyMap())
@@ -299,6 +310,7 @@ private class FakeResultAttemptRepo(
         selectedOptionId: String?,
         timeSpentDeltaMs: Long,
         updateQuestionStat: Boolean,
+        confidence: String,
     ) = Unit
     override suspend fun toggleFlag(itemId: String, flagged: Boolean) = Unit
     override suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long) = Unit

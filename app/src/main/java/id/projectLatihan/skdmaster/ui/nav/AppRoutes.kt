@@ -39,4 +39,7 @@ sealed interface AppRoute {
 
     @Serializable
     data class LiveTestSession(val attemptId: String) : AppRoute
+
+    @Serializable
+    data object MistakeBook : AppRoute
 }

@@ -107,6 +107,7 @@ interface AttemptRepository {
         selectedOptionId: String?,
         timeSpentDeltaMs: Long,
         updateQuestionStat: Boolean,
+        confidence: String = "",
     )
 
     suspend fun toggleFlag(itemId: String, flagged: Boolean)
@@ -114,6 +115,17 @@ interface AttemptRepository {
     suspend fun markItemDisplayed(attemptId: String, itemId: String)
     suspend fun updateCurrentPosition(attemptId: String, position: Int)
     suspend fun createConfiguredPracticeAttempt(request: PracticeAttemptRequest): String
+    suspend fun createDiagnosticAttempt(profile: ThresholdProfile): String
+    suspend fun createTodayPracticeAttempt(
+        profile: ThresholdProfile,
+        focusSubCategories: List<SubCategory>,
+        questionCount: Int,
+        title: String,
+    ): String
+    suspend fun createSiblingQuestionAttempt(
+        subCategory: SubCategory,
+        profile: ThresholdProfile,
+    ): String
     suspend fun createWrongRetryAttempt(sourceAttemptId: String): String
     suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int
     fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>>
@@ -171,4 +183,19 @@ interface ProgressBackupRepository {
     suspend fun exportProgressJson(): String
     suspend fun restoreProgressJson(rawJson: String): RestoreProgressSummary
     suspend fun resetAllProgress()
+}
+
+interface MistakeRepository {
+    fun observeMistakes(): Flow<List<id.projectLatihan.skdmaster.domain.model.MistakeEntryRecord>>
+    suspend fun updateCause(attemptItemId: String, cause: id.projectLatihan.skdmaster.domain.model.MistakeCause)
+    suspend fun setResolved(attemptItemId: String, resolved: Boolean)
+    suspend fun upsertMistake(
+        attemptItemId: String,
+        questionId: String,
+        subCategory: SubCategory,
+        conceptId: String,
+        cause: id.projectLatihan.skdmaster.domain.model.MistakeCause?,
+        createdAt: Long,
+    )
+    fun observeMasteryMap(): Flow<id.projectLatihan.skdmaster.domain.scoring.MasteryMap>
 }

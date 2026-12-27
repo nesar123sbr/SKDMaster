@@ -21,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -49,6 +50,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.projectLatihan.skdmaster.R
+import id.projectLatihan.skdmaster.domain.model.AnswerConfidence
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
 import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
@@ -383,6 +385,33 @@ fun PracticeSessionScreen(
                 }
             }
 
+            if (!checked && !state.isPackWorkbookMode && state.pendingOptionId != null) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = stringResource(R.string.practice_confidence_label),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            AnswerConfidence.entries.forEach { conf ->
+                                FilterChip(
+                                    selected = state.selectedConfidence == conf,
+                                    onClick = { viewModel.selectConfidence(conf) },
+                                    label = { Text(conf.labelId) },
+                                )
+                            }
+                        }
+                        if (state.selectedConfidence == AnswerConfidence.TEBAK) {
+                            Text(
+                                text = stringResource(R.string.practice_confidence_guess_note),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+
             if (checked) {
                 item {
                     val earned = resolved.scoreForOption(item.selectedOptionId)
@@ -413,6 +442,13 @@ fun PracticeSessionScreen(
                                 style = MaterialTheme.typography.labelLarge,
                             )
                             Text(text = resolved.explanation, style = MaterialTheme.typography.bodyMedium)
+                            if (resolved.category == TestCategory.TKP) {
+                                Text(
+                                    text = stringResource(R.string.result_tkp_disclaimer),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }

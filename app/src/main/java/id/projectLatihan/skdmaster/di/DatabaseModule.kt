@@ -17,6 +17,7 @@ import id.projectLatihan.skdmaster.data.prefs.UserPreferencesRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.AttemptRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.BookmarkRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
+import id.projectLatihan.skdmaster.data.repo.MistakeRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.ProgressBackupRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.QuestionRepositoryImpl
 import id.projectLatihan.skdmaster.data.repo.StatsRepositoryImpl
@@ -42,6 +43,7 @@ import id.projectLatihan.skdmaster.domain.engine.template.TemplateEngine
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.domain.repo.LessonRepository
+import id.projectLatihan.skdmaster.domain.repo.MistakeRepository
 import id.projectLatihan.skdmaster.domain.repo.ProgressBackupRepository
 import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.domain.repo.StatsRepository
@@ -158,4 +160,10 @@ abstract class RepositoryModule {
     abstract fun bindProgressBackupRepository(
         impl: ProgressBackupRepositoryImpl,
     ): ProgressBackupRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindMistakeRepository(
+        impl: MistakeRepositoryImpl,
+    ): MistakeRepository
 }
