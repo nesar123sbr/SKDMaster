@@ -28,6 +28,7 @@ data class LiveTestHubUiState(
     val selectedScope: LiveTestScope = LiveTestScope.FULL_SKD,
     val selectedProfile: ThresholdProfile = ThresholdProfile.UMUM,
     val onlyReviewedQuestions: Boolean = false,
+    val dailyTargetQuestions: Int = 20,
     val useVisualImpairmentDuration: Boolean = false,
     val availability: LiveTestAvailability? = null,
     val activeAttempt: AttemptRecord? = null,
@@ -69,14 +70,16 @@ class LiveTestHubViewModel @Inject constructor(
         }
         viewModelScope.launch {
             userPreferencesRepository.observePreferences().collect { prefs ->
-                val onlyRevChanged = _uiState.value.onlyReviewedQuestions != prefs.onlyReviewedQuestions
+                val needsRefresh = _uiState.value.onlyReviewedQuestions != prefs.onlyReviewedQuestions ||
+                    _uiState.value.dailyTargetQuestions != prefs.dailyTargetQuestions
                 _uiState.update { state ->
                     state.copy(
                         selectedProfile = if (userOverrodeProfile) state.selectedProfile else prefs.defaultThresholdProfile,
                         onlyReviewedQuestions = prefs.onlyReviewedQuestions,
+                        dailyTargetQuestions = prefs.dailyTargetQuestions,
                     )
                 }
-                if (onlyRevChanged) {
+                if (needsRefresh) {
                     refreshAvailability()
                 }
             }
@@ -159,6 +162,7 @@ class LiveTestHubViewModel @Inject constructor(
                     scope = s.selectedScope,
                     useVisualImpairmentDuration = s.useVisualImpairmentDuration,
                     onlyReviewed = s.onlyReviewedQuestions,
+                    dailyTargetQuestions = s.dailyTargetQuestions,
                 )
             }.getOrNull()
             _uiState.update { it.copy(availability = avail) }

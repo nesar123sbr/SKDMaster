@@ -31,6 +31,13 @@ data class CategoryShortage(
     val required: Int,
 )
 
+data class SubCategoryStockInfo(
+    val subCategory: SubCategory,
+    val freshStaticCount: Int,
+    val hasDynamic: Boolean,
+    val estimatedDays: Double,
+)
+
 data class LiveTestAvailability(
     val scope: LiveTestScope,
     val requiredByCategory: Map<TestCategory, Int>,
@@ -42,6 +49,7 @@ data class LiveTestAvailability(
     val miniQuestionCount: Int,
     val miniDurationMinutes: Int,
     val freshTryOutsRemaining: Int = 0,
+    val thinnestStockDays: List<SubCategoryStockInfo> = emptyList(),
 ) {
     val canRunFull: Boolean get() = shortages.isEmpty()
     val canRunMini: Boolean get() = miniQuestionCount > 0
@@ -101,12 +109,40 @@ object LiveTestComposer {
         return if (minFresh == Int.MAX_VALUE) 999 else minFresh.coerceAtLeast(0)
     }
 
+    fun computeStockBySubCategory(
+        config: SkdConfig,
+        eligibleQuestions: List<StoredQuestion>,
+        permanentlyExposedKeys: Set<String>,
+        dailyTargetQuestions: Int = 20,
+    ): List<SubCategoryStockInfo> {
+        val activePool = eligibleQuestions.filter(::isLiveTestEligible)
+        val quotas = config.allQuotas()
+        val totalQuota = quotas.values.sum().coerceAtLeast(1)
+        val perDay = dailyTargetQuestions.coerceAtLeast(1).toDouble()
+        return quotas.entries.map { (sub, quota) ->
+            val inSub = activePool.filter { it.subCategory == sub }
+            val hasDynamic = inSub.any { it.kind != QuestionKind.STATIC }
+            val freshStatic = inSub.count {
+                it.kind == QuestionKind.STATIC && "STATIC:${it.id}" !in permanentlyExposedKeys
+            }
+            val subDailyShare = (perDay * quota.toDouble() / totalQuota.toDouble()).coerceAtLeast(0.1)
+            val days = if (hasDynamic) 999.0 else freshStatic.toDouble() / subDailyShare
+            SubCategoryStockInfo(
+                subCategory = sub,
+                freshStaticCount = freshStatic,
+                hasDynamic = hasDynamic,
+                estimatedDays = days,
+            )
+        }.sortedWith(compareBy<SubCategoryStockInfo> { it.hasDynamic }.thenBy { it.estimatedDays }.thenBy { it.freshStaticCount })
+    }
+
     fun inspectAvailability(
         config: SkdConfig,
         scope: LiveTestScope,
         eligibleQuestions: List<StoredQuestion>,
         useVisualImpairmentDuration: Boolean,
         permanentlyExposedKeys: Set<String> = emptySet(),
+        dailyTargetQuestions: Int = 20,
     ): LiveTestAvailability {
         val targetCats = scope.targetCategories()
         val requiredByCat = targetCats.associateWith { config.categoryRule(it).questionCount }
@@ -120,6 +156,7 @@ object LiveTestComposer {
             if (hasDynamic) maxOf(catPool.size, req) else catPool.size
         }
         val freshRuns = computeFreshTryOutsRemaining(config, eligibleQuestions, permanentlyExposedKeys)
+        val stockInfo = computeStockBySubCategory(config, eligibleQuestions, permanentlyExposedKeys, dailyTargetQuestions)
         val shortages = targetCats.mapNotNull { cat ->
             val avail = availableByCat[cat] ?: 0
             val req = requiredByCat[cat] ?: 0
@@ -169,6 +206,7 @@ object LiveTestComposer {
             miniQuestionCount = miniCount,
             miniDurationMinutes = miniDur,
             freshTryOutsRemaining = freshRuns,
+            thinnestStockDays = stockInfo,
         )
     }
 

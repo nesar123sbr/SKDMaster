@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_twk_integritas_v2",
   "title": "Paket TWK V2 — Integritas",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "twk-v2-int-01",
@@ -111,17 +111,17 @@
         },
         {
           "id": "c",
-          "text": "Memberi skor rendah sengaja agar publik melihat tidak memihak.",
+          "text": "Menilai lebih ketat agar publik yakin prosesnya tetap netral.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Membantu memahami kisi ujian tanpa memberi lembar kunci resmi.",
+          "text": "Meminta penilai pendamping meninjau hasil ujian peserta itu.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Meminta rekan panitia menjaga rahasia tentang kaitan keluarga.",
+          "text": "Menjaga data kaitan keluarga dalam arsip tertutup panitia.",
           "score": 0
         }
       ],
@@ -306,27 +306,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Pemerasan unsur paksa pejabat, suap kesepakatan kedua pihak.",
+          "text": "Pungutan paksa lahir sepihak; suap disepakati kedua pihak.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Suap terjadi di sektor swasta, pemerasan khusus tingkat desa.",
+          "text": "Pungutan muncul di proyek besar; suap khusus meja loket.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Pemerasan boleh bernilai kecil, suap dilarang bernilai besar.",
+          "text": "Pungutan bernilai kecil; suap bernilai di atas batas aturan.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Suap bebas salah wewenang, pemerasan bersifat sukarela warga.",
+          "text": "Pungutan melibatkan pejabat luar; suap internal instansi.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Keduanya sah apabila urusan warga bisa tuntas dengan segera.",
+          "text": "Pungutan terjadi pascalayanan; suap berlangsung saat arsip.",
           "score": 0
         }
       ],

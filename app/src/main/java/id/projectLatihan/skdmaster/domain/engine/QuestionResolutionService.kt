@@ -31,14 +31,23 @@ class DefaultQuestionResolutionService(
     ): ResolvedQuestion? {
         return runCatching {
             val raw = json.decodeFromString(RawQuestionJson.serializer(), question.payloadJson)
-            when (question.kind) {
+            val resolved = when (question.kind) {
                 QuestionKind.STATIC -> staticResolver.resolve(raw, seed)
                 QuestionKind.TEMPLATE -> templateEngine.resolve(raw, seed)
                 QuestionKind.GENERATOR -> {
                     val genName = raw.generator ?: return null
                     generatorRegistry.get(genName)?.generate(raw, seed, context)
                 }
+            } ?: return null
+            val isReviewed = if (question.kind == QuestionKind.STATIC) {
+                question.reviewed
+            } else {
+                question.reviewed && resolved.reviewed
             }
+            resolved.copy(
+                reviewed = isReviewed,
+                verificationLevel = question.verificationLevel.ifBlank { "UNVERIFIED" },
+            )
         }.getOrNull()
     }
 }

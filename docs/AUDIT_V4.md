@@ -157,6 +157,22 @@ Seluruh 12 file paket statis dirapikan mengikuti `docs/PANDUAN_SOAL.md` (panjang
   - Kutipan `twk-r5-b1-030` diperbaiki ke baris tabel KBBI (`verify_source_quotes.py`: `3/3` cocok); opsi `tkp-r5-b1-020`, `tkp-r5-b1-028`, dan kalimat terpotong `tkp-ext-pro-03` dirapikan; field `sourceFile`/`sourceRef`/`sourceQuote` ditambahkan ke `RawQuestionJson`.
 - **Sisa temuan `SEDANG`/`RENDAH` jujur (belum dituntaskan seluruhnya)**:
   - Hanya 3/346 soal statis memuat `sourceFile`/`sourceQuote` langsung; berkas `content/sources/` masih berupa ringkasan `search_web` karena sandbox tidak punya DNS keluar ke JDIH/KBBI.
-  - `packs` non-asset lama di Room tidak dihapus saat restore backup (hybrid merge), `import_reports` belum dicadangkan, dan `replacePreferences` berada di luar transaksi DB.
+  - `import_reports` belum dicadangkan, dan `replacePreferences` berada di luar transaksi DB.
   - Seluruh 346 soal statis tetap berstatus `reviewed: false` (hanya manusia yang boleh menandai `reviewed: true`).
   - Posisi opsi kunci di JSON mentah dominan `a` (dimitigasi penuh saat runtime oleh `shuffleOptions = true` + uji 10.000 seed merata `18,5%–21,5%`).
+
+## 5. Pemeriksaan Ulang Menyeluruh (Audit #2) — 8 Bug & Kekurangan Tambahan Ditemukan & Diperbaiki
+1. **`TextGenerators.kt` sempat meng-hardcode `reviewed = true`** (baris 272 `buildAffixQuestion`) serta `reviewed = target.verified` / `peers.all { it.verified }` (baris 88, 119, 148) → seluruhnya diubah menjadi `reviewed = false`.
+2. **`QuestionResolutionService.kt` tidak meneruskan `verificationLevel`** ke `ResolvedQuestion` → kini diteruskan secara terpusat (serta menjaga `reviewed` AI yang sudah ditinjau manusia pada soal `STATIC` dan tetap `question.reviewed && resolved.reviewed` untuk generator/template).
+3. **`LessonRepositoryImpl.kt` (`QuestionEntity.toStored`)** lupa menyalin `familyId`, `conceptId`, `sealedForTryOut`, `verificationLevel` → sudah dilengkapi.
+4. **`SettingsSections.kt`** menampilkan `"Belum diatur"` saat `examDateEpochDay == null` walau Beranda menghitung mundur ke `2 Feb 2027` → kini menampilkan **`"2 Feb 2027 (bawaan)"`** (terverifikasi screenshot `r5f_settings_default_date.png`).
+5. **`AttemptRepositoryImpl.kt`** masih menyimpan fungsi mati `recordQuestionMemory` → dihapus.
+6. **`ProgressBackupRepositoryImpl.kt`** belum membersihkan paket impor/AI lama sebelum restore cadangan `v2` → ditambahkan `deleteNonAssetQuestions()` + `deleteNonAssetPacks()` (hanya untuk `schemaVersion >= 2`, paket `ASSET:%` aman).
+7. **Fitur Bagian 10 terlewat**: kartu **`Perkiraan Stok per Submateri (Hari)`** ditambahkan di `LiveTestScreen` melalui `LiveTestComposer.computeStockBySubCategory` (terverifikasi screenshot `r5f_livetest_stock_days.png`).
+8. **9 soal TWK/TKP lama berpengecoh terlalu jelas + 32 opsi skor-5 TKP berkoma-tiga tidak alami** (`twk-bn-001`, `tkp-ext-pro-04`, `twk-v2-bn-13`, `twk-v2-int-03`, `twk-v2-int-08`, `twk-v2-nas-06`, `twk-v2-nas-13`, `twk-v2-nas-16`, `twk-v2-nas-21`, serta 5 di `pack_dasar_skd_2026.json` + 27 di 6 pack TKP) → seluruhnya ditulis ulang. Pemeriksaan ulang: **`REMAINING CARTOON HITS: 0 []`**, **`REMAINING TKP SCORE-5 COMMA TRIPLETS: 0 []`**.
+9. **Tangkapan kritis build/cache di emulator**: race daemon Gradle sempat menyebabkan `hiltJavaCompileDebug` tidak sinkron (`NoClassDefFoundError: SkdMasterApp_GeneratedInjector`). Diatasi tuntas dengan **`clean assembleDebug --no-build-cache`**, diverifikasi via `dexdump` (`SkdMasterApp_GeneratedInjector` ada di `classes3.dex`), dan diuji hidup di `Pixel_7_Pro` (**`LaunchState: COLD`, Logcat 0 crash**).
+
+### Skor `checkBank` Final Pasca Audit #2
+- `ADAPTASI_TIK` `3,552` | `ANTI_RADIKALISME` `3,483` | `JEJARING_KERJA` `3,345` | `PELAYANAN_PUBLIK` `2,310` | `PROFESIONALISME` `3,138` | `SOSIAL_BUDAYA` `3,448`
+- `BAHASA_INDONESIA` `0,185` | `BELA_NEGARA` `0,323` | `EMPAT_KONSENSUS` `0,258` | `INTEGRITAS` `0,323` | `NASIONALISME` `0,323` | 7 TIU statis `0,000`
+- **47/47 generator & template PASS**, C12 `'+ -'` = 0, meta-test `5/5`, **37.338 variasi unik TIU**.

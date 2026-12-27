@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch4",
   "title": "Paket TKP Lengkap V2 — Bagian 4 (Profesionalisme & Anti Radikalisme)",
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "tkp-v2-pro-09",
@@ -347,7 +347,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Video tak disebar, konteks ditelaah, bahaya adu domba diurai.",
+          "text": "Kiriman tidak diteruskan sembari mengulas bahaya adu domba.",
           "score": 5
         },
         {
@@ -757,7 +757,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Buku ditarik dari rak, dicatat, dikirim ke pimpinan unit.",
+          "text": "Buku dicatat setelah ditarik untuk diserahkan ke pimpinan.",
           "score": 5
         },
         {
@@ -921,7 +921,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Program didukung, perizinan dibantu, staf ikut terlibat.",
+          "text": "Perizinan program dibantu supaya staf dapat ikut terlibat.",
           "score": 5
         },
         {
@@ -962,7 +962,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Bukti disimpan, komentar ditutup aturan, rekan diberi tahu.",
+          "text": "Bukti disimpan sewaktu komentar ditutup sesuai aturan unit.",
           "score": 5
         },
         {

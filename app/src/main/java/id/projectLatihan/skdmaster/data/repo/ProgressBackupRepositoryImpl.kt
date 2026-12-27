@@ -427,6 +427,10 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                 mistakesToInsert.chunked(BATCH_SIZE).forEach { chunk ->
                     database.mistakeEntryDao().upsertAll(chunk)
                 }
+                if (payload.schemaVersion >= 2) {
+                    database.questionDao().deleteNonAssetQuestions()
+                    database.packDao().deleteNonAssetPacks()
+                }
                 if (payload.packs.isNotEmpty()) {
                     database.packDao().upsertAll(
                         payload.packs.map { p ->

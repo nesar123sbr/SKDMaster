@@ -133,6 +133,7 @@ interface AttemptRepository {
         scope: LiveTestScope,
         useVisualImpairmentDuration: Boolean,
         onlyReviewed: Boolean = false,
+        dailyTargetQuestions: Int = 20,
     ): LiveTestAvailability
     suspend fun startLiveTestAttempt(
         scope: LiveTestScope,

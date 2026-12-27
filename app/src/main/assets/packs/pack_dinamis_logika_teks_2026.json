@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_dinamis_logika_teks_2026",
   "title": "Paket Dinamis Logika, TWK Fakta & TKP Variasi 2026",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "tiu-sil-gen-01",
@@ -649,7 +649,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Konten dilewati, aduan dikirim kanal, pesan damai dibagi.",
+          "text": "Narasi damai disuarakan usai aduan masuk ke kanal resmi.",
           "score": 5
         },
         {

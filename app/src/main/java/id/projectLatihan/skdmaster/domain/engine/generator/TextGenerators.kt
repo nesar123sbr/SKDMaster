@@ -85,7 +85,7 @@ class TwkFactGenerator(
             options = options,
             explanation = "${target.subject} memiliki ${target.attribute}: ${target.value}. (${target.sourceNote})",
             sourceNote = target.sourceNote,
-            reviewed = target.verified,
+            reviewed = false,
         )
     }
 
@@ -116,7 +116,7 @@ class TwkFactGenerator(
             options = options,
             explanation = "\"${target.value}\" merupakan ${target.attribute} dari ${target.subject}. (${target.sourceNote})",
             sourceNote = target.sourceNote,
-            reviewed = target.verified,
+            reviewed = false,
         )
     }
 
@@ -145,7 +145,7 @@ class TwkFactGenerator(
             options = options,
             explanation = "\"$wrongItem\" bukan bagian dari $groupLabel, sedangkan keempat pernyataan lainnya merupakan bagian sah dari $groupLabel.",
             sourceNote = peers.first().sourceNote,
-            reviewed = peers.all { it.verified },
+            reviewed = false,
         )
     }
 }
@@ -269,7 +269,7 @@ class BahasaIndonesiaGenerator(
             options = options,
             explanation = item.reason,
             sourceNote = "EYD / KBBI",
-            reviewed = true,
+            reviewed = false,
         )
     }
 

@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_twk_bela_negara_v2",
   "title": "Paket TWK V2 — Bela Negara",
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "twk-v2-bn-01",
@@ -526,7 +526,7 @@
         },
         {
           "id": "d",
-          "text": "Membatasi pergaulan dengan pihak berpandangan beda.",
+          "text": "Menyerahkan dialog warga kepada panitia setempat.",
           "score": 0
         },
         {

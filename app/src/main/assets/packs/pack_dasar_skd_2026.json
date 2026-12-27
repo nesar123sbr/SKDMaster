@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_dasar_skd_2026",
   "title": "Paket Dasar SKD 2026",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "twk-nas-001",
@@ -264,7 +264,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Menunggu konflik bersenjata terbuka sebelum ikut bakti.",
+          "text": "Menunggu arahan latihan cadangan dari instansi pertahanan.",
           "score": 0
         },
         {
@@ -274,17 +274,17 @@
         },
         {
           "id": "c",
-          "text": "Membentuk regu jaga mandiri di luar izin aparat setempat.",
+          "text": "Mengikuti kegiatan sosial warga bila diminta ketua lingkungan.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Menutup akses perdagangan barang lintas negara sejak dini.",
+          "text": "Memfokuskan kajian pertahanan khusus bagi isu perbatasan laut.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Menyiarkan dokumen sensitif negara agar cepat dibaca publik.",
+          "text": "Mengutamakan pengadaan alutsista luar negeri pada masa damai.",
           "score": 0
         }
       ],
@@ -1581,27 +1581,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Keluhan disimak tenang, berkas dicek, jadwal jelas.",
+          "text": "Keluhan disimak tenang sebelum status berkas diperiksa pasti.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Pemohon diminta mereda sebelum berkas di sistem dicek.",
+          "text": "Pemohon diminta tenang lebih dulu sebelum data berkas dicek.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Antrean bagian belakang disebut sebab keterlambatan.",
+          "text": "Alur antrean sebelumnya dijelaskan sebagai pemicu keterlambatan.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Kotak saran ditunjuk tanpa pengecekan berkas langsung.",
+          "text": "Nomor pengaduan layanan dicatat pada lembar masukan petugas.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Nada tegas disampaikan bahwa petugas bekerja optimal.",
+          "text": "Penjelasan singkat disampaikan bahwa petugas tetap bekerja baik.",
           "score": 1
         }
       ],
@@ -1916,27 +1916,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Tautan dilewati, asal diulas, kabar diberi ke TI.",
+          "text": "Tautan dilewati sembari pengirimnya diteruskan ke tim TI.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Surel dihapus langsung tanpa kabar ke rekan lain.",
+          "text": "Surel dihapus dari kotak masuk pribadi agar rapi terkelola.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Pengirim dibalas memastikan asal perintah atasan.",
+          "text": "Pengirim dibalas singkat memastikan maksud perintah tersebut.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Tautan dibuka sekilas cek tampilan tanpa isi sandi.",
+          "text": "Tautan dibuka sekilas mengamati tampilannya di peramban aman.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Sandi akun diberi dini agar tugas tak tertunda.",
+          "text": "Balasan dikirim menanyakan batas waktu pengisian formulir itu.",
           "score": 1
         }
       ],
@@ -1998,27 +1998,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Skala ditata, jadwal disusun, progres dibagi.",
+          "text": "Prioritas ditata rapi dengan jadwal pengerjaan yang terukur.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Dua tugas digarap bergantian gesit hingga sore.",
+          "text": "Kedua tugas digarap bergantian secara konsisten hingga sore.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Tugas termudah kelar dulu tanpa kabar tugas lain.",
+          "text": "Tugas paling ringkas diselesaikan dahulu sebelum tugas kedua.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Satu tugas dialih ke meja sebelah tanpa izin bos.",
+          "text": "Porsi ringan dibagi kepada rekan meja sesuai kesediaan kerja.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Satu tugas dilepas melihat beban lampau batas.",
+          "text": "Jadwal selesai tugas kedua diusulkan mundur pada hari esok.",
           "score": 1
         }
       ],
@@ -2039,27 +2039,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Galat diakui, revisi dikirim, cek diperbaiki.",
+          "text": "Kekeliruan diakui terbuka disertai berkas revisi yang rapi.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Revisi dikirim surel tanpa alasan galat itu.",
+          "text": "Berkas revisi dikirim ulang melalui surel ke penerima utama.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Tanggapan atasan ditunggu sebelum data diubah.",
+          "text": "Tanggapan penerima ditunggu sebelum perbaikan angka dikirim.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Berkas di folder bersama disunting senyap saja.",
+          "text": "Berkas pada folder bersama diperbarui ulang secara bertahap.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Sumber bidang lain disorot guna jaga reputasi.",
+          "text": "Rincian angka pembanding dirangkum guna kajian tim internal.",
           "score": 1
         }
       ],
@@ -2080,27 +2080,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Masukan diambil, cara dilatih, ulasan dimohon.",
+          "text": "Masukan dicatat saksama guna latihan paparan sesi berikutnya.",
           "score": 5
         },
         {
           "id": "b",
-          "text": "Catatan evaluasi disimpan bagi sesi berikut.",
+          "text": "Catatan evaluasi disimpan rapi sebagai pengingat kerja pribadi.",
           "score": 4
         },
         {
           "id": "c",
-          "text": "Rekan mahir diminta mengganti paparan rapat utama.",
+          "text": "Rekan satu tim diminta mendampingi sesi paparan rapat utama.",
           "score": 3
         },
         {
           "id": "d",
-          "text": "Waktu siap mepet diulas pada sesi evaluasi.",
+          "text": "Keterbatasan waktu persiapan diulas ulang pada forum evaluasi.",
           "score": 2
         },
         {
           "id": "e",
-          "text": "Catatan dilewati sebab naskah teks lengkap.",
+          "text": "Naskah lengkap disiapkan sebagai pegangan peserta rapat utama.",
           "score": 1
         }
       ],

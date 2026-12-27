@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch2",
   "title": "Paket TKP Lengkap V2 — Bagian 2 (Jejaring Kerja & Sosial Budaya)",
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "tkp-v2-jk-09",
@@ -552,7 +552,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Acara dimaklumi, pesan baik disampaikan, parkir tertib.",
+          "text": "Acara dihormati dengan memarkir kendaraan secara tertib.",
           "score": 5
         },
         {
@@ -716,7 +716,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Menu halal, pilihan nabati, label jelas tertera disiapkan.",
+          "text": "Hidangan halal maupun nabati diberi label bahan yang jelas.",
           "score": 5
         },
         {

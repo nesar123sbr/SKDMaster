@@ -554,3 +554,23 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
 - `apksigner verify --print-certs` → SHA-256 sama persis (`bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) antara `rilis\sebelum-v4.apk` dan `rilis\skd-master-r5.apk` (**74.675.499 byte**).
 - Uji emulator `Pixel_7_Pro` (install `-r` di atas R4): auto-submit banner muncul nyata (`"Live Test Sebelumnya Dikumpulkan Otomatis"`), **`Try Out segar tersisa: 3`** (naik dari 2), `Buku Kesalahan (1)`, `1 hari beruntun`, `2 / 20 soal hari ini`, `H-37 hari`, terang/gelap OK (`r5_ltsession_light.png`, `r5_ltsession_dark.png`), Logcat **0 crash/exception** `skdmaster`.
 - **Target yang belum tuntas (jujur)**: `V4-R3.M1` (TWK 151/750, TKP 174/900) dan `V4-R5.M2` (151/1.500, 174/1.800) belum tercapai; sumber PDF/HTML primer belum terunduh (DNS sandbox diblokir); 346/346 soal statis masih `reviewed: false` (menunggu tinjauan manusia); tangkapan ulang layar sesi aktif Live Test (bilah bawah 3 tombol) akan terlihat langsung saat pengguna memulai Try Out baru.
+
+---
+
+## V4 R5 Audit #2 — Perbaikan 8 Bug & Kekurangan Tambahan + Rebuild Bersih `--no-build-cache` (SELESAI)
+
+### Yang Diperbaiki
+- **`TextGenerators.kt`**: menghapus `reviewed = true` / `reviewed = target.verified` → seluruhnya `reviewed = false`.
+- **`QuestionResolutionService.kt`**: meneruskan `verificationLevel` & status `reviewed` secara terpusat ke `ResolvedQuestion`.
+- **`LessonRepositoryImpl.kt`**: menyalin `familyId`, `conceptId`, `sealedForTryOut`, `verificationLevel` pada `QuestionEntity.toStored()`.
+- **`SettingsSections.kt`**: menampilkan **`2 Feb 2027 (bawaan)`** (bukan `"Belum diatur"`).
+- **`AttemptRepositoryImpl.kt`**: menghapus fungsi mati `recordQuestionMemory`.
+- **`ProgressBackupRepositoryImpl.kt` + `Daos.kt`**: menghapus paket/soal non-asset lama sebelum restore `v2` (`ASSET:%` tetap aman).
+- **`LiveTestComposer.kt` + `LiveTestHubViewModel.kt` + `LiveTestScreen.kt`**: menambah kartu **`Perkiraan Stok per Submateri (Hari)`** (Bagian 10 `TUGAS_V4.md`).
+- **Bank soal**: menulis ulang 9 item TWK/TKP berpengecoh terlalu jelas + 32 opsi skor-5 TKP berkoma-tiga → **`0` temuan** pengecoh kartun & **`0` temuan** koma-tiga TKP skor-5.
+- **Tangkapan build/DEX di emulator**: crash `NoClassDefFoundError: SkdMasterApp_GeneratedInjector` akibat cache Gradle bentrok berhasil terdeteksi saat uji hidup, lalu diatasi tuntas dengan **`clean assembleDebug --no-build-cache`** + verifikasi `dexdump` (`classes3.dex`) + uji hidup `Pixel_7_Pro` (`COLD` 7,1 dtk, Logcat 0 crash).
+
+### Bukti Final Audit #2
+- `clean assembleDebug --no-build-cache`: **BUILD SUCCESSFUL in 1m 15s** (43/43 executed), `rilis\skd-master-r5.apk` (**72.884.368 byte**, SHA-256 sama persis dengan `sebelum-v4.apk`).
+- `testDebugUnitTest` (**91/91**), `lintDebug` (**0 error**, 94 warning, 2 hint), `checkBank` (**18/18 statis + 47/47 dinamis + 5/5 meta-test + 37.338 variasi TIU**), `verify_source_quotes.py` (**3/3 OK**).
+- Screenshot terverifikasi: `r5f_settings_default_date.png` (`2 Feb 2027 (bawaan)`) & `r5f_livetest_stock_days.png` (`Pelayanan Publik: 28 soal statis (~19 hari)`, dll.). Logcat **0 crash**.

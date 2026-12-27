@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_twk_nasionalisme_v2",
   "title": "Paket TWK V2 — Nasionalisme",
-  "version": 2,
+  "version": 3,
   "questions": [
     {
       "id": "twk-v2-nas-01",
@@ -229,22 +229,22 @@
         },
         {
           "id": "b",
-          "text": "Menutup akses inovasi teknologi asing demi kemurnian tradisi.",
+          "text": "Menyesuaikan tradisi daerah sepenuhnya mengikuti selera global.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Meninggalkan warisan adat daerah agar cocok dengan tren dunia.",
+          "text": "Memelihara kesenian lokal khusus dalam lingkup komunitas adat.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Mencemooh budaya negara lain di ruang digital demi rasa bangga.",
+          "text": "Mengkaji budaya global sebatas kepentingan akademik kampus.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Membatasi pergaulan lintas bangsa supaya terhindar nilai baru.",
+          "text": "Mengutamakan tren hiburan dunia pada promosi wisata daerah.",
           "score": 0
         }
       ],
@@ -516,7 +516,7 @@
         },
         {
           "id": "b",
-          "text": "Persaingan kerja kota besar yang padat pelamar bisa dihindari.",
+          "text": "Pemerataan tenaga kerja nasional terfokus pada wilayah pulau.",
           "score": 0
         },
         {
@@ -531,7 +531,7 @@
         },
         {
           "id": "e",
-          "text": "Wilayah terpencil menjadi tempat singgah tanpa program kerja.",
+          "text": "Pengembangan karier profesi terpusat pada penugasan tahunan.",
           "score": 0
         }
       ],
@@ -639,22 +639,22 @@
         },
         {
           "id": "b",
-          "text": "Dominasi atas negara tetangga untuk bukti kebesaran nasional.",
+          "text": "Kebijakan perdagangan protektif demi kemandirian penuh bangsa.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Pengurangan hak asasi demi ambisi kelompok mayoritas negara.",
+          "text": "Penguatan pengaruh budaya nasional pada kawasan regional luas.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Ketertutupan dari kerja sama perdamaian beserta misi global.",
+          "text": "Penyelarasan hukum nasional mengikuti konvensi internasional.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Pembatasan ruang pertukaran ilmu para akademisi lintas negara.",
+          "text": "Pemisahan kepentingan ekonomi dalam negeri dari isu regional.",
           "score": 0
         }
       ],
@@ -844,22 +844,22 @@
         },
         {
           "id": "b",
-          "text": "Ketertutupan terhadap kaidah ilmiah global di riset terapan.",
+          "text": "Penyelarasan riset kampus mengikuti standar publikasi global.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Penerapan alat mahal yang sulit dirawat masyarakat pedesaan.",
+          "text": "Penerapan teknologi modern terpusat pada sentra industri kota.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Pemusatan riset khusus bagi publikasi tanpa manfaat lapangan.",
+          "text": "Pengembangan inovasi daerah berbasis kerja sama pihak swasta.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Pergantian tenaga kerja lokal tanpa program pelatihan terpadu.",
+          "text": "Pelatihan teknis pertanian diarahkan bagi pengelola koperasi.",
           "score": 0
         }
       ],

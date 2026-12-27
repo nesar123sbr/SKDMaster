@@ -303,6 +303,7 @@
     <string name="settings_daily_target_chip_fmt">%1$d soal</string>
     <string name="settings_exam_date_label">Tanggal Ujian SKD</string>
     <string name="settings_exam_date_unset">Belum diatur</string>
+    <string name="settings_exam_date_default_fmt">%1$s (bawaan)</string>
     <string name="settings_exam_date_pick">Pilih Tanggal</string>
     <string name="settings_exam_date_clear">Hapus</string>
     <string name="settings_only_reviewed_title">Hanya soal yang sudah ditinjau</string>
@@ -381,4 +382,8 @@
     <string name="settings_auto_backup_unset">Belum diatur. Pilih folder agar skd_master_auto_backup.json diperbarui tiap selesai sesi.</string>
     <string name="settings_auto_backup_active">Aktif: cadangan otomatis diperbarui setiap selesai sesi ke skd_master_auto_backup.json.</string>
     <string name="settings_auto_backup_pick">Pilih Folder</string>
+    <string name="livetest_stock_days_title">Perkiraan Stok per Submateri (Hari)</string>
+    <string name="livetest_stock_days_desc_fmt">Dihitung pada target %1$d soal/hari (rata-rata lintas 21 submateri). Yang paling tipis tampil di atas.</string>
+    <string name="livetest_stock_days_row_fmt">%1$s: %2$d soal statis (~%3$.0f hari)</string>
+    <string name="livetest_stock_days_dyn_fmt">%1$s: dinamis (ribuan variasi)</string>
 </resources>

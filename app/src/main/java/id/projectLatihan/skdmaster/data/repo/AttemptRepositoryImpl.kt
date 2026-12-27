@@ -426,6 +426,7 @@ class AttemptRepositoryImpl @Inject constructor(
         scope: LiveTestScope,
         useVisualImpairmentDuration: Boolean,
         onlyReviewed: Boolean,
+        dailyTargetQuestions: Int,
     ): LiveTestAvailability = withContext(dispatchers.io) {
         questionRepository.ensureBundledPacksLoaded()
         val eligible = questionRepository.getEligibleQuestions(onlyReviewed = onlyReviewed)
@@ -436,6 +437,7 @@ class AttemptRepositoryImpl @Inject constructor(
             eligibleQuestions = eligible,
             useVisualImpairmentDuration = useVisualImpairmentDuration,
             permanentlyExposedKeys = exposedKeys,
+            dailyTargetQuestions = dailyTargetQuestions,
         )
     }
 
@@ -832,48 +834,6 @@ class AttemptRepositoryImpl @Inject constructor(
                 lastSeenAt = row.lastSeenAt,
             )
         }
-
-    private suspend fun recordQuestionMemory(
-        resolvedQuestions: List<ResolvedQuestion>,
-        eligibleStaticIdsBySub: Map<String, List<String>>,
-        prevDeckSeenIds: Set<String>,
-        recordStaticDeck: Boolean,
-        currentSessionSeq: Int,
-        nowEpochMs: Long,
-    ) {
-        val memoryDao = database.questionMemoryDao()
-        val dynamicVariations = resolvedQuestions
-            .filter { it.kind != QuestionKind.STATIC }
-            .map { q ->
-                SeenVariationEntity(
-                    fingerprint = q.variationFingerprint(),
-                    questionId = q.questionId,
-                    subCategory = q.subCategory.name,
-                    lastSessionSeq = currentSessionSeq,
-                    lastSeenAt = nowEpochMs,
-                )
-            }
-        if (dynamicVariations.isNotEmpty()) {
-            memoryDao.upsertSeenVariations(dynamicVariations)
-        }
-
-        if (!recordStaticDeck) return
-        val drawnStaticBySub = resolvedQuestions
-            .filter { it.kind == QuestionKind.STATIC }
-            .groupBy { it.subCategory.name }
-
-        // Permanent anti-repeat (V4 Section 7): NEVER silently clear/reset the deck cycle!
-        for ((subName, drawn) in drawnStaticBySub) {
-            val drawnIds = drawn.map { it.questionId }.toSet()
-            if (drawnIds.isNotEmpty()) {
-                memoryDao.upsertDeckSeen(
-                    drawnIds.map { qid ->
-                        QuestionDeckSeenEntity(subName, qid, nowEpochMs)
-                    },
-                )
-            }
-        }
-    }
 
     private suspend fun loadStatSnapshots(): Map<String, QuestionStatSnapshot> =
         database.questionStatDao().getAll().associate { s ->

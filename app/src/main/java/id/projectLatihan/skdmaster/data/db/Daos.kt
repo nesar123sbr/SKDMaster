@@ -110,6 +110,9 @@ interface QuestionDao {
 
     @Query("DELETE FROM questions WHERE packId = :packId")
     suspend fun deleteByPack(packId: String)
+
+    @Query("DELETE FROM questions WHERE packId IN (SELECT packId FROM packs WHERE source NOT LIKE 'ASSET:%') OR packId LIKE 'ai-%'")
+    suspend fun deleteNonAssetQuestions()
 }
 
 data class QuestionMetaRow(
@@ -164,6 +167,9 @@ interface PackDao {
 
     @Query("DELETE FROM packs WHERE packId = :packId")
     suspend fun delete(packId: String)
+
+    @Query("DELETE FROM packs WHERE source NOT LIKE 'ASSET:%'")
+    suspend fun deleteNonAssetPacks()
 }
 
 @Dao

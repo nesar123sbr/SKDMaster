@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_lengkap_2026",
   "title": "Paket Pendalaman TKP SKD 2026",
-  "version": 4,
+  "version": 5,
   "questions": [
     {
       "id": "tkp-ext-pel-01",
@@ -26,7 +26,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Hambatan digeser, akses dibuka, jalur landai dirapi.",
+          "text": "Barang penghalang digeser supaya akses kembali terbuka.",
           "score": 5
         },
         {
@@ -108,7 +108,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Saran dicatat, titik lambat dikaji, usul dikirim.",
+          "text": "Titik hambatan dikaji untuk menyusun usul perbaikan.",
           "score": 5
         },
         {
@@ -238,7 +238,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Pengurus dipetakan, usul didengar, peran dibuat.",
+          "text": "Pembagian peran diatur seusai menyerap aspirasi.",
           "score": 5
         },
         {
@@ -319,7 +319,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ikhtisar dirakit, sesi buka, praktik dipandu.",
+          "text": "Ikhtisar ajar dipakai saat memandu simulasi.",
           "score": 5
         },
         {
@@ -360,7 +360,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Sajian disambut, dicoba sebatas pantang, diapresiasi.",
+          "text": "Sajian dicicipi dengan hormat sesuai batas pantang.",
           "score": 5
         },
         {
@@ -565,7 +565,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Kamera mati, jaringan cadang aktif, bahan dibagi.",
+          "text": "Koneksi cadangan dipakai supaya bahan tetap dibagi.",
           "score": 5
         },
         {
@@ -654,7 +654,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Catatan rilis disimak, menu dijajal, kiat dibagi.",
+          "text": "Panduan rilis dikaji untuk berbagi kiat ke rekan.",
           "score": 5
         },
         {
@@ -736,7 +736,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Aturan dibaca, senior dirangkul, target dibuat.",
+          "text": "Pedoman dikaji bersama rekan demi target baru.",
           "score": 5
         },
         {
@@ -833,7 +833,7 @@
         },
         {
           "id": "d",
-          "text": "Nilai dibuat ketat sengaja guna cegah isu memihak.",
+          "text": "Nilai dibuat ketat sengaja supaya tampak netral.",
           "score": 2
         },
         {
@@ -859,7 +859,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ajakan tak diikuti, hadir khidmat, makna diulas.",
+          "text": "Tetap hadir khidmat sembari mengulas maknanya.",
           "score": 5
         },
         {
@@ -900,7 +900,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Selebaran diamankan; dikirimkan tim keamanan.",
+          "text": "Selebaran diamankan ke petugas keamanan resmi.",
           "score": 5
         },
         {
@@ -982,7 +982,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Bincang lintas iman moderasi digelar.",
+          "text": "Forum dialog lintas iman turut digelar.",
           "score": 5
         },
         {

@@ -385,6 +385,43 @@ fun LiveTestScreen(
                     }
                 }
             }
+
+            if (avail != null && avail.thinnestStockDays.isNotEmpty()) {
+                item {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.livetest_stock_days_title),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = stringResource(R.string.livetest_stock_days_desc_fmt, state.dailyTargetQuestions),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            avail.thinnestStockDays.take(6).forEach { info ->
+                                val line = if (info.hasDynamic) {
+                                    stringResource(R.string.livetest_stock_days_dyn_fmt, info.subCategory.displayTitle)
+                                } else {
+                                    stringResource(
+                                        R.string.livetest_stock_days_row_fmt,
+                                        info.subCategory.displayTitle,
+                                        info.freshStaticCount,
+                                        info.estimatedDays,
+                                    )
+                                }
+                                Text(
+                                    text = line,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

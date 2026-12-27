@@ -170,7 +170,10 @@ internal fun ExamAndTargetSettingsCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = formattedDate ?: stringResource(R.string.settings_exam_date_unset),
+                    text = formattedDate ?: stringResource(
+                        R.string.settings_exam_date_default_fmt,
+                        formatEpochDayId(UserPreferences.DEFAULT_EXAM_DATE_EPOCH_DAY),
+                    ),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.weight(1f),
                 )

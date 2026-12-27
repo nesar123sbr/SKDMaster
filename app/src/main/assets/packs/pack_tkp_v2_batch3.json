@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch3",
   "title": "Paket TKP Lengkap V2 — Bagian 3 (Adaptasi TIK & Profesionalisme)",
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "tkp-v2-tik-01",
@@ -306,7 +306,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Risiko privasi diingatkan, data warga disaring, angka dicek ulang.",
+          "text": "Rekan diingatkan menyaring data warga sebelum angka dicek ulang.",
           "score": 5
         },
         {
@@ -429,7 +429,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Aturan nama folder disusun, indeks dirangkai, penataan dicicil rekan.",
+          "text": "Format penamaan bersama indeks arsip disusun bertahap dengan rekan.",
           "score": 5
         },
         {
@@ -634,7 +634,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Audio video dites, sinyal cadangan disiapkan, ruang rapat dibuka awal.",
+          "text": "Jaringan cadangan dipersiapkan ketika menguji perangkat sejak awal.",
           "score": 5
         },
         {

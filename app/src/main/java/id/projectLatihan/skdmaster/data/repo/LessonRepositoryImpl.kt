@@ -230,5 +230,9 @@ private fun QuestionEntity.toStored(json: Json): StoredQuestion? {
         reviewed = reviewed,
         active = active,
         reportedWrong = reportedWrong,
+        familyId = familyId,
+        conceptId = conceptId,
+        sealedForTryOut = sealedForTryOut,
+        verificationLevel = verificationLevel,
     )
 }

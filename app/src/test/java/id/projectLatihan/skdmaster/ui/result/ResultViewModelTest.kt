@@ -289,6 +289,7 @@ private class FakeResultAttemptRepo(
         scope: LiveTestScope,
         useVisualImpairmentDuration: Boolean,
         onlyReviewed: Boolean,
+        dailyTargetQuestions: Int,
     ): LiveTestAvailability = error("unused")
     override suspend fun startLiveTestAttempt(
         scope: LiveTestScope,

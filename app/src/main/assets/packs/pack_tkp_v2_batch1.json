@@ -3,7 +3,7 @@
   "syllabus": "2026",
   "packId": "pack_tkp_v2_batch1",
   "title": "Paket TKP Lengkap V2 — Bagian 1 (Pelayanan Publik & Jejaring Kerja)",
-  "version": 4,
+  "version": 5,
   "questions": [
     {
       "id": "tkp-v2-pel-01",
@@ -265,7 +265,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Letak berkas dilacak, proses dikebut, kabar disampaikan kembali ke warga.",
+          "text": "Posisi berkas ditelusuri supaya kemajuannya dikabarkan pada pemohon.",
           "score": 5
         },
         {
@@ -306,7 +306,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Ventilasi disetel lebar, kipas ditambah, laju pemeriksaan dipercepat.",
+          "text": "Ventilasi dibuka dengan kipas tambahan agar proses layanan tetap lancar.",
           "score": 5
         },
         {
@@ -347,7 +347,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Warga disapa, dibimbing urus mandiri, penjaga gedung turut dikabari.",
+          "text": "Pemohon dipandu mengurus berkas sendiri sembari mengabari petugas jaga.",
           "score": 5
         },
         {
@@ -552,7 +552,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Istilah sederhana, bagan gambar, bantuan rekan fasih disiapkan utuh.",
+          "text": "Bagan gambar dipakai bersama bantuan rekan fasih guna memandu pengunjung.",
           "score": 5
         },
         {
@@ -593,7 +593,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Dinas tujuan diuraikan, alamat ditulis rapi, papan arah pun diajukan.",
+          "text": "Alamat dinas tujuan dituliskan sembari mengusulkan papan petunjuk baru.",
           "score": 5
         },
         {
