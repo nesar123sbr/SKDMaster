@@ -574,3 +574,17 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
 - `clean assembleDebug --no-build-cache`: **BUILD SUCCESSFUL in 1m 15s** (43/43 executed), `rilis\skd-master-r5.apk` (**72.884.368 byte**, SHA-256 sama persis dengan `sebelum-v4.apk`).
 - `testDebugUnitTest` (**91/91**), `lintDebug` (**0 error**, 94 warning, 2 hint), `checkBank` (**18/18 statis + 47/47 dinamis + 5/5 meta-test + 37.338 variasi TIU**), `verify_source_quotes.py` (**3/3 OK**).
 - Screenshot terverifikasi: `r5f_settings_default_date.png` (`2 Feb 2027 (bawaan)`) & `r5f_livetest_stock_days.png` (`Pelayanan Publik: 28 soal statis (~19 hari)`, dll.). Logcat **0 crash**.
+
+---
+
+## Pabrik Soal R5 Batch 2 & Batch 3 (+120 Soal Baru → Total 466 Statis, Try Out Segar 5)
+
+- **Batch 2 (`e1c0024`, +60 soal)**: `pack_twk_r5_batch2.json` (+30 TWK: 8 BI, 6 NAS, 6 INT, 5 BN, 5 EK) & `pack_tkp_r5_batch2.json` (+30 TKP: 6 PEL/PRO/RAD, 4 JK/SB/TIK). Try Out segar naik `3 → 4`.
+- **Batch 3 (+60 soal)**: `pack_twk_r5_batch3.json` (+30 TWK: 6/submateri) & `pack_tkp_r5_batch3.json` (+30 TKP: 5/submateri). Try Out segar naik **`4 → 5`**.
+- **Standar mutu seluruh 120 soal baru**: `reviewed: false`, `verificationLevel: "UNVERIFIED"`, kunci `a..e` rata 6-6-6-6-6 per pack, spread panjang ≤ 8 karakter, **0** koma-tiga, **0** konjungsi/kata mutlak/negatif/kata kunci TKP/pengecoh kartun, **0** duplikat lintas seluruh bank.
+- **Stok statis saat ini (`466` item + `63` entri dinamis = `529` item)**:
+  - **TWK = 211** (`NASIONALISME 43`, `INTEGRITAS 43`, `BELA_NEGARA 42`, `EMPAT_KONSENSUS 42`, `BAHASA_INDONESIA 41`) + 26 fakta + 152 data bahasa.
+  - **TKP = 234** (`PELAYANAN_PUBLIK 40`, `PROFESIONALISME 40`, `ANTI_RADIKALISME 40`, `JEJARING_KERJA 38`, `SOSIAL_BUDAYA 38`, `ADAPTASI_TIK 38`).
+  - **TIU = 21 statis** + **37.338 variasi unik** (10 generator).
+- **Bukti gerbang penuh Batch 3**: `assembleDebug testDebugUnitTest lintDebug checkBank` → **BUILD SUCCESSFUL in 1m 27s** (**91/91 unit test**, `lintDebug` 0 error, `checkBank` **18/18 statis PASS** — `BAHASA_INDONESIA 0,122`, `BELA_NEGARA 0,286`, `EMPAT_KONSENSUS 0,310`, `INTEGRITAS/NASIONALISME 0,326`, `PROFESIONALISME 3,225`, `ADAPTASI_TIK 3,395`, `PELAYANAN_PUBLIK 3,400`, `JEJARING_KERJA 3,421`, `ANTI_RADIKALISME 3,450`, `SOSIAL_BUDAYA 3,526`, 7 TIU `0,000` — **47/47 dinamis PASS**, meta-test **5/5**, **37.338 variasi TIU**). `rilis\skd-master-r5.apk` diperbarui (`72.942.777` byte).
+- **Target tersisa**: M1 (TWK `211/750`, TKP `234/900`), M2 (TWK `211/1.500`, TKP `234/1.800`), serta verifikasi ganda AI/sumber primer & tinjauan manusia.

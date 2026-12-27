@@ -7,17 +7,17 @@
     "M2": { "twkTarget": 1500, "tkpTarget": 1800, "perSubMin": 250, "achieved": false }
   },
   "acceptedStaticCounts": {
-    "NASIONALISME": 37,
-    "INTEGRITAS": 37,
-    "BELA_NEGARA": 36,
-    "EMPAT_KONSENSUS": 36,
-    "BAHASA_INDONESIA": 35,
-    "PELAYANAN_PUBLIK": 35,
-    "JEJARING_KERJA": 33,
-    "SOSIAL_BUDAYA": 33,
-    "ADAPTASI_TIK": 33,
-    "PROFESIONALISME": 35,
-    "ANTI_RADIKALISME": 35
+    "NASIONALISME": 43,
+    "INTEGRITAS": 43,
+    "BELA_NEGARA": 42,
+    "EMPAT_KONSENSUS": 42,
+    "BAHASA_INDONESIA": 41,
+    "PELAYANAN_PUBLIK": 40,
+    "JEJARING_KERJA": 38,
+    "SOSIAL_BUDAYA": 38,
+    "ADAPTASI_TIK": 38,
+    "PROFESIONALISME": 40,
+    "ANTI_RADIKALISME": 40
   },
   "acceptedGeneratorCounts": {
     "SILOGISME": 13,
@@ -54,10 +54,12 @@
     { "batch": "R5-TKP-BATCH1", "accepted": 30, "notes": "pack_tkp_r5_batch1.json (5/submateri, isu ASN modern, 0 duplikat)" },
     { "batch": "R5-LEGACY-POLISH", "accepted": 54, "notes": "22 BELA_NEGARA (0.387->0.258), 16 PELAYANAN_PUBLIK (3.966->2.724), 16 PROFESIONALISME (3.793->3.000)" },
     { "batch": "R5-TWK-BATCH2", "accepted": 30, "notes": "pack_twk_r5_batch2.json (8 BI, 6 NAS, 6 INT, 5 BN, 5 EK; 0 duplikat; checkBank PASS)" },
-    { "batch": "R5-TKP-BATCH2", "accepted": 30, "notes": "pack_tkp_r5_batch2.json (6 PEL/PRO/RAD, 4 JK/SB/TIK; 0 koma, 0 duplikat; Try Out segar 3->4; checkBank PASS)" }
+    { "batch": "R5-TKP-BATCH2", "accepted": 30, "notes": "pack_tkp_r5_batch2.json (6 PEL/PRO/RAD, 4 JK/SB/TIK; 0 koma, 0 duplikat; Try Out segar 3->4; checkBank PASS)" },
+    { "batch": "R5-TWK-BATCH3", "accepted": 30, "notes": "pack_twk_r5_batch3.json (6/submateri, 0 duplikat, BI clf=0.122; checkBank PASS)" },
+    { "batch": "R5-TKP-BATCH3", "accepted": 30, "notes": "pack_tkp_r5_batch3.json (5/submateri, 0 koma, 0 duplikat; Try Out segar 4->5; checkBank PASS)" }
   ],
   "nextBatch": {
-    "stage": "R5_BATCH3_TOWARD_M1",
-    "target": "Lanjutkan pabrik soal batch 3 (TWK 181->211, TKP 204->234, Try Out segar 4->5) menuju M1 (750/900)"
+    "stage": "R5_BATCH4_TOWARD_M1",
+    "target": "Lanjutkan pabrik soal batch 4+ (saat ini TWK 211/750, TKP 234/900, Try Out segar 5) dengan fokus submateri tertipis (JEJARING_KERJA/SOSIAL_BUDAYA/ADAPTASI_TIK=38, BAHASA_INDONESIA=41)"
   }
 }
