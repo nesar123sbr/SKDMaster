@@ -1,5 +1,6 @@
 package id.projectLatihan.skdmaster.domain.scoring
 
+import id.projectLatihan.skdmaster.core.SkdConfig
 import id.projectLatihan.skdmaster.core.ThresholdRule
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.SubCategory
@@ -42,15 +43,33 @@ data class AttemptScoreSummary(
     val passedTiu: Boolean,
     val passedTkp: Boolean,
     val passedTotal: Boolean,
+    val thresholdEvaluated: Boolean = true,
     val subCategoryStats: List<SubCategoryScoreStats>,
     val totalTimeSpentMs: Long,
 )
 
 object SkdScorer {
 
+    fun isFullSkdAttempt(
+        items: List<AttemptItemRecord>,
+        config: SkdConfig? = null,
+    ): Boolean {
+        val expectedTotal = config?.totalQuestions ?: 110
+        if (items.size != expectedTotal) return false
+        val counts = items.groupingBy { it.resolved.category }.eachCount()
+        return if (config != null) {
+            config.categories.all { rule -> (counts[rule.category] ?: 0) == rule.questionCount }
+        } else {
+            (counts[TestCategory.TWK] ?: 0) == 30 &&
+                (counts[TestCategory.TIU] ?: 0) == 35 &&
+                (counts[TestCategory.TKP] ?: 0) == 45
+        }
+    }
+
     fun scoreAttempt(
         items: List<AttemptItemRecord>,
         thresholdRule: ThresholdRule,
+        evaluateThresholds: Boolean = true,
     ): AttemptScoreSummary {
         var scoreTwk = 0
         var scoreTiu = 0
@@ -112,11 +131,12 @@ object SkdScorer {
         }
 
         val total = scoreTwk + scoreTiu + scoreTkp
-        val passedTwk = thresholdRule.minTwk?.let { scoreTwk >= it } ?: true
-        val passedTiu = thresholdRule.minTiu?.let { scoreTiu >= it } ?: true
-        val passedTkp = thresholdRule.minTkp?.let { scoreTkp >= it } ?: true
-        val passedTotal = thresholdRule.minTotal?.let { total >= it } ?: true
-        val passed = passedTwk && passedTiu && passedTkp && passedTotal
+        val thresholdEvaluated = evaluateThresholds && thresholdRule.hasFixedThresholds
+        val passedTwk = thresholdEvaluated && (thresholdRule.minTwk?.let { scoreTwk >= it } ?: true)
+        val passedTiu = thresholdEvaluated && (thresholdRule.minTiu?.let { scoreTiu >= it } ?: true)
+        val passedTkp = thresholdEvaluated && (thresholdRule.minTkp?.let { scoreTkp >= it } ?: true)
+        val passedTotal = thresholdEvaluated && (thresholdRule.minTotal?.let { total >= it } ?: true)
+        val passed = thresholdEvaluated && passedTwk && passedTiu && passedTkp && passedTotal
 
         val tkpAvg = if (tkpTotal > 0) scoreTkp.toDouble() / tkpTotal.toDouble() else 0.0
 
@@ -177,6 +197,7 @@ object SkdScorer {
             passedTiu = passedTiu,
             passedTkp = passedTkp,
             passedTotal = passedTotal,
+            thresholdEvaluated = thresholdEvaluated,
             subCategoryStats = subStats,
             totalTimeSpentMs = totalTimeMs,
         )

@@ -69,6 +69,7 @@ class PracticeSessionViewModel @Inject constructor(
     val uiState: StateFlow<PracticeSessionUiState> = _uiState.asStateFlow()
 
     private var questionEnteredAtMs: Long = clock.nowEpochMs()
+    private var isForegroundActive = true
     private var hasSyncedInitialPosition = false
     private var timerStarted = false
     private var hasTriggeredResultNavigation = false
@@ -139,8 +140,7 @@ class PracticeSessionViewModel @Inject constructor(
         _uiState.update { it.copy(pendingOptionId = optionId) }
         if (state.isPackWorkbookMode) {
             val item = state.currentItem ?: return
-            val elapsed = (clock.nowEpochMs() - questionEnteredAtMs).coerceAtLeast(0L)
-            questionEnteredAtMs = clock.nowEpochMs()
+            val elapsed = consumeElapsedTimeMs()
             viewModelScope.launch {
                 attemptRepository.recordAnswer(
                     attemptId = attemptId,
@@ -160,7 +160,7 @@ class PracticeSessionViewModel @Inject constructor(
         val chosen = state.pendingOptionId ?: return
         if (item.selectedOptionId != null) return
 
-        val elapsed = (clock.nowEpochMs() - questionEnteredAtMs).coerceAtLeast(0L)
+        val elapsed = consumeElapsedTimeMs()
         viewModelScope.launch {
             attemptRepository.recordAnswer(
                 attemptId = attemptId,
@@ -170,6 +170,16 @@ class PracticeSessionViewModel @Inject constructor(
                 updateQuestionStat = true,
             )
         }
+    }
+
+    fun onPauseOrStop() {
+        flushCurrentTimeSpent()
+        isForegroundActive = false
+    }
+
+    fun onResumeOrStart() {
+        questionEnteredAtMs = clock.nowEpochMs()
+        isForegroundActive = true
     }
 
     fun goPrevious() {
@@ -191,8 +201,13 @@ class PracticeSessionViewModel @Inject constructor(
     fun finishSession() {
         if (_uiState.value.isFinishing || hasTriggeredResultNavigation) return
         timerJob?.cancel()
+        val item = _uiState.value.currentItem
+        val finalElapsed = consumeElapsedTimeMs()
         _uiState.update { it.copy(isFinishing = true) }
         viewModelScope.launch {
+            if (item != null && finalElapsed > 0L) {
+                attemptRepository.recordTimeSpent(item.id, finalElapsed)
+            }
             attemptRepository.finishAttempt(attemptId)
             triggerResultNavigationOnce()
         }
@@ -219,6 +234,9 @@ class PracticeSessionViewModel @Inject constructor(
     private fun jumpTo(index: Int) {
         val state = _uiState.value
         val clamped = index.coerceIn(0, state.items.lastIndex)
+        if (clamped != state.currentIndex) {
+            flushCurrentTimeSpent()
+        }
         val nextSelected = state.items.getOrNull(clamped)?.selectedOptionId
         questionEnteredAtMs = clock.nowEpochMs()
         _uiState.update {
@@ -229,6 +247,24 @@ class PracticeSessionViewModel @Inject constructor(
         }
         viewModelScope.launch {
             attemptRepository.updateCurrentPosition(attemptId, clamped)
+        }
+    }
+
+    private fun consumeElapsedTimeMs(): Long {
+        if (!isForegroundActive) return 0L
+        val now = clock.nowEpochMs()
+        val elapsed = (now - questionEnteredAtMs).coerceAtLeast(0L)
+        questionEnteredAtMs = now
+        return elapsed
+    }
+
+    private fun flushCurrentTimeSpent() {
+        val item = _uiState.value.currentItem ?: return
+        val elapsed = consumeElapsedTimeMs()
+        if (elapsed > 0L) {
+            viewModelScope.launch {
+                attemptRepository.recordTimeSpent(item.id, elapsed)
+            }
         }
     }
 }

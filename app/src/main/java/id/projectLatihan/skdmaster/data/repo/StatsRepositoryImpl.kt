@@ -27,27 +27,35 @@ class StatsRepositoryImpl @Inject constructor(
 
     override fun observeStatsOverview(): Flow<StatsOverview> {
         val dao = database.statsDao()
+        val fullCount = skdConfig.totalQuestions
+        val fullCatCount = skdConfig.categories.size
         val itemPart = combine(
             dao.observeCategoryItemAggregates(),
             dao.observeSubCategoryItemAggregates(),
-            dao.observeCompletedSessionScoreAggregate(),
-        ) { cats, subs, sess ->
-            Triple(cats, subs, sess)
+            dao.observeCompletedSessionScoreAggregate(fullCount, fullCatCount),
+            dao.observeNonFullCompletedCount(fullCount, fullCatCount),
+        ) { cats, subs, sess, nonFull ->
+            ItemStatsSlice(cats, subs, sess, nonFull)
         }
         val attemptPart = combine(
-            dao.observeLatestCompletedAttempt(),
-            dao.observeLatestCompletedLiveTest(),
-            dao.observeCompletedLiveTestsAsc(),
+            dao.observeLatestCompletedLiveTest(fullCount, fullCatCount),
+            dao.observeCompletedLiveTestsAsc(fullCount, fullCatCount),
             dao.observeCompletedHistory(100),
-        ) { latestAll, latestLive, liveAsc, history ->
+            dao.observeFullLiveTestIds(fullCount, fullCatCount),
+        ) { latestLive, liveAsc, history, fullIds ->
+            val fullIdSet = fullIds.toHashSet()
+            val mappedLatestLive = latestLive?.toDomainRecord(isFullSkd = true)
             AttemptStatsSlice(
-                latestCompleted = latestAll?.toDomainRecord(),
-                latestLiveTest = latestLive?.toDomainRecord(),
-                completedLiveAsc = liveAsc.map { it.toDomainRecord() },
-                completedHistory = history.map { it.toDomainRecord() },
+                latestCompleted = mappedLatestLive,
+                latestLiveTest = mappedLatestLive,
+                completedLiveAsc = liveAsc.map { it.toDomainRecord(isFullSkd = true) },
+                completedHistory = history.map { it.toDomainRecord(isFullSkd = it.id in fullIdSet) },
             )
         }
-        return combine(itemPart, attemptPart) { (cats, subs, sess), slice ->
+        return combine(itemPart, attemptPart) { itemsSlice, slice ->
+            val cats = itemsSlice.cats
+            val subs = itemsSlice.subs
+            val sess = itemsSlice.sess
             StatsAggregator.buildOverview(
                 categoryRows = cats.map { row ->
                     CategoryAggregateInput(
@@ -82,6 +90,7 @@ class StatsRepositoryImpl @Inject constructor(
                 },
                 sessionAgg = SessionAggregateInput(
                     completedCount = sess.completedCount,
+                    nonFullCompletedCount = itemsSlice.nonFullCount,
                     bestTwk = sess.bestTwk,
                     avgTwk = sess.avgTwk,
                     bestTiu = sess.bestTiu,
@@ -112,6 +121,13 @@ class StatsRepositoryImpl @Inject constructor(
     }
 }
 
+private data class ItemStatsSlice(
+    val cats: List<id.projectLatihan.skdmaster.data.db.CategoryItemAggRow>,
+    val subs: List<id.projectLatihan.skdmaster.data.db.SubCategoryItemAggRow>,
+    val sess: id.projectLatihan.skdmaster.data.db.SessionScoreAggRow,
+    val nonFullCount: Int,
+)
+
 private data class AttemptStatsSlice(
     val latestCompleted: AttemptRecord?,
     val latestLiveTest: AttemptRecord?,
@@ -119,7 +135,7 @@ private data class AttemptStatsSlice(
     val completedHistory: List<AttemptRecord>,
 )
 
-private fun AttemptEntity.toDomainRecord(): AttemptRecord = AttemptRecord(
+private fun AttemptEntity.toDomainRecord(isFullSkd: Boolean = false): AttemptRecord = AttemptRecord(
     id = id,
     mode = AttemptMode.valueOf(mode),
     title = title,
@@ -135,4 +151,5 @@ private fun AttemptEntity.toDomainRecord(): AttemptRecord = AttemptRecord(
     total = total,
     passed = passed,
     currentPosition = currentPosition,
+    isFullSkd = isFullSkd,
 )

@@ -38,6 +38,7 @@ import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 import java.time.Instant
 import java.time.ZoneId
@@ -377,14 +378,20 @@ private fun HistoryAttemptCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (attempt.mode == AttemptMode.LIVE_TEST) {
+                val (label, color) = when {
+                    attempt.profile == ThresholdProfile.OLAHRAGAWAN_BERPRESTASI ->
+                        stringResource(R.string.skd_threshold_none) to MaterialTheme.colorScheme.onSurfaceVariant
+                    !attempt.isFullSkd ->
+                        stringResource(R.string.result_status_partial) to MaterialTheme.colorScheme.onSurfaceVariant
+                    attempt.passed ->
+                        stringResource(R.string.result_status_passed) to semantic.success
+                    else ->
+                        stringResource(R.string.result_status_failed) to MaterialTheme.colorScheme.error
+                }
                 Text(
-                    text = if (attempt.passed) {
-                        stringResource(R.string.result_status_passed)
-                    } else {
-                        stringResource(R.string.result_status_failed)
-                    },
+                    text = label,
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (attempt.passed) semantic.success else MaterialTheme.colorScheme.error,
+                    color = color,
                 )
             }
         }

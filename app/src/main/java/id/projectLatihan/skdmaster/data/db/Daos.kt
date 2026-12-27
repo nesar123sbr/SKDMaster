@@ -39,6 +39,36 @@ interface QuestionDao {
     @Query("SELECT * FROM questions WHERE active = 1 AND reportedWrong = 0 AND packId = :packId")
     suspend fun getActiveByPack(packId: String): List<QuestionEntity>
 
+    @Query(
+        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong " +
+            "FROM questions WHERE active = 1 AND reportedWrong = 0",
+    )
+    suspend fun getAllActiveEligibleMeta(): List<QuestionMetaRow>
+
+    @Query(
+        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong " +
+            "FROM questions WHERE active = 1 AND reportedWrong = 0 AND category = :category",
+    )
+    suspend fun getActiveMetaByCategory(category: String): List<QuestionMetaRow>
+
+    @Query(
+        "SELECT id, packId, kind, category, subCategory, tagsJson, difficulty, contentHash, reviewed, active, reportedWrong " +
+            "FROM questions WHERE active = 1 AND reportedWrong = 0 AND packId = :packId",
+    )
+    suspend fun getActiveMetaByPack(packId: String): List<QuestionMetaRow>
+
+    @Query("SELECT * FROM questions WHERE packId IN (:packIds)")
+    suspend fun getByPackIds(packIds: List<String>): List<QuestionEntity>
+
+    @Query("SELECT id FROM questions WHERE packId = :packId AND active = 1")
+    suspend fun getActiveIdsByPack(packId: String): List<String>
+
+    @Query("SELECT * FROM questions WHERE packId != :excludePackId AND active = 1 AND kind = 'STATIC'")
+    suspend fun getActiveStaticExcludingPack(excludePackId: String): List<QuestionEntity>
+
+    @Query("UPDATE questions SET active = 0 WHERE id IN (:ids)")
+    suspend fun deactivateByIds(ids: List<String>)
+
     @Query("SELECT * FROM questions WHERE active = 1 ORDER BY category, subCategory, id")
     fun pagingAllActive(): PagingSource<Int, QuestionEntity>
 
@@ -82,6 +112,20 @@ interface QuestionDao {
     suspend fun deleteByPack(packId: String)
 }
 
+data class QuestionMetaRow(
+    val id: String,
+    val packId: String,
+    val kind: String,
+    val category: String,
+    val subCategory: String,
+    val tagsJson: String,
+    val difficulty: Int,
+    val contentHash: String,
+    val reviewed: Boolean,
+    val active: Boolean,
+    val reportedWrong: Boolean,
+)
+
 data class QuestionBrowseRow(
     val id: String,
     val packId: String,
@@ -102,8 +146,14 @@ interface PackDao {
     @Query("SELECT * FROM packs WHERE packId = :packId")
     suspend fun getById(packId: String): PackEntity?
 
+    @Query("SELECT * FROM packs WHERE source NOT LIKE 'ASSET:%' ORDER BY importedAt ASC")
+    suspend fun getNonAssetPacks(): List<PackEntity>
+
     @Upsert
     suspend fun upsert(pack: PackEntity)
+
+    @Upsert
+    suspend fun upsertAll(packs: List<PackEntity>)
 
     @Query("UPDATE packs SET active = :active WHERE packId = :packId")
     suspend fun setActive(packId: String, active: Boolean)
@@ -150,14 +200,18 @@ interface AttemptDao {
     @Query("UPDATE attempt_items SET flagged = :flagged WHERE id = :itemId")
     suspend fun updateItemFlag(itemId: String, flagged: Boolean)
 
+    @Query("UPDATE attempt_items SET timeSpentMs = timeSpentMs + :timeSpentDeltaMs WHERE id = :itemId")
+    suspend fun addItemTimeSpent(itemId: String, timeSpentDeltaMs: Long)
+
     @Query("UPDATE attempts SET currentPosition = :position WHERE id = :attemptId")
     suspend fun updateCurrentPosition(attemptId: String, position: Int)
 
     @Query(
         "UPDATE attempts SET status = :status, finishedAt = :finishedAt, scoreTwk = :scoreTwk, " +
-            "scoreTiu = :scoreTiu, scoreTkp = :scoreTkp, total = :total, passed = :passed WHERE id = :attemptId",
+            "scoreTiu = :scoreTiu, scoreTkp = :scoreTkp, total = :total, passed = :passed " +
+            "WHERE id = :attemptId AND status = 'IN_PROGRESS'",
     )
-    suspend fun completeAttempt(
+    suspend fun completeAttemptIfInProgress(
         attemptId: String,
         status: String,
         finishedAt: Long,
@@ -166,7 +220,7 @@ interface AttemptDao {
         scoreTkp: Int,
         total: Int,
         passed: Boolean,
-    )
+    ): Int
 
     @Query("SELECT * FROM attempts ORDER BY startedAt DESC LIMIT :limit")
     fun observeRecentAttempts(limit: Int): Flow<List<AttemptEntity>>
@@ -426,18 +480,61 @@ interface StatsDao {
             "COALESCE(MAX(total), 0) AS bestTotal, " +
             "COALESCE(AVG(total), 0.0) AS avgTotal, " +
             "COALESCE(SUM(total), 0) AS sumTotal " +
-            "FROM attempts WHERE status = 'COMPLETED'",
+            "FROM attempts WHERE status = 'COMPLETED' AND mode = 'LIVE_TEST' " +
+            "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount",
     )
-    fun observeCompletedSessionScoreAggregate(): Flow<SessionScoreAggRow>
+    fun observeCompletedSessionScoreAggregate(
+        fullQuestionCount: Int,
+        fullCategoryCount: Int,
+    ): Flow<SessionScoreAggRow>
+
+    @Query(
+        "SELECT COUNT(*) FROM attempts WHERE status = 'COMPLETED' AND NOT (" +
+            "mode = 'LIVE_TEST' " +
+            "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount" +
+            ")",
+    )
+    fun observeNonFullCompletedCount(
+        fullQuestionCount: Int,
+        fullCategoryCount: Int,
+    ): Flow<Int>
+
+    @Query(
+        "SELECT id FROM attempts WHERE status = 'COMPLETED' AND mode = 'LIVE_TEST' " +
+            "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount",
+    )
+    fun observeFullLiveTestIds(
+        fullQuestionCount: Int,
+        fullCategoryCount: Int,
+    ): Flow<List<String>>
 
     @Query("SELECT * FROM attempts WHERE status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT 1")
     fun observeLatestCompletedAttempt(): Flow<AttemptEntity?>
 
-    @Query("SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT 1")
-    fun observeLatestCompletedLiveTest(): Flow<AttemptEntity?>
+    @Query(
+        "SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' " +
+            "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount " +
+            "ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT 1",
+    )
+    fun observeLatestCompletedLiveTest(
+        fullQuestionCount: Int,
+        fullCategoryCount: Int,
+    ): Flow<AttemptEntity?>
 
-    @Query("SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) ASC")
-    fun observeCompletedLiveTestsAsc(): Flow<List<AttemptEntity>>
+    @Query(
+        "SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' " +
+            "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount " +
+            "ORDER BY COALESCE(finishedAt, startedAt) ASC",
+    )
+    fun observeCompletedLiveTestsAsc(
+        fullQuestionCount: Int,
+        fullCategoryCount: Int,
+    ): Flow<List<AttemptEntity>>
 
     @Query("SELECT * FROM attempts WHERE status = 'COMPLETED' ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT :limit")
     fun observeCompletedHistory(limit: Int = 100): Flow<List<AttemptEntity>>

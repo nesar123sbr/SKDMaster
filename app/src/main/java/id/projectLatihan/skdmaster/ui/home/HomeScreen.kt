@@ -223,13 +223,19 @@ fun HomeScreen(
                                 fontWeight = FontWeight.SemiBold,
                             )
                             Text(
-                                text = if (latest.passed) {
-                                    stringResource(R.string.result_status_passed)
-                                } else {
-                                    stringResource(R.string.result_status_failed)
+                                text = when {
+                                    latest.profile == id.projectLatihan.skdmaster.domain.model.ThresholdProfile.OLAHRAGAWAN_BERPRESTASI ->
+                                        stringResource(R.string.skd_threshold_none)
+                                    latest.passed -> stringResource(R.string.result_status_passed)
+                                    else -> stringResource(R.string.result_status_failed)
                                 },
                                 style = MaterialTheme.typography.labelLarge,
-                                color = if (latest.passed) semantic.success else MaterialTheme.colorScheme.error,
+                                color = when {
+                                    latest.profile == id.projectLatihan.skdmaster.domain.model.ThresholdProfile.OLAHRAGAWAN_BERPRESTASI ->
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    latest.passed -> semantic.success
+                                    else -> MaterialTheme.colorScheme.error
+                                },
                             )
                         }
                     }

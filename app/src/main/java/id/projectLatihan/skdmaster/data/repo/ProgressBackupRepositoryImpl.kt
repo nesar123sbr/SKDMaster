@@ -7,7 +7,9 @@ import id.projectLatihan.skdmaster.data.db.AttemptEntity
 import id.projectLatihan.skdmaster.data.db.AttemptItemEntity
 import id.projectLatihan.skdmaster.data.db.BookmarkEntity
 import id.projectLatihan.skdmaster.data.db.LessonProgressEntity
+import id.projectLatihan.skdmaster.data.db.PackEntity
 import id.projectLatihan.skdmaster.data.db.QuestionDeckSeenEntity
+import id.projectLatihan.skdmaster.data.db.QuestionEntity
 import id.projectLatihan.skdmaster.data.db.QuestionStatEntity
 import id.projectLatihan.skdmaster.data.db.ReportedVariationEntity
 import id.projectLatihan.skdmaster.data.db.SeenVariationEntity
@@ -17,6 +19,8 @@ import id.projectLatihan.skdmaster.domain.model.BackupAttemptRecord
 import id.projectLatihan.skdmaster.domain.model.BackupBookmarkRecord
 import id.projectLatihan.skdmaster.domain.model.BackupDeckSeenRecord
 import id.projectLatihan.skdmaster.domain.model.BackupLessonProgressRecord
+import id.projectLatihan.skdmaster.domain.model.BackupPackRecord
+import id.projectLatihan.skdmaster.domain.model.BackupQuestionRecord
 import id.projectLatihan.skdmaster.domain.model.BackupQuestionStatRecord
 import id.projectLatihan.skdmaster.domain.model.BackupReportedVariationRecord
 import id.projectLatihan.skdmaster.domain.model.BackupSeenVariationRecord
@@ -134,6 +138,39 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                 )
             }
             val reportedWrongIds = database.questionDao().getReportedWrongIds()
+            val nonAssetPacks = database.packDao().getNonAssetPacks().map { p ->
+                BackupPackRecord(
+                    packId = p.packId,
+                    title = p.title,
+                    version = p.version,
+                    source = p.source,
+                    questionCount = p.questionCount,
+                    importedAt = p.importedAt,
+                    active = p.active,
+                )
+            }
+            val importedQuestions = if (nonAssetPacks.isEmpty()) {
+                emptyList()
+            } else {
+                nonAssetPacks.map { it.packId }.chunked(BATCH_SIZE).flatMap { packIds ->
+                    database.questionDao().getByPackIds(packIds).map { q ->
+                        BackupQuestionRecord(
+                            id = q.id,
+                            packId = q.packId,
+                            kind = q.kind,
+                            category = q.category,
+                            subCategory = q.subCategory,
+                            tagsJson = q.tagsJson,
+                            difficulty = q.difficulty,
+                            payloadJson = q.payloadJson,
+                            contentHash = q.contentHash,
+                            reviewed = q.reviewed,
+                            active = q.active,
+                            reportedWrong = q.reportedWrong,
+                        )
+                    }
+                }
+            }
 
             ProgressBackupPayload(
                 schemaVersion = ProgressBackupPayload.CURRENT_SCHEMA_VERSION,
@@ -148,6 +185,8 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                 seenVariations = seenVariations,
                 reportedVariations = reportedVariations,
                 reportedWrongQuestionIds = reportedWrongIds,
+                packs = nonAssetPacks,
+                importedQuestions = importedQuestions,
             )
         }
         ProgressBackupSerializer.encode(payload, json)
@@ -285,6 +324,41 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                         },
                     )
                 }
+                if (payload.packs.isNotEmpty()) {
+                    database.packDao().upsertAll(
+                        payload.packs.map { p ->
+                            PackEntity(
+                                packId = p.packId,
+                                title = p.title,
+                                version = p.version,
+                                source = p.source,
+                                questionCount = p.questionCount,
+                                importedAt = p.importedAt,
+                                active = p.active,
+                            )
+                        },
+                    )
+                }
+                payload.importedQuestions.chunked(BATCH_SIZE).forEach { chunk ->
+                    database.questionDao().upsertAll(
+                        chunk.map { q ->
+                            QuestionEntity(
+                                id = q.id,
+                                packId = q.packId,
+                                kind = q.kind,
+                                category = q.category,
+                                subCategory = q.subCategory,
+                                tagsJson = q.tagsJson,
+                                difficulty = q.difficulty,
+                                payloadJson = q.payloadJson,
+                                contentHash = q.contentHash,
+                                reviewed = q.reviewed,
+                                active = q.active,
+                                reportedWrong = q.reportedWrong,
+                            )
+                        },
+                    )
+                }
                 payload.reportedWrongQuestionIds.chunked(BATCH_SIZE).forEach { chunk ->
                     database.questionDao().markReportedWrongByIds(chunk)
                 }
@@ -297,6 +371,8 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                 lessonsRestored = payload.lessonProgress.size,
                 bookmarksRestored = payload.bookmarks.size,
                 statsRestored = payload.questionStats.size,
+                importedPacksRestored = payload.packs.size,
+                importedQuestionsRestored = payload.importedQuestions.size,
             )
         }
 

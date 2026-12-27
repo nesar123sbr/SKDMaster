@@ -80,6 +80,28 @@ class SkdScorerTest {
         assertEquals(14.0 / 5.0, summary.tkpBreakdown.averageScore, 0.0001)
     }
 
+    @Test
+    fun partialAttemptAndNoThresholdProfileDoNotEvaluateFullThresholds() {
+        val twkOnly = List(30) { i -> makeItem("twk-$i", TestCategory.TWK, SubCategory.NASIONALISME, 5) }
+        assertFalse(SkdScorer.isFullSkdAttempt(twkOnly))
+        val partialSummary = SkdScorer.scoreAttempt(twkOnly, umum, evaluateThresholds = false)
+        assertFalse(partialSummary.thresholdEvaluated)
+        assertFalse(partialSummary.passed)
+        assertEquals(150, partialSummary.scoreTwk)
+
+        val full = buildList {
+            repeat(30) { i -> add(makeItem("twk-$i", TestCategory.TWK, SubCategory.NASIONALISME, 5)) }
+            repeat(35) { i -> add(makeItem("tiu-$i", TestCategory.TIU, SubCategory.BERHITUNG, 5)) }
+            repeat(45) { i -> add(makeItem("tkp-$i", TestCategory.TKP, SubCategory.PELAYANAN_PUBLIK, 5)) }
+        }
+        assertTrue(SkdScorer.isFullSkdAttempt(full))
+        val atletRule = ThresholdRule(ThresholdProfile.OLAHRAGAWAN_BERPRESTASI)
+        val atletSummary = SkdScorer.scoreAttempt(full, atletRule, evaluateThresholds = true)
+        assertFalse(atletSummary.thresholdEvaluated)
+        assertFalse(atletSummary.passed)
+        assertEquals(550, atletSummary.totalScore)
+    }
+
     private fun buildSyntheticScores(twkScore: Int, tiuScore: Int, tkpScore: Int): List<AttemptItemRecord> {
         val items = mutableListOf<AttemptItemRecord>()
         repeat(twkScore / 5) { items.add(makeItem("twk-$it", TestCategory.TWK, SubCategory.INTEGRITAS, 5)) }

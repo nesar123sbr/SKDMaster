@@ -447,3 +447,26 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
 - Jumlah tes: **72 unit test** (26 test suite), **0 gagal, 0 dilewati**; `lintDebug` lulus (0 error, seluruh warning temuan audit bersih); 0 import `android.*` di `domain/` & `core/`.
 - APK Debug terbaru: `app\build\outputs\apk\debug\app-debug.apk` (69,56 MB).
 - Status perangkat: **BELUM DIUJI DI PERANGKAT**.
+
+---
+
+## V4 R1 — Data Aman, Kisi-kisi 674/2026 & Perbaikan C1–C12 (SELESAI)
+
+### Yang Dikerjakan
+- **Gerbang Mutu & Generator (C1–C4, C12)**: `checkBank` + `GuessabilityAuditor` + `OptionTextClassifier`; perbaikan figural (orthogonal 2×2+1, `L_SHAPE` 2:1), kata baku & kalimat efektif (`COMMA_WORD_POSITION` hilang, panjang setara), `NumericOptionBuilder` & `TemplateEngine` rank merata 0..4, silogisme (opsi 15 kar + sinonim premis), perbandingan kuantitatif (seimbang A/B/C/D ~25%), induktif (`gcdLong` digit akhir seragam), serta `AlgebraFormatter` bebas `"+ -"`. **47/47 generator & template lolos 2.000 seed**.
+- **Kisi-kisi 674/2026 & C5–C11**:
+  - Menambah `OLAHRAGAWAN_BERPRESTASI` (tanpa angka ambang tetap) dan label `"Perkiraan Kuota Simulasi"`; fallback arsip lama `ANALOGI_KATA`/`KETIDAKSAMAAN_GAMBAR`.
+  - **C5/C8**: tes parsial/mini tidak memakai ambang penuh; grafik tren & ringkasan skor sesi hanya menghitung Try Out SKD penuh 110 soal.
+  - **C6**: `completeAttemptIfInProgress` atomik di dalam transaksi (`AttemptFinishConcurrencyTest`: 8 korutin paralel → tepat 1 pemenang).
+  - **C7**: `LifecycleEventObserver` + `recordTimeSpent` merekam waktu saat pindah tanpa menjawab dan saat `ON_PAUSE`/`ON_STOP`.
+  - **C9**: `QuestionMetaRow` ringan tanpa `payloadJson` + Efraimidis-Spirakis `PriorityQueue` (**43 ms** memilih 110 dari 50.000 soal).
+  - **C10**: tolak timpa ID beda paket, tolak kembar antarpaket, nonaktifkan soal yang dihapus dari paket baru sambil menjaga `reportedWrong`.
+  - **C11**: cadangan `schemaVersion = 2` (kompatibel v1) memuat paket & soal impor/AI.
+  - **Audit**: 0 izin `INTERNET`, 0 `TODO()`, 0 huruf opsi pada 349 pembahasan paket, dialog peringatan soal kosong pada mode Paket.
+
+### Bukti Gerbang R1
+- `assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL** (**81/81 unit test** lulus, 0 error lint).
+- `connectedDebugAndroidTest` di `Pixel_7_Pro` (AVD) → **3/3 lulus** (`ExampleInstrumentedTest`, `AttemptFinishConcurrencyTest`, `RoomMigrationInstrumentedTest`).
+- `apksigner verify --print-certs` → SHA-256 sama persis (`bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) antara `rilis\sebelum-v4.apk` dan `rilis\skd-master-r1.apk` (72.695.579 byte).
+- Uji upgrade in-place di `Pixel_7_Pro`: progres (`1 hari beruntun`, `1 / 20 soal hari ini`, `Lanjutkan Terakhir`, `TKP 5.00/5`) utuh, Logcat 0 crash/exception `skdmaster`, screenshot terang & gelap terverifikasi (`r1_after_upgrade_light.png`, `r1_livetest_light.png`, `r1_livetest_dark.png`).
+- **Belum selesai (masuk R2–R5)**: bank soal statis lama (17/18 submateri) masih gagal `checkBank` sampai ditulis ulang di R2–R3; mesin anti-ulang permanen Room v7 & Try Out bersegel (R2); perluasan generator TIU ≥ 30.000 variasi unik (R2); Diagnostik, Latihan Hari Ini, Yakin/Ragu/Tebak, Buku Kesalahan & M1 (R3); tempo 54 dtk, indikator Siap, auto-backup SAF & M2 (R4–R5).

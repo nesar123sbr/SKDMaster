@@ -1,8 +1,10 @@
 package id.projectLatihan.skdmaster.domain.selector
 
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
-import id.projectLatihan.skdmaster.domain.model.StoredQuestion
+import id.projectLatihan.skdmaster.domain.model.SelectableQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
+import java.util.PriorityQueue
+import kotlin.math.ln
 import kotlin.random.Random
 
 enum class QuestionSourceFilter {
@@ -63,12 +65,12 @@ object WeightedQuestionSelector {
         }
     }
 
-    fun filterEligible(
-        candidates: List<StoredQuestion>,
+    fun <T : SelectableQuestion> filterEligible(
+        candidates: List<T>,
         statsById: Map<String, QuestionStatSnapshot>,
         bookmarkedIds: Set<String>,
         criteria: SelectionCriteria,
-    ): List<StoredQuestion> {
+    ): List<T> {
         return candidates.filter { q ->
             if (!q.active || q.reportedWrong) return@filter false
             if (criteria.onlyReviewed && !q.reviewed) return@filter false
@@ -84,7 +86,7 @@ object WeightedQuestionSelector {
     }
 
     fun computeWeight(
-        question: StoredQuestion,
+        question: SelectableQuestion,
         stat: QuestionStatSnapshot?,
         nowEpochMs: Long,
         boostWeakSubCategories: Boolean,
@@ -130,8 +132,8 @@ object WeightedQuestionSelector {
      * Enforces deck-of-cards ordering for STATIC questions per subcategory when enabled
      * (and automatically exempt for WRONG_BEFORE / BOOKMARKED filters or due spaced-review items).
      */
-    fun selectOrdered(
-        candidates: List<StoredQuestion>,
+    fun <T : SelectableQuestion> selectOrdered(
+        candidates: List<T>,
         statsById: Map<String, QuestionStatSnapshot>,
         bookmarkedIds: Set<String>,
         criteria: SelectionCriteria,
@@ -140,7 +142,7 @@ object WeightedQuestionSelector {
         maxCount: Int = Int.MAX_VALUE,
         rng: Random,
         deckSeenStaticIds: Set<String> = emptySet(),
-    ): List<StoredQuestion> {
+    ): List<T> {
         val eligible = filterEligible(candidates, statsById, bookmarkedIds, criteria)
         if (eligible.isEmpty() || maxCount <= 0) return emptyList()
 
@@ -155,8 +157,8 @@ object WeightedQuestionSelector {
 
         // Split into Tier 1 (fresh in static deck + all dynamic + due spaced-review items)
         // and Tier 2 (STATIC questions already seen in current subcategory deck cycle).
-        val freshTier = mutableListOf<StoredQuestion>()
-        val recycledTier = mutableListOf<StoredQuestion>()
+        val freshTier = mutableListOf<T>()
+        val recycledTier = mutableListOf<T>()
 
         val bySub = eligible.groupBy { it.subCategory }
         for ((_, subItems) in bySub) {
@@ -199,18 +201,25 @@ object WeightedQuestionSelector {
         return firstPick + remainder
     }
 
-    private fun weightedShuffle(
-        pool: List<StoredQuestion>,
+    /**
+     * Efraimidis-Spirakis weighted random sampling without replacement in O(n log k) time
+     * (replaces old O(n^2) removeAt loop for C9).
+     * Key = -ln(u) / w: smaller key = higher selection priority with exact P(i first) = w_i / sum(w).
+     */
+    private fun <T : SelectableQuestion> weightedShuffle(
+        pool: List<T>,
         statsById: Map<String, QuestionStatSnapshot>,
         criteria: SelectionCriteria,
         nowEpochMs: Long,
         subCategoryWeakness: Map<SubCategory, Double>,
         limit: Int,
         rng: Random,
-    ): List<StoredQuestion> {
+    ): List<T> {
         if (pool.isEmpty() || limit <= 0) return emptyList()
-        val remaining = pool.map { q ->
-            q to computeWeight(
+        val target = limit.coerceAtMost(pool.size)
+        val topK = PriorityQueue<Pair<Double, T>>(target + 1, compareByDescending { it.first })
+        for (q in pool) {
+            val w = computeWeight(
                 question = q,
                 stat = statsById[q.id],
                 nowEpochMs = nowEpochMs,
@@ -218,36 +227,28 @@ object WeightedQuestionSelector {
                 subCategoryWeakness = subCategoryWeakness,
                 enableSpacedRepetition = criteria.enableSpacedRepetition,
             )
-        }.toMutableList()
-
-        val target = limit.coerceAtMost(remaining.size)
-        val picked = ArrayList<StoredQuestion>(target)
-        var totalWeight = remaining.sumOf { it.second }
-
-        repeat(target) {
-            if (remaining.isEmpty()) return@repeat
-            val r = rng.nextDouble() * totalWeight
-            var acc = 0.0
-            var chosenIdx = remaining.lastIndex
-            for (i in remaining.indices) {
-                acc += remaining[i].second
-                if (acc >= r) {
-                    chosenIdx = i
-                    break
-                }
+            val u = rng.nextDouble().coerceAtLeast(1e-12)
+            val key = -ln(u) / w
+            if (topK.size < target) {
+                topK.offer(key to q)
+            } else if (key < topK.peek()!!.first) {
+                topK.poll()
+                topK.offer(key to q)
             }
-            val (q, w) = remaining.removeAt(chosenIdx)
-            totalWeight = (totalWeight - w).coerceAtLeast(0.0)
-            picked.add(q)
         }
-        return picked
+        val ordered = ArrayList<Pair<Double, T>>(topK.size)
+        while (topK.isNotEmpty()) {
+            ordered.add(topK.poll()!!)
+        }
+        ordered.sortBy { it.first }
+        return ordered.map { it.second }
     }
 
     /**
      * Computes weakness score (0.0 = strong, 1.0 = weak) per SubCategory from QuestionStat history.
      */
-    fun computeSubCategoryWeakness(
-        questions: List<StoredQuestion>,
+    fun <T : SelectableQuestion> computeSubCategoryWeakness(
+        questions: List<T>,
         statsById: Map<String, QuestionStatSnapshot>,
     ): Map<SubCategory, Double> {
         val seenBySub = mutableMapOf<SubCategory, Int>()

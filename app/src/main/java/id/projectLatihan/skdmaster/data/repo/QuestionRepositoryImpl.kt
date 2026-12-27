@@ -6,11 +6,13 @@ import id.projectLatihan.skdmaster.core.AppDispatchers
 import id.projectLatihan.skdmaster.data.db.ImportReportEntity
 import id.projectLatihan.skdmaster.data.db.PackEntity
 import id.projectLatihan.skdmaster.data.db.QuestionEntity
+import id.projectLatihan.skdmaster.data.db.QuestionMetaRow
 import id.projectLatihan.skdmaster.data.db.ReportedVariationEntity
 import id.projectLatihan.skdmaster.data.db.SkdDatabase
 import id.projectLatihan.skdmaster.data.pack.AssetPackBootstrap
 import id.projectLatihan.skdmaster.domain.model.PackSummary
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
+import id.projectLatihan.skdmaster.domain.model.QuestionMeta
 import id.projectLatihan.skdmaster.domain.model.RawQuestionJson
 import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
@@ -80,6 +82,32 @@ class QuestionRepositoryImpl @Inject constructor(
                     (subCategories.isEmpty() || q.subCategory in subCategories) &&
                     (!onlyReviewed || q.reviewed)
             }
+    }
+
+    override suspend fun getEligibleQuestionMetas(
+        category: TestCategory?,
+        subCategories: Set<SubCategory>,
+        packId: String?,
+        onlyReviewed: Boolean,
+    ): List<QuestionMeta> = withContext(dispatchers.io) {
+        val raw = when {
+            packId != null -> database.questionDao().getActiveMetaByPack(packId)
+            category != null -> database.questionDao().getActiveMetaByCategory(category.name)
+            else -> database.questionDao().getAllActiveEligibleMeta()
+        }
+        raw.mapNotNull { it.toDomainMeta(json) }
+            .filter { q ->
+                (category == null || q.category == category) &&
+                    (subCategories.isEmpty() || q.subCategory in subCategories) &&
+                    (!onlyReviewed || q.reviewed)
+            }
+    }
+
+    override suspend fun getQuestionsByIds(ids: List<String>): List<StoredQuestion> = withContext(dispatchers.io) {
+        if (ids.isEmpty()) return@withContext emptyList()
+        ids.distinct().chunked(500).flatMap { chunk ->
+            database.questionDao().getByIds(chunk).mapNotNull { it.toDomain(json) }
+        }
     }
 
     override suspend fun setPackActive(packId: String, active: Boolean) {
@@ -208,6 +236,28 @@ private fun ImportReportEntity.toDomain(json: Json): ImportReportSummary {
         skippedCount = skippedCount,
         warningCount = warningCount,
         issues = parsedIssues,
+    )
+}
+
+private fun QuestionMetaRow.toDomainMeta(json: Json): QuestionMeta? {
+    val kindEnum = runCatching { QuestionKind.valueOf(kind) }.getOrNull() ?: return null
+    val catEnum = runCatching { TestCategory.valueOf(category) }.getOrNull() ?: return null
+    val subEnum = SubCategory.fromCodeOrNull(subCategory) ?: return null
+    val parsedTags = runCatching {
+        json.decodeFromString(ListSerializer(String.serializer()), tagsJson)
+    }.getOrDefault(emptyList())
+    return QuestionMeta(
+        id = id,
+        packId = packId,
+        kind = kindEnum,
+        category = catEnum,
+        subCategory = subEnum,
+        tags = parsedTags,
+        difficulty = difficulty,
+        contentHash = contentHash,
+        reviewed = reviewed,
+        active = active,
+        reportedWrong = reportedWrong,
     )
 }
 

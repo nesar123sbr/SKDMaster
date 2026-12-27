@@ -61,6 +61,7 @@ class LiveTestSessionViewModel @Inject constructor(
     private var hasTriggeredResultNavigation = false
     private var timerJob: Job? = null
     private var enteredQuestionAtMs = clock.nowEpochMs()
+    private var isForegroundActive = true
 
     init {
         viewModelScope.launch {
@@ -123,8 +124,7 @@ class LiveTestSessionViewModel @Inject constructor(
 
     fun selectOption(optionId: String) {
         val item = _uiState.value.currentItem ?: return
-        val elapsed = (clock.nowEpochMs() - enteredQuestionAtMs).coerceAtLeast(0L)
-        enteredQuestionAtMs = clock.nowEpochMs()
+        val elapsed = consumeElapsedTimeMs()
         viewModelScope.launch {
             attemptRepository.recordAnswer(
                 attemptId = attemptId,
@@ -143,10 +143,23 @@ class LiveTestSessionViewModel @Inject constructor(
         }
     }
 
+    fun onPauseOrStop() {
+        flushCurrentTimeSpent()
+        isForegroundActive = false
+    }
+
+    fun onResumeOrStart() {
+        enteredQuestionAtMs = clock.nowEpochMs()
+        isForegroundActive = true
+    }
+
     fun jumpTo(index: Int) {
         val state = _uiState.value
         if (state.items.isEmpty()) return
         val clamped = index.coerceIn(0, state.items.lastIndex)
+        if (clamped != state.currentIndex) {
+            flushCurrentTimeSpent()
+        }
         enteredQuestionAtMs = clock.nowEpochMs()
         _uiState.update { it.copy(currentIndex = clamped) }
         viewModelScope.launch {
@@ -167,10 +180,33 @@ class LiveTestSessionViewModel @Inject constructor(
     fun submitExam() {
         if (_uiState.value.isSubmitting || hasTriggeredResultNavigation) return
         timerJob?.cancel()
+        val item = _uiState.value.currentItem
+        val finalElapsed = consumeElapsedTimeMs()
         _uiState.update { it.copy(isSubmitting = true) }
         viewModelScope.launch {
+            if (item != null && finalElapsed > 0L) {
+                attemptRepository.recordTimeSpent(item.id, finalElapsed)
+            }
             attemptRepository.finishAttempt(attemptId)
             triggerResultNavigationOnce()
+        }
+    }
+
+    private fun consumeElapsedTimeMs(): Long {
+        if (!isForegroundActive) return 0L
+        val now = clock.nowEpochMs()
+        val elapsed = (now - enteredQuestionAtMs).coerceAtLeast(0L)
+        enteredQuestionAtMs = now
+        return elapsed
+    }
+
+    private fun flushCurrentTimeSpent() {
+        val item = _uiState.value.currentItem ?: return
+        val elapsed = consumeElapsedTimeMs()
+        if (elapsed > 0L) {
+            viewModelScope.launch {
+                attemptRepository.recordTimeSpent(item.id, elapsed)
+            }
         }
     }
 

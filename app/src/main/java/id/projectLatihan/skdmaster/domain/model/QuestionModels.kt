@@ -97,7 +97,11 @@ data class ResolvedQuestion(
     val explanation: String,
     val sourceNote: String? = null,
     val reviewed: Boolean = false,
+    val legacySubCategoryLabel: String? = null,
 ) {
+    val displaySubCategoryTitle: String
+        get() = legacySubCategoryLabel ?: subCategory.displayTitle
+
     val maxOptionScore: Int
         get() = options.maxOfOrNull { it.score } ?: 0
 
@@ -166,20 +170,46 @@ data class ReportedWrongExportPayload(
     val reportedWrongVariations: List<ReportedVariationExportItem> = emptyList(),
 )
 
-data class StoredQuestion(
-    val id: String,
-    val packId: String,
-    val kind: QuestionKind,
-    val category: TestCategory,
-    val subCategory: SubCategory,
+interface SelectableQuestion {
+    val id: String
+    val packId: String
+    val kind: QuestionKind
+    val category: TestCategory
+    val subCategory: SubCategory
+    val difficulty: Int
+    val reviewed: Boolean
+    val active: Boolean
+    val reportedWrong: Boolean
+}
+
+data class QuestionMeta(
+    override val id: String,
+    override val packId: String,
+    override val kind: QuestionKind,
+    override val category: TestCategory,
+    override val subCategory: SubCategory,
     val tags: List<String>,
-    val difficulty: Int,
+    override val difficulty: Int,
+    val contentHash: String,
+    override val reviewed: Boolean,
+    override val active: Boolean,
+    override val reportedWrong: Boolean,
+) : SelectableQuestion
+
+data class StoredQuestion(
+    override val id: String,
+    override val packId: String,
+    override val kind: QuestionKind,
+    override val category: TestCategory,
+    override val subCategory: SubCategory,
+    val tags: List<String>,
+    override val difficulty: Int,
     val payloadJson: String,
     val contentHash: String,
-    val reviewed: Boolean,
-    val active: Boolean,
-    val reportedWrong: Boolean,
-)
+    override val reviewed: Boolean,
+    override val active: Boolean,
+    override val reportedWrong: Boolean,
+) : SelectableQuestion
 
 data class PackSummary(
     val packId: String,
@@ -207,6 +237,7 @@ data class AttemptRecord(
     val total: Int,
     val passed: Boolean,
     val currentPosition: Int,
+    val isFullSkd: Boolean = false,
 )
 
 data class AttemptItemRecord(

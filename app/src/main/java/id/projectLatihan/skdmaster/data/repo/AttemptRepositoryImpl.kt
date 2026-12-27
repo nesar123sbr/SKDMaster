@@ -90,13 +90,14 @@ class AttemptRepositoryImpl @Inject constructor(
         request: PracticeAttemptRequest,
     ): String = withContext(dispatchers.io) {
         questionRepository.ensureBundledPacksLoaded()
-        val eligible = questionRepository.getEligibleQuestions(
+        // C9: Filter & rank on lightweight metadata rows without loading payloadJson!
+        val eligibleMetas = questionRepository.getEligibleQuestionMetas(
             category = request.category,
             subCategories = request.subCategories,
             packId = request.packId,
             onlyReviewed = request.onlyReviewed,
         )
-        require(eligible.isNotEmpty()) { "Belum ada soal yang tersedia untuk filter ini." }
+        require(eligibleMetas.isNotEmpty()) { "Belum ada soal yang tersedia untuk filter ini." }
 
         val statsById = loadStatSnapshots()
         val bookmarkedIds = database.bookmarkDao()
@@ -110,7 +111,7 @@ class AttemptRepositoryImpl @Inject constructor(
         val rng = randomProvider.create(sessionSeed)
 
         val weaknessMap = if (request.boostWeakSubCategories) {
-            WeightedQuestionSelector.computeSubCategoryWeakness(eligible, statsById)
+            WeightedQuestionSelector.computeSubCategoryWeakness(eligibleMetas, statsById)
         } else {
             emptyMap()
         }
@@ -123,8 +124,14 @@ class AttemptRepositoryImpl @Inject constructor(
         val seenVariations = loadSeenVariations()
         val currentSessionSeq = database.questionMemoryDao().getMaxSessionSeq() + 1
 
-        val ordered = WeightedQuestionSelector.selectOrdered(
-            candidates = eligible,
+        val targetLimit = if (request.mode == AttemptMode.PRACTICE_PACK) {
+            eligibleMetas.size
+        } else {
+            request.questionCount.coerceAtMost(eligibleMetas.size)
+        }
+
+        val orderedMetas = WeightedQuestionSelector.selectOrdered(
+            candidates = eligibleMetas,
             statsById = statsById,
             bookmarkedIds = bookmarkedIds,
             criteria = SelectionCriteria(
@@ -137,17 +144,15 @@ class AttemptRepositoryImpl @Inject constructor(
             ),
             nowEpochMs = now,
             subCategoryWeakness = weaknessMap,
-            maxCount = eligible.size,
+            maxCount = (targetLimit * 2).coerceAtLeast(targetLimit + 20).coerceAtMost(eligibleMetas.size),
             rng = rng,
             deckSeenStaticIds = deckSeenStaticIds,
         )
-        require(ordered.isNotEmpty()) { "Tidak ada soal yang cocok dengan filter sumber/tingkat ini." }
+        require(orderedMetas.isNotEmpty()) { "Tidak ada soal yang cocok dengan filter sumber/tingkat ini." }
 
-        val targetLimit = if (request.mode == AttemptMode.PRACTICE_PACK) {
-            ordered.size
-        } else {
-            request.questionCount.coerceAtMost(ordered.size)
-        }
+        val payloadsById = questionRepository.getQuestionsByIds(orderedMetas.map { it.id }).associateBy { it.id }
+        val ordered = orderedMetas.mapNotNull { payloadsById[it.id] }
+        require(ordered.isNotEmpty()) { "Tidak ada soal yang cocok dengan filter sumber/tingkat ini." }
 
         val blockedFingerprints = questionRepository.getReportedVariationFingerprints()
         val resolvedPairs = resolveUniqueItems(
@@ -187,8 +192,9 @@ class AttemptRepositoryImpl @Inject constructor(
             database.attemptDao().insertItems(items)
             recordQuestionMemory(
                 resolvedQuestions = resolvedPairs.map { it.second },
-                eligibleStaticBySub = if (applyDeck) {
-                    eligible.filter { it.kind == QuestionKind.STATIC }.groupBy { it.subCategory.name }
+                eligibleStaticIdsBySub = if (applyDeck) {
+                    eligibleMetas.filter { it.kind == QuestionKind.STATIC }
+                        .groupBy({ it.subCategory.name }, { it.id })
                 } else {
                     emptyMap()
                 },
@@ -212,8 +218,9 @@ class AttemptRepositoryImpl @Inject constructor(
             .distinct()
         require(wrongIds.isNotEmpty()) { "Semua soal pada sesi sebelumnya sudah optimal." }
 
-        val allEligible = questionRepository.getEligibleQuestions()
-        val byId = allEligible.associateBy { it.id }
+        val byId = questionRepository.getQuestionsByIds(wrongIds)
+            .filter { it.active && !it.reportedWrong }
+            .associateBy { it.id }
         val candidates = wrongIds.mapNotNull { byId[it] }
         require(candidates.isNotEmpty()) { "Soal yang salah sudah tidak aktif atau dilaporkan salah." }
 
@@ -262,7 +269,7 @@ class AttemptRepositoryImpl @Inject constructor(
             database.attemptDao().insertItems(items)
             recordQuestionMemory(
                 resolvedQuestions = resolvedPairs.map { it.second },
-                eligibleStaticBySub = emptyMap(),
+                eligibleStaticIdsBySub = emptyMap(),
                 prevDeckSeenIds = emptySet(),
                 recordStaticDeck = false,
                 currentSessionSeq = currentSessionSeq,
@@ -273,7 +280,7 @@ class AttemptRepositoryImpl @Inject constructor(
     }
 
     override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = withContext(dispatchers.io) {
-        val eligible = questionRepository.getEligibleQuestions(
+        val eligible = questionRepository.getEligibleQuestionMetas(
             category = request.category,
             subCategories = request.subCategories,
             packId = request.packId,
@@ -418,7 +425,8 @@ class AttemptRepositoryImpl @Inject constructor(
                     database.attemptDao().insertItems(itemEntities)
                     recordQuestionMemory(
                         resolvedQuestions = result.items.map { it.resolved },
-                        eligibleStaticBySub = eligible.filter { it.kind == QuestionKind.STATIC }.groupBy { it.subCategory.name },
+                        eligibleStaticIdsBySub = eligible.filter { it.kind == QuestionKind.STATIC }
+                            .groupBy({ it.subCategory.name }, { it.id }),
                         prevDeckSeenIds = deckSeenStaticIds,
                         recordStaticDeck = true,
                         currentSessionSeq = currentSessionSeq,
@@ -494,6 +502,14 @@ class AttemptRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long) {
+        val safeDelta = timeSpentDeltaMs.coerceAtLeast(0L)
+        if (safeDelta <= 0L) return
+        withContext(dispatchers.io) {
+            database.attemptDao().addItemTimeSpent(itemId, safeDelta)
+        }
+    }
+
     override suspend fun updateCurrentPosition(attemptId: String, position: Int) {
         withContext(dispatchers.io) {
             database.attemptDao().updateCurrentPosition(attemptId, position)
@@ -502,16 +518,21 @@ class AttemptRepositoryImpl @Inject constructor(
 
     override suspend fun finishAttempt(attemptId: String): AttemptRecord = withContext(dispatchers.io) {
         val dao = database.attemptDao()
-        val entity = dao.getAttempt(attemptId) ?: error("Attempt not found: $attemptId")
-        val items = dao.getItems(attemptId).mapNotNull { it.toDomain(json) }
-        val threshold = json.decodeFromString(ThresholdRule.serializer(), entity.thresholdsJson)
-        val summary = SkdScorer.scoreAttempt(items, threshold)
         val now = clock.nowEpochMs()
-        val mode = AttemptMode.valueOf(entity.mode)
-        val shouldCommitStatsAtFinish = mode == AttemptMode.LIVE_TEST || mode == AttemptMode.PRACTICE_PACK
-
         database.withTransaction {
-            dao.completeAttempt(
+            val entity = dao.getAttempt(attemptId) ?: error("Attempt not found: $attemptId")
+            if (entity.status != AttemptStatus.IN_PROGRESS.name) {
+                val items = dao.getItems(attemptId).mapNotNull { it.toDomain(json) }
+                val isFull = AttemptMode.valueOf(entity.mode) == AttemptMode.LIVE_TEST &&
+                    SkdScorer.isFullSkdAttempt(items, skdConfig)
+                return@withTransaction entity.toDomain(isFullSkd = isFull)
+            }
+            val items = dao.getItems(attemptId).mapNotNull { it.toDomain(json) }
+            val threshold = json.decodeFromString(ThresholdRule.serializer(), entity.thresholdsJson)
+            val mode = AttemptMode.valueOf(entity.mode)
+            val isFullSkd = mode == AttemptMode.LIVE_TEST && SkdScorer.isFullSkdAttempt(items, skdConfig)
+            val summary = SkdScorer.scoreAttempt(items, threshold, evaluateThresholds = isFullSkd)
+            val updatedRows = dao.completeAttemptIfInProgress(
                 attemptId = attemptId,
                 status = AttemptStatus.COMPLETED.name,
                 finishedAt = now,
@@ -521,7 +542,8 @@ class AttemptRepositoryImpl @Inject constructor(
                 total = summary.totalScore,
                 passed = summary.passed,
             )
-            if (shouldCommitStatsAtFinish) {
+            val shouldCommitStatsAtFinish = mode == AttemptMode.LIVE_TEST || mode == AttemptMode.PRACTICE_PACK
+            if (updatedRows == 1 && shouldCommitStatsAtFinish) {
                 for (item in items) {
                     if (item.selectedOptionId != null) {
                         val earned = item.resolved.scoreForOption(item.selectedOptionId)
@@ -529,8 +551,9 @@ class AttemptRepositoryImpl @Inject constructor(
                     }
                 }
             }
+            dao.getAttempt(attemptId)?.toDomain(isFullSkd = isFullSkd)
+                ?: error("Attempt missing after finish: $attemptId")
         }
-        dao.getAttempt(attemptId)?.toDomain() ?: error("Attempt missing after finish: $attemptId")
     }
 
     override fun observeRecentAttempts(limit: Int): Flow<List<AttemptRecord>> =
@@ -597,7 +620,7 @@ class AttemptRepositoryImpl @Inject constructor(
 
     private suspend fun recordQuestionMemory(
         resolvedQuestions: List<ResolvedQuestion>,
-        eligibleStaticBySub: Map<String, List<StoredQuestion>>,
+        eligibleStaticIdsBySub: Map<String, List<String>>,
         prevDeckSeenIds: Set<String>,
         recordStaticDeck: Boolean,
         currentSessionSeq: Int,
@@ -625,7 +648,7 @@ class AttemptRepositoryImpl @Inject constructor(
             .groupBy { it.subCategory.name }
 
         for ((subName, drawn) in drawnStaticBySub) {
-            val allSubIds = eligibleStaticBySub[subName]?.map { it.id }?.toSet().orEmpty()
+            val allSubIds = eligibleStaticIdsBySub[subName]?.toSet().orEmpty()
             val drawnIds = drawn.map { it.questionId }.toSet()
             val combinedSeen = prevDeckSeenIds + drawnIds
             val completedCycle = allSubIds.isNotEmpty() && allSubIds.all { it in combinedSeen }
@@ -685,7 +708,7 @@ class AttemptRepositoryImpl @Inject constructor(
     }
 }
 
-private fun AttemptEntity.toDomain(): AttemptRecord = AttemptRecord(
+private fun AttemptEntity.toDomain(isFullSkd: Boolean = false): AttemptRecord = AttemptRecord(
     id = id,
     mode = AttemptMode.valueOf(mode),
     title = title,
@@ -701,12 +724,30 @@ private fun AttemptEntity.toDomain(): AttemptRecord = AttemptRecord(
     total = total,
     passed = passed,
     currentPosition = currentPosition,
+    isFullSkd = isFullSkd,
 )
 
 private fun AttemptItemEntity.toDomain(json: Json): AttemptItemRecord? {
     val resolved = runCatching {
         json.decodeFromString(ResolvedQuestion.serializer(), resolvedJson)
-    }.getOrNull() ?: return null
+    }.getOrElse {
+        // Safely preserve historical attempts containing removed 2024 subCategories (KISI2)
+        when {
+            resolvedJson.contains("\"ANALOGI_KATA\"") -> runCatching {
+                json.decodeFromString(
+                    ResolvedQuestion.serializer(),
+                    resolvedJson.replace("\"ANALOGI_KATA\"", "\"INDUKTIF\""),
+                ).copy(legacySubCategoryLabel = "Analogi Kata (arsip 2024)")
+            }.getOrNull()
+            resolvedJson.contains("\"KETIDAKSAMAAN_GAMBAR\"") -> runCatching {
+                json.decodeFromString(
+                    ResolvedQuestion.serializer(),
+                    resolvedJson.replace("\"KETIDAKSAMAAN_GAMBAR\"", "\"FIGURAL_ANALOGI\""),
+                ).copy(legacySubCategoryLabel = "Ketidaksamaan Gambar (arsip 2024)")
+            }.getOrNull()
+            else -> null
+        }
+    } ?: return null
     return AttemptItemRecord(
         id = id,
         attemptId = attemptId,

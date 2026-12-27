@@ -3,7 +3,7 @@
   "referenceRegulation": "KepmenPANRB Nomor 674 Tahun 2026 (20 November 2026)",
   "defaultDurationMinutes": 100,
   "visualImpairmentDurationMinutes": 130,
-  "simulationQuotaDisclaimer": "Kuota soal per submateri di bawah ini adalah asumsi simulasi (tidak diatur resmi pada KepmenPANRB) dan dapat disesuaikan melalui berkas konfigurasi.",
+  "simulationQuotaDisclaimer": "Kuota soal per submateri di bawah ini adalah perkiraan simulasi (tidak diatur resmi pada KepmenPANRB 674/2026) dan dapat disesuaikan melalui berkas konfigurasi.",
   "categories": [
     {
       "category": "TWK",
@@ -57,6 +57,13 @@
       "minTiu": 60,
       "minTkp": null,
       "minTotal": 286
+    },
+    {
+      "profile": "OLAHRAGAWAN_BERPRESTASI",
+      "minTwk": null,
+      "minTiu": null,
+      "minTkp": null,
+      "minTotal": null
     }
   ],
   "subCategoryQuotas": [

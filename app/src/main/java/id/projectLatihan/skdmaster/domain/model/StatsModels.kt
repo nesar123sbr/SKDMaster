@@ -21,6 +21,7 @@ data class TkpCategoryStats(
 
 data class SessionScoreSummary(
     val completedCount: Int = 0,
+    val nonFullCompletedCount: Int = 0,
     val bestTwk: Int = 0,
     val avgTwk: Double = 0.0,
     val lastTwk: Int = 0,
@@ -62,7 +63,7 @@ data class LiveTestTrendPoint(
     val total: Int,
     val passed: Boolean,
     val profile: ThresholdProfile,
-    val thresholdTotalLine: Int,
+    val thresholdTotalLine: Int?,
 )
 
 data class CategoryAggregateInput(
@@ -96,6 +97,7 @@ data class SubCategoryAggregateInput(
 
 data class SessionAggregateInput(
     val completedCount: Int = 0,
+    val nonFullCompletedCount: Int = 0,
     val bestTwk: Int = 0,
     val avgTwk: Double = 0.0,
     val bestTiu: Int = 0,
@@ -125,5 +127,5 @@ data class StatsOverview(
     val completedHistory: List<AttemptRecord> = emptyList(),
 ) {
     val hasAnyData: Boolean
-        get() = totalQuestionsAttempted > 0 || sessionScores.completedCount > 0
+        get() = totalQuestionsAttempted > 0 || sessionScores.completedCount > 0 || sessionScores.nonFullCompletedCount > 0
 }

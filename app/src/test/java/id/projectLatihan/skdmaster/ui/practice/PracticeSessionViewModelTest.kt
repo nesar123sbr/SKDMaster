@@ -167,6 +167,41 @@ class PracticeSessionViewModelTest {
             vm.viewModelScope.cancel()
         }
     }
+
+    @Test
+    fun packModeFlushesTimeSpentOnUnansweredJumpAndBackgroundPause() = runTest {
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 20_000L
+        val fakeClock = object : AppClock {
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
+        }
+        val fakeRepo = FakeAttemptRepository("att-pack-time", itemCount = 2, mode = AttemptMode.PRACTICE_PACK)
+        val vm = PracticeSessionViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-pack-time")),
+            attemptRepository = fakeRepo,
+            bookmarkRepository = FakeBookmarkRepository(),
+            clock = fakeClock,
+        )
+        try {
+            runCurrent()
+            advanceTimeBy(6_000L)
+            vm.nextOrFinish() // jump Q0 -> Q1 without answering
+            runCurrent()
+            assertEquals(6_000L, fakeRepo.getAttemptItems("att-pack-time")[0].timeSpentMs)
+
+            advanceTimeBy(3_000L)
+            vm.onPauseOrStop()
+            advanceTimeBy(15_000L)
+            vm.onResumeOrStart()
+            advanceTimeBy(2_000L)
+            vm.finishSession()
+            runCurrent()
+            assertEquals(5_000L, fakeRepo.getAttemptItems("att-pack-time")[1].timeSpentMs)
+        } finally {
+            vm.viewModelScope.cancel()
+        }
+    }
 }
 
 private class FakeBookmarkRepository : BookmarkRepository {
@@ -295,6 +330,12 @@ private class FakeAttemptRepository(
 
     override suspend fun toggleFlag(itemId: String, flagged: Boolean) {
         itemsFlow.value = itemsFlow.value.map { if (it.id == itemId) it.copy(flagged = flagged) else it }
+    }
+
+    override suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long) {
+        itemsFlow.value = itemsFlow.value.map {
+            if (it.id == itemId) it.copy(timeSpentMs = it.timeSpentMs + timeSpentDeltaMs.coerceAtLeast(0L)) else it
+        }
     }
 
     override suspend fun updateCurrentPosition(attemptId: String, position: Int) {

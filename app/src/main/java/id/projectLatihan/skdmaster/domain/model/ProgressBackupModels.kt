@@ -94,6 +94,33 @@ data class BackupReportedVariationRecord(
 )
 
 @Serializable
+data class BackupPackRecord(
+    val packId: String,
+    val title: String,
+    val version: Int,
+    val source: String,
+    val questionCount: Int,
+    val importedAt: Long,
+    val active: Boolean = true,
+)
+
+@Serializable
+data class BackupQuestionRecord(
+    val id: String,
+    val packId: String,
+    val kind: String,
+    val category: String,
+    val subCategory: String,
+    val tagsJson: String,
+    val difficulty: Int,
+    val payloadJson: String,
+    val contentHash: String,
+    val reviewed: Boolean,
+    val active: Boolean,
+    val reportedWrong: Boolean,
+)
+
+@Serializable
 data class ProgressBackupPayload(
     val schemaVersion: Int = CURRENT_SCHEMA_VERSION,
     val appId: String = "id.projectLatihan.skdmaster",
@@ -108,9 +135,11 @@ data class ProgressBackupPayload(
     val seenVariations: List<BackupSeenVariationRecord> = emptyList(),
     val reportedVariations: List<BackupReportedVariationRecord> = emptyList(),
     val reportedWrongQuestionIds: List<String> = emptyList(),
+    val packs: List<BackupPackRecord> = emptyList(),
+    val importedQuestions: List<BackupQuestionRecord> = emptyList(),
 ) {
     companion object {
-        const val CURRENT_SCHEMA_VERSION = 1
+        const val CURRENT_SCHEMA_VERSION = 2
     }
 }
 
@@ -120,6 +149,8 @@ data class RestoreProgressSummary(
     val lessonsRestored: Int,
     val bookmarksRestored: Int,
     val statsRestored: Int,
+    val importedPacksRestored: Int = 0,
+    val importedQuestionsRestored: Int = 0,
 )
 
 object ProgressBackupSerializer {
@@ -143,14 +174,19 @@ object ProgressBackupSerializer {
                 err,
             )
         }
-        require(decoded.schemaVersion == ProgressBackupPayload.CURRENT_SCHEMA_VERSION) {
+        require(decoded.schemaVersion in 1..ProgressBackupPayload.CURRENT_SCHEMA_VERSION) {
             "Versi cadangan (${decoded.schemaVersion}) tidak didukung aplikasi ini."
         }
         val validAttemptIds = decoded.attempts.map { it.id }.toHashSet()
         val safeItems = decoded.attemptItems.filter { it.attemptId in validAttemptIds }
+        val validPackIds = decoded.packs.map { it.packId }.toHashSet()
+        val safeImportedQuestions = decoded.importedQuestions.filter {
+            it.packId in validPackIds || it.packId.startsWith("ai-")
+        }
         return decoded.copy(
             preferences = decoded.preferences.sanitized(),
             attemptItems = safeItems,
+            importedQuestions = safeImportedQuestions,
             reportedWrongQuestionIds = decoded.reportedWrongQuestionIds
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }

@@ -136,14 +136,15 @@ fun ResultScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                val cardBg = if (attempt.mode == AttemptMode.LIVE_TEST) {
-                    if (summary.passed) semantic.successContainer else MaterialTheme.colorScheme.errorContainer
-                } else {
-                    MaterialTheme.colorScheme.primaryContainer
+                val cardBg = when {
+                    attempt.mode != AttemptMode.LIVE_TEST -> MaterialTheme.colorScheme.primaryContainer
+                    !summary.thresholdEvaluated -> MaterialTheme.colorScheme.secondaryContainer
+                    summary.passed -> semantic.successContainer
+                    else -> MaterialTheme.colorScheme.errorContainer
                 }
                 val resultIllustration = when {
-                    attempt.mode == AttemptMode.LIVE_TEST && summary.passed -> R.drawable.img_hasil_lulus
-                    attempt.mode == AttemptMode.LIVE_TEST -> R.drawable.img_hasil_belum
+                    attempt.mode == AttemptMode.LIVE_TEST && summary.thresholdEvaluated && summary.passed -> R.drawable.img_hasil_lulus
+                    attempt.mode == AttemptMode.LIVE_TEST && summary.thresholdEvaluated -> R.drawable.img_hasil_belum
                     else -> R.drawable.img_hasil_latihan
                 }
                 Card(
@@ -172,15 +173,18 @@ fun ResultScreen(
                             style = MaterialTheme.typography.headlineMedium,
                         )
                         if (attempt.mode == AttemptMode.LIVE_TEST) {
+                            val rule = state.thresholdRule
+                            val statusText = when {
+                                rule != null && !rule.hasFixedThresholds -> stringResource(R.string.result_status_no_fixed_threshold)
+                                !summary.thresholdEvaluated -> stringResource(R.string.result_status_partial)
+                                summary.passed -> stringResource(R.string.result_status_passed)
+                                else -> stringResource(R.string.result_status_failed)
+                            }
                             Text(
-                                text = if (summary.passed) {
-                                    stringResource(R.string.result_status_passed)
-                                } else {
-                                    stringResource(R.string.result_status_failed)
-                                },
+                                text = statusText,
                                 style = MaterialTheme.typography.titleMedium,
                             )
-                            state.thresholdRule?.let { rule ->
+                            if (summary.thresholdEvaluated && rule != null) {
                                 val targetText = if (rule.minTotal != null) {
                                     stringResource(R.string.skd_threshold_total_fmt, rule.minTotal, rule.minTiu ?: 0)
                                 } else {
@@ -336,7 +340,7 @@ fun ResultScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            text = "#${item.position + 1} • ${resolved.category.name} • ${resolved.subCategory.displayTitle} (+$earned)",
+                            text = "#${item.position + 1} • ${resolved.category.name} • ${resolved.displaySubCategoryTitle} (+$earned)",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                         )

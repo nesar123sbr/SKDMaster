@@ -171,16 +171,138 @@ class PackImportProcessorTest {
             storage = InMemoryPackStorage(),
         )
     }
+
+    @Test
+    fun blocksForeignPackIdOverwriteCrossPackDuplicateAndDeactivatesRemovedQuestions() = runTest {
+        val storage = InMemoryPackStorage()
+        storage.existing["shared-id"] = ExistingQuestionMeta(
+            id = "shared-id",
+            contentHash = "other-hash",
+            active = true,
+            reportedWrong = false,
+            packId = "pack_other",
+        )
+        storage.existing["pack_a-old"] = ExistingQuestionMeta(
+            id = "pack_a-old",
+            contentHash = "old-a-hash",
+            active = true,
+            reportedWrong = true,
+            packId = "pack_a",
+        )
+        val dupRaw = id.projectLatihan.skdmaster.domain.model.RawQuestionJson(
+            id = "other-dup",
+            kind = "STATIC",
+            category = "TIU",
+            subCategory = "BERHITUNG",
+            stem = "Berapa hasil 25 x 4?",
+            options = listOf(
+                id.projectLatihan.skdmaster.domain.model.RawOptionJson("a", "100", 5),
+                id.projectLatihan.skdmaster.domain.model.RawOptionJson("b", "90", 0),
+                id.projectLatihan.skdmaster.domain.model.RawOptionJson("c", "110", 0),
+                id.projectLatihan.skdmaster.domain.model.RawOptionJson("d", "120", 0),
+                id.projectLatihan.skdmaster.domain.model.RawOptionJson("e", "80", 0),
+            ),
+            explanation = "25 x 4 = 100.",
+        )
+        storage.foreignFingerprints.add(PackImportProcessor.staticCanonicalFingerprint(dupRaw))
+
+        val packJson = """
+            {
+              "schemaVersion": 1,
+              "syllabus": "2026",
+              "packId": "pack_a",
+              "title": "Pack A v2",
+              "version": 2,
+              "questions": [
+                {
+                  "id": "shared-id",
+                  "kind": "STATIC",
+                  "category": "TIU",
+                  "subCategory": "BERHITUNG",
+                  "stem": "Berapa 10 + 10?",
+                  "options": [
+                    {"id":"a","text":"20","score":5},
+                    {"id":"b","text":"19","score":0},
+                    {"id":"c","text":"21","score":0},
+                    {"id":"d","text":"22","score":0},
+                    {"id":"e","text":"18","score":0}
+                  ],
+                  "explanation": "10 + 10 = 20."
+                },
+                {
+                  "id": "dup-id",
+                  "kind": "STATIC",
+                  "category": "TIU",
+                  "subCategory": "BERHITUNG",
+                  "stem": "Berapa hasil 25 x 4?",
+                  "options": [
+                    {"id":"a","text":"100","score":5},
+                    {"id":"b","text":"95","score":0},
+                    {"id":"c","text":"105","score":0},
+                    {"id":"d","text":"115","score":0},
+                    {"id":"e","text":"85","score":0}
+                  ],
+                  "explanation": "25 x 4 = 100."
+                },
+                {
+                  "id": "pack_a-keep",
+                  "kind": "STATIC",
+                  "category": "TIU",
+                  "subCategory": "BERHITUNG",
+                  "stem": "Berapa 30 + 15?",
+                  "options": [
+                    {"id":"a","text":"45","score":5},
+                    {"id":"b","text":"40","score":0},
+                    {"id":"c","text":"50","score":0},
+                    {"id":"d","text":"55","score":0},
+                    {"id":"e","text":"35","score":0}
+                  ],
+                  "explanation": "30 + 15 = 45."
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val processor = PackImportProcessor(json = json, clock = fakeClock)
+        val report = processor.importFromStream(
+            inputStream = ByteArrayInputStream(packJson.toByteArray(StandardCharsets.UTF_8)),
+            source = "TEST_C10",
+            isExternalImport = true,
+            storage = storage,
+        )
+
+        assertEquals(1, report.insertedCount)
+        assertEquals(2, report.skippedCount)
+        assertTrue(report.issues.any { it.code == "ID_COLLISION_OTHER_PACK" })
+        assertTrue(report.issues.any { it.code == "DUPLICATE_CROSS_PACK" })
+        assertEquals("other-hash", storage.existing["shared-id"]?.contentHash)
+        // Omitted old question deactivated while preserving reportedWrong!
+        assertEquals(false, storage.existing["pack_a-old"]?.active)
+        assertEquals(true, storage.existing["pack_a-old"]?.reportedWrong)
+        assertEquals(true, storage.existing["pack_a-keep"]?.active)
+    }
 }
 
 private class InMemoryPackStorage : PackStorageTarget {
     val existing = mutableMapOf<String, ExistingQuestionMeta>()
+    val foreignFingerprints = mutableSetOf<String>()
     val saved = mutableMapOf<String, PreparedQuestionWrite>()
     val batchSizes = mutableListOf<Int>()
     val reports = mutableListOf<ImportReportSummary>()
 
     override suspend fun getExistingMeta(ids: List<String>): Map<String, ExistingQuestionMeta> =
         ids.mapNotNull { id -> existing[id]?.let { id to it } }.toMap()
+
+    override suspend fun getOtherPackStaticFingerprints(excludePackId: String): Set<String> =
+        foreignFingerprints.toSet()
+
+    override suspend fun deactivateMissingPackQuestions(packId: String, retainedIds: Set<String>) {
+        for ((id, meta) in existing.toMap()) {
+            if (meta.packId == packId && id !in retainedIds) {
+                existing[id] = meta.copy(active = false)
+            }
+        }
+    }
 
     override suspend fun upsertQuestionBatch(batch: List<PreparedQuestionWrite>) {
         batchSizes.add(batch.size)
@@ -191,6 +313,7 @@ private class InMemoryPackStorage : PackStorageTarget {
                 contentHash = item.contentHash,
                 active = item.active,
                 reportedWrong = item.reportedWrong,
+                packId = item.packId,
             )
         }
     }

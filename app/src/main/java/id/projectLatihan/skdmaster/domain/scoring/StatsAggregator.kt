@@ -67,10 +67,11 @@ object StatsAggregator {
         thresholdsJson: String,
         config: SkdConfig,
         profile: ThresholdProfile,
-    ): Int {
+    ): Int? {
         val rule = runCatching {
             lenientJson.decodeFromString(ThresholdRule.serializer(), thresholdsJson)
         }.getOrElse { config.thresholdFor(profile) }
+        if (!rule.hasFixedThresholds) return null
         return rule.minTotal ?: ((rule.minTwk ?: 0) + (rule.minTiu ?: 0) + (rule.minTkp ?: 0))
     }
 
@@ -147,18 +148,19 @@ object StatsAggregator {
 
         val sessionScores = SessionScoreSummary(
             completedCount = sessionAgg.completedCount,
+            nonFullCompletedCount = sessionAgg.nonFullCompletedCount,
             bestTwk = sessionAgg.bestTwk,
             avgTwk = sessionAgg.avgTwk,
-            lastTwk = latestCompletedAttempt?.scoreTwk ?: 0,
+            lastTwk = latestCompletedLiveTest?.scoreTwk ?: 0,
             bestTiu = sessionAgg.bestTiu,
             avgTiu = sessionAgg.avgTiu,
-            lastTiu = latestCompletedAttempt?.scoreTiu ?: 0,
+            lastTiu = latestCompletedLiveTest?.scoreTiu ?: 0,
             bestTkp = sessionAgg.bestTkp,
             avgTkp = sessionAgg.avgTkp,
-            lastTkp = latestCompletedAttempt?.scoreTkp ?: 0,
+            lastTkp = latestCompletedLiveTest?.scoreTkp ?: 0,
             bestTotal = sessionAgg.bestTotal,
             avgTotal = sessionAgg.avgTotal,
-            lastTotal = latestCompletedAttempt?.total ?: 0,
+            lastTotal = latestCompletedLiveTest?.total ?: 0,
             totalPointsAllSessions = sessionAgg.sumTotal,
         )
 
@@ -242,27 +244,35 @@ object StatsAggregator {
                 )
             }
 
+        val itemsByAttempt = items.groupBy { it.attemptId }
         val completed = attempts
             .filter { it.status == AttemptStatus.COMPLETED }
+            .map { att ->
+                val full = att.mode == AttemptMode.LIVE_TEST &&
+                    SkdScorer.isFullSkdAttempt(itemsByAttempt[att.id].orEmpty(), config)
+                att.copy(isFullSkd = full)
+            }
             .sortedByDescending { it.finishedAt ?: it.startedAt }
-        val completedLiveAsc = completed
-            .filter { it.mode == AttemptMode.LIVE_TEST }
+        val completedFullLiveAsc = completed
+            .filter { it.mode == AttemptMode.LIVE_TEST && it.isFullSkd }
             .sortedBy { it.finishedAt ?: it.startedAt }
+        val nonFullCompletedCount = completed.count { !it.isFullSkd }
 
-        val sessionAgg = if (completed.isEmpty()) {
-            SessionAggregateInput()
+        val sessionAgg = if (completedFullLiveAsc.isEmpty()) {
+            SessionAggregateInput(nonFullCompletedCount = nonFullCompletedCount)
         } else {
             SessionAggregateInput(
-                completedCount = completed.size,
-                bestTwk = completed.maxOf { it.scoreTwk },
-                avgTwk = completed.map { it.scoreTwk }.average(),
-                bestTiu = completed.maxOf { it.scoreTiu },
-                avgTiu = completed.map { it.scoreTiu }.average(),
-                bestTkp = completed.maxOf { it.scoreTkp },
-                avgTkp = completed.map { it.scoreTkp }.average(),
-                bestTotal = completed.maxOf { it.total },
-                avgTotal = completed.map { it.total }.average(),
-                sumTotal = completed.sumOf { it.total.toLong() },
+                completedCount = completedFullLiveAsc.size,
+                nonFullCompletedCount = nonFullCompletedCount,
+                bestTwk = completedFullLiveAsc.maxOf { it.scoreTwk },
+                avgTwk = completedFullLiveAsc.map { it.scoreTwk }.average(),
+                bestTiu = completedFullLiveAsc.maxOf { it.scoreTiu },
+                avgTiu = completedFullLiveAsc.map { it.scoreTiu }.average(),
+                bestTkp = completedFullLiveAsc.maxOf { it.scoreTkp },
+                avgTkp = completedFullLiveAsc.map { it.scoreTkp }.average(),
+                bestTotal = completedFullLiveAsc.maxOf { it.total },
+                avgTotal = completedFullLiveAsc.map { it.total }.average(),
+                sumTotal = completedFullLiveAsc.sumOf { it.total.toLong() },
             )
         }
 
@@ -270,9 +280,9 @@ object StatsAggregator {
             categoryRows = catInputs,
             subCategoryRows = subInputs,
             sessionAgg = sessionAgg,
-            latestCompletedAttempt = completed.firstOrNull(),
-            latestCompletedLiveTest = completedLiveAsc.lastOrNull(),
-            completedLiveTestsAsc = completedLiveAsc,
+            latestCompletedAttempt = completedFullLiveAsc.lastOrNull(),
+            latestCompletedLiveTest = completedFullLiveAsc.lastOrNull(),
+            completedLiveTestsAsc = completedFullLiveAsc,
             completedHistory = completed,
             config = config,
         )

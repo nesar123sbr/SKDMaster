@@ -125,11 +125,17 @@ class ResultViewModelTest {
 
         val attemptRepo = FakeResultAttemptRepo("att-1", listOf(staticItem, generatorItem))
         val questionRepo = FakeResultQuestionRepo()
+        val configFile = listOf(
+            java.io.File("src/main/assets/config/skd_config.json"),
+            java.io.File("app/src/main/assets/config/skd_config.json"),
+        ).first { it.exists() }
+        val config = json.decodeFromString(id.projectLatihan.skdmaster.core.SkdConfig.serializer(), configFile.readText())
         val vm = ResultViewModel(
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-1")),
             attemptRepository = attemptRepo,
             questionRepository = questionRepo,
             bookmarkRepository = FakeResultBookmarkRepo(),
+            skdConfig = config,
             json = json,
         )
 
@@ -185,6 +191,13 @@ private class FakeResultQuestionRepo : QuestionRepository {
         packId: String?,
         onlyReviewed: Boolean,
     ): List<StoredQuestion> = emptyList()
+    override suspend fun getEligibleQuestionMetas(
+        category: TestCategory?,
+        subCategories: Set<SubCategory>,
+        packId: String?,
+        onlyReviewed: Boolean,
+    ): List<id.projectLatihan.skdmaster.domain.model.QuestionMeta> = emptyList()
+    override suspend fun getQuestionsByIds(ids: List<String>): List<StoredQuestion> = emptyList()
     override suspend fun setPackActive(packId: String, active: Boolean) = Unit
     override suspend fun deletePack(packId: String) = Unit
     override suspend fun markQuestionReportedWrong(questionId: String) {
@@ -287,6 +300,7 @@ private class FakeResultAttemptRepo(
         updateQuestionStat: Boolean,
     ) = Unit
     override suspend fun toggleFlag(itemId: String, flagged: Boolean) = Unit
+    override suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long) = Unit
     override suspend fun updateCurrentPosition(attemptId: String, position: Int) = Unit
     override suspend fun finishAttempt(attemptId: String): AttemptRecord = attemptFlow.value
     override fun observeRecentAttempts(limit: Int): Flow<List<AttemptRecord>> = flowOf(listOf(attemptFlow.value))

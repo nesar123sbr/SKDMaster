@@ -13,6 +13,7 @@ data class ExistingQuestionMeta(
     val contentHash: String,
     val active: Boolean,
     val reportedWrong: Boolean,
+    val packId: String = "",
 )
 
 data class PreparedQuestionWrite(
@@ -32,6 +33,8 @@ data class PreparedQuestionWrite(
 
 interface PackStorageTarget {
     suspend fun getExistingMeta(ids: List<String>): Map<String, ExistingQuestionMeta>
+    suspend fun getOtherPackStaticFingerprints(excludePackId: String): Set<String> = emptySet()
+    suspend fun deactivateMissingPackQuestions(packId: String, retainedIds: Set<String>) = Unit
     suspend fun upsertQuestionBatch(batch: List<PreparedQuestionWrite>)
     suspend fun upsertPackMeta(
         packId: String,
@@ -46,8 +49,9 @@ interface PackStorageTarget {
 
 /**
  * Pure-Kotlin pack import pipeline:
- * streams JSON questions, validates, lints, deduplicates, flushes transactions per 500,
- * upserts only when contentHash changes, and preserves reportedWrong + QuestionStat.
+ * streams JSON questions, validates, lints, deduplicates (incl. cross-pack C10),
+ * refuses ID overwrites across packs, deactivates removed pack items,
+ * flushes transactions per 500, and preserves reportedWrong + QuestionStat.
  */
 class PackImportProcessor(
     private val json: Json,
@@ -69,22 +73,68 @@ class PackImportProcessor(
         val batchBuffer = mutableListOf<RawQuestionJson>()
 
         var knownPackId: String? = null
+        var otherPackFingerprints: Set<String>? = null
         var totalRead = 0
         var validTotal = 0
         var insertedCount = 0
         var updatedCount = 0
         var unchangedCount = 0
         var skippedCount = 0
+        var malformedCount = 0
         var warningCount = 0
+
+        suspend fun loadOtherFingerprints(packId: String): Set<String> {
+            return otherPackFingerprints ?: storage.getOtherPackStaticFingerprints(packId).also {
+                otherPackFingerprints = it
+            }
+        }
 
         suspend fun flushBuffer(targetPackId: String) {
             if (batchBuffer.isEmpty()) return
             val existingById = storage.getExistingMeta(batchBuffer.map { it.id })
+            val foreignFingerprints = loadOtherFingerprints(targetPackId)
             val toWrite = mutableListOf<PreparedQuestionWrite>()
             for (q in batchBuffer) {
                 val payload = json.encodeToString(RawQuestionJson.serializer(), q)
                 val contentHash = StableSeed.fnv1a64(payload).toULong().toString(16)
                 val prev = existingById[q.id]
+                // C10: Never silently overwrite a question belonging to a different pack!
+                if (prev != null && prev.packId.isNotBlank() && prev.packId != targetPackId) {
+                    skippedCount++
+                    validTotal = (validTotal - 1).coerceAtLeast(0)
+                    seenIds.remove(q.id)
+                    if (issues.size < MAX_STORED_ISSUES) {
+                        issues.add(
+                            ImportIssue(
+                                questionId = q.id,
+                                severity = ImportIssueSeverity.ERROR,
+                                code = "ID_COLLISION_OTHER_PACK",
+                                message = "ID '${q.id}' sudah dipakai paket '${prev.packId}'; ditolak agar tidak menimpa diam-diam.",
+                            ),
+                        )
+                    }
+                    continue
+                }
+                // C10: Detect cross-pack static duplicates by canonical stem + passage + best options
+                if (q.kind.equals("STATIC", ignoreCase = true) && prev == null) {
+                    val fp = staticCanonicalFingerprint(q)
+                    if (fp in foreignFingerprints) {
+                        skippedCount++
+                        validTotal = (validTotal - 1).coerceAtLeast(0)
+                        seenIds.remove(q.id)
+                        if (issues.size < MAX_STORED_ISSUES) {
+                            issues.add(
+                                ImportIssue(
+                                    questionId = q.id,
+                                    severity = ImportIssueSeverity.ERROR,
+                                    code = "DUPLICATE_CROSS_PACK",
+                                    message = "Soal '${q.id}' kembar dengan soal aktif di paket lain.",
+                                ),
+                            )
+                        }
+                        continue
+                    }
+                }
                 if (prev != null && prev.contentHash == contentHash) {
                     unchangedCount++
                     continue
@@ -120,6 +170,7 @@ class PackImportProcessor(
             totalRead++
             when (event) {
                 is StreamedQuestionEvent.Malformed -> {
+                    malformedCount++
                     skippedCount++
                     if (issues.size < MAX_STORED_ISSUES) {
                         issues.add(
@@ -170,6 +221,11 @@ class PackImportProcessor(
             batchBuffer.addAll(remaining)
         }
 
+        // C10: Deactivate questions of this pack that were removed from the updated pack file
+        if (header.packId.isNotBlank() && totalRead > 0 && malformedCount == 0) {
+            storage.deactivateMissingPackQuestions(header.packId, seenIds)
+        }
+
         val packWarnings = linter.finishPackLint(header.packId)
         warningCount += packWarnings.size
         for (w in packWarnings) {
@@ -208,5 +264,20 @@ class PackImportProcessor(
     companion object {
         const val DEFAULT_BATCH_SIZE = 500
         const val MAX_STORED_ISSUES = 300
+        private val PUNCT_REGEX = Regex("""[^\p{L}\p{N}\s]+""")
+        private val WS_REGEX = Regex("""\s+""")
+
+        fun staticCanonicalFingerprint(q: RawQuestionJson): String {
+            fun norm(s: String?): String =
+                WS_REGEX.replace(PUNCT_REGEX.replace(s.orEmpty().lowercase(), " "), " ").trim()
+            val maxScore = q.options.maxOfOrNull { it.score } ?: 0
+            val bestOpts = q.options
+                .filter { it.score == maxScore }
+                .map { norm(it.text) }
+                .sorted()
+                .joinToString("||")
+            val rawKey = "${norm(q.stem)}|${norm(q.passage)}|$bestOpts"
+            return StableSeed.fnv1a64(rawKey).toULong().toString(16).padStart(16, '0')
+        }
     }
 }

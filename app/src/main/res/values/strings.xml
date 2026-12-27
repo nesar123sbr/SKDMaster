@@ -22,7 +22,8 @@
     <string name="skd_threshold_label">Ambang Batas (%1$s)</string>
     <string name="skd_threshold_umum_fmt">TWK ≥ %1$d, TIU ≥ %2$d, TKP ≥ %3$d</string>
     <string name="skd_threshold_total_fmt">Total ≥ %1$d, TIU ≥ %2$d</string>
-    <string name="skd_quota_disclaimer_title">Catatan Kuota Simulasi</string>
+    <string name="skd_threshold_none">Tanpa angka ambang tetap</string>
+    <string name="skd_quota_disclaimer_title">Perkiraan Kuota Simulasi</string>
     <string name="skd_subcategories_count_fmt">%1$d submateri resmi</string>
     <string name="skd_quota_item_fmt">%1$s (%2$d soal)</string>
 
@@ -102,6 +103,8 @@
     <string name="practice_pack_repeat_button">Ulangi (Acakan Baru)</string>
     <string name="session_prev_question">Sebelumnya</string>
     <string name="session_submit_pack">Kumpulkan Paket</string>
+    <string name="practice_pack_submit_dialog_title">Kumpulkan Paket Soal?</string>
+    <string name="practice_pack_submit_dialog_body_fmt">Terjawab: %1$d soal • Kosong: %2$d soal.\nTidak ada pengurangan nilai untuk jawaban salah atau kosong.</string>
     <string name="result_retry_wrong_fmt">Ulangi yang Salah (%1$d Soal)</string>
     <string name="result_bookmark_button">Bookmark</string>
     <string name="result_bookmarked">Tersimpan</string>
@@ -124,6 +127,8 @@
     <string name="result_total_score_fmt">Total Skor: %1$d</string>
     <string name="result_status_passed">Memenuhi ambang batas</string>
     <string name="result_status_failed">Belum memenuhi ambang batas</string>
+    <string name="result_status_partial">Simulasi parsial/mini — ambang penuh tidak dievaluasi</string>
+    <string name="result_status_no_fixed_threshold">Tanpa angka ambang tetap (KepmenPANRB 674/2026)</string>
     <string name="result_category_scores">Ringkasan Nilai</string>
     <string name="result_twk_summary_fmt">TWK: %1$d (Benar %2$d • Salah %3$d • Kosong %4$d)</string>
     <string name="result_tiu_summary_fmt">TIU: %1$d (Benar %2$d • Salah %3$d • Kosong %4$d)</string>
@@ -191,19 +196,21 @@
     <string name="stats_overall_worked_time_fmt">Total %1$d soal dikerjakan • Rata-rata %2$.1f detik/soal</string>
     <string name="stats_binary_row_fmt">%1$s (%2$d soal): Benar %3$d • Salah %4$d • Kosong %5$d • Akurasi %6$.1f%% • %7$.1f dtk/soal</string>
     <string name="stats_tkp_header_fmt">TKP (%1$d soal): Rata-rata %2$.2f/5 • %3$.1f dtk/soal</string>
-    <string name="stats_session_scores_title">Ringkasan Nilai Sesi Selesai</string>
+    <string name="stats_session_scores_title">Ringkasan Nilai Try Out SKD Penuh</string>
+    <string name="stats_non_full_sessions_fmt">Sesi latihan/simulasi mini selesai: %1$d (dipisahkan dari skor Try Out penuh)</string>
     <string name="stats_col_metric">Komponen</string>
     <string name="stats_col_best">Terbaik</string>
     <string name="stats_col_avg">Rata-rata</string>
     <string name="stats_col_last">Terakhir</string>
     <string name="stats_row_total">Total</string>
-    <string name="stats_all_points_fmt">Jumlah semua poin: %1$d poin (%2$d sesi selesai)</string>
+    <string name="stats_all_points_fmt">Jumlah poin Try Out penuh: %1$d poin (%2$d sesi)</string>
     <string name="stats_weakest_title">3 Submateri Terlemah</string>
     <string name="stats_weakest_row_fmt">%1$d. %2$s • %3$s — Capaian %4$.1f%% (%5$d soal)</string>
-    <string name="stats_trend_title">Tren Skor Live Test</string>
-    <string name="stats_trend_empty">Selesaikan minimal satu simulasi Live Test untuk melihat grafik tren skor dan garis ambang batas.</string>
-    <string name="stats_trend_cd_fmt">Grafik tren %1$d sesi Live Test, skor terakhir %2$d, garis ambang %3$d</string>
+    <string name="stats_trend_title">Tren Skor Try Out SKD Penuh (110 Soal)</string>
+    <string name="stats_trend_empty">Selesaikan minimal satu Try Out SKD penuh (110 soal) untuk melihat grafik tren skor dan garis ambang batas.</string>
+    <string name="stats_trend_cd_fmt">Grafik tren %1$d sesi Try Out SKD penuh, skor terakhir %2$d</string>
     <string name="stats_trend_threshold_legend_fmt">Garis putus-putus: Ambang %1$d</string>
+    <string name="stats_trend_no_threshold_legend">Tanpa garis ambang tetap</string>
     <string name="stats_trend_latest_fmt">Terakhir: %1$d / %2$d</string>
     <string name="stats_subcategories_title">Rincian per Submateri</string>
     <string name="stats_sub_detail_fmt">%1$d soal • Capaian %2$.1f%% (Skor %3$d/%4$d) • %5$.1f dtk/soal</string>

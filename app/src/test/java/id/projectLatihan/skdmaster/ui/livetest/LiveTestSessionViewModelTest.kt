@@ -196,6 +196,46 @@ class LiveTestSessionViewModelTest {
             vm.viewModelScope.cancel()
         }
     }
+
+    @Test
+    fun timeSpentFlushedOnJumpWithoutAnswerAndOnBackgroundPause() = runTest {
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 100_000L
+        val fakeClock = object : AppClock {
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
+        }
+        val repo = InMemoryLiveTestRepo(
+            attemptId = "lt-time",
+            endsAtEpochMs = startTime + 600_000L,
+            itemCount = 3,
+        )
+        val vm = LiveTestSessionViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-time")),
+            attemptRepository = repo,
+            clock = fakeClock,
+        )
+        try {
+            runCurrent()
+            // Spend 7s on Q0 without answering, then jump to Q1
+            advanceTimeBy(7_000L)
+            vm.jumpTo(1)
+            runCurrent()
+            assertEquals(7_000L, repo.getAttemptItems("lt-time")[0].timeSpentMs)
+
+            // Spend 5s on Q1, go to background for 30s, resume, spend 4s more, then submit
+            advanceTimeBy(5_000L)
+            vm.onPauseOrStop()
+            advanceTimeBy(30_000L)
+            vm.onResumeOrStart()
+            advanceTimeBy(4_000L)
+            vm.submitExam()
+            runCurrent()
+            assertEquals(9_000L, repo.getAttemptItems("lt-time")[1].timeSpentMs)
+        } finally {
+            vm.viewModelScope.cancel()
+        }
+    }
 }
 
 private class InMemoryLiveTestRepo(
@@ -302,6 +342,12 @@ private class InMemoryLiveTestRepo(
 
     override suspend fun toggleFlag(itemId: String, flagged: Boolean) {
         itemsFlow.value = itemsFlow.value.map { if (it.id == itemId) it.copy(flagged = flagged) else it }
+    }
+
+    override suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long) {
+        itemsFlow.value = itemsFlow.value.map {
+            if (it.id == itemId) it.copy(timeSpentMs = it.timeSpentMs + timeSpentDeltaMs.coerceAtLeast(0L)) else it
+        }
     }
 
     override suspend fun updateCurrentPosition(attemptId: String, position: Int) {

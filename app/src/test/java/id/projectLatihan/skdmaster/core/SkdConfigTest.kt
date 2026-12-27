@@ -63,6 +63,14 @@ class SkdConfigTest {
         val disabilitas = config.thresholdFor(ThresholdProfile.DISABILITAS_PAPUA)
         assertEquals(286, disabilitas.minTotal)
         assertEquals(60, disabilitas.minTiu)
+
+        val atlet = config.thresholdFor(ThresholdProfile.OLAHRAGAWAN_BERPRESTASI)
+        assertNull(atlet.minTwk)
+        assertNull(atlet.minTiu)
+        assertNull(atlet.minTkp)
+        assertNull(atlet.minTotal)
+        assertTrue(!atlet.hasFixedThresholds)
+        assertTrue(config.simulationQuotaDisclaimer.contains("perkiraan", ignoreCase = true))
     }
 
     @Test

@@ -96,6 +96,16 @@ class ProgressBackupSerializerTest {
                 BackupReportedVariationRecord("fp-bad", "tiu-gen-1", "GENERATOR", "BERHITUNG", "{}", 4100L),
             ),
             reportedWrongQuestionIds = listOf("twk-bad-1", "twk-bad-1", "  "),
+            packs = listOf(
+                BackupPackRecord("ai-twk-1", "Soal AI TWK", 1, "AI_PASTE", 1, 5000L, true),
+                BackupPackRecord("pack_user", "Paket Pengguna", 2, "SAF:paket.json", 1, 6000L, true),
+            ),
+            importedQuestions = listOf(
+                BackupQuestionRecord("ai-twk-1-q1", "ai-twk-1", "STATIC", "TWK", "NASIONALISME", "[]", 2, "{}", "h1", false, true, false),
+                BackupQuestionRecord("usr-q1", "pack_user", "STATIC", "TIU", "BERHITUNG", "[]", 1, "{}", "h2", true, true, false),
+                // Orphan question belonging to missing non-AI pack must be dropped safely
+                BackupQuestionRecord("orphan-q", "pack_missing", "STATIC", "TIU", "BERHITUNG", "[]", 1, "{}", "h3", false, true, false),
+            ),
         )
 
         val encoded = ProgressBackupSerializer.encode(original, json)
@@ -112,6 +122,18 @@ class ProgressBackupSerializerTest {
         assertEquals(original.seenVariations, restored.seenVariations)
         assertEquals(original.reportedVariations, restored.reportedVariations)
         assertEquals(listOf("twk-bad-1"), restored.reportedWrongQuestionIds)
+        assertEquals(2, restored.packs.size)
+        assertEquals(listOf("ai-twk-1-q1", "usr-q1"), restored.importedQuestions.map { it.id })
+    }
+
+    @Test
+    fun backwardCompatibleWithV1BackupSchema() {
+        val v1Json = """{"schemaVersion":1,"exportedAtEpochMs":1000,"reportedWrongQuestionIds":["q1"]}"""
+        val restored = ProgressBackupSerializer.decodeAndValidate(v1Json, json)
+        assertEquals(1, restored.schemaVersion)
+        assertEquals(listOf("q1"), restored.reportedWrongQuestionIds)
+        assertTrue(restored.packs.isEmpty())
+        assertTrue(restored.importedQuestions.isEmpty())
     }
 
     @Test

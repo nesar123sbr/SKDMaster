@@ -40,12 +40,11 @@ internal fun LiveTestTrendChart(
     val thresholdColor = semantic.warning
     val passColor = semantic.success
     val failColor = MaterialTheme.colorScheme.error
-    val thresholdValue = points.last().thresholdTotalLine.coerceIn(0, maxScore)
+    val thresholdValue = points.last().thresholdTotalLine?.coerceIn(0, maxScore)
     val accessibilityDesc = stringResource(
         R.string.stats_trend_cd_fmt,
         points.size,
         points.last().total,
-        thresholdValue,
     )
 
     Column(
@@ -82,15 +81,17 @@ internal fun LiveTestTrendChart(
                 )
             }
 
-            // Dashed threshold reference line
-            val thresholdY = yFor(thresholdValue)
-            drawLine(
-                color = thresholdColor,
-                start = Offset(leftPad, thresholdY),
-                end = Offset(leftPad + chartW, thresholdY),
-                strokeWidth = 3f,
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f), 0f),
-            )
+            // Dashed threshold reference line (only when profile defines a fixed threshold)
+            if (thresholdValue != null) {
+                val thresholdY = yFor(thresholdValue)
+                drawLine(
+                    color = thresholdColor,
+                    start = Offset(leftPad, thresholdY),
+                    end = Offset(leftPad + chartW, thresholdY),
+                    strokeWidth = 3f,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f), 0f),
+                )
+            }
 
             // Plot points and connecting polyline
             val offsets = points.mapIndexed { idx, pt ->
@@ -131,7 +132,11 @@ internal fun LiveTestTrendChart(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = stringResource(R.string.stats_trend_threshold_legend_fmt, thresholdValue),
+                text = if (thresholdValue != null) {
+                    stringResource(R.string.stats_trend_threshold_legend_fmt, thresholdValue)
+                } else {
+                    stringResource(R.string.stats_trend_no_threshold_legend)
+                },
                 style = MaterialTheme.typography.labelMedium,
                 color = semantic.warning,
             )
@@ -204,6 +209,13 @@ internal fun ScoreSummaryTable(
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(top = 4.dp),
         )
+        if (scores.nonFullCompletedCount > 0) {
+            Text(
+                text = stringResource(R.string.stats_non_full_sessions_fmt, scores.nonFullCompletedCount),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

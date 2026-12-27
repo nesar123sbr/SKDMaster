@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
+import id.projectLatihan.skdmaster.core.SkdConfig
 import id.projectLatihan.skdmaster.core.ThresholdRule
 import id.projectLatihan.skdmaster.data.repo.LessonRepositoryImpl
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
@@ -85,6 +86,7 @@ class ResultViewModel @Inject constructor(
     private val attemptRepository: AttemptRepository,
     private val questionRepository: QuestionRepository,
     private val bookmarkRepository: BookmarkRepository,
+    private val skdConfig: SkdConfig,
     private val json: Json,
 ) : ViewModel() {
 
@@ -113,17 +115,21 @@ class ResultViewModel @Inject constructor(
                 val rule = runCatching {
                     json.decodeFromString(ThresholdRule.serializer(), attempt.thresholdsJson)
                 }.getOrNull()
-                val summary = rule?.let { SkdScorer.scoreAttempt(items, it) }
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            attempt = attempt,
-                            items = items,
-                            summary = summary,
-                            thresholdRule = rule,
-                            bookmarkedQuestionIds = bookmarks,
-                        )
-                    }
+                val isFullSkd = attempt.mode == id.projectLatihan.skdmaster.domain.model.AttemptMode.LIVE_TEST &&
+                    SkdScorer.isFullSkdAttempt(items, skdConfig)
+                val summary = rule?.let {
+                    SkdScorer.scoreAttempt(items, it, evaluateThresholds = isFullSkd)
+                }
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        attempt = attempt.copy(isFullSkd = isFullSkd),
+                        items = items,
+                        summary = summary,
+                        thresholdRule = rule,
+                        bookmarkedQuestionIds = bookmarks,
+                    )
+                }
                 }
             }
             viewModelScope.launch {

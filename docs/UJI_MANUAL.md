@@ -1,6 +1,6 @@
 # Panduan Uji Manual di Perangkat — SKD Master
 
-Status saat ini: **BELUM DIUJI DI PERANGKAT** (tidak ada perangkat Android atau emulator yang terhubung pada `adb devices` saat pengembangan).
+Status saat ini: **R1 DIUJI DI EMULATOR `Pixel_7_Pro` (AVD Android 17)** — upgrade in-place dari `rilis\sebelum-v4.apk`, `connectedDebugAndroidTest` (3/3 lulus), mode terang & gelap Live Test, dan Logcat 0 crash `skdmaster`. Perangkat HP fisik belum diuji.
 
 Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android Studio:
 

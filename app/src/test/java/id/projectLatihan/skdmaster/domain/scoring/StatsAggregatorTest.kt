@@ -212,30 +212,14 @@ class StatsAggregatorTest {
         assertEquals(1, stats.overallBinaryEmpty)
         assertEquals(14.4, stats.overallAvgTimeSeconds, 0.001)
 
-        // Session scores: ONLY s1 (19) and s2 (9), NEVER s3 or s4!
-        assertEquals(2, stats.sessionScores.completedCount)
-        assertEquals(5, stats.sessionScores.bestTwk)
-        assertEquals(5.0, stats.sessionScores.avgTwk, 0.001)
-        assertEquals(5, stats.sessionScores.lastTwk)
-        assertEquals(5, stats.sessionScores.bestTiu)
-        assertEquals(2.5, stats.sessionScores.avgTiu, 0.001)
-        assertEquals(0, stats.sessionScores.lastTiu)
-        assertEquals(9, stats.sessionScores.bestTkp)
-        assertEquals(6.5, stats.sessionScores.avgTkp, 0.001)
-        assertEquals(4, stats.sessionScores.lastTkp)
-        assertEquals(19, stats.sessionScores.bestTotal)
-        assertEquals(14.0, stats.sessionScores.avgTotal, 0.001)
-        assertEquals(9, stats.sessionScores.lastTotal)
-        assertEquals(28L, stats.sessionScores.totalPointsAllSessions)
-
-        // Trend points & threshold lines
-        assertEquals(2, stats.liveTestTrend.size)
-        assertEquals("s1", stats.liveTestTrend[0].attemptId)
-        assertEquals(311, stats.liveTestTrend[0].thresholdTotalLine)
-        assertEquals("s2", stats.liveTestTrend[1].attemptId)
-        assertEquals(286, stats.liveTestTrend[1].thresholdTotalLine)
-        assertEquals("s2", stats.latestLiveTest?.id)
+        // Session scores: C8 separates mini/partial attempts from full 110-question SKD Try Outs!
+        // Neither s1 (7 items) nor s2 (4 items) is a full 110-question SKD attempt.
+        assertEquals(0, stats.sessionScores.completedCount)
+        assertEquals(2, stats.sessionScores.nonFullCompletedCount)
+        assertEquals(0, stats.liveTestTrend.size)
+        assertNull(stats.latestLiveTest)
         assertEquals(listOf("s2", "s1"), stats.completedHistory.map { it.id })
+        assertEquals(listOf(false, false), stats.completedHistory.map { it.isFullSkd })
 
         // Weakest 3 subcategories:
         // SILOGISME: 0/10 (0%), INTEGRITAS: 0/5 (0%), PROFESIONALISME: 1/10 (10%)
@@ -243,6 +227,59 @@ class StatsAggregatorTest {
         assertEquals(SubCategory.SILOGISME, stats.weakestSubCategories[0].subCategory)
         assertEquals(SubCategory.INTEGRITAS, stats.weakestSubCategories[1].subCategory)
         assertEquals(SubCategory.PROFESIONALISME, stats.weakestSubCategories[2].subCategory)
+    }
+
+    @Test
+    fun fullSkdTryOutIsCountedInSessionSummaryAndTrendWhileMiniIsSeparated() {
+        val config = loadConfig()
+        val fullItems = buildList {
+            repeat(30) { i -> add(makeItem("full", i, TestCategory.TWK, SubCategory.NASIONALISME, "a", 5, 10_000L)) }
+            repeat(35) { i -> add(makeItem("full", 30 + i, TestCategory.TIU, SubCategory.BERHITUNG, "a", 5, 10_000L)) }
+            repeat(45) { i -> add(makeItem("full", 65 + i, TestCategory.TKP, SubCategory.PELAYANAN_PUBLIK, "a", 5, 10_000L)) }
+        }
+        val miniItems = listOf(makeItem("mini", 0, TestCategory.TWK, SubCategory.NASIONALISME, "a", 5, 5_000L))
+        val fullAtt = AttemptRecord(
+            id = "full",
+            mode = AttemptMode.LIVE_TEST,
+            title = "Live Test SKD Penuh",
+            startedAt = 1_000L,
+            endsAtEpochMs = 6_001_000L,
+            finishedAt = 2_000_000L,
+            status = AttemptStatus.COMPLETED,
+            profile = ThresholdProfile.OLAHRAGAWAN_BERPRESTASI,
+            thresholdsJson = """{"profile":"OLAHRAGAWAN_BERPRESTASI"}""",
+            scoreTwk = 150,
+            scoreTiu = 175,
+            scoreTkp = 225,
+            total = 550,
+            passed = false,
+            currentPosition = 109,
+        )
+        val miniAtt = AttemptRecord(
+            id = "mini",
+            mode = AttemptMode.MINI_QUIZ,
+            title = "Mini Kuis",
+            startedAt = 2_500_000L,
+            endsAtEpochMs = null,
+            finishedAt = 2_600_000L,
+            status = AttemptStatus.COMPLETED,
+            profile = ThresholdProfile.UMUM,
+            thresholdsJson = """{"profile":"UMUM","minTwk":65,"minTiu":80,"minTkp":166}""",
+            scoreTwk = 5,
+            scoreTiu = 0,
+            scoreTkp = 0,
+            total = 5,
+            passed = false,
+            currentPosition = 0,
+        )
+        val stats = StatsAggregator.computeFromRawRecords(listOf(fullAtt, miniAtt), fullItems + miniItems, config)
+        assertEquals(1, stats.sessionScores.completedCount)
+        assertEquals(1, stats.sessionScores.nonFullCompletedCount)
+        assertEquals(550, stats.sessionScores.bestTotal)
+        assertEquals(550.0, stats.sessionScores.avgTotal, 0.001)
+        assertEquals(1, stats.liveTestTrend.size)
+        assertNull(stats.liveTestTrend.first().thresholdTotalLine)
+        assertEquals("full", stats.latestLiveTest?.id)
     }
 
     @Test

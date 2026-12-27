@@ -146,16 +146,18 @@ class EngineV2DiversityAndMemoryTest {
         val facts = loadFacts()
         val pools = MapPoolProvider(loadPoolsMap())
 
-        // 1. Syllogism: diff 1 uses direct chains (ALL/NO only), diff 3 uses figure-2 / SOME_NOT moods
+        // 1. Syllogism: diff 1 uses direct figure-1 moods (Barbara/Celarent/Darii/Ferio, balanced universal & particular
+        //    to defeat Tebak Curang), diff 3 includes figure-2 contraposition / SOME_NOT moods (Camestres/Baroco).
         val sylGen = SyllogismGenerator(rngProvider, facts)
-        val syl1Stems = (0 until 40).mapNotNull {
-            sylGen.generate(RawQuestionJson("s1", "GENERATOR", "TIU", "SILOGISME", difficulty = 1, generator = "logic.syllogism"), it.toLong())?.stem
+        val syl1 = (0 until 40).mapNotNull {
+            sylGen.generate(RawQuestionJson("s1", "GENERATOR", "TIU", "SILOGISME", difficulty = 1, generator = "logic.syllogism"), it.toLong())
         }
-        val syl3Stems = (0 until 40).mapNotNull {
-            sylGen.generate(RawQuestionJson("s3", "GENERATOR", "TIU", "SILOGISME", difficulty = 3, generator = "logic.syllogism"), it.toLong())?.stem
+        val syl3 = (0 until 40).mapNotNull {
+            sylGen.generate(RawQuestionJson("s3", "GENERATOR", "TIU", "SILOGISME", difficulty = 3, generator = "logic.syllogism"), it.toLong())
         }
-        assertTrue(syl1Stems.all { !it.contains("Sebagian") })
-        assertTrue(syl3Stems.any { it.contains("Sebagian") })
+        assertTrue(syl1.all { !it.explanation.contains("pasti bukan") }) // No Baroco figure-2 in diff 1
+        assertTrue(syl3.any { it.stem.contains("bukan") && it.explanation.contains("pasti bukan") }) // Baroco present in diff 3
+        assertTrue(syl3.any { it.stem.contains("Beberapa") })
 
         // 2. Analytical: random constraint assembly works reliably across 300 seeds and diff 3 avoids direct AtPosition anchors
         val anaGen = AnalyticalGenerator(rngProvider, pools, facts)

@@ -91,34 +91,68 @@ class PackImporterService @Inject constructor(
             json = json,
         )
         val storage = RoomPackStorageTarget()
+        val insertedAi = mutableListOf<PreparedQuestionWrite>()
+        val aiIssues = parsed.issues.toMutableList()
+        var aiSkipped = parsed.skippedCount
         if (parsed.validQuestions.isNotEmpty()) {
-            val batch = parsed.validQuestions.map { q ->
+            val existingById = storage.getExistingMeta(parsed.validQuestions.map { it.id })
+            val foreignFingerprints = storage.getOtherPackStaticFingerprints(parsed.packId)
+            for (q in parsed.validQuestions) {
+                val prev = existingById[q.id]
+                if (prev != null && prev.packId != parsed.packId) {
+                    aiSkipped++
+                    aiIssues.add(
+                        ImportIssue(
+                            questionId = q.id,
+                            severity = ImportIssueSeverity.ERROR,
+                            code = "ID_COLLISION_OTHER_PACK",
+                            message = "ID '${q.id}' sudah dipakai paket '${prev.packId}'.",
+                        ),
+                    )
+                    continue
+                }
+                if (PackImportProcessor.staticCanonicalFingerprint(q) in foreignFingerprints) {
+                    aiSkipped++
+                    aiIssues.add(
+                        ImportIssue(
+                            questionId = q.id,
+                            severity = ImportIssueSeverity.ERROR,
+                            code = "DUPLICATE_CROSS_PACK",
+                            message = "Soal AI '${q.id}' kembar dengan soal aktif di paket lain.",
+                        ),
+                    )
+                    continue
+                }
                 val payload = json.encodeToString(RawQuestionJson.serializer(), q)
                 val hash = StableSeed.fnv1a64(payload).toULong().toString(16).padStart(16, '0')
-                PreparedQuestionWrite(
-                    id = q.id,
-                    packId = parsed.packId,
-                    kind = q.kind,
-                    category = q.category,
-                    subCategory = q.subCategory,
-                    tagsJson = json.encodeToString(ListSerializer(String.serializer()), q.tags),
-                    difficulty = q.difficulty.coerceIn(1, 3),
-                    payloadJson = payload,
-                    contentHash = hash,
-                    reviewed = false, // Always forced false until user taps "Sudah kucek"
-                    active = true,
-                    reportedWrong = false,
+                insertedAi.add(
+                    PreparedQuestionWrite(
+                        id = q.id,
+                        packId = parsed.packId,
+                        kind = q.kind,
+                        category = q.category,
+                        subCategory = q.subCategory,
+                        tagsJson = json.encodeToString(ListSerializer(String.serializer()), q.tags),
+                        difficulty = q.difficulty.coerceIn(1, 3),
+                        payloadJson = payload,
+                        contentHash = hash,
+                        reviewed = false, // Always forced false until user taps "Sudah kucek"
+                        active = true,
+                        reportedWrong = false,
+                    ),
                 )
             }
-            storage.upsertQuestionBatch(batch)
-            storage.upsertPackMeta(
-                packId = parsed.packId,
-                title = parsed.packTitle,
-                version = 1,
-                source = "AI_PASTE",
-                questionCount = batch.size,
-                importedAt = now,
-            )
+            if (insertedAi.isNotEmpty()) {
+                storage.upsertQuestionBatch(insertedAi)
+                storage.upsertPackMeta(
+                    packId = parsed.packId,
+                    title = parsed.packTitle,
+                    version = 1,
+                    source = "AI_PASTE",
+                    questionCount = insertedAi.size,
+                    importedAt = now,
+                )
+            }
         }
         val report = ImportReportSummary(
             id = "imp-ai-$now",
@@ -127,12 +161,12 @@ class PackImporterService @Inject constructor(
             source = "AI_PASTE:${selectedSubCategory.name}",
             importedAt = now,
             totalRead = parsed.totalRead,
-            insertedCount = parsed.validQuestions.size,
+            insertedCount = insertedAi.size,
             updatedCount = 0,
             unchangedCount = 0,
-            skippedCount = parsed.skippedCount,
+            skippedCount = aiSkipped,
             warningCount = parsed.warningCount,
-            issues = parsed.issues.take(300),
+            issues = aiIssues.take(300),
         )
         storage.saveImportReport(report)
         report
@@ -195,7 +229,29 @@ class PackImporterService @Inject constructor(
                     contentHash = entity.contentHash,
                     active = entity.active,
                     reportedWrong = entity.reportedWrong,
+                    packId = entity.packId,
                 )
+            }
+        }
+
+        override suspend fun getOtherPackStaticFingerprints(excludePackId: String): Set<String> {
+            val others = database.questionDao().getActiveStaticExcludingPack(excludePackId)
+            val result = HashSet<String>(others.size)
+            for (entity in others) {
+                runCatching {
+                    json.decodeFromString(RawQuestionJson.serializer(), entity.payloadJson)
+                }.getOrNull()?.let { raw ->
+                    result.add(PackImportProcessor.staticCanonicalFingerprint(raw))
+                }
+            }
+            return result
+        }
+
+        override suspend fun deactivateMissingPackQuestions(packId: String, retainedIds: Set<String>) {
+            val activeIds = database.questionDao().getActiveIdsByPack(packId)
+            val missing = activeIds.filter { it !in retainedIds }
+            missing.chunked(500).forEach { chunk ->
+                database.questionDao().deactivateByIds(chunk)
             }
         }
 

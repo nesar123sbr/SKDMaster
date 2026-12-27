@@ -69,7 +69,10 @@ data class ThresholdRule(
     val minTiu: Int? = null,
     val minTkp: Int? = null,
     val minTotal: Int? = null,
-)
+) {
+    val hasFixedThresholds: Boolean
+        get() = minTwk != null || minTiu != null || minTkp != null || minTotal != null
+}
 
 @Serializable
 data class SubCategoryQuota(

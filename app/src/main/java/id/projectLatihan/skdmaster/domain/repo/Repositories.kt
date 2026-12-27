@@ -7,6 +7,7 @@ import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.PackSummary
+import id.projectLatihan.skdmaster.domain.model.QuestionMeta
 import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.RestoreProgressSummary
@@ -61,6 +62,13 @@ interface QuestionRepository {
         packId: String? = null,
         onlyReviewed: Boolean = false,
     ): List<StoredQuestion>
+    suspend fun getEligibleQuestionMetas(
+        category: TestCategory? = null,
+        subCategories: Set<SubCategory> = emptySet(),
+        packId: String? = null,
+        onlyReviewed: Boolean = false,
+    ): List<QuestionMeta>
+    suspend fun getQuestionsByIds(ids: List<String>): List<StoredQuestion>
     suspend fun setPackActive(packId: String, active: Boolean)
     suspend fun deletePack(packId: String)
     suspend fun markQuestionReportedWrong(questionId: String)
@@ -102,6 +110,7 @@ interface AttemptRepository {
     )
 
     suspend fun toggleFlag(itemId: String, flagged: Boolean)
+    suspend fun recordTimeSpent(itemId: String, timeSpentDeltaMs: Long)
     suspend fun updateCurrentPosition(attemptId: String, position: Int)
     suspend fun createConfiguredPracticeAttempt(request: PracticeAttemptRequest): String
     suspend fun createWrongRetryAttempt(sourceAttemptId: String): String

@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -29,15 +30,23 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.TestCategory
@@ -55,6 +64,20 @@ fun PracticeSessionScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val semantic = LocalSemanticColors.current
+    var showPackSubmitDialog by remember { mutableStateOf(false) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_PAUSE, Lifecycle.Event.ON_STOP -> viewModel.onPauseOrStop()
+                Lifecycle.Event.ON_START, Lifecycle.Event.ON_RESUME -> viewModel.onResumeOrStart()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     LaunchedEffect(state.navigateToResultAttemptId) {
         val finishedId = state.navigateToResultAttemptId
@@ -62,6 +85,39 @@ fun PracticeSessionScreen(
             viewModel.onResultNavigationHandled()
             onFinished(finishedId)
         }
+    }
+
+    if (showPackSubmitDialog) {
+        val emptyCount = (state.items.size - state.answeredCount).coerceAtLeast(0)
+        AlertDialog(
+            onDismissRequest = { showPackSubmitDialog = false },
+            title = { Text(stringResource(R.string.practice_pack_submit_dialog_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.practice_pack_submit_dialog_body_fmt,
+                        state.answeredCount,
+                        emptyCount,
+                    ),
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showPackSubmitDialog = false
+                        viewModel.finishSession()
+                    },
+                    enabled = !state.isFinishing,
+                ) {
+                    Text(stringResource(R.string.livetest_submit_confirm_button))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showPackSubmitDialog = false }) {
+                    Text(stringResource(R.string.livetest_submit_cancel_button))
+                }
+            },
+        )
     }
 
     Scaffold(
@@ -132,7 +188,13 @@ fun PracticeSessionScreen(
                                 Text(stringResource(R.string.session_prev_question))
                             }
                             Button(
-                                onClick = viewModel::nextOrFinish,
+                                onClick = {
+                                    if (state.isLastQuestion && state.answeredCount < state.items.size) {
+                                        showPackSubmitDialog = true
+                                    } else {
+                                        viewModel.nextOrFinish()
+                                    }
+                                },
                                 enabled = !state.isFinishing,
                                 modifier = Modifier
                                     .weight(1f)

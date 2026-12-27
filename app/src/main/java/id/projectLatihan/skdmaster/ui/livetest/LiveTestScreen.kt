@@ -218,10 +218,10 @@ fun LiveTestScreen(
                         }
 
                         val rule = config.thresholdFor(state.selectedProfile)
-                        val ruleDesc = if (rule.minTotal != null) {
-                            stringResource(R.string.skd_threshold_total_fmt, rule.minTotal, rule.minTiu ?: 0)
-                        } else {
-                            stringResource(
+                        val ruleDesc = when {
+                            !rule.hasFixedThresholds -> stringResource(R.string.skd_threshold_none)
+                            rule.minTotal != null -> stringResource(R.string.skd_threshold_total_fmt, rule.minTotal, rule.minTiu ?: 0)
+                            else -> stringResource(
                                 R.string.skd_threshold_umum_fmt,
                                 rule.minTwk ?: 0,
                                 rule.minTiu ?: 0,

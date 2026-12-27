@@ -70,4 +70,5 @@ enum class ThresholdProfile(val displayTitle: String) {
     UMUM("Umum"),
     CUMLAUDE_DIASPORA("Cumlaude / Diaspora"),
     DISABILITAS_PAPUA("Disabilitas / Putra-Putri Papua"),
+    OLAHRAGAWAN_BERPRESTASI("Olahragawan Berprestasi"),
 }

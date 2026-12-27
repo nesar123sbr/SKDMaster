@@ -209,55 +209,52 @@ class TemplateEngine(
         rng: Random,
     ) {
         val fmt = format.trim().lowercase()
-        val deltas: List<Rational> = when {
-            fmt == "clock" -> listOf(15, -15, 30, -30, 45, -45, 60, -60, 90, 120).map { Rational.of(it) }
-            fmt == "rupiah" -> {
-                val base = if (answerVal >= Rational.of(10_000)) 5_000L else 1_000L
-                listOf(base, -base, base * 2, -base * 2, base * 3, base * 4, 2_000L, -2_000L)
-                    .map { Rational.of(it) }
-            }
-            fmt == "percent" -> listOf(5, -5, 10, -10, 15, -15, 2, -2).map { Rational.of(it, 100) }
-            fmt == "fraction" -> listOf(
-                Rational.of(1, answerVal.den.toInt().coerceIn(2, 12)),
-                Rational.of(-1, answerVal.den.toInt().coerceIn(2, 12)),
-                Rational.of(1, 2),
-                Rational.of(-1, 2),
-                Rational.of(1, 4),
-                Rational.of(1, 3),
-                Rational.ONE,
-            )
-            fmt.startsWith("decimal:") -> listOf(
-                Rational.of(1, 2),
-                Rational.of(-1, 2),
-                Rational.of(1, 4),
-                Rational.of(-1, 4),
-                Rational.ONE,
-                Rational.of(-1),
-                Rational.of(2),
-            )
+        val step: Rational = when {
+            fmt == "clock" -> Rational.of(30)
+            fmt == "rupiah" -> Rational.of(if (answerVal >= Rational.of(10_000)) 5_000L else 1_000L)
+            fmt == "percent" -> Rational.of(5, 100)
+            fmt == "fraction" -> Rational.of(1, answerVal.den.toInt().coerceIn(2, 12))
+            fmt.startsWith("decimal:") -> Rational.of(1, 2)
             else -> {
                 val mag = answerVal.abs()
-                val step = when {
-                    mag >= Rational.of(100) -> 10L
-                    mag >= Rational.of(30) -> 5L
-                    else -> 1L
+                when {
+                    mag >= Rational.of(100) -> Rational.of(10)
+                    mag >= Rational.of(30) -> Rational.of(5)
+                    else -> Rational.ONE
                 }
-                listOf(
-                    step, -step, step * 2, -step * 2,
-                    1L, -1L, 2L, -2L, 3L, -3L, 4L, 6L,
-                ).map { Rational.of(it) }
             }
-        }.shuffled(rng)
+        }
+        val allowNegative = fmt != "clock" && fmt != "rupiah" && answerVal.isNegative
+        val desiredRank = rng.nextInt(5)
+        val neededTotal = (4 - out.size).coerceAtLeast(0)
+        if (neededTotal == 0) return
 
-        for (delta in deltas) {
-            if (out.size >= 4) break
-            val candidate = answerVal + delta
-            if ((fmt == "clock" || fmt == "rupiah" || answerVal.isPositive) && candidate.isNegative) continue
-            val formatted = ValueFormatter.format(EvalValue.Num(candidate), format) ?: continue
+        val belowTarget = desiredRank.coerceAtMost(neededTotal)
+        var addedBelow = 0
+        for (k in 1..20) {
+            if (addedBelow >= belowTarget) break
+            val cand = answerVal - step * Rational.of(k)
+            if (!allowNegative && cand.isNegative) break
+            val formatted = ValueFormatter.format(EvalValue.Num(cand), format) ?: continue
             val text = attachUnit(formatted, unit)
-            if (text != answerText && text.isNotBlank()) {
-                out.add(text)
-            }
+            if (text != answerText && text.isNotBlank() && out.add(text)) addedBelow++
+        }
+        val aboveTarget = neededTotal - addedBelow
+        var addedAbove = 0
+        for (k in 1..24) {
+            if (addedAbove >= aboveTarget) break
+            val cand = answerVal + step * Rational.of(k)
+            val formatted = ValueFormatter.format(EvalValue.Num(cand), format) ?: continue
+            val text = attachUnit(formatted, unit)
+            if (text != answerText && text.isNotBlank() && out.add(text)) addedAbove++
+        }
+        // Fallback fill if upper/lower bound exhausted
+        for (k in 1..24) {
+            if (out.size >= 4) break
+            val cand = answerVal + Rational.of(k)
+            val formatted = ValueFormatter.format(EvalValue.Num(cand), format) ?: continue
+            val text = attachUnit(formatted, unit)
+            if (text != answerText && text.isNotBlank()) out.add(text)
         }
     }
 
