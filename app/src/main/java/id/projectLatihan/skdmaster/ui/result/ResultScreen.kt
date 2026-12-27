@@ -51,6 +51,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.TestCategory
+import id.projectLatihan.skdmaster.domain.scoring.ReadinessCalculator
 import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
 import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
@@ -342,6 +343,45 @@ fun ResultScreen(
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
+                        }
+                    }
+                }
+            }
+
+            if (attempt.mode == AttemptMode.LIVE_TEST) {
+                val orderComp = ReadinessCalculator.compareAnswerOrder(state.items)
+                if (orderComp != null) {
+                    item {
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.result_order_compare_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                )
+                                Text(
+                                    text = stringResource(
+                                        R.string.result_order_half_fmt,
+                                        "Awal",
+                                        orderComp.firstHalf.count,
+                                        orderComp.firstHalf.scoreRatioPercent,
+                                        orderComp.firstHalf.avgTimeSeconds,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                Text(
+                                    text = stringResource(
+                                        R.string.result_order_half_fmt,
+                                        "Akhir",
+                                        orderComp.secondHalf.count,
+                                        orderComp.secondHalf.scoreRatioPercent,
+                                        orderComp.secondHalf.avgTimeSeconds,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
                         }
                     }
                 }

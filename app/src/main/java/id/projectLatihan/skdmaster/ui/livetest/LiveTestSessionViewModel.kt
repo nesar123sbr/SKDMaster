@@ -10,6 +10,7 @@ import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptStatus
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
+import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import id.projectLatihan.skdmaster.ui.nav.AppRoute
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -27,6 +28,8 @@ data class LiveTestSessionUiState(
     val items: List<AttemptItemRecord> = emptyList(),
     val currentIndex: Int = 0,
     val remainingSeconds: Long = 0L,
+    val currentItemElapsedSeconds: Long = 0L,
+    val showTempoIndicator: Boolean = true,
     val isSubmitting: Boolean = false,
     val navigateToResultAttemptId: String? = null,
 ) {
@@ -47,6 +50,7 @@ data class LiveTestSessionUiState(
 class LiveTestSessionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val attemptRepository: AttemptRepository,
+    private val userPreferencesRepository: UserPreferencesRepository,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -65,6 +69,11 @@ class LiveTestSessionViewModel @Inject constructor(
     private var lastDisplayedItemId: String? = null
 
     init {
+        viewModelScope.launch {
+            userPreferencesRepository.observePreferences().collect { prefs ->
+                _uiState.update { it.copy(showTempoIndicator = prefs.showTempoIndicator) }
+            }
+        }
         viewModelScope.launch {
             combine(
                 attemptRepository.observeAttempt(attemptId),
@@ -117,8 +126,17 @@ class LiveTestSessionViewModel @Inject constructor(
         timerJob?.cancel()
         timerJob = viewModelScope.launch {
             while (true) {
-                val rem = ((endsAtEpochMs - clock.nowEpochMs()) / 1_000L).coerceAtLeast(0L)
-                _uiState.update { it.copy(remainingSeconds = rem) }
+                val now = clock.nowEpochMs()
+                val rem = ((endsAtEpochMs - now) / 1_000L).coerceAtLeast(0L)
+                val cur = _uiState.value.currentItem
+                val curElapsedMs = (cur?.timeSpentMs ?: 0L) +
+                    if (isForegroundActive) (now - enteredQuestionAtMs).coerceAtLeast(0L) else 0L
+                _uiState.update {
+                    it.copy(
+                        remainingSeconds = rem,
+                        currentItemElapsedSeconds = curElapsedMs / 1_000L,
+                    )
+                }
                 if (rem <= 0L) {
                     submitExam()
                     break
@@ -167,10 +185,32 @@ class LiveTestSessionViewModel @Inject constructor(
             flushCurrentTimeSpent()
         }
         enteredQuestionAtMs = clock.nowEpochMs()
-        _uiState.update { it.copy(currentIndex = clamped) }
+        val targetElapsedSec = (state.items[clamped].timeSpentMs / 1_000L)
+        _uiState.update { it.copy(currentIndex = clamped, currentItemElapsedSeconds = targetElapsedSec) }
         viewModelScope.launch {
             attemptRepository.updateCurrentPosition(attemptId, clamped)
         }
+    }
+
+    /**
+     * CAT "lewati dulu" drill: flags the current question for review and jumps
+     * to the next unanswered question (searching forward first, then wrapping).
+     */
+    fun skipForLater() {
+        val state = _uiState.value
+        val cur = state.currentItem ?: return
+        if (!cur.flagged) {
+            viewModelScope.launch {
+                attemptRepository.toggleFlag(cur.id, true)
+            }
+        }
+        val n = state.items.size
+        if (n <= 1) return
+        val nextUnanswered = (1 until n)
+            .map { offset -> (state.currentIndex + offset) % n }
+            .firstOrNull { idx -> state.items[idx].selectedOptionId == null }
+        val target = nextUnanswered ?: ((state.currentIndex + 1) % n)
+        jumpTo(target)
     }
 
     fun goNext() {

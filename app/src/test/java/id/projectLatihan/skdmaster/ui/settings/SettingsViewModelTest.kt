@@ -68,6 +68,8 @@ class SettingsViewModelTest {
             vm.setDailyTargetQuestions(50)
             vm.setExamDateEpochDay(20_700L)
             vm.setOnlyReviewedQuestions(true)
+            vm.setShowTempoIndicator(false)
+            vm.setAutoBackupTreeUri("content://com.android.externalstorage.documents/tree/primary%3ABackups")
             advanceUntilIdle()
 
             val prefs = vm.uiState.value.preferences
@@ -77,6 +79,8 @@ class SettingsViewModelTest {
             assertEquals(50, prefs.dailyTargetQuestions)
             assertEquals(20_700L, prefs.examDateEpochDay)
             assertTrue(prefs.onlyReviewedQuestions)
+            assertEquals(false, prefs.showTempoIndicator)
+            assertEquals("content://com.android.externalstorage.documents/tree/primary%3ABackups", prefs.autoBackupTreeUri)
 
             var exportedPayload = ""
             vm.exportProgress { exportedPayload = it }
@@ -126,6 +130,14 @@ private class FakeUserPrefsRepo : UserPreferencesRepository {
 
     override suspend fun setOnlyReviewedQuestions(onlyReviewed: Boolean) {
         state.value = state.value.copy(onlyReviewedQuestions = onlyReviewed)
+    }
+
+    override suspend fun setShowTempoIndicator(enabled: Boolean) {
+        state.value = state.value.copy(showTempoIndicator = enabled)
+    }
+
+    override suspend fun setAutoBackupTreeUri(uriString: String?) {
+        state.value = state.value.copy(autoBackupTreeUri = uriString)
     }
 
     override suspend fun replacePreferences(preferences: UserPreferences) {

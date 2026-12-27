@@ -362,4 +362,23 @@
     <string name="mistake_book_sibling_button">Soal Saudara</string>
     <string name="mistake_book_mark_resolved">Tandai Paham</string>
     <string name="mistake_book_reopen">Buka Lagi</string>
+
+    <!-- V4 R4: Tempo ±54 dtk, Target 440 & Siap, Perbandingan Urutan, Cadangan Otomatis SAF -->
+    <string name="livetest_tempo_chip_fmt">Tempo: %1$dd / 54d</string>
+    <string name="livetest_skip_first_button">Lewati</string>
+    <string name="stats_readiness_title_ready">Status Kesiapan: Siap</string>
+    <string name="stats_readiness_title_not_ready">Status Kesiapan: Belum Siap</string>
+    <string name="stats_target_desc_fmt">Target nilai: Total ≥ %1$d (TWK ≥ %2$d, TIU ≥ %3$d, TKP ≥ %4$d) pada 3 Try Out penuh terakhir.</string>
+    <string name="stats_target_gap_fmt">Try Out terakhir → TWK %1$d (kurang %2$d) • TIU %3$d (kurang %4$d) • TKP %5$d (kurang %6$d) • Total %7$d (kurang %8$d)</string>
+    <string name="stats_slow_tempo_title">Laporan Tempo Lambat (&gt;54 dtk/soal)</string>
+    <string name="stats_slow_tempo_empty">Semua submateri yang sudah tercatat berada pada tempo ≤ 54 detik/soal.</string>
+    <string name="stats_slow_tempo_row_fmt">%1$s • %2$s: %3$.1f dtk/soal (%4$d soal)</string>
+    <string name="result_order_compare_title">Perbandingan Skor Menurut Urutan Pengerjaan</string>
+    <string name="result_order_half_fmt">%1$s (%2$d soal): %3$.1f%% skor • rata-rata %4$.1f dtk/soal</string>
+    <string name="settings_tempo_title">Tampilkan indikator tempo (±54 dtk/soal)</string>
+    <string name="settings_tempo_desc">Memperlihatkan penghitung detik pada setiap soal Try Out agar ritme tetap terjaga.</string>
+    <string name="settings_auto_backup_title">Cadangan Otomatis (Folder SAF)</string>
+    <string name="settings_auto_backup_unset">Belum diatur. Pilih folder agar skd_master_auto_backup.json diperbarui tiap selesai sesi.</string>
+    <string name="settings_auto_backup_active">Aktif: cadangan otomatis diperbarui setiap selesai sesi ke skd_master_auto_backup.json.</string>
+    <string name="settings_auto_backup_pick">Pilih Folder</string>
 </resources>

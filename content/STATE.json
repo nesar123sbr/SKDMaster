@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-27",
-  "phase": "R2",
+  "phase": "R4",
   "milestones": {
     "M1": { "twkTarget": 750, "tkpTarget": 900, "perSubMin": 150, "achieved": false },
     "M2": { "twkTarget": 1500, "tkpTarget": 1800, "perSubMin": 250, "achieved": false }
@@ -52,7 +52,7 @@
     { "batch": "R2-TIU-EXPAND", "accepted": 37338, "notes": "10/10 generator TIU memenuhi batas minimum jenis & >= 1.814 variasi unik/submateri (total 37.338)" }
   ],
   "nextBatch": {
-    "stage": "R3_LEARNING_SYSTEM_AND_M1",
-    "target": "Isian tanggal ujian 2 Feb 2027, Diagnostik awal, Latihan Hari Ini, Yakin/Ragu/Tebak, Buku Kesalahan, pembahasan terstruktur, dan pabrik soal TWK/TKP menuju M1 (TWK>=750, TKP>=900)"
+    "stage": "R5_FACTORY_AND_AUDIT",
+    "target": "Tambah batch pabrik soal TWK/TKP bermutu (pengecoh masuk akal, cek sumber resmi, checkBank + Naive Bayes lulus) menuju M1/M2, audit independen >=200 soal acak oleh subagent bersih, perbaiki temuan kritis/tinggi, dan APK final R5"
   }
 }

@@ -191,7 +191,9 @@ interface AttemptDao {
 
     @Query(
         "UPDATE attempt_items SET selectedOptionId = :selectedOptionId, scoreEarned = :scoreEarned, " +
-            "timeSpentMs = timeSpentMs + :timeSpentDeltaMs, answeredAt = :answeredAt, confidence = :confidence WHERE id = :itemId",
+            "timeSpentMs = timeSpentMs + :timeSpentDeltaMs, answeredAt = :answeredAt, confidence = :confidence, " +
+            "answerOrderIndex = CASE WHEN :selectedOptionId IS NULL THEN -1 WHEN answerOrderIndex >= 0 THEN answerOrderIndex ELSE :answerOrderIndex END " +
+            "WHERE id = :itemId",
     )
     suspend fun updateItemAnswer(
         itemId: String,
@@ -200,7 +202,11 @@ interface AttemptDao {
         timeSpentDeltaMs: Long,
         answeredAt: Long?,
         confidence: String = "",
+        answerOrderIndex: Int = -1,
     )
+
+    @Query("SELECT COALESCE(MAX(answerOrderIndex), -1) FROM attempt_items WHERE attemptId = :attemptId")
+    suspend fun getMaxAnswerOrderIndex(attemptId: String): Int
 
     @Query(
         "SELECT ai.id AS id, ai.questionId AS questionId, ai.category AS category, ai.subCategory AS subCategory, " +

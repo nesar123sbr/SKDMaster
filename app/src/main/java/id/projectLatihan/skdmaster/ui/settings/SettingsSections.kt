@@ -110,6 +110,7 @@ internal fun ExamAndTargetSettingsCard(
     onOpenDatePicker: () -> Unit,
     onClearExamDate: () -> Unit,
     onToggleOnlyReviewed: (Boolean) -> Unit,
+    onToggleTempoIndicator: (Boolean) -> Unit,
 ) {
     val formattedDate = preferences.examDateEpochDay?.let { formatEpochDayId(it) }
 
@@ -204,6 +205,28 @@ internal fun ExamAndTargetSettingsCard(
                     onCheckedChange = onToggleOnlyReviewed,
                 )
             }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.settings_tempo_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_tempo_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = preferences.showTempoIndicator,
+                    onCheckedChange = onToggleTempoIndicator,
+                )
+            }
         }
     }
 }
@@ -211,6 +234,9 @@ internal fun ExamAndTargetSettingsCard(
 @Composable
 internal fun BackupAndResetCards(
     isBusy: Boolean,
+    autoBackupTreeUri: String?,
+    onPickAutoBackupFolder: () -> Unit,
+    onClearAutoBackupFolder: () -> Unit,
     onExportClick: () -> Unit,
     onRestoreClick: () -> Unit,
     onResetClick: () -> Unit,
@@ -242,6 +268,40 @@ internal fun BackupAndResetCards(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.settings_backup_restore_button))
+            }
+            Text(
+                text = stringResource(R.string.settings_auto_backup_title),
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+            Text(
+                text = if (autoBackupTreeUri.isNullOrBlank()) {
+                    stringResource(R.string.settings_auto_backup_unset)
+                } else {
+                    stringResource(R.string.settings_auto_backup_active)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilledTonalButton(
+                    onClick = onPickAutoBackupFolder,
+                    enabled = !isBusy,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.settings_auto_backup_pick))
+                }
+                if (!autoBackupTreeUri.isNullOrBlank()) {
+                    OutlinedButton(
+                        onClick = onClearAutoBackupFolder,
+                        enabled = !isBusy,
+                    ) {
+                        Text(stringResource(R.string.settings_exam_date_clear))
+                    }
+                }
             }
         }
     }

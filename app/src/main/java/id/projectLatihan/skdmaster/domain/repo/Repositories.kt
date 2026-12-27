@@ -176,6 +176,8 @@ interface UserPreferencesRepository {
     suspend fun setDailyTargetQuestions(target: Int)
     suspend fun setExamDateEpochDay(epochDay: Long?)
     suspend fun setOnlyReviewedQuestions(onlyReviewed: Boolean)
+    suspend fun setShowTempoIndicator(enabled: Boolean)
+    suspend fun setAutoBackupTreeUri(uriString: String?)
     suspend fun replacePreferences(preferences: UserPreferences)
 }
 

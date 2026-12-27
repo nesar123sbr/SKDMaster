@@ -508,4 +508,24 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
 - `assembleDebug testDebugUnitTest lintDebug` → **BUILD SUCCESSFUL in 2m 25s** (**87/87 unit test** lulus di 30 suite, `lintDebug` **0 error**, 88 Warning / 2 Hint).
 - `rilis\skd-master-r3.apk` tersimpan (73.984.811 byte).
 - **Catatan jujur M1 (`V4-R3.M1`)**: stok statis terverifikasi saat ini **TWK 121 (+26 fakta +152 data bahasa)** dan **TKP 144**; target M1 (TWK ≥ 750, TKP ≥ 900, ≥ 150/submateri) belum tercapai dan dicatat `BELUM` sampai batch pabrik soal berikutnya lolos penuh `checkBank` & verifikasi sumber.
-- **Lanjut ke R4**: tempo ±54 dtk/soal (bisa dimatikan), laporan submateri lambat, analisis target 440 (110/135/195) & indikator `"Siap"` (3 Try Out penuh berturut-turut), cadangan otomatis SAF tiap selesai sesi, dan audit 17 ilustrasi vektor.
+- **Lanjut ke R4**: Selesai (lihat bagian di bawah).
+
+---
+
+## V4 R4 — Tempo ±54 dtk, Target 440 & "Siap", Banding Urutan, Auto-Backup SAF & Verifikasi Ilustrasi (SELESAI)
+
+### Yang Dikerjakan
+- **Tempo ±54 dtk/soal (`V4-R4.TEMPO`)**: chip `Tempo: Xd / 54d` (hijau ≤54 dtk, kuning 55–75 dtk, merah >75 dtk) di `LiveTestSessionScreen`, sakelar hidup/mati di Pengaturan (`showTempoIndicator`), tombol latihan **`Lewati`** (menandai ragu-ragu lalu lompat ke soal kosong berikutnya), **Laporan Tempo Lambat (>54 dtk/soal)** di Statistik, serta pencatatan `answerOrderIndex` dan **Perbandingan Skor Menurut Urutan Pengerjaan (Awal vs Akhir)** di `ResultScreen`.
+- **Analisis Target 440 & Indikator "Siap" (`V4-R4.ANAL`)**: `ReadinessCalculator` + `StatsReadinessCards.kt` menampilkan selisih terhadap target 440 (TWK ≥ 110, TIU ≥ 135, TKP ≥ 195); status **`Siap`** aktif **hanya bila 3 Try Out penuh 110 soal terakhir semuanya mencapai target**; selalu mengingatkan `"Lolos ambang belum tentu lulus."` tanpa klaim jaminan/persentase lulus.
+- **Cadangan Otomatis SAF (`V4-R4.AUTO`)**: `AutoBackupTrigger.kt` menulis/memperbarui `skd_master_auto_backup.json` ke folder pilihan pengguna (`OpenDocumentTree` + `takePersistableUriPermission`) setiap kali sesi selesai (`updatedRows == 1`, di luar transaksi DB, tanpa izin penyimpanan tambahan).
+- **Materi & 17 Vector Drawable (`V4-R4.MAT`)**: 21/21 materi belajar aktif di `lessons_skd_2026.json` (`LessonValidationTest` lulus); seluruh 17/17 Vector Drawable (3 `ic_launcher_*` + 14 `img_*`) terpasang dan tampil tajam di mode terang maupun gelap.
+- **Temuan Uji Perangkat & Perbaikan**: tangkapan layar `r4_ltsession_light.png` mendapati tombol `Ragu-ragu` membungkus vertikal akibat 4 tombol dalam satu baris bawah. Diperbaiki dengan memindahkan `Lewati` menjadi chip di baris metadata di samping chip tempo sehingga bilah bawah kembali rapi berisi 3 tombol (`Sebelumnya`, `Ragu-ragu`, `Lanjut`).
+
+### Bukti Gerbang R4
+- `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat assembleDebug testDebugUnitTest lintDebug checkBank` → **BUILD SUCCESSFUL in 1m 57s**:
+  - **91/91 unit test** lulus (termasuk `ReadinessCalculatorTest` 3/3, `LiveTestSessionViewModelTest` `skipForLater`, `SettingsViewModelTest`).
+  - **`lintDebug`**: **0 error** (`91 Warning, 2 Hint`).
+  - **`checkBank`**: **18/18 submateri statis PASS**, **47/47 generator & template PASS** (2.000 seed/entri), **C12 `'+ -'` = 0**, **`PlantedDefectMetaTest` 5/5**, **`TiuUniquenessAuditTest` 37.338 variasi unik TIU**.
+- `apksigner verify --print-certs` → SHA-256 sama persis (`bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) antara `rilis\sebelum-v4.apk` dan `rilis\skd-master-r4.apk` (**74.666.535 byte**).
+- Uji upgrade in-place `sebelum-v4.apk` → `skd-master-r4.apk` di `Pixel_7_Pro` (Android 17 AVD): progres utuh (`1 hari beruntun`, `1 / 20 soal hari ini`, `H-37 hari`, `2 Feb 2027`), rotasi landscape OK, process death di tengah Try Out kembali tepat ke soal #1 & sisa waktu aktual, huruf besar 1,3× tanpa teks terpotong, screenshot terang & gelap terverifikasi (`r4_home_light.png`, `r4_ltsession_fixed_dark.png`, `r4_stats_light.png`, `r4_home_largefont.png`, `r4_settings_real_light.png`, `r4_settings_real_dark.png`), Logcat **0 crash/exception** `skdmaster`. *Catatan: tangkapan layar ulang bilah bawah Live Test pasca-perbaikan (`r4_lt_bottom_fixed.png`) sempat tertahan di layar Pengaturan sehingga akan diverifikasi visual kembali pada uji akhir R5; temuan mutu soal lama (pengecoh terlalu jelas negatif pada 2 soal TWK yang tampil di screenshot) dicatat untuk diaudit/ditulis ulang di R5.*
+- **Lanjut ke R5**: tambah batch pabrik soal TWK/TKP bermutu (pengecoh masuk akal!) menuju M1/M2, audit independen ≥ 200 soal acak oleh subagent bersih, perbaiki temuan kritis/tinggi, uji perangkat final (termasuk verifikasi visual bilah bawah Live Test terbaru), APK final, dan Laporan Bagian 14.

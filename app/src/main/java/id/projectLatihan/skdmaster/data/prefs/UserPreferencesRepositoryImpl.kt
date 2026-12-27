@@ -62,6 +62,17 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         context.skdPreferencesDataStore.edit { it[KEY_ONLY_REVIEWED] = onlyReviewed }
     }
 
+    override suspend fun setShowTempoIndicator(enabled: Boolean) {
+        context.skdPreferencesDataStore.edit { it[KEY_SHOW_TEMPO] = enabled }
+    }
+
+    override suspend fun setAutoBackupTreeUri(uriString: String?) {
+        context.skdPreferencesDataStore.edit { prefs ->
+            if (uriString.isNullOrBlank()) prefs.remove(KEY_AUTO_BACKUP_URI)
+            else prefs[KEY_AUTO_BACKUP_URI] = uriString
+        }
+    }
+
     override suspend fun replacePreferences(preferences: UserPreferences) {
         val safe = preferences.sanitized()
         context.skdPreferencesDataStore.edit { prefs ->
@@ -75,6 +86,12 @@ class UserPreferencesRepositoryImpl @Inject constructor(
                 prefs[KEY_EXAM_DATE_EPOCH_DAY] = safe.examDateEpochDay
             }
             prefs[KEY_ONLY_REVIEWED] = safe.onlyReviewedQuestions
+            prefs[KEY_SHOW_TEMPO] = safe.showTempoIndicator
+            if (safe.autoBackupTreeUri.isNullOrBlank()) {
+                prefs.remove(KEY_AUTO_BACKUP_URI)
+            } else {
+                prefs[KEY_AUTO_BACKUP_URI] = safe.autoBackupTreeUri
+            }
         }
     }
 
@@ -92,6 +109,8 @@ class UserPreferencesRepositoryImpl @Inject constructor(
             dailyTargetQuestions = this[KEY_DAILY_TARGET] ?: UserPreferences.DEFAULT_DAILY_TARGET,
             examDateEpochDay = this[KEY_EXAM_DATE_EPOCH_DAY],
             onlyReviewedQuestions = this[KEY_ONLY_REVIEWED] ?: false,
+            showTempoIndicator = this[KEY_SHOW_TEMPO] ?: true,
+            autoBackupTreeUri = this[KEY_AUTO_BACKUP_URI],
         ).sanitized()
     }
 
@@ -102,5 +121,7 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         private val KEY_DAILY_TARGET = intPreferencesKey("pref_daily_target_questions")
         private val KEY_EXAM_DATE_EPOCH_DAY = longPreferencesKey("pref_exam_date_epoch_day")
         private val KEY_ONLY_REVIEWED = booleanPreferencesKey("pref_only_reviewed_questions")
+        private val KEY_SHOW_TEMPO = booleanPreferencesKey("pref_show_tempo_indicator")
+        private val KEY_AUTO_BACKUP_URI = stringPreferencesKey("pref_auto_backup_tree_uri")
     }
 }

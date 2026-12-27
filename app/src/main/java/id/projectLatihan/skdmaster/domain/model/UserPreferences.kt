@@ -18,6 +18,8 @@ data class UserPreferences(
     val dailyTargetQuestions: Int = DEFAULT_DAILY_TARGET,
     val examDateEpochDay: Long? = null,
     val onlyReviewedQuestions: Boolean = false,
+    val showTempoIndicator: Boolean = true,
+    val autoBackupTreeUri: String? = null,
 ) {
     val effectiveExamDateEpochDay: Long
         get() = examDateEpochDay ?: DEFAULT_EXAM_DATE_EPOCH_DAY

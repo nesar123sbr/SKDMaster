@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,12 +20,14 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -308,6 +311,7 @@ fun LiveTestSessionScreen(
                             )
                             Text(
                                 text = stringResource(R.string.livetest_flag_button),
+                                maxLines = 1,
                                 modifier = Modifier.padding(start = 4.dp),
                             )
                         }
@@ -353,9 +357,37 @@ fun LiveTestSessionScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     AssistChip(onClick = {}, enabled = false, label = { Text(resolved.category.name) })
                     AssistChip(onClick = {}, enabled = false, label = { Text(resolved.subCategory.displayTitle) })
+                    if (state.showTempoIndicator) {
+                        val elapsedSec = state.currentItemElapsedSeconds
+                        val tempoContainer = when {
+                            elapsedSec <= 54L -> semantic.successContainer
+                            elapsedSec <= 75L -> semantic.warningContainer
+                            else -> MaterialTheme.colorScheme.errorContainer
+                        }
+                        AssistChip(
+                            onClick = {},
+                            enabled = false,
+                            colors = AssistChipDefaults.assistChipColors(
+                                disabledContainerColor = tempoContainer,
+                                disabledLabelColor = MaterialTheme.colorScheme.onSurface,
+                            ),
+                            label = {
+                                Text(stringResource(R.string.livetest_tempo_chip_fmt, elapsedSec))
+                            },
+                        )
+                    }
+                    if (state.items.size > 1) {
+                        AssistChip(
+                            onClick = viewModel::skipForLater,
+                            label = { Text(stringResource(R.string.livetest_skip_first_button)) },
+                        )
+                    }
                     if (item.flagged) {
                         AssistChip(
                             onClick = {},

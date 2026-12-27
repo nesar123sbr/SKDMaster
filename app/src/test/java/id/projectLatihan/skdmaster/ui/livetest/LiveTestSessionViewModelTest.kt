@@ -3,6 +3,7 @@ package id.projectLatihan.skdmaster.ui.livetest
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import id.projectLatihan.skdmaster.core.AppClock
+import id.projectLatihan.skdmaster.domain.model.AppThemeMode
 import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
@@ -13,10 +14,12 @@ import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
+import id.projectLatihan.skdmaster.domain.model.UserPreferences
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.PackAttemptStats
 import id.projectLatihan.skdmaster.domain.repo.PracticeAttemptRequest
 import id.projectLatihan.skdmaster.domain.repo.StartLiveTestOutcome
+import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
 import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +69,7 @@ class LiveTestSessionViewModelTest {
             vm1 = LiveTestSessionViewModel(
                 savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-1")),
                 attemptRepository = repo,
+                userPreferencesRepository = FakeLiveTestPrefsRepo(),
                 clock = fakeClock,
             )
             runCurrent()
@@ -86,6 +90,7 @@ class LiveTestSessionViewModelTest {
             vm2 = LiveTestSessionViewModel(
                 savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-1")),
                 attemptRepository = repo,
+                userPreferencesRepository = FakeLiveTestPrefsRepo(),
                 clock = fakeClock,
             )
             runCurrent()
@@ -114,6 +119,7 @@ class LiveTestSessionViewModelTest {
         val vm = LiveTestSessionViewModel(
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-expired")),
             attemptRepository = repo,
+            userPreferencesRepository = FakeLiveTestPrefsRepo(),
             clock = fakeClock,
         )
         try {
@@ -141,6 +147,7 @@ class LiveTestSessionViewModelTest {
         val vm = LiveTestSessionViewModel(
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-tick")),
             attemptRepository = repo,
+            userPreferencesRepository = FakeLiveTestPrefsRepo(),
             clock = fakeClock,
         )
         try {
@@ -172,6 +179,7 @@ class LiveTestSessionViewModelTest {
         val vm = LiveTestSessionViewModel(
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-once")),
             attemptRepository = repo,
+            userPreferencesRepository = FakeLiveTestPrefsRepo(),
             clock = fakeClock,
         )
         try {
@@ -213,6 +221,7 @@ class LiveTestSessionViewModelTest {
         val vm = LiveTestSessionViewModel(
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-time")),
             attemptRepository = repo,
+            userPreferencesRepository = FakeLiveTestPrefsRepo(),
             clock = fakeClock,
         )
         try {
@@ -235,6 +244,63 @@ class LiveTestSessionViewModelTest {
         } finally {
             vm.viewModelScope.cancel()
         }
+    }
+
+    @Test
+    fun skipForLaterFlagsCurrentAndJumpsToNextUnanswered() = runTest {
+        val mainDispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(mainDispatcher)
+        val startTime = 100_000L
+        val fakeClock = object : AppClock {
+            override fun nowEpochMs(): Long = startTime + testScheduler.currentTime
+        }
+        val repo = InMemoryLiveTestRepo(
+            attemptId = "lt-skip",
+            endsAtEpochMs = startTime + 600_000L,
+            itemCount = 4,
+        )
+        val vm = LiveTestSessionViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("attemptId" to "lt-skip")),
+            attemptRepository = repo,
+            userPreferencesRepository = FakeLiveTestPrefsRepo(),
+            clock = fakeClock,
+        )
+        try {
+            runCurrent()
+            vm.jumpTo(1)
+            runCurrent()
+            vm.selectOption("a")
+            runCurrent()
+            vm.jumpTo(0)
+            runCurrent()
+            vm.skipForLater()
+            runCurrent()
+            assertTrue(repo.getAttemptItems("lt-skip")[0].flagged)
+            assertEquals(2, vm.uiState.value.currentIndex)
+        } finally {
+            vm.viewModelScope.cancel()
+        }
+    }
+}
+
+private class FakeLiveTestPrefsRepo : UserPreferencesRepository {
+    private val state = MutableStateFlow(UserPreferences())
+    override fun observePreferences(): Flow<UserPreferences> = state
+    override suspend fun getPreferences(): UserPreferences = state.value
+    override suspend fun setThemeMode(mode: AppThemeMode) = Unit
+    override suspend fun setFontScale(scale: Float) = Unit
+    override suspend fun setDefaultThresholdProfile(profile: ThresholdProfile) = Unit
+    override suspend fun setDailyTargetQuestions(target: Int) = Unit
+    override suspend fun setExamDateEpochDay(epochDay: Long?) = Unit
+    override suspend fun setOnlyReviewedQuestions(onlyReviewed: Boolean) = Unit
+    override suspend fun setShowTempoIndicator(enabled: Boolean) {
+        state.value = state.value.copy(showTempoIndicator = enabled)
+    }
+    override suspend fun setAutoBackupTreeUri(uriString: String?) {
+        state.value = state.value.copy(autoBackupTreeUri = uriString)
+    }
+    override suspend fun replacePreferences(preferences: UserPreferences) {
+        state.value = preferences
     }
 }
 

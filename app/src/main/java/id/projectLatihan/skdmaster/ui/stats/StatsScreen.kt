@@ -39,6 +39,7 @@ import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
+import id.projectLatihan.skdmaster.domain.scoring.ReadinessCalculator
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 import java.time.Instant
 import java.time.ZoneId
@@ -231,6 +232,19 @@ fun StatsScreen(
             }
 
             // 4. Live Test Trend Chart (Canvas)
+            item {
+                val readiness = ReadinessCalculator.evaluateReadiness(overview.liveTestTrend)
+                ReadinessTargetCard(
+                    readiness = readiness,
+                    latest = overview.liveTestTrend.lastOrNull(),
+                )
+            }
+
+            item {
+                val slowReport = ReadinessCalculator.buildSlowReport(overview.subCategories)
+                SlowTempoReportCard(report = slowReport)
+            }
+
             item {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(

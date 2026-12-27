@@ -1,6 +1,6 @@
 # Panduan Uji Manual di Perangkat — SKD Master
 
-Status saat ini: **R1 DIUJI DI EMULATOR `Pixel_7_Pro` (AVD Android 17)** — upgrade in-place dari `rilis\sebelum-v4.apk`, `connectedDebugAndroidTest` (3/3 lulus), mode terang & gelap Live Test, dan Logcat 0 crash `skdmaster`. Perangkat HP fisik belum diuji.
+Status saat ini: **R4 DIUJI DI EMULATOR `Pixel_7_Pro` (AVD Android 17)** — upgrade in-place dari `rilis\sebelum-v4.apk`, `connectedDebugAndroidTest` (3/3 lulus di R2), screenshot terang & gelap (Beranda, Statistik, Pengaturan, huruf besar 1,3×), rotasi, process death, dan Logcat 0 crash `skdmaster`. Perangkat HP fisik belum diuji.
 
 Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android Studio:
 
@@ -121,3 +121,9 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Pada mode Latihan, pilih opsi lalu pilih **Yakin** / **Ragu** / **Tebak** sebelum **Periksa Jawaban**; pastikan muncul catatan bahwa **Tebak** tidak dihitung sebagai penguasaan.
 - [ ] Buka **Buku Kesalahan** dari Beranda; tandai sebab 1 ketukan (`Belum paham`, `Salah hitung`, `Terjebak`, `Kehabisan waktu`), coba **Buka Materi**, **Soal Saudara**, dan **Tandai Paham**.
 - [ ] Ketuk **Mulai Latihan Hari Ini**; pastikan campuran soal mengutamakan submateri dengan jarak terbesar ke target.
+
+### V4 R4 — Tempo ±54 dtk, Target 440 & "Siap", Banding Urutan & Cadangan Otomatis SAF
+- [ ] Mulai **Live Test**; pastikan tampil chip **`Tempo: Xd / 54d`** (hijau ≤54 dtk, kuning 55–75 dtk, merah >75 dtk) dan chip **`Lewati`** (menandai ragu-ragu lalu lompat ke soal kosong berikutnya), sementara bilah bawah berisi 3 tombol rapi (`Sebelumnya`, `Ragu-ragu`, `Lanjut`).
+- [ ] Buka **Statistik**; pastikan tampil kartu **`Status Kesiapan`** dengan target Total ≥ 440 (TWK ≥ 110, TIU ≥ 135, TKP ≥ 195), pesan `"Lolos ambang belum tentu lulus."`, dan kartu **`Laporan Tempo Lambat (>54 dtk/soal)`**.
+- [ ] Selesaikan 1 **Live Test** (≥ 4 soal dijawab); buka layar **Hasil** dan pastikan tampil kartu **`Perbandingan Skor Menurut Urutan Pengerjaan`** (Awal vs Akhir).
+- [ ] Buka **Pengaturan**; uji sakelar **`Tampilkan indikator tempo (±54 dtk/soal)`** serta tombol **`Pilih Folder`** pada **`Cadangan Otomatis (Folder SAF)`**, lalu selesaikan 1 sesi dan cek file `skd_master_auto_backup.json` di folder tersebut.

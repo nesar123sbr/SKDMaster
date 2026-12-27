@@ -7,6 +7,7 @@ import id.projectLatihan.skdmaster.core.RandomProvider
 import id.projectLatihan.skdmaster.core.SkdConfig
 import id.projectLatihan.skdmaster.core.StableSeed
 import id.projectLatihan.skdmaster.core.ThresholdRule
+import id.projectLatihan.skdmaster.data.backup.AutoBackupTrigger
 import id.projectLatihan.skdmaster.data.db.AttemptEntity
 import id.projectLatihan.skdmaster.data.db.AttemptItemEntity
 import id.projectLatihan.skdmaster.data.db.QuestionDeckSeenEntity
@@ -59,6 +60,7 @@ class AttemptRepositoryImpl @Inject constructor(
     private val randomProvider: RandomProvider,
     private val json: Json,
     private val dispatchers: AppDispatchers,
+    private val autoBackupTrigger: AutoBackupTrigger,
 ) : AttemptRepository {
 
     override suspend fun createPracticeAttempt(
@@ -599,6 +601,12 @@ class AttemptRepositoryImpl @Inject constructor(
         val earned = resolved.scoreForOption(selectedOptionId)
         val now = clock.nowEpochMs()
 
+        val nextOrderIndex = if (selectedOptionId != null && item.answerOrderIndex < 0) {
+            dao.getMaxAnswerOrderIndex(attemptId) + 1
+        } else {
+            item.answerOrderIndex
+        }
+
         database.withTransaction {
             dao.updateItemAnswer(
                 itemId = itemId,
@@ -607,6 +615,7 @@ class AttemptRepositoryImpl @Inject constructor(
                 timeSpentDeltaMs = timeSpentDeltaMs.coerceAtLeast(0L),
                 answeredAt = if (selectedOptionId != null) now else null,
                 confidence = confidence,
+                answerOrderIndex = nextOrderIndex,
             )
             if (updateQuestionStat && selectedOptionId != null) {
                 // Lucky guesses marked TEBAK never graduate mastery/spaced repetition!
@@ -702,13 +711,13 @@ class AttemptRepositoryImpl @Inject constructor(
     override suspend fun finishAttempt(attemptId: String): AttemptRecord = withContext(dispatchers.io) {
         val dao = database.attemptDao()
         val now = clock.nowEpochMs()
-        database.withTransaction {
+        val (didComplete, record) = database.withTransaction {
             val entity = dao.getAttempt(attemptId) ?: error("Attempt not found: $attemptId")
             if (entity.status != AttemptStatus.IN_PROGRESS.name) {
                 val items = dao.getItems(attemptId).mapNotNull { it.toDomain(json) }
                 val isFull = AttemptMode.valueOf(entity.mode) == AttemptMode.LIVE_TEST &&
                     SkdScorer.isFullSkdAttempt(items, skdConfig)
-                return@withTransaction entity.toDomain(isFullSkd = isFull)
+                return@withTransaction false to entity.toDomain(isFullSkd = isFull)
             }
             val items = dao.getItems(attemptId).mapNotNull { it.toDomain(json) }
             val threshold = json.decodeFromString(ThresholdRule.serializer(), entity.thresholdsJson)
@@ -734,9 +743,14 @@ class AttemptRepositoryImpl @Inject constructor(
                     }
                 }
             }
-            dao.getAttempt(attemptId)?.toDomain(isFullSkd = isFullSkd)
+            val finalRecord = dao.getAttempt(attemptId)?.toDomain(isFullSkd = isFullSkd)
                 ?: error("Attempt missing after finish: $attemptId")
+            (updatedRows == 1) to finalRecord
         }
+        if (didComplete) {
+            autoBackupTrigger.runIfConfigured()
+        }
+        record
     }
 
     override fun observeRecentAttempts(limit: Int): Flow<List<AttemptRecord>> =
@@ -934,5 +948,7 @@ private fun AttemptItemEntity.toDomain(json: Json): AttemptItemRecord? {
         flagged = flagged,
         timeSpentMs = timeSpentMs,
         answeredAt = answeredAt,
+        confidence = confidence,
+        answerOrderIndex = answerOrderIndex,
     )
 }

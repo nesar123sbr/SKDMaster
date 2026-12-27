@@ -85,6 +85,18 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setShowTempoIndicator(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setShowTempoIndicator(enabled)
+        }
+    }
+
+    fun setAutoBackupTreeUri(uriString: String?) {
+        viewModelScope.launch {
+            userPreferencesRepository.setAutoBackupTreeUri(uriString)
+        }
+    }
+
     fun exportProgress(writeOutput: suspend (String) -> Unit) {
         if (_uiState.value.isBusy) return
         viewModelScope.launch {

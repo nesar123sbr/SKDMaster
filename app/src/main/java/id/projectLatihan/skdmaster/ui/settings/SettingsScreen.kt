@@ -1,5 +1,6 @@
 package id.projectLatihan.skdmaster.ui.settings
 
+import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -73,6 +74,20 @@ fun SettingsScreen(
                     }
                 }
             }
+        }
+    }
+
+    val autoBackupFolderLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocumentTree(),
+    ) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            }
+            viewModel.setAutoBackupTreeUri(uri.toString())
         }
     }
 
@@ -178,6 +193,7 @@ fun SettingsScreen(
                     onOpenDatePicker = { showDatePicker = true },
                     onClearExamDate = { viewModel.setExamDateEpochDay(null) },
                     onToggleOnlyReviewed = viewModel::setOnlyReviewedQuestions,
+                    onToggleTempoIndicator = viewModel::setShowTempoIndicator,
                 )
             }
 
@@ -185,6 +201,9 @@ fun SettingsScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     BackupAndResetCards(
                         isBusy = state.isBusy,
+                        autoBackupTreeUri = state.preferences.autoBackupTreeUri,
+                        onPickAutoBackupFolder = { autoBackupFolderLauncher.launch(null) },
+                        onClearAutoBackupFolder = { viewModel.setAutoBackupTreeUri(null) },
                         onExportClick = { exportLauncher.launch("skd_master_backup.json") },
                         onRestoreClick = {
                             restoreLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
