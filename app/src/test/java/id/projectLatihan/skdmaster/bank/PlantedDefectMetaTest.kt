@@ -279,17 +279,28 @@ class PlantedDefectMetaTest {
     }
 
     private fun runPython(vararg args: String): Pair<Int, String> {
-        val candidates = listOf("python", "python3")
-        var lastError: Exception? = null
+        val candidates = listOf("py", "python3", "python")
+        var lastError: String? = null
         for (bin in candidates) {
             try {
+                val probe = ProcessBuilder(listOf(bin, "--version"))
+                    .redirectErrorStream(true)
+                    .start()
+                val probeOut = probe.inputStream.bufferedReader(Charsets.UTF_8).readText()
+                val probeCode = probe.waitFor()
+                if (probeCode != 0 || probeOut.contains("Microsoft Store", ignoreCase = true) ||
+                    probeOut.contains("was not found", ignoreCase = true)
+                ) {
+                    lastError = "$bin exit=$probeCode out=${probeOut.trim()}"
+                    continue
+                }
                 val proc = ProcessBuilder(listOf(bin) + args.toList())
                     .redirectErrorStream(true)
                     .start()
                 val output = proc.inputStream.bufferedReader(Charsets.UTF_8).readText()
                 return proc.waitFor() to output
             } catch (e: Exception) {
-                lastError = e
+                lastError = "${e.javaClass.simpleName}: ${e.message}"
             }
         }
         error("Python interpreter tidak tersedia untuk verify_source_quotes.py: $lastError")

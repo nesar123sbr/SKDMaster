@@ -70,7 +70,8 @@ def audit_questions(qs, label):
     if not qs:
         return True
     is_tkp = all(q["category"] == "TKP" for q in qs)
-    lim = 3.30 if is_tkp else 0.30
+    is_four_opt = all(len(q["options"]) <= 4 for q in qs)
+    lim = 3.30 if is_tkp else (0.35 if is_four_opt else 0.30)
     metrics = {
         "LONGEST": score_metric(qs, is_tkp, lambda q, o: len(o["text"].strip())),
         "SHORTEST": score_metric(qs, is_tkp, lambda q, o: -len(o["text"].strip())),
