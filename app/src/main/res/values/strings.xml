@@ -220,7 +220,7 @@
     <string name="livetest_back_confirm_leave">Keluar Sementara</string>
     <string name="livetest_back_stay">Lanjut Ujian</string>
     <string name="livetest_submit_dialog_title">Kumpulkan Jawaban Live Test?</string>
-    <string name="livetest_submit_dialog_body_fmt">Ringkasan sebelum dikumpulkan:\n• Terjawab: %1$d soal\n• Belum dijawab (kosong): %2$d soal\n• Ditandai ragu-ragu: %3$d soal\n\nSetelah dikumpulkan, jawaban tidak dapat diubah lagi.</string>
+    <string name="livetest_submit_dialog_body_fmt">Ringkasan sebelum dikumpulkan:\n• Terjawab: %1$d soal\n• Belum dijawab (kosong): %2$d soal\n• Ditandai ragu-ragu: %3$d soal\n\nCatatan: tidak ada pengurangan nilai (minus) untuk jawaban salah atau kosong. Setelah dikumpulkan, jawaban tidak dapat diubah lagi.</string>
     <string name="livetest_submit_confirm_button">Ya, Kumpulkan</string>
     <string name="livetest_submit_cancel_button">Periksa Lagi</string>
     <string name="result_export_reported_button">Ekspor Daftar Soal Dilaporkan (JSON)</string>

@@ -58,5 +58,20 @@ class MasteryAndTodayPlanTest {
         assertEquals(20, h10.recommendedQuestionCount)
         assertTrue(h10.recommendTryOut)
         assertEquals(6, h10.focusSubCategories.size)
+
+        // Exam day (H-0) -> very light balanced review
+        val h0 = TodayPlanCalculator.build(
+            masteryMap = MasteryMap(),
+            daysUntilExam = 0L,
+            activeSubCategories = subs,
+        )
+        assertTrue(h0.isLightReviewHMinus1)
+        assertEquals(6, h0.recommendedQuestionCount)
+        assertFalse(h0.recommendTryOut)
+
+        // H-1 -> balanced 2 TWK + 2 TIU + 2 TKP
+        assertEquals(2, h1.focusSubCategories.count { it.category == TestCategory.TWK })
+        assertEquals(2, h1.focusSubCategories.count { it.category == TestCategory.TIU })
+        assertEquals(2, h1.focusSubCategories.count { it.category == TestCategory.TKP })
     }
 }

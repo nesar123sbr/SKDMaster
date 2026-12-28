@@ -15,7 +15,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import id.projectLatihan.skdmaster.R
+import id.projectLatihan.skdmaster.core.ThresholdRule
 import id.projectLatihan.skdmaster.domain.model.LiveTestTrendPoint
+import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.domain.scoring.ReadinessStatus
 import id.projectLatihan.skdmaster.domain.scoring.SkdTargets
 import id.projectLatihan.skdmaster.domain.scoring.SlowSubCategoryReport
@@ -25,6 +27,8 @@ import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 internal fun ReadinessTargetCard(
     readiness: ReadinessStatus,
     latest: LiveTestTrendPoint?,
+    activeProfile: ThresholdProfile = ThresholdProfile.UMUM,
+    activeThresholdRule: ThresholdRule? = null,
     modifier: Modifier = Modifier,
 ) {
     val semantic = LocalSemanticColors.current
@@ -82,6 +86,54 @@ internal fun ReadinessTargetCard(
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium,
                 )
+                if (activeThresholdRule != null) {
+                    Text(
+                        text = stringResource(R.string.stats_threshold_vs_target_title, activeProfile.displayTitle),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.stats_threshold_component_row_fmt,
+                            "TWK",
+                            latest.scoreTwk,
+                            activeThresholdRule.minTwk?.let { "≥ $it" } ?: "—",
+                            SkdTargets.TARGET_TWK,
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.stats_threshold_component_row_fmt,
+                            "TIU",
+                            latest.scoreTiu,
+                            activeThresholdRule.minTiu?.let { "≥ $it" } ?: "—",
+                            SkdTargets.TARGET_TIU,
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.stats_threshold_component_row_fmt,
+                            "TKP",
+                            latest.scoreTkp,
+                            activeThresholdRule.minTkp?.let { "≥ $it" } ?: "—",
+                            SkdTargets.TARGET_TKP,
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    if (activeThresholdRule.minTotal != null) {
+                        Text(
+                            text = stringResource(
+                                R.string.stats_threshold_component_row_fmt,
+                                "Total",
+                                latest.total,
+                                "≥ ${activeThresholdRule.minTotal}",
+                                SkdTargets.TARGET_TOTAL,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
             }
         }
     }

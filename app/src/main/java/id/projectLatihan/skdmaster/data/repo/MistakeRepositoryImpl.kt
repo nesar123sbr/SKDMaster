@@ -15,6 +15,7 @@ import id.projectLatihan.skdmaster.domain.scoring.MasteryCalculator
 import id.projectLatihan.skdmaster.domain.scoring.MasteryMap
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -34,9 +35,15 @@ class MistakeRepositoryImpl @Inject constructor(
             database.lessonDao().observeAllLessons(),
         ) { entries, lessons ->
             val lessonBySub = lessons.associate { it.subCategory to it.lessonId }
+            val itemIds = entries.map { it.attemptItemId }.distinct()
+            val itemsById = if (itemIds.isEmpty()) {
+                emptyMap()
+            } else {
+                itemIds.chunked(500).flatMap { database.attemptDao().getItemsByIds(it) }.associateBy { it.id }
+            }
             entries.mapNotNull { entity ->
                 val sub = SubCategory.fromCodeOrNull(entity.subCategory) ?: return@mapNotNull null
-                val item = database.attemptDao().getItem(entity.attemptItemId)
+                val item = itemsById[entity.attemptItemId]
                 val resolved = item?.let {
                     runCatching { json.decodeFromString(ResolvedQuestion.serializer(), it.resolvedJson) }.getOrNull()
                 }
@@ -55,7 +62,7 @@ class MistakeRepositoryImpl @Inject constructor(
                     lessonId = lessonBySub[sub.name],
                 )
             }
-        }
+        }.flowOn(dispatchers.io)
 
     override suspend fun updateCause(attemptItemId: String, cause: MistakeCause) =
         withContext(dispatchers.io) {
@@ -112,5 +119,5 @@ class MistakeRepositoryImpl @Inject constructor(
                 )
             }
             MasteryCalculator.calculate(samples)
-        }
+        }.flowOn(dispatchers.io)
 }

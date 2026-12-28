@@ -70,6 +70,10 @@ class AssetLessonBootstrap @Inject constructor(
                 }
                 if (entities.isNotEmpty()) {
                     database.lessonDao().upsertLessons(entities)
+                    // Clean up obsolete 2024 subcategory lessons if present from an older install
+                    database.openHelper.writableDatabase.execSQL(
+                        "DELETE FROM lessons WHERE subCategory IN ('ANALOGI_KATA', 'KETIDAKSAMAAN_GAMBAR')",
+                    )
                 }
             }
             initialized = true

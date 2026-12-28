@@ -242,7 +242,17 @@ fun StatsScreen(
                 ReadinessTargetCard(
                     readiness = readiness,
                     latest = overview.liveTestTrend.lastOrNull(),
+                    activeProfile = state.activeProfile,
+                    activeThresholdRule = state.activeThresholdRule,
                 )
+            }
+
+            item {
+                MasteryMapCard(masteryMap = state.masteryMap)
+            }
+
+            item {
+                MistakeCauseBreakdownCard(countsByCause = state.mistakeCauseCounts)
             }
 
             item {

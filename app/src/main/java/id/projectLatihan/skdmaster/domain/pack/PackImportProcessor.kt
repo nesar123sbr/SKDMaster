@@ -73,6 +73,7 @@ class PackImportProcessor(
         val reader = StreamingPackReader(json = json, maxBytes = maxBytes)
         val linter = QuestionLinter()
         val seenIds = HashSet<String>()
+        val intraPackFingerprints = HashSet<String>()
         val issues = mutableListOf<ImportIssue>()
         val batchBuffer = mutableListOf<RawQuestionJson>()
 
@@ -119,10 +120,10 @@ class PackImportProcessor(
                     }
                     continue
                 }
-                // C10: Detect cross-pack static duplicates by canonical stem + passage + best options
-                if (q.kind.equals("STATIC", ignoreCase = true) && prev == null) {
+                // C10: Detect intra-pack & cross-pack static duplicates by canonical stem + passage + best options
+                if (q.kind.equals("STATIC", ignoreCase = true)) {
                     val fp = staticCanonicalFingerprint(q)
-                    if (fp in foreignFingerprints) {
+                    if (prev == null && fp in foreignFingerprints) {
                         skippedCount++
                         validTotal = (validTotal - 1).coerceAtLeast(0)
                         seenIds.remove(q.id)
@@ -133,6 +134,22 @@ class PackImportProcessor(
                                     severity = ImportIssueSeverity.ERROR,
                                     code = "DUPLICATE_CROSS_PACK",
                                     message = "Soal '${q.id}' kembar dengan soal aktif di paket lain.",
+                                ),
+                            )
+                        }
+                        continue
+                    }
+                    if (!intraPackFingerprints.add(fp)) {
+                        skippedCount++
+                        validTotal = (validTotal - 1).coerceAtLeast(0)
+                        seenIds.remove(q.id)
+                        if (issues.size < MAX_STORED_ISSUES) {
+                            issues.add(
+                                ImportIssue(
+                                    questionId = q.id,
+                                    severity = ImportIssueSeverity.ERROR,
+                                    code = "DUPLICATE_INTRA_PACK",
+                                    message = "Soal '${q.id}' kembar dengan soal lain dalam paket yang sama.",
                                 ),
                             )
                         }

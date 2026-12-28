@@ -1,6 +1,9 @@
 package id.projectLatihan.skdmaster.data.repo
 
+import android.content.Context
+import android.net.Uri
 import androidx.room.withTransaction
+import dagger.hilt.android.qualifiers.ApplicationContext
 import id.projectLatihan.skdmaster.core.AppClock
 import id.projectLatihan.skdmaster.core.AppDispatchers
 import id.projectLatihan.skdmaster.data.db.AttemptEntity
@@ -41,6 +44,7 @@ import javax.inject.Singleton
 
 @Singleton
 class ProgressBackupRepositoryImpl @Inject constructor(
+    @param:ApplicationContext private val context: Context,
     private val database: SkdDatabase,
     private val userPreferencesRepository: UserPreferencesRepository,
     private val clock: AppClock,
@@ -383,7 +387,7 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                     }
                 } else if (isLegacyV1) {
                     val existingKeys = existingExposure.map { it.exposureKey }.toHashSet()
-                    val backfilled = payload.attemptItems
+                    val backfilledStatic = payload.attemptItems
                         .filter { it.resolvedJson.contains("\"STATIC\"") }
                         .mapNotNull { item ->
                             val key = "STATIC:${item.questionId}"
@@ -400,7 +404,22 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                                 mode = "RESTORED_V1",
                             )
                         }
-                    existingExposure + backfilled
+                    val backfilledVars = payload.seenVariations.mapNotNull { sv ->
+                        val key = "VAR:${sv.fingerprint}"
+                        if (!existingKeys.add(key)) null
+                        else ExposureLedgerEntity(
+                            exposureKey = key,
+                            questionId = sv.questionId,
+                            familyId = "",
+                            conceptId = sv.subCategory,
+                            kind = "GENERATOR",
+                            subCategory = sv.subCategory,
+                            displayedAt = sv.lastSeenAt,
+                            attemptId = "restored-v1",
+                            mode = "RESTORED_V1",
+                        )
+                    }
+                    existingExposure + backfilledStatic + backfilledVars
                 } else {
                     emptyList()
                 }
@@ -474,7 +493,23 @@ class ProgressBackupRepositoryImpl @Inject constructor(
                     database.questionDao().markReportedWrongByIds(chunk)
                 }
             }
-            userPreferencesRepository.replacePreferences(payload.preferences)
+            // Verify SAF folder URI permission still exists on this device (cross-device restore safety)
+            val restoredPrefs = payload.preferences.let { p ->
+                val uriStr = p.autoBackupTreeUri
+                if (uriStr.isNullOrBlank()) {
+                    p
+                } else {
+                    val target = runCatching { Uri.parse(uriStr) }.getOrNull()
+                    val hasGrant = target != null && context.contentResolver.persistedUriPermissions.any {
+                        it.uri == target && it.isWritePermission
+                    }
+                    if (hasGrant) p else p.copy(
+                        autoBackupTreeUri = null,
+                        lastAutoBackupStatus = "Folder SAF perlu dipilih ulang di perangkat ini.",
+                    )
+                }
+            }
+            userPreferencesRepository.replacePreferences(restoredPrefs)
 
             RestoreProgressSummary(
                 attemptsRestored = payload.attempts.size,

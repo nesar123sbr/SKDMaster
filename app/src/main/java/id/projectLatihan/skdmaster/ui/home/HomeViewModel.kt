@@ -105,6 +105,7 @@ class HomeViewModel @Inject constructor(
                     masteryMap = mastery,
                     daysUntilExam = dashboard.examCountdown?.daysRemaining,
                     activeSubCategories = config.allQuotas().keys.toList(),
+                    subCategoryQuotas = config.allQuotas(),
                 )
                 val resume = resolveResumeTarget(
                     liveTest = liveTest,

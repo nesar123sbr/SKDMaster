@@ -141,10 +141,11 @@ internal fun AiQuestionTabContent(
                             modifier = Modifier.padding(10.dp),
                         )
                     }
+                    val clipLabel = stringResource(R.string.bank_ai_clipboard_label)
                     Button(
                         onClick = {
                             val cb = context.getSystemService(ClipboardManager::class.java)
-                            cb?.setPrimaryClip(ClipData.newPlainText("Prompt SKD Master", generatedPrompt))
+                            cb?.setPrimaryClip(ClipData.newPlainText(clipLabel, generatedPrompt))
                             copiedNotice = true
                         },
                         enabled = generatedPrompt.isNotBlank(),

@@ -61,6 +61,9 @@ fun SettingsScreen(
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
     var resetConfirmStep by rememberSaveable { mutableIntStateOf(0) }
 
+    val writeErrorText = stringResource(R.string.settings_backup_write_error)
+    val readErrorText = stringResource(R.string.settings_backup_read_error)
+
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json"),
     ) { uri ->
@@ -68,7 +71,7 @@ fun SettingsScreen(
             viewModel.exportProgress { payload ->
                 withContext(Dispatchers.IO) {
                     val out = context.contentResolver.openOutputStream(uri)
-                        ?: error("Tidak dapat menulis berkas tujuan.")
+                        ?: error(writeErrorText)
                     out.bufferedWriter(Charsets.UTF_8).use { writer ->
                         writer.write(payload)
                     }
@@ -98,7 +101,7 @@ fun SettingsScreen(
             viewModel.restoreProgress {
                 withContext(Dispatchers.IO) {
                     val input = context.contentResolver.openInputStream(uri)
-                        ?: error("Tidak dapat membaca berkas yang dipilih.")
+                        ?: error(readErrorText)
                     input.bufferedReader(Charsets.UTF_8).use { it.readText() }
                 }
             }
@@ -137,12 +140,14 @@ fun SettingsScreen(
                             stringResource(R.string.settings_backup_export_success)
                         is SettingsFeedback.RestoreSuccess ->
                             stringResource(
-                                R.string.settings_backup_restore_success_fmt,
+                                R.string.settings_backup_restore_full_success_fmt,
                                 fb.summary.attemptsRestored,
                                 fb.summary.itemsRestored,
                                 fb.summary.lessonsRestored,
                                 fb.summary.bookmarksRestored,
                                 fb.summary.statsRestored,
+                                fb.summary.importedPacksRestored,
+                                fb.summary.importedQuestionsRestored,
                             )
                         SettingsFeedback.ResetSuccess ->
                             stringResource(R.string.settings_reset_done)
@@ -282,7 +287,7 @@ fun SettingsScreen(
 
     if (showDatePicker) {
         ExamDatePickerModal(
-            initialEpochDay = state.preferences.examDateEpochDay,
+            initialEpochDay = state.preferences.effectiveExamDateEpochDay,
             onDismiss = { showDatePicker = false },
             onDateSelected = { day -> viewModel.setExamDateEpochDay(day) },
         )

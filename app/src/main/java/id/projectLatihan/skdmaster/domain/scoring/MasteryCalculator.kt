@@ -143,35 +143,52 @@ data class TodayPlan(
  */
 object TodayPlanCalculator {
 
+    private fun balancedPick(
+        scored: List<Pair<SubCategory, Double>>,
+        perCategory: Int,
+    ): List<SubCategory> = buildList {
+        for (cat in TestCategory.entries) {
+            addAll(scored.filter { it.first.category == cat }.take(perCategory).map { it.first })
+        }
+    }
+
     fun build(
         masteryMap: MasteryMap,
         daysUntilExam: Long?,
         activeSubCategories: List<SubCategory>,
+        subCategoryQuotas: Map<SubCategory, Int> = emptyMap(),
     ): TodayPlan {
+        val scored = activeSubCategories.map { sub ->
+            val current = masteryMap.masteryFor(sub)?.masteryRatio ?: 0.0
+            val gap = (SkdTargets.targetRatioFor(sub.category) - current).coerceAtLeast(0.05)
+            val weight = subCategoryQuotas[sub]?.toDouble()?.coerceAtLeast(1.0)
+                ?: SkdTargets.categoryWeight(sub.category)
+            sub to (gap * weight)
+        }.sortedByDescending { it.second }
+
+        if (daysUntilExam != null && daysUntilExam == 0L) {
+            return TodayPlan(
+                daysUntilExam = daysUntilExam,
+                recommendedQuestionCount = 6,
+                focusSubCategories = balancedPick(scored, 2).ifEmpty { activeSubCategories.take(6) },
+                recommendTryOut = false,
+                isLightReviewHMinus1 = true,
+                subtitle = "Hari ujian: ulasan sangat ringan 6 soal campuran. Tetap tenang dan percaya diri.",
+            )
+        }
         if (daysUntilExam != null && daysUntilExam == 1L) {
             return TodayPlan(
                 daysUntilExam = daysUntilExam,
                 recommendedQuestionCount = 10,
-                focusSubCategories = activeSubCategories.take(6),
+                focusSubCategories = balancedPick(scored, 2).ifEmpty { activeSubCategories.take(6) },
                 recommendTryOut = false,
                 isLightReviewHMinus1 = true,
-                subtitle = "H-1: ulasan ringan 10 soal untuk menjaga ketenangan dan ritme.",
+                subtitle = "H-1: ulasan ringan 10 soal campuran (TWK/TIU/TKP) untuk menjaga ritme.",
             )
         }
 
-        val scored = activeSubCategories.map { sub ->
-            val current = masteryMap.masteryFor(sub)?.masteryRatio ?: 0.0
-            val gap = (SkdTargets.targetRatioFor(sub.category) - current).coerceAtLeast(0.05)
-            val weight = SkdTargets.categoryWeight(sub.category)
-            sub to (gap * weight)
-        }.sortedByDescending { it.second }
-
-        // Mix top 2 TWK + top 2 TIU + top 2 TKP so daily practice is always balanced & high-yield
-        val focus = buildList {
-            for (cat in TestCategory.entries) {
-                addAll(scored.filter { it.first.category == cat }.take(2).map { it.first })
-            }
-        }.ifEmpty { activeSubCategories.take(6) }
+        // Cross-category high-yield priority with minimum balance across TWK, TIU, and TKP
+        val focus = (balancedPick(scored, 2)).ifEmpty { activeSubCategories.take(6) }
 
         val recommendTryOut = daysUntilExam != null && daysUntilExam in 2L..21L
         val count = when {
