@@ -709,7 +709,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Kesiapan warga menghadapi gejala cuaca sekitar kampung.",
+          "text": "Kesiapsiagaan tanggap bencana oleh warga sipil desa.",
           "score": 5
         },
         {
@@ -759,7 +759,7 @@
         },
         {
           "id": "b",
-          "text": "Ketekunan teknis bangunan demi keamanan para pengguna jalan.",
+          "text": "Ketekunan teknis bangunan demi keamanan pengguna jalan.",
           "score": 5
         },
         {
@@ -778,7 +778,7 @@
           "score": 0
         }
       ],
-      "explanation": "Bekerja jujur sesuai keahlian demi keselamatan rakyat adalah wujud cinta tanah air dan sadar berbangsa-bernegara (UU 23/2019 Pasal 7 ayat 3). Orientasi margin, patuh lisan tanpa standar, menurunkan mutu, dan ketergantungan asing tidak tepat. Cara cepat: bela negara warga sipil = beri karya terbaik dan patuh standar.",
+      "explanation": "Merancang infrastruktur sesuai standar demi keselamatan rakyat adalah wujud cinta tanah air dan sadar berbangsa-bernegara (UU 23/2019 Pasal 7 ayat 3). Orientasi margin, patuh lisan tanpa standar, menurunkan mutu, dan ketergantungan asing tidak tepat. Cara cepat: bela negara warga sipil = beri karya terbaik dan patuh standar.",
       "reviewed": false,
       "sourceFile": "uu_23_2019_bela_negara.md",
       "sourceRef": "UU 23/2019 Pasal 7 ayat (3)",
@@ -1317,7 +1317,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Mengubah 'saksama' menjadi bentuk ejaan seksama sesuai arus.",
+          "text": "Mengubah 'saksama' menjadi bentuk ejaan seksama pada teks.",
           "score": 0
         },
         {

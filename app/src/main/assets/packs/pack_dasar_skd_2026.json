@@ -707,22 +707,22 @@
         },
         {
           "id": "b",
-          "text": "Tiap pemilik sertifikat kearsipan jadi arsiparis.",
+          "text": "Tiap pemilik sertifikat kearsipan itu arsiparis.",
           "score": 0
         },
         {
           "id": "c",
-          "text": "Sebagian pegawai dinas bersertifikat resmi arsip.",
+          "text": "Sebagian pegawai dinas meraih sertifikat arsip.",
           "score": 5
         },
         {
           "id": "d",
-          "text": "Nol pegawai dinas yang tidak punya berkas arsip.",
+          "text": "Tidak ada pegawai dinas tanpa berkas kearsipan.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Sebagian arsiparis belum bersertifikat kearsipan.",
+          "text": "Sebagian arsiparis tak punya sertifikat itu.",
           "score": 0
         }
       ],
@@ -747,12 +747,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Hujan turun deras hari ini di kawasan luar gedung.",
+          "text": "Upacara dipindahkan ke aula meski tak hujan deras.",
           "score": 0
         },
         {
           "id": "b",
-          "text": "Upacara bendera dibatalkan akibat kondisi cuaca buruk.",
+          "text": "Upacara bendera dibatalkan akibat kondisi cuaca.",
           "score": 0
         },
         {
@@ -762,16 +762,16 @@
         },
         {
           "id": "d",
-          "text": "Cuaca hari ini berlangsung cerah sejak pagi sore.",
+          "text": "Cuaca hari ini sangat cerah sejak pagi itu.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Curah hujan hari ini tergolong ringan atau sedang.",
+          "text": "Kondisi hari ini tidak mengalami hujan deras.",
           "score": 5
         }
       ],
-      "explanation": "Berdasarkan aturan modus tollens (p -> q dan ~q menghasilkan ~p), karena akibatnya tidak terjadi (upacara tidak dipindahkan ke aula), maka syaratnya (hujan turun deras) tidak terjadi. Opsi pengecoh lain membalik kuantor tanpa dasar logis atau menarik simpulan di luar premis. Cara cepat: coret istilah tengah yang sama; 'Semua+Sebagian → Sebagian' dan untuk implikasi cek kontraposisinya.",
+      "explanation": "Berdasarkan modus tollens (jika p maka q, dan diketahui ~q, maka ~p): karena upacara tidak dipindahkan ke aula (~q), maka syarat hujan turun deras (~p) tidak terjadi. Opsi cuaca cerah terlalu sempit karena cuaca bisa saja berawan atau gerimis ringan; opsi lain tidak didukung premis. Cara cepat: untuk implikasi 'jika p maka q' dengan fakta '~q', simpulan sahnya adalah '~p' persis tanpa mempersempit.",
       "reviewed": false,
       "sealedForTryOut": false,
       "familyId": "fam-tiu-sil-002",
@@ -792,27 +792,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Sebagian sepeda kayuh tercatat sebagai kendaraan dinas.",
+          "text": "Sebagian sepeda kayuh adalah kendaraan dinas resmi.",
           "score": 0
         },
         {
           "id": "b",
-          "text": "Tiap sepeda kayuh bukan termasuk kendaraan dinas unit.",
+          "text": "Sepeda kayuh bukan termasuk aset kendaraan dinas.",
           "score": 5
         },
         {
           "id": "c",
-          "text": "Tiap kendaraan peserta uji emisi adalah mobil dinas.",
+          "text": "Setiap kendaraan peserta uji emisi mobil dinas.",
           "score": 0
         },
         {
           "id": "d",
-          "text": "Sebagian mobil dinas bebas dari kewajiban uji emisi.",
+          "text": "Sebagian mobil dinas bebas wajib uji emisi.",
           "score": 0
         },
         {
           "id": "e",
-          "text": "Tiap sepeda pegawai wajib diparkir di luar halaman.",
+          "text": "Setiap sepeda pegawai parkir luar halaman.",
           "score": 0
         }
       ],

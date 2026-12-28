@@ -46,7 +46,7 @@
           "score": 1
         }
       ],
-      "explanation": "Pelayanan inklusif menghadirkan media komunikasi visual langsung plus kartu gambar (5) di atas kertas tulis sesaat (4), meminta rekan membantu (3), mengarahkan pesan teks (2), dan meminta datang ulang (1). Cara cepat: sediakan sarana komunikasi yang langsung dapat dipakai warga.",
+      "explanation": "Pelayanan inklusif menghadirkan panduan pokok tertulis di papan meja supaya warga cepat mengerti (5) di atas daftar pertanyaan singkat di kertas (4), meminta bantuan rekan meja sebelah (3), memberi nomor pesan teks lanjutan (2), dan menganjurkan datang ulang bersama pendamping (1). Cara cepat: sediakan sarana komunikasi visual yang langsung dapat dipakai warga.",
       "reviewed": false,
       "verificationLevel": "UNVERIFIED"
     },
@@ -226,7 +226,7 @@
           "score": 5
         }
       ],
-      "explanation": "Perbaikan mutu berkelanjutan membuat lembar periksa bahasa awam plus latihan tim (5) di atas perbaikan diri sendiri (4), menghimpun untuk rapat (3), menambah teks brosur (2), dan memaklumi keluhan (1). Cara cepat: jadikan kritik warga pemicu perbaikan tim secara sistemik.",
+      "explanation": "Perbaikan mutu berkelanjutan merancang poin penjelasan ringkas yang mudah dicerna petugas maupun warga (5) di atas memperlambat bicara sendiri (4), menghimpun untuk rapat bulanan (3), menambah teks brosur cetak (2), dan mencatat sebagai beban rutin saja (1). Cara cepat: jadikan kritik warga pemicu perbaikan sistem yang jelas.",
       "reviewed": false,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
@@ -672,11 +672,11 @@
         },
         {
           "id": "e",
-          "text": "Menjelaskan arti istilah ramah ketika usul pesan dwibahasa.",
+          "text": "Menjelaskan arti istilah secara ramah lewat pesan dwibahasa.",
           "score": 5
         }
       ],
-      "explanation": "Merangkul pendatang dilakukan dengan menjelaskan ramah plus usul dwibahasa (5) di atas ringkasan pribadi (4), mengenalkan tetangga (3), menyuruh rajin rapat (2), dan mempertahankan hambatan bahasa (1). Cara cepat: bantu paham hari ini lalu buat komunikasi lebih inklusif.",
+      "explanation": "Merangkul pendatang dilakukan dengan menjelaskan arti istilah lokal secara ramah memakai pesan dwibahasa (5) di atas ringkasan bahasa Indonesia pribadi (4), mengenalkan tetangga dekat (3), menyarankan rajin hadir rapat (2), dan tetap memakai istilah daerah tanpa penjelasan (1). Cara cepat: bantu paham hari ini lalu buat komunikasi lebih inklusif.",
       "reviewed": false,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
@@ -1171,7 +1171,7 @@
           "score": 1
         }
       ],
-      "explanation": "Penanganan konten adu domba menggabungkan laporan bukti ke layanan aduan plus pesan penyejuk (5) di atas edukasi kerabat (4), berhenti sebar (3), cek pribadi (2), dan debat pedas (1). Cara cepat: adukan ke kanal resmi dan sebarkan narasi penyejuk.",
+      "explanation": "Penanganan konten adu domba mengadukan unggahan memakai salinan layar ke admin situs (5) di atas memeriksa kebenaran isu pada situs kredibel (4), tidak membagikan ulang (3), menelusuri sendiri tanpa respons (2), dan membalas komentar kecaman pedas (1). Cara cepat: adukan ke kanal resmi daripada memicu debat panas.",
       "reviewed": false,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
@@ -1351,7 +1351,7 @@
           "score": 5
         }
       ],
-      "explanation": "Pencegahan konflik sosial efektif lewat dukungan fasilitasi plus pesan persatuan (5) di atas meneruskan proposal (4), memberi syarat saja (3), hadir jika luang (2), dan melepas tangan (1). Cara cepat: dukung kegiatan pemersatu pemuda melalui jalur resmi.",
+      "explanation": "Pencegahan konflik sosial menyokong pengurusan sarana olahraga guna mengikat kekompakan pemuda (5) di atas mengajukan rancangan untuk dibahas bidangnya (4), memberi daftar syarat lapangan saja (3), hadir jika waktu luang (2), dan menyerahkan penuh tanpa pembinaan (1). Cara cepat: dukung kegiatan pemersatu pemuda melalui jalur resmi.",
       "reviewed": false,
       "verificationLevel": "AI_DUAL_CHECKED"
     }
