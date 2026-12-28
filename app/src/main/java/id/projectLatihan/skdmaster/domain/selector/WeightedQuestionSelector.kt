@@ -32,6 +32,8 @@ data class SelectionCriteria(
     val enableSpacedRepetition: Boolean = false,
     val excludeSealedForTryOut: Boolean = false,
     val permanentlyExposedKeys: Set<String> = emptySet(),
+    val permanentlyExposedFamilyIds: Set<String> = emptySet(),
+    val dueReviewConceptIds: Set<String> = emptySet(),
     val allowRepeat: Boolean = false,
 )
 
@@ -86,6 +88,7 @@ object WeightedQuestionSelector {
                 criteria.source == QuestionSourceFilter.BOOKMARKED
             if (!explicitRepeatFilter && q.kind == QuestionKind.STATIC) {
                 if ("STATIC:${q.id}" in criteria.permanentlyExposedKeys) return@filter false
+                if (q.familyId.isNotBlank() && q.familyId in criteria.permanentlyExposedFamilyIds) return@filter false
             }
             when (criteria.source) {
                 QuestionSourceFilter.ALL -> true
@@ -103,6 +106,7 @@ object WeightedQuestionSelector {
         boostWeakSubCategories: Boolean,
         subCategoryWeakness: Map<SubCategory, Double>,
         enableSpacedRepetition: Boolean = false,
+        dueReviewConceptIds: Set<String> = emptySet(),
     ): Double {
         if (enableSpacedRepetition && isDueForSpacedReview(stat, nowEpochMs)) {
             val stageWeight = when (stat?.reviewStage) {
@@ -111,6 +115,14 @@ object WeightedQuestionSelector {
                 else -> 20.0 // 7-day review
             }
             return stageWeight
+        }
+        // Concept-level spaced repetition: surface a NEW sibling sharing a due conceptId!
+        if (enableSpacedRepetition &&
+            question.conceptId.isNotBlank() &&
+            question.conceptId != question.subCategory.name &&
+            question.conceptId in dueReviewConceptIds
+        ) {
+            return 24.0
         }
 
         val base = when {
@@ -237,6 +249,7 @@ object WeightedQuestionSelector {
                 boostWeakSubCategories = criteria.boostWeakSubCategories,
                 subCategoryWeakness = subCategoryWeakness,
                 enableSpacedRepetition = criteria.enableSpacedRepetition,
+                dueReviewConceptIds = criteria.dueReviewConceptIds,
             )
             val u = rng.nextDouble().coerceAtLeast(1e-12)
             val key = -ln(u) / w

@@ -41,6 +41,7 @@ data class PracticeAttemptRequest(
     val endsAtEpochMs: Long? = null,
     val onlyReviewed: Boolean = false,
     val boostWeakSubCategories: Boolean = true,
+    val allowRepeat: Boolean = false,
 )
 
 data class PackAttemptStats(
@@ -125,8 +126,20 @@ interface AttemptRepository {
     suspend fun createSiblingQuestionAttempt(
         subCategory: SubCategory,
         profile: ThresholdProfile,
+        conceptId: String = "",
     ): String
-    suspend fun createWrongRetryAttempt(sourceAttemptId: String): String
+    suspend fun createWrongRetryAttempt(
+        sourceAttemptId: String,
+        profile: ThresholdProfile = ThresholdProfile.UMUM,
+    ): String
+    suspend fun createSameAttemptReplay(
+        sourceAttemptId: String,
+        profile: ThresholdProfile = ThresholdProfile.UMUM,
+    ): String = createWrongRetryAttempt(sourceAttemptId, profile)
+    suspend fun createSingleQuestionReplayAttempt(
+        questionId: String,
+        profile: ThresholdProfile = ThresholdProfile.UMUM,
+    ): String = error("Not implemented")
     suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int
     fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>>
     suspend fun inspectLiveTestAvailability(

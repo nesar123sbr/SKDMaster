@@ -44,9 +44,19 @@ class DefaultQuestionResolutionService(
             } else {
                 question.reviewed && resolved.reviewed
             }
+            val effectiveFamilyId = if (question.kind == QuestionKind.STATIC) {
+                resolved.familyId.ifBlank { question.familyId.ifBlank { question.id } }
+            } else {
+                // Keep empty for TIU generators/templates so one run never permanently blocks the generator.
+                // TwkFactGenerator sets resolved.familyId to the specific fact ID.
+                resolved.familyId
+            }
             resolved.copy(
                 reviewed = isReviewed,
                 verificationLevel = question.verificationLevel.ifBlank { "UNVERIFIED" },
+                familyId = effectiveFamilyId,
+                sourceRef = resolved.sourceRef ?: raw.sourceRef,
+                sourceNote = resolved.sourceNote ?: raw.sourceNote,
             )
         }.getOrNull()
     }

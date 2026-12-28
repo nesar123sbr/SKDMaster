@@ -350,7 +350,7 @@ internal fun PracticePacksContent(
                     ) {
                         Text(
                             text = if (stat != null) {
-                                stringResource(R.string.practice_pack_repeat_button)
+                                stringResource(R.string.result_same_replay_button)
                             } else {
                                 stringResource(R.string.practice_pack_start_button)
                             },

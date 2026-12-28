@@ -100,17 +100,21 @@ class ResultViewModel @Inject constructor(
     val retryAttemptEvents: SharedFlow<String> = _retryAttemptEvents.asSharedFlow()
 
     init {
+        val reportedFlow = MutableStateFlow<Pair<Set<String>, Set<String>>>(emptySet<String>() to emptySet())
+        viewModelScope.launch {
+            val reportedIds = questionRepository.getReportedWrongIds().toSet()
+            val reportedFps = questionRepository.getReportedVariationFingerprints()
+            reportedFlow.value = reportedIds to reportedFps
+        }
         viewModelScope.launch {
             combine(
                 attemptRepository.observeAttempt(attemptId),
                 attemptRepository.observeAttemptItems(attemptId),
                 bookmarkRepository.observeBookmarkedIds(LessonRepositoryImpl.BOOKMARK_TYPE_QUESTION),
-            ) { attempt, items, bookmarks ->
-                Triple(attempt, items, bookmarks)
-            }.collect { (attempt, items, bookmarks) ->
+                reportedFlow,
+            ) { attempt, items, bookmarks, (reportedIds, reportedFps) ->
                 if (attempt == null) {
-                    _uiState.update { it.copy(isLoading = false) }
-                    return@collect
+                    return@combine null
                 }
                 val rule = runCatching {
                     json.decodeFromString(ThresholdRule.serializer(), attempt.thresholdsJson)
@@ -120,38 +124,40 @@ class ResultViewModel @Inject constructor(
                 val summary = rule?.let {
                     SkdScorer.scoreAttempt(items, it, evaluateThresholds = isFullSkd)
                 }
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        attempt = attempt.copy(isFullSkd = isFullSkd),
-                        items = items,
-                        summary = summary,
-                        thresholdRule = rule,
-                        bookmarkedQuestionIds = bookmarks,
-                    )
+                val staticMarked = items
+                    .filter { it.resolved.kind == QuestionKind.STATIC && it.questionId in reportedIds }
+                    .map { it.id }
+                    .toSet()
+                val variationMarked = items
+                    .filter { it.resolved.kind != QuestionKind.STATIC && it.resolved.variationFingerprint() in reportedFps }
+                    .map { it.id }
+                    .toSet()
+                Quad(attempt.copy(isFullSkd = isFullSkd), items, bookmarks, Triple(summary to rule, staticMarked to variationMarked, reportedIds.isNotEmpty() || reportedFps.isNotEmpty()))
+            }.collect { payload ->
+                if (payload == null) {
+                    _uiState.update { it.copy(isLoading = false) }
+                    return@collect
                 }
-                }
-            }
-            viewModelScope.launch {
-                val reportedIds = questionRepository.getReportedWrongIds().toSet()
-                val reportedFps = questionRepository.getReportedVariationFingerprints()
+                val (attempt, items, bookmarks, meta) = payload
+                val (summaryRule, marked, hasAny) = meta
                 _uiState.update { state ->
-                    val staticMarked = state.items
-                        .filter { it.resolved.kind == QuestionKind.STATIC && it.questionId in reportedIds }
-                        .map { it.id }
-                        .toSet()
-                    val variationMarked = state.items
-                        .filter { it.resolved.kind != QuestionKind.STATIC && it.resolved.variationFingerprint() in reportedFps }
-                        .map { it.id }
-                        .toSet()
                     state.copy(
-                        reportedItemIds = state.reportedItemIds + staticMarked,
-                        reportedVariationItemIds = state.reportedVariationItemIds + variationMarked,
-                        hasAnyReportedWrong = reportedIds.isNotEmpty() || reportedFps.isNotEmpty(),
+                        isLoading = false,
+                        attempt = attempt,
+                        items = items,
+                        summary = summaryRule.first,
+                        thresholdRule = summaryRule.second,
+                        bookmarkedQuestionIds = bookmarks,
+                        reportedItemIds = state.reportedItemIds + marked.first,
+                        reportedVariationItemIds = state.reportedVariationItemIds + marked.second,
+                        hasAnyReportedWrong = state.hasAnyReportedWrong || hasAny,
                     )
                 }
             }
         }
+    }
+
+    private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
 
     fun setFilter(filter: ReviewFilter) {
         _uiState.update { it.copy(filter = filter) }
@@ -222,10 +228,27 @@ class ResultViewModel @Inject constructor(
 
     fun retryWrongQuestions() {
         if (_uiState.value.isStartingRetry || _uiState.value.wrongOrSuboptimalCount == 0) return
+        val profile = _uiState.value.attempt?.profile ?: id.projectLatihan.skdmaster.domain.model.ThresholdProfile.UMUM
         viewModelScope.launch {
             _uiState.update { it.copy(isStartingRetry = true) }
             runCatching {
-                attemptRepository.createWrongRetryAttempt(attemptId)
+                attemptRepository.createWrongRetryAttempt(attemptId, profile)
+            }.onSuccess { newAttemptId ->
+                _uiState.update { it.copy(isStartingRetry = false) }
+                _retryAttemptEvents.tryEmit(newAttemptId)
+            }.onFailure {
+                _uiState.update { it.copy(isStartingRetry = false) }
+            }
+        }
+    }
+
+    fun replaySameAttempt() {
+        if (_uiState.value.isStartingRetry) return
+        val profile = _uiState.value.attempt?.profile ?: id.projectLatihan.skdmaster.domain.model.ThresholdProfile.UMUM
+        viewModelScope.launch {
+            _uiState.update { it.copy(isStartingRetry = true) }
+            runCatching {
+                attemptRepository.createSameAttemptReplay(attemptId, profile)
             }.onSuccess { newAttemptId ->
                 _uiState.update { it.copy(isStartingRetry = false) }
                 _retryAttemptEvents.tryEmit(newAttemptId)

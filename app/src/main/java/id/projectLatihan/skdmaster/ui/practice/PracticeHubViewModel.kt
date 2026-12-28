@@ -194,6 +194,7 @@ class PracticeHubViewModel @Inject constructor(
 
     fun startPackPractice(pack: PackSummary) {
         if (_uiState.value.isStartingSession) return
+        val alreadyAttempted = _uiState.value.packStats.containsKey(pack.packId)
         viewModelScope.launch {
             _uiState.update { it.copy(isStartingSession = true, errorMessage = null) }
             val request = PracticeAttemptRequest(
@@ -204,6 +205,7 @@ class PracticeHubViewModel @Inject constructor(
                 questionCount = pack.questionCount.coerceAtLeast(1),
                 onlyReviewed = _uiState.value.onlyReviewedQuestions,
                 boostWeakSubCategories = false,
+                allowRepeat = alreadyAttempted,
             )
             runCatching {
                 attemptRepository.createConfiguredPracticeAttempt(request)

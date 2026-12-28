@@ -70,16 +70,38 @@ class MistakeBookViewModel @Inject constructor(
         }
     }
 
-    fun openSiblingQuestion(subCategory: SubCategory) {
+    fun openSiblingQuestion(entry: MistakeEntryRecord) {
         viewModelScope.launch {
             val prefs = userPreferencesRepository.observePreferences().first()
             runCatching {
-                attemptRepository.createSiblingQuestionAttempt(subCategory, prefs.defaultThresholdProfile)
+                attemptRepository.createSiblingQuestionAttempt(
+                    subCategory = entry.subCategory,
+                    profile = prefs.defaultThresholdProfile,
+                    conceptId = entry.conceptId,
+                )
             }.onSuccess { attemptId ->
                 _openAttemptEvents.tryEmit(attemptId)
             }.onFailure { err ->
                 _uiState.update {
                     it.copy(message = err.message ?: "Stok soal saudara baru sedang habis.")
+                }
+            }
+        }
+    }
+
+    fun replaySameQuestion(entry: MistakeEntryRecord) {
+        viewModelScope.launch {
+            val prefs = userPreferencesRepository.observePreferences().first()
+            runCatching {
+                attemptRepository.createSingleQuestionReplayAttempt(
+                    questionId = entry.questionId,
+                    profile = prefs.defaultThresholdProfile,
+                )
+            }.onSuccess { attemptId ->
+                _openAttemptEvents.tryEmit(attemptId)
+            }.onFailure { err ->
+                _uiState.update {
+                    it.copy(message = err.message ?: "Soal tidak dapat dimuat ulang.")
                 }
             }
         }

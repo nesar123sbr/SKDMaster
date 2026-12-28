@@ -54,6 +54,8 @@ import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.domain.scoring.ReadinessCalculator
 import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
 import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
+import id.projectLatihan.skdmaster.ui.components.ReportWrongReasonDialog
+import id.projectLatihan.skdmaster.ui.components.VerificationBadgeRow
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 import kotlinx.coroutines.launch
 
@@ -73,41 +75,12 @@ fun ResultScreen(
     var reportDialogItem by remember { mutableStateOf<id.projectLatihan.skdmaster.domain.model.AttemptItemRecord?>(null) }
 
     reportDialogItem?.let { targetItem ->
-        val reasons = listOf(
-            "Kunci jawaban salah",
-            "Pembahasan keliru",
-            "Fakta tidak akurat",
-            "Pertanyaan ambigu",
-            "Duplikat / sudah pernah muncul",
-        )
-        AlertDialog(
-            onDismissRequest = { reportDialogItem = null },
-            title = { Text(stringResource(R.string.result_report_dialog_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = stringResource(R.string.result_report_dialog_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    reasons.forEach { reason ->
-                        TextButton(
-                            onClick = {
-                                viewModel.reportItemWrong(targetItem, reason)
-                                reportDialogItem = null
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(text = reason)
-                        }
-                    }
-                }
+        ReportWrongReasonDialog(
+            onSelectReason = { reason ->
+                viewModel.reportItemWrong(targetItem, reason)
+                reportDialogItem = null
             },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { reportDialogItem = null }) {
-                    Text(stringResource(R.string.action_cancel))
-                }
-            },
+            onDismiss = { reportDialogItem = null },
         )
     }
 
@@ -229,6 +202,13 @@ fun ResultScreen(
                                 text = statusText,
                                 style = MaterialTheme.typography.titleMedium,
                             )
+                            if (summary.thresholdEvaluated && summary.passed) {
+                                Text(
+                                    text = stringResource(R.string.livetest_passing_note),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                             if (summary.thresholdEvaluated && rule != null) {
                                 val targetText = if (rule.minTotal != null) {
                                     stringResource(R.string.skd_threshold_total_fmt, rule.minTotal, rule.minTiu ?: 0)
@@ -364,7 +344,7 @@ fun ResultScreen(
                                 Text(
                                     text = stringResource(
                                         R.string.result_order_half_fmt,
-                                        "Awal",
+                                        stringResource(R.string.result_order_half_first),
                                         orderComp.firstHalf.count,
                                         orderComp.firstHalf.scoreRatioPercent,
                                         orderComp.firstHalf.avgTimeSeconds,
@@ -374,7 +354,7 @@ fun ResultScreen(
                                 Text(
                                     text = stringResource(
                                         R.string.result_order_half_fmt,
-                                        "Akhir",
+                                        stringResource(R.string.result_order_half_second),
                                         orderComp.secondHalf.count,
                                         orderComp.secondHalf.scoreRatioPercent,
                                         orderComp.secondHalf.avgTimeSeconds,
@@ -433,16 +413,11 @@ fun ResultScreen(
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                         )
-                        val verifyText = when {
-                            resolved.reviewed -> stringResource(R.string.verify_label_human)
-                            resolved.verificationLevel == "AI_DUAL_CHECKED" -> stringResource(R.string.verify_label_ai_dual)
-                            resolved.verificationLevel == "OFFICIAL_SOURCE" -> stringResource(R.string.verify_label_official)
-                            else -> stringResource(R.string.verify_label_unverified)
-                        }
-                        Text(
-                            text = verifyText,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        VerificationBadgeRow(
+                            reviewed = resolved.reviewed,
+                            verificationLevel = resolved.verificationLevel,
+                            sourceNote = resolved.sourceNote,
+                            sourceRef = resolved.sourceRef,
                         )
                         Text(text = resolved.stem, style = MaterialTheme.typography.bodyLarge)
                         resolved.figurePromptJson?.let { FiguralPromptView(promptJson = it) }
@@ -557,6 +532,16 @@ fun ResultScreen(
                             ),
                         )
                     }
+                }
+            }
+
+            item {
+                OutlinedButton(
+                    onClick = viewModel::replaySameAttempt,
+                    enabled = !state.isStartingRetry && state.items.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(text = stringResource(R.string.result_same_replay_button))
                 }
             }
 

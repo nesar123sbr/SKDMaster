@@ -34,6 +34,7 @@ object VariationMemoryResolver {
         currentSessionSeq: Int,
         permanentlyExposedKeys: Set<String> = emptySet(),
         allowRepeat: Boolean = false,
+        permanentlyExposedFamilyIds: Set<String> = emptySet(),
         resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
     ): Pair<Long, ResolvedQuestion>? {
         val maxTries = if (candidate.kind == QuestionKind.STATIC) 1 else MAX_VARIATION_ATTEMPTS
@@ -51,11 +52,13 @@ object VariationMemoryResolver {
 
             if (candidate.kind == QuestionKind.STATIC) {
                 if (!allowRepeat && "STATIC:${candidate.id}" in permanentlyExposedKeys) return null
+                if (!allowRepeat && resolved.familyId.isNotBlank() && resolved.familyId in permanentlyExposedFamilyIds) return null
                 return seed to resolved
             }
 
             if (!allowRepeat) {
                 if ("VAR:$fp" in permanentlyExposedKeys) continue
+                if (resolved.familyId.isNotBlank() && resolved.familyId in permanentlyExposedFamilyIds) continue
                 val seenInfo = seenVariations[fp]
                 if (seenInfo != null) continue
             }

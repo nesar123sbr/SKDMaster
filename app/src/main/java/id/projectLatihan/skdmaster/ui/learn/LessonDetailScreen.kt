@@ -175,6 +175,7 @@ fun LessonDetailScreen(
                     fontScale = state.fontScale,
                     exampleState = exState,
                     isStartingQuiz = state.isStartingQuiz,
+                    onEnsureExampleLoaded = viewModel::ensureExampleLoaded,
                     onNextExample = viewModel::nextExampleVariant,
                     onToggleExplanation = viewModel::toggleExampleExplanation,
                     onStartQuiz = viewModel::startMiniQuiz,

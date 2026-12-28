@@ -71,6 +71,10 @@ class ResultViewModelTest {
         )
         val shuffled = base.copy(options = base.options.reversed())
         assertEquals(base.variationFingerprint(), shuffled.variationFingerprint())
+
+        val renamed = base.copy(stem = "Adi dan Budi membeli buku, lalu membayar.")
+        val renamedSwap = base.copy(stem = "Cika dan Dini membeli buku lalu membayar!")
+        assertEquals(renamed.variationFingerprint(), renamedSwap.variationFingerprint())
     }
 
     @Test
@@ -143,13 +147,14 @@ class ResultViewModelTest {
             runCurrent()
             assertFalse(vm.uiState.value.hasAnyReportedWrong)
 
-            // Report generator item -> MUST only save variation fingerprint + snapshot, NOT hide generator ID
-            vm.reportItemWrong(generatorItem)
+            // Report generator item with reason -> MUST preserve reason in export JSON
+            vm.reportItemWrong(generatorItem, "Kunci jawaban salah")
             runCurrent()
             assertTrue(questionRepo.reportedStaticIds.isEmpty())
             assertEquals(1, questionRepo.reportedVariations.size)
             assertEquals(generatorItem.resolved.variationFingerprint(), questionRepo.reportedVariations.first().fingerprint)
             assertEquals("tiu-berhitung-gen-01", questionRepo.reportedVariations.first().questionId)
+            assertEquals("Kunci jawaban salah", questionRepo.reportedVariations.first().reason)
             assertTrue(generatorItem.id in vm.uiState.value.reportedVariationItemIds)
             assertTrue(vm.uiState.value.hasAnyReportedWrong)
 
@@ -159,12 +164,13 @@ class ResultViewModelTest {
             assertEquals(listOf("static-q-1"), questionRepo.reportedStaticIds)
             assertTrue(staticItem.id in vm.uiState.value.reportedItemIds)
 
-            // Export JSON contains both static IDs and variation snapshots
+            // Export JSON contains both static IDs and variation snapshots + reason
             val exportRaw = vm.buildReportedWrongExportJson()
             val payload = json.decodeFromString(ReportedWrongExportPayload.serializer(), exportRaw)
             assertEquals(listOf("static-q-1"), payload.reportedWrongQuestionIds)
             assertEquals(1, payload.reportedWrongVariations.size)
             assertEquals("Hitung 18 x 4", payload.reportedWrongVariations.first().snapshot?.stem)
+            assertEquals("Kunci jawaban salah", payload.reportedWrongVariations.first().reason)
         } finally {
             vm.viewModelScope.cancel()
         }
@@ -281,8 +287,12 @@ private class FakeResultAttemptRepo(
     override suspend fun createSiblingQuestionAttempt(
         subCategory: SubCategory,
         profile: ThresholdProfile,
+        conceptId: String,
     ): String = "sibling"
-    override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = "retry"
+    override suspend fun createWrongRetryAttempt(
+        sourceAttemptId: String,
+        profile: ThresholdProfile,
+    ): String = "retry"
     override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = 0
     override fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>> = flowOf(emptyMap())
     override suspend fun inspectLiveTestAvailability(

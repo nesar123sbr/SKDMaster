@@ -4,6 +4,7 @@ import id.projectLatihan.skdmaster.core.SkdConfig
 import id.projectLatihan.skdmaster.core.StableSeed
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
+import id.projectLatihan.skdmaster.domain.model.SelectableQuestion
 import id.projectLatihan.skdmaster.domain.model.StoredQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
 import id.projectLatihan.skdmaster.domain.model.TestCategory
@@ -83,13 +84,28 @@ sealed interface LiveTestCompositionResult {
  */
 object LiveTestComposer {
 
-    private fun isLiveTestEligible(q: StoredQuestion): Boolean =
+    private fun isLiveTestEligible(q: SelectableQuestion): Boolean =
         q.active && !q.reportedWrong && !AiQuestionProcessor.isUnreviewedAiQuestion(q.packId, q.reviewed)
+
+    private fun staticPoolForSub(
+        subItems: List<SelectableQuestion>,
+        permanentlyExposedKeys: Set<String>,
+        permanentlyExposedFamilyIds: Set<String>,
+    ): List<SelectableQuestion> {
+        val allStatic = subItems.filter { it.kind == QuestionKind.STATIC }
+        val sealedStatic = allStatic.filter { it.sealedForTryOut }
+        val pool = if (sealedStatic.isNotEmpty()) sealedStatic else allStatic
+        return pool.filter {
+            "STATIC:${it.id}" !in permanentlyExposedKeys &&
+                (it.familyId.isBlank() || it.familyId !in permanentlyExposedFamilyIds)
+        }
+    }
 
     fun computeFreshTryOutsRemaining(
         config: SkdConfig,
-        eligibleQuestions: List<StoredQuestion>,
+        eligibleQuestions: List<SelectableQuestion>,
         permanentlyExposedKeys: Set<String>,
+        permanentlyExposedFamilyIds: Set<String> = emptySet(),
     ): Int {
         val activePool = eligibleQuestions.filter(::isLiveTestEligible)
         if (activePool.isEmpty()) return 0
@@ -98,11 +114,9 @@ object LiveTestComposer {
         for ((sub, quota) in quotas) {
             if (quota <= 0) continue
             val inSub = activePool.filter { it.subCategory == sub }
-            val hasDynamic = inSub.any { it.kind != QuestionKind.STATIC }
-            if (hasDynamic) continue // Dynamic generators supply fresh variations beyond static count
-            val freshStatic = inSub.count {
-                it.kind == QuestionKind.STATIC && "STATIC:${it.id}" !in permanentlyExposedKeys
-            }
+            val hasDynamic = sub.category == TestCategory.TIU && inSub.any { it.kind != QuestionKind.STATIC }
+            if (hasDynamic) continue // TIU dynamic generators supply tens of thousands of fresh variations
+            val freshStatic = staticPoolForSub(inSub, permanentlyExposedKeys, permanentlyExposedFamilyIds).size
             val runs = freshStatic / quota
             if (runs < minFresh) minFresh = runs
         }
@@ -111,9 +125,10 @@ object LiveTestComposer {
 
     fun computeStockBySubCategory(
         config: SkdConfig,
-        eligibleQuestions: List<StoredQuestion>,
+        eligibleQuestions: List<SelectableQuestion>,
         permanentlyExposedKeys: Set<String>,
         dailyTargetQuestions: Int = 20,
+        permanentlyExposedFamilyIds: Set<String> = emptySet(),
     ): List<SubCategoryStockInfo> {
         val activePool = eligibleQuestions.filter(::isLiveTestEligible)
         val quotas = config.allQuotas()
@@ -121,10 +136,8 @@ object LiveTestComposer {
         val perDay = dailyTargetQuestions.coerceAtLeast(1).toDouble()
         return quotas.entries.map { (sub, quota) ->
             val inSub = activePool.filter { it.subCategory == sub }
-            val hasDynamic = inSub.any { it.kind != QuestionKind.STATIC }
-            val freshStatic = inSub.count {
-                it.kind == QuestionKind.STATIC && "STATIC:${it.id}" !in permanentlyExposedKeys
-            }
+            val hasDynamic = sub.category == TestCategory.TIU && inSub.any { it.kind != QuestionKind.STATIC }
+            val freshStatic = staticPoolForSub(inSub, permanentlyExposedKeys, permanentlyExposedFamilyIds).size
             val subDailyShare = (perDay * quota.toDouble() / totalQuota.toDouble()).coerceAtLeast(0.1)
             val days = if (hasDynamic) 999.0 else freshStatic.toDouble() / subDailyShare
             SubCategoryStockInfo(
@@ -139,24 +152,47 @@ object LiveTestComposer {
     fun inspectAvailability(
         config: SkdConfig,
         scope: LiveTestScope,
-        eligibleQuestions: List<StoredQuestion>,
+        eligibleQuestions: List<SelectableQuestion>,
         useVisualImpairmentDuration: Boolean,
         permanentlyExposedKeys: Set<String> = emptySet(),
         dailyTargetQuestions: Int = 20,
+        permanentlyExposedFamilyIds: Set<String> = emptySet(),
     ): LiveTestAvailability {
         val targetCats = scope.targetCategories()
         val requiredByCat = targetCats.associateWith { config.categoryRule(it).questionCount }
-        val activePool = eligibleQuestions.filter { q ->
-            isLiveTestEligible(q) && (q.kind != QuestionKind.STATIC || "STATIC:${q.id}" !in permanentlyExposedKeys)
+        val activeEligible = eligibleQuestions.filter(::isLiveTestEligible)
+        val hasAnySealed = activeEligible.any { it.kind == QuestionKind.STATIC && it.sealedForTryOut }
+        val activePool = activeEligible.filter { q ->
+            if (q.kind != QuestionKind.STATIC) return@filter true
+            val isExposed = "STATIC:${q.id}" in permanentlyExposedKeys ||
+                (q.familyId.isNotBlank() && q.familyId in permanentlyExposedFamilyIds)
+            if (isExposed) return@filter false
+            // Strictly isolate sealed Try Out stock when present in that subcategory
+            if (hasAnySealed && q.category != TestCategory.TIU) {
+                val subHasSealed = activeEligible.any { it.subCategory == q.subCategory && it.kind == QuestionKind.STATIC && it.sealedForTryOut }
+                if (subHasSealed && !q.sealedForTryOut) return@filter false
+            }
+            true
         }
         val availableByCat = targetCats.associateWith { cat ->
             val catPool = activePool.filter { it.category == cat }
-            val hasDynamic = catPool.any { it.kind != QuestionKind.STATIC }
+            val hasDynamic = cat == TestCategory.TIU && catPool.any { it.kind != QuestionKind.STATIC }
             val req = requiredByCat[cat] ?: 0
             if (hasDynamic) maxOf(catPool.size, req) else catPool.size
         }
-        val freshRuns = computeFreshTryOutsRemaining(config, eligibleQuestions, permanentlyExposedKeys)
-        val stockInfo = computeStockBySubCategory(config, eligibleQuestions, permanentlyExposedKeys, dailyTargetQuestions)
+        val freshRuns = computeFreshTryOutsRemaining(
+            config,
+            eligibleQuestions,
+            permanentlyExposedKeys,
+            permanentlyExposedFamilyIds,
+        )
+        val stockInfo = computeStockBySubCategory(
+            config,
+            eligibleQuestions,
+            permanentlyExposedKeys,
+            dailyTargetQuestions,
+            permanentlyExposedFamilyIds,
+        )
         val shortages = targetCats.mapNotNull { cat ->
             val avail = availableByCat[cat] ?: 0
             val req = requiredByCat[cat] ?: 0
@@ -225,6 +261,7 @@ object LiveTestComposer {
         seenVariations: Map<String, SeenVariationInfo> = emptyMap(),
         currentSessionSeq: Int = 1,
         permanentlyExposedKeys: Set<String> = emptySet(),
+        permanentlyExposedFamilyIds: Set<String> = emptySet(),
         resolve: (StoredQuestion, Long) -> ResolvedQuestion?,
     ): LiveTestCompositionResult {
         val availability = inspectAvailability(
@@ -233,6 +270,7 @@ object LiveTestComposer {
             eligibleQuestions = eligibleQuestions,
             useVisualImpairmentDuration = useVisualImpairmentDuration,
             permanentlyExposedKeys = permanentlyExposedKeys,
+            permanentlyExposedFamilyIds = permanentlyExposedFamilyIds,
         )
         if (!availability.canRunFull && !allowMiniProportional) {
             return LiveTestCompositionResult.Shortage(availability)
@@ -244,8 +282,17 @@ object LiveTestComposer {
             return LiveTestCompositionResult.Shortage(availability)
         }
 
-        val activePool = eligibleQuestions.filter(::isLiveTestEligible)
+        val rawActivePool = eligibleQuestions.filter(::isLiveTestEligible)
+        val sealedSubSet = rawActivePool
+            .filter { it.kind == QuestionKind.STATIC && it.sealedForTryOut && it.category != TestCategory.TIU }
+            .map { it.subCategory }
+            .toSet()
+        // For static subcategories with sealed Try Out stock, strictly use sealed items in Try Out!
+        val activePool = rawActivePool.filter { q ->
+            if (q.kind == QuestionKind.STATIC && q.subCategory in sealedSubSet) q.sealedForTryOut else true
+        }
         val usedIds = HashSet<String>()
+        val usedFamilyIds = HashSet<String>()
         val seenRendered = HashSet<String>()
         val composed = mutableListOf<ComposedLiveTestItem>()
 
@@ -275,6 +322,7 @@ object LiveTestComposer {
                         applyStaticDeck = true,
                         enableSpacedRepetition = false,
                         permanentlyExposedKeys = permanentlyExposedKeys,
+                        permanentlyExposedFamilyIds = permanentlyExposedFamilyIds + usedFamilyIds,
                         allowRepeat = false,
                     ),
                     nowEpochMs = nowEpochMs,
@@ -302,9 +350,11 @@ object LiveTestComposer {
                             currentSessionSeq = currentSessionSeq,
                             permanentlyExposedKeys = permanentlyExposedKeys,
                             allowRepeat = false,
+                            permanentlyExposedFamilyIds = permanentlyExposedFamilyIds + usedFamilyIds,
                             resolve = resolve,
                         ) ?: continue
                         if (cand.kind == QuestionKind.STATIC) usedIds.add(cand.id)
+                        if (picked.second.familyId.isNotBlank()) usedFamilyIds.add(picked.second.familyId)
                         seenRendered.add(picked.second.renderedDedupKey())
                         catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
                         takenForSub++
@@ -327,6 +377,7 @@ object LiveTestComposer {
                         applyStaticDeck = true,
                         enableSpacedRepetition = false,
                         permanentlyExposedKeys = permanentlyExposedKeys,
+                        permanentlyExposedFamilyIds = permanentlyExposedFamilyIds + usedFamilyIds,
                         allowRepeat = false,
                     ),
                     nowEpochMs = nowEpochMs,
@@ -353,9 +404,11 @@ object LiveTestComposer {
                             currentSessionSeq = currentSessionSeq,
                             permanentlyExposedKeys = permanentlyExposedKeys,
                             allowRepeat = false,
+                            permanentlyExposedFamilyIds = permanentlyExposedFamilyIds + usedFamilyIds,
                             resolve = resolve,
                         ) ?: continue
                         if (cand.kind == QuestionKind.STATIC) usedIds.add(cand.id)
+                        if (picked.second.familyId.isNotBlank()) usedFamilyIds.add(picked.second.familyId)
                         seenRendered.add(picked.second.renderedDedupKey())
                         catSelected.add(ComposedLiveTestItem(pos, cand.id, picked.first, picked.second))
                         progressInRound = true

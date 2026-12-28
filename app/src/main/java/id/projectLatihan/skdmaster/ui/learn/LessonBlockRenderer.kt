@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,9 +25,11 @@ import androidx.compose.ui.unit.dp
 import id.projectLatihan.skdmaster.R
 import id.projectLatihan.skdmaster.domain.model.CalloutKind
 import id.projectLatihan.skdmaster.domain.model.LessonBlock
+import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
 import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
 import id.projectLatihan.skdmaster.ui.components.FigureTile
+import id.projectLatihan.skdmaster.ui.components.VerificationBadgeRow
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 
 @Composable
@@ -35,6 +38,7 @@ internal fun LessonBlockView(
     fontScale: Float,
     exampleState: DynamicExampleState?,
     isStartingQuiz: Boolean,
+    onEnsureExampleLoaded: (String) -> Unit,
     onNextExample: (String) -> Unit,
     onToggleExplanation: (String) -> Unit,
     onStartQuiz: (LessonBlock.Quiz) -> Unit,
@@ -152,7 +156,11 @@ internal fun LessonBlockView(
             }
         }
         is LessonBlock.Example -> {
+            LaunchedEffect(block.templateId) {
+                onEnsureExampleLoaded(block.templateId)
+            }
             val q = exampleState?.question
+            val isExhausted = exampleState?.isExhausted == true
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
@@ -168,30 +176,54 @@ internal fun LessonBlockView(
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
-                    if (q != null) {
-                        Text(text = q.stem, style = scaledBody)
-                        q.figurePromptJson?.let { FiguralPromptView(promptJson = it) }
-                        if (exampleState.showExplanation) {
-                            val bestOpt = q.options.maxByOrNull { it.score }
-                            if (bestOpt != null) {
-                                Text(
-                                    text = stringResource(R.string.result_best_answer_fmt, bestOpt.text),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = semantic.success,
-                                )
-                                bestOpt.figureJson?.let { FigureFromJsonTile(figureJson = it, size = 56.dp) }
+                    when {
+                        q != null -> {
+                            VerificationBadgeRow(
+                                reviewed = q.reviewed,
+                                verificationLevel = q.verificationLevel,
+                                sourceNote = q.sourceNote,
+                                sourceRef = q.sourceRef,
+                            )
+                            Text(text = q.stem, style = scaledBody)
+                            q.figurePromptJson?.let { FiguralPromptView(promptJson = it) }
+                            if (exampleState.showExplanation) {
+                                val bestOpt = q.options.maxByOrNull { it.score }
+                                if (bestOpt != null) {
+                                    Text(
+                                        text = stringResource(R.string.result_best_answer_fmt, bestOpt.text),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = semantic.success,
+                                    )
+                                    bestOpt.figureJson?.let { FigureFromJsonTile(figureJson = it, size = 56.dp) }
+                                }
+                                Text(text = q.explanation, style = scaledBody)
+                                if (q.category == TestCategory.TKP) {
+                                    Text(
+                                        text = stringResource(R.string.result_tkp_disclaimer),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
-                            Text(text = q.explanation, style = scaledBody)
                         }
-                    } else {
-                        Text(
-                            text = stringResource(R.string.learn_loading_example),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+                        isExhausted -> {
+                            Text(
+                                text = stringResource(R.string.learn_example_exhausted),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        else -> {
+                            Text(
+                                text = stringResource(R.string.learn_loading_example),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
                             onClick = { onToggleExplanation(block.templateId) },
+                            enabled = q != null,
                             modifier = Modifier.weight(1f),
                         ) {
                             Text(
@@ -204,6 +236,7 @@ internal fun LessonBlockView(
                         }
                         FilledTonalButton(
                             onClick = { onNextExample(block.templateId) },
+                            enabled = !isExhausted,
                             modifier = Modifier.weight(1f),
                         ) {
                             Text(text = stringResource(R.string.learn_another_example))

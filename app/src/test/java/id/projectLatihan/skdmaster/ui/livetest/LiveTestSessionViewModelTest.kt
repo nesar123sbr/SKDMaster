@@ -382,8 +382,12 @@ private class InMemoryLiveTestRepo(
     override suspend fun createSiblingQuestionAttempt(
         subCategory: SubCategory,
         profile: ThresholdProfile,
+        conceptId: String,
     ): String = "sibling"
-    override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = "retry"
+    override suspend fun createWrongRetryAttempt(
+        sourceAttemptId: String,
+        profile: ThresholdProfile,
+    ): String = "retry"
     override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = itemsFlow.value.size
     override fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>> = flowOf(emptyMap())
     override suspend fun inspectLiveTestAvailability(

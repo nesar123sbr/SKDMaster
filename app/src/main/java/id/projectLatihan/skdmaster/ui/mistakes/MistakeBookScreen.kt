@@ -30,7 +30,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -125,6 +127,7 @@ fun MistakeBookScreen(
                 }
             } else {
                 items(state.visibleEntries, key = { it.attemptItemId }) { entry ->
+                    var showExplanation by remember(entry.attemptItemId) { mutableStateOf(false) }
                     Card(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(14.dp),
@@ -140,6 +143,31 @@ fun MistakeBookScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                             )
+                            if (entry.explanation.isNotBlank()) {
+                                TextButton(onClick = { showExplanation = !showExplanation }) {
+                                    Text(
+                                        if (showExplanation) {
+                                            stringResource(R.string.mistake_book_hide_explanation)
+                                        } else {
+                                            stringResource(R.string.mistake_book_show_explanation)
+                                        },
+                                    )
+                                }
+                                if (showExplanation) {
+                                    Text(
+                                        text = entry.explanation,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    if (entry.subCategory.category == id.projectLatihan.skdmaster.domain.model.TestCategory.TKP) {
+                                        Text(
+                                            text = stringResource(R.string.result_tkp_disclaimer),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                            }
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -152,17 +180,21 @@ fun MistakeBookScreen(
                                     )
                                 }
                             }
-                            Row(
+                            FlowRow(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 entry.lessonId?.let { lessonId ->
                                     OutlinedButton(onClick = { onOpenLesson(lessonId) }) {
                                         Text(stringResource(R.string.mistake_book_open_lesson))
                                     }
                                 }
-                                OutlinedButton(onClick = { viewModel.openSiblingQuestion(entry.subCategory) }) {
+                                OutlinedButton(onClick = { viewModel.openSiblingQuestion(entry) }) {
                                     Text(stringResource(R.string.mistake_book_sibling_button))
+                                }
+                                OutlinedButton(onClick = { viewModel.replaySameQuestion(entry) }) {
+                                    Text(stringResource(R.string.mistake_book_replay_same_button))
                                 }
                             }
                             TextButton(onClick = { viewModel.toggleResolved(entry) }) {

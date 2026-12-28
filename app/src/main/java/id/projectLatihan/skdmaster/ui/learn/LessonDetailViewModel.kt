@@ -10,9 +10,9 @@ import id.projectLatihan.skdmaster.domain.model.LessonBlock
 import id.projectLatihan.skdmaster.domain.model.LessonWithProgress
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.model.SubCategory
-import id.projectLatihan.skdmaster.domain.model.ThresholdProfile
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.LessonRepository
+import id.projectLatihan.skdmaster.domain.repo.UserPreferencesRepository
 import id.projectLatihan.skdmaster.ui.nav.AppRoute
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -28,6 +29,8 @@ data class DynamicExampleState(
     val variantIndex: Int = 0,
     val question: ResolvedQuestion? = null,
     val showExplanation: Boolean = false,
+    val isLoading: Boolean = true,
+    val isExhausted: Boolean = false,
 )
 
 data class LessonDetailUiState(
@@ -44,6 +47,7 @@ class LessonDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val lessonRepository: LessonRepository,
     private val attemptRepository: AttemptRepository,
+    private val userPreferencesRepository: UserPreferencesRepository,
 ) : ViewModel() {
 
     val lessonId: String = savedStateHandle.get<String>("lessonId")
@@ -65,12 +69,14 @@ class LessonDetailViewModel @Inject constructor(
         viewModelScope.launch {
             lessonRepository.observeLesson(lessonId).collect { lwp ->
                 _uiState.update { it.copy(isLoading = false, lessonWithProgress = lwp) }
-                lwp?.lesson?.blocks?.filterIsInstance<LessonBlock.Example>()?.forEach { ex ->
-                    if (loadedTemplates.add(ex.templateId)) {
-                        loadExampleVariant(ex.templateId, 0)
-                    }
-                }
             }
+        }
+    }
+
+    /** Lazy-load example ONLY when its card actually enters viewport so exposure_ledger isn't burned unread. */
+    fun ensureExampleLoaded(templateId: String) {
+        if (loadedTemplates.add(templateId)) {
+            loadExampleVariant(templateId, 0)
         }
     }
 
@@ -113,6 +119,10 @@ class LessonDetailViewModel @Inject constructor(
     }
 
     private fun loadExampleVariant(templateId: String, variantIndex: Int) {
+        _uiState.update { state ->
+            val cur = state.examples[templateId] ?: DynamicExampleState()
+            state.copy(examples = state.examples + (templateId to cur.copy(isLoading = true, isExhausted = false)))
+        }
         viewModelScope.launch {
             val resolved = lessonRepository.resolveDynamicExample(templateId, variantIndex)
             _uiState.update { state ->
@@ -122,6 +132,8 @@ class LessonDetailViewModel @Inject constructor(
                             variantIndex = variantIndex,
                             question = resolved,
                             showExplanation = false,
+                            isLoading = false,
+                            isExhausted = resolved == null,
                         )
                     ),
                 )
@@ -136,14 +148,16 @@ class LessonDetailViewModel @Inject constructor(
 
         viewModelScope.launch {
             _uiState.update { it.copy(isStartingQuiz = true, quizError = null) }
+            val prefs = userPreferencesRepository.observePreferences().first()
             runCatching {
                 attemptRepository.createPracticeAttempt(
                     title = quizBlock.title,
                     mode = AttemptMode.MINI_QUIZ,
-                    profile = ThresholdProfile.UMUM,
+                    profile = prefs.defaultThresholdProfile,
                     category = targetSub.category,
                     subCategories = setOf(targetSub),
                     questionCount = quizBlock.count.coerceIn(1, 10),
+                    onlyReviewed = prefs.onlyReviewedQuestions,
                 )
             }.onSuccess { attemptId ->
                 _uiState.update { it.copy(isStartingQuiz = false) }

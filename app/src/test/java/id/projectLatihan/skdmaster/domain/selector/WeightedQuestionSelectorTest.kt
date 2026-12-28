@@ -150,4 +150,40 @@ class WeightedQuestionSelectorTest {
         )
         assertEquals(listOf("q2"), unseenOnly.map { it.id })
     }
+
+    @Test
+    fun familyIdExclusionAndConceptSpacedRepetitionWork() {
+        val qFamA1 = q("a1").copy(familyId = "fam-a", conceptId = "konsep-x")
+        val qFamA2 = q("a2").copy(familyId = "fam-a", conceptId = "konsep-y")
+        val qSibling = q("b1").copy(familyId = "fam-b", conceptId = "konsep-x")
+        val qOther = q("c1").copy(familyId = "fam-c", conceptId = "konsep-z")
+
+        val filtered = WeightedQuestionSelector.filterEligible(
+            candidates = listOf(qFamA1, qFamA2, qSibling, qOther),
+            statsById = emptyMap(),
+            bookmarkedIds = emptySet(),
+            criteria = SelectionCriteria(permanentlyExposedFamilyIds = setOf("fam-a")),
+        )
+        assertEquals(setOf("b1", "c1"), filtered.map { it.id }.toSet())
+
+        val wDue = WeightedQuestionSelector.computeWeight(
+            question = qSibling,
+            stat = null,
+            nowEpochMs = 10_000L,
+            boostWeakSubCategories = false,
+            subCategoryWeakness = emptyMap(),
+            enableSpacedRepetition = true,
+            dueReviewConceptIds = setOf("konsep-x"),
+        )
+        val wNormal = WeightedQuestionSelector.computeWeight(
+            question = qOther,
+            stat = null,
+            nowEpochMs = 10_000L,
+            boostWeakSubCategories = false,
+            subCategoryWeakness = emptyMap(),
+            enableSpacedRepetition = true,
+            dueReviewConceptIds = setOf("konsep-x"),
+        )
+        assertTrue("Concept sibling should be prioritized ($wDue > $wNormal)", wDue > wNormal)
+    }
 }

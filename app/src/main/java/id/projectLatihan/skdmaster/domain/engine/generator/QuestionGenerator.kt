@@ -5,6 +5,7 @@ import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 
 data class ResolveContext(
     val isLiveTest: Boolean = false,
+    val preferredPatternIndex: Int? = null,
 )
 
 interface QuestionGenerator {

@@ -107,6 +107,8 @@ data class ResolvedQuestion(
     val reviewed: Boolean = false,
     val legacySubCategoryLabel: String? = null,
     val verificationLevel: String = "UNVERIFIED",
+    val familyId: String = "",
+    val sourceRef: String? = null,
 ) {
     val displaySubCategoryTitle: String
         get() = legacySubCategoryLabel ?: subCategory.displayTitle
@@ -131,25 +133,41 @@ data class ResolvedQuestion(
 
     /**
      * Stable FNV-1a 64-bit fingerprint of a resolved variation based on stem, passage,
-     * figure prompt, and optimal answer(s), intentionally ignoring option ordering.
+     * figure prompt, and optimal answer(s), ignoring option ordering, punctuation, and
+     * common substituted pool names ("ganti nama = sama" per TUGAS V4 Section 7).
      */
     fun variationFingerprint(): String {
         val maxScore = maxOptionScore
         val bestCanonical = options
             .filter { it.score == maxScore }
-            .map { "${it.text.trim().lowercase()}:${it.figureJson.orEmpty()}" }
+            .map { "${normalizeForFingerprint(it.text)}:${it.figureJson.orEmpty()}" }
             .sorted()
             .joinToString("||")
         val raw = buildString {
-            append(stem.trim().lowercase())
+            append(normalizeForFingerprint(stem))
             append('|')
-            append(passage.orEmpty().trim().lowercase())
+            append(normalizeForFingerprint(passage.orEmpty()))
             append('|')
             append(figurePromptJson.orEmpty())
             append('|')
             append(bestCanonical)
         }
         return StableSeed.fnv1a64(raw).toULong().toString(16).padStart(16, '0')
+    }
+
+    companion object {
+        private val FP_PUNCT_RE = Regex("""[^\p{L}\p{N}\s]+""")
+        private val FP_WS_RE = Regex("""\s+""")
+        private val FP_NAME_RE = Regex(
+            """\b(?:adi|agus|andi|ayu|bagas|bayu|bima|budi|cika|citra|dewi|dina|dini|eka|eko|fajar|farah|galih|gina|hadi|hana|hendra|indah|intan|joko|lestari|maya|nadia|nisa|putra|putri|raka|rani|reza|rina|rudi|sari|sinta|tari|teguh|tono|wati|yudi|yuni)\b""",
+        )
+
+        fun normalizeForFingerprint(text: String): String {
+            val lowered = text.lowercase()
+            val stripped = FP_PUNCT_RE.replace(lowered, " ")
+            val namesNormalized = FP_NAME_RE.replace(stripped, "<nama>")
+            return FP_WS_RE.replace(namesNormalized, " ").trim()
+        }
     }
 }
 

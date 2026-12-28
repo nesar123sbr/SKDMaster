@@ -195,6 +195,9 @@ interface AttemptDao {
     @Query("SELECT * FROM attempt_items WHERE id = :itemId")
     suspend fun getItem(itemId: String): AttemptItemEntity?
 
+    @Query("SELECT * FROM attempt_items WHERE id IN (:itemIds)")
+    suspend fun getItemsByIds(itemIds: List<String>): List<AttemptItemEntity>
+
     @Query(
         "UPDATE attempt_items SET selectedOptionId = :selectedOptionId, scoreEarned = :scoreEarned, " +
             "timeSpentMs = timeSpentMs + :timeSpentDeltaMs, answeredAt = :answeredAt, confidence = :confidence, " +
@@ -217,10 +220,15 @@ interface AttemptDao {
     @Query(
         "SELECT ai.id AS id, ai.questionId AS questionId, ai.category AS category, ai.subCategory AS subCategory, " +
             "ai.scoreEarned AS scoreEarned, ai.maxScore AS maxScore, ai.confidence AS confidence, " +
-            "ai.answeredAt AS answeredAt, ai.resolvedJson AS resolvedJson, COALESCE(q.kind, 'STATIC') AS kind " +
-            "FROM attempt_items ai LEFT JOIN questions q ON q.id = ai.questionId " +
-            "WHERE ai.selectedOptionId IS NOT NULL AND ai.category != '' AND ai.subCategory != '' " +
-            "ORDER BY COALESCE(ai.answeredAt, 0) ASC",
+            "COALESCE(ai.answeredAt, a.finishedAt, a.startedAt, 0) AS answeredAt, ai.resolvedJson AS resolvedJson, COALESCE(q.kind, 'STATIC') AS kind " +
+            "FROM attempt_items ai " +
+            "INNER JOIN attempts a ON a.id = ai.attemptId " +
+            "LEFT JOIN questions q ON q.id = ai.questionId " +
+            "WHERE ai.category != '' AND ai.subCategory != '' AND (" +
+            "a.status = 'COMPLETED' OR " +
+            "(a.mode IN ('PRACTICE_TOPIC', 'MINI_QUIZ') AND ai.selectedOptionId IS NOT NULL)" +
+            ") " +
+            "ORDER BY COALESCE(ai.answeredAt, a.finishedAt, a.startedAt, 0) ASC",
     )
     fun observeAllAnsweredItems(): Flow<List<AnsweredItemMasteryRow>>
 
@@ -522,7 +530,10 @@ interface StatsDao {
             "COALESCE(SUM(total), 0) AS sumTotal " +
             "FROM attempts WHERE status = 'COMPLETED' AND mode = 'LIVE_TEST' " +
             "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
-            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount",
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TWK' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 30 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TIU' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 35 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TKP' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 45",
     )
     fun observeCompletedSessionScoreAggregate(
         fullQuestionCount: Int,
@@ -533,7 +544,10 @@ interface StatsDao {
         "SELECT COUNT(*) FROM attempts WHERE status = 'COMPLETED' AND NOT (" +
             "mode = 'LIVE_TEST' " +
             "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
-            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount" +
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TWK' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 30 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TIU' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 35 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TKP' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 45" +
             ")",
     )
     fun observeNonFullCompletedCount(
@@ -544,7 +558,10 @@ interface StatsDao {
     @Query(
         "SELECT id FROM attempts WHERE status = 'COMPLETED' AND mode = 'LIVE_TEST' " +
             "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
-            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount",
+            "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TWK' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 30 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TIU' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 35 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TKP' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 45",
     )
     fun observeFullLiveTestIds(
         fullQuestionCount: Int,
@@ -558,6 +575,9 @@ interface StatsDao {
         "SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' " +
             "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
             "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TWK' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 30 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TIU' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 35 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TKP' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 45 " +
             "ORDER BY COALESCE(finishedAt, startedAt) DESC LIMIT 1",
     )
     fun observeLatestCompletedLiveTest(
@@ -569,6 +589,9 @@ interface StatsDao {
         "SELECT * FROM attempts WHERE mode = 'LIVE_TEST' AND status = 'COMPLETED' " +
             "AND (SELECT COUNT(*) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullQuestionCount " +
             "AND (SELECT COUNT(DISTINCT ai.category) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = :fullCategoryCount " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TWK' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 30 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TIU' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 35 " +
+            "AND (SELECT SUM(CASE WHEN ai.category = 'TKP' THEN 1 ELSE 0 END) FROM attempt_items ai WHERE ai.attemptId = attempts.id) = 45 " +
             "ORDER BY COALESCE(finishedAt, startedAt) ASC",
     )
     fun observeCompletedLiveTestsAsc(
@@ -623,6 +646,9 @@ interface ExposureLedgerDao {
 
     @Query("SELECT exposureKey FROM exposure_ledger")
     suspend fun getAllKeys(): List<String>
+
+    @Query("SELECT DISTINCT familyId FROM exposure_ledger WHERE familyId != ''")
+    suspend fun getAllFamilyIds(): List<String>
 
     @Query("SELECT * FROM exposure_ledger ORDER BY displayedAt ASC")
     suspend fun getAll(): List<ExposureLedgerEntity>
