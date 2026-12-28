@@ -1,0 +1,152 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Latar lingkaran lembut -->
+    <group android:name="latar_lembut">
+        <path
+            android:fillColor="#3AB5B5"
+            android:fillAlpha="0.16"
+            android:pathData="M12,78 A68,68 0 1,1 148,78 A68,68 0 1,1 12,78 Z" />
+    </group>
+
+    <!-- Bayangan lantai tipis -->
+    <group android:name="bayangan_lantai">
+        <path
+            android:fillColor="#1B3A6B"
+            android:fillAlpha="0.14"
+            android:pathData="M22,133 A58,6 0 1,1 138,133 A58,6 0 1,1 22,133 Z" />
+    </group>
+
+    <!-- Sampul buku yang terbuka -->
+    <group android:name="sampul_buku">
+        <path
+            android:fillColor="#3461A8"
+            android:strokeColor="#102544"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M18,60 Q50,50 80,64 Q110,50 142,60 L142,118 Q110,110 80,124 Q50,110 18,118 Z" />
+    </group>
+
+    <!-- Halaman kiri yang masih bersih -->
+    <group android:name="halaman_kiri">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M24,52 Q52,43 80,57 L80,116 Q52,103 24,111 Z" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeAlpha="0.7"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M34,64 Q52,59 70,68 M34,75 Q52,70 70,79 M34,86 Q52,81 70,90 M34,97 Q44,94 55,96" />
+    </group>
+
+    <!-- Halaman kanan dengan bayangan lipatan -->
+    <group android:name="halaman_kanan">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M136,52 Q108,43 80,57 L80,116 Q108,103 136,111 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M81.5,58 Q86,55.5 90,54 L90,108 Q86,110 81.5,113.5 Z" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeAlpha="0.7"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M102,68 Q112,64 126,64 M102,79 Q112,75 126,75 M102,90 Q108,88 116,87" />
+    </group>
+
+    <!-- Pita pembatas halaman -->
+    <group android:name="pita_pembatas">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M85,55 Q90,52.5 96,51 L96,134 L90.5,129 L85,134 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M90.5,53.5 Q93,52 96,51 L96,134 L90.5,129 Z" />
+        <path
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M85,55 Q90,52.5 96,51 L96,134 L90.5,129 L85,134 Z" />
+    </group>
+
+    <!-- Lencana centang hijau: semua beres -->
+    <group android:name="lencana_centang">
+        <path
+            android:fillColor="#1F8A4C"
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M105,44 A17,17 0 1,1 139,44 A17,17 0 1,1 105,44 Z" />
+        <path
+            android:strokeColor="#4AC97E"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M110,44 A12,12 0 1,1 134,44 A12,12 0 1,1 110,44 Z" />
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M115,44 L120,49 L129.5,39.5" />
+    </group>
+
+    <!-- Pensil miring, siap dipakai berlatih lagi -->
+    <group android:name="pensil_miring">
+        <path
+            android:fillColor="#FFE0A8"
+            android:pathData="M103,111 L107.8,99.9 L114.5,107.4 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M107.8,99.9 L128.6,81.2 L135.3,88.6 L114.5,107.4 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M111.2,103.6 L132,84.9 L135.3,88.6 L114.5,107.4 Z" />
+        <path
+            android:fillColor="#102544"
+            android:pathData="M103,111 L105,106.5 L107.7,109.5 Z" />
+        <path
+            android:fillColor="#9AA5B8"
+            android:pathData="M128.6,81.2 L132.4,77.8 L139,85.3 L135.3,88.6 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M132.4,77.8 L135.3,75.2 A5,5 0 0,1 142,82.6 L139,85.3 Z" />
+        <path
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M103,111 L107.8,99.9 L135.3,75.2 A5,5 0 0,1 142,82.6 L114.5,107.4 Z" />
+    </group>
+
+    <!-- Kilau bintang kecil -->
+    <group android:name="kilau_bintang">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M36,22 Q37.6,28.4 44,30 Q37.6,31.6 36,38 Q34.4,31.6 28,30 Q34.4,28.4 36,22 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M92,19 Q93,23 97,24 Q93,25 92,29 Q91,25 87,24 Q91,23 92,19 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M146,89 Q147,93 151,94 Q147,95 146,99 Q145,95 141,94 Q145,93 146,89 Z" />
+    </group>
+</vector>

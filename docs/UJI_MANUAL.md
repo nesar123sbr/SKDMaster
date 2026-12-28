@@ -1,6 +1,6 @@
 # Panduan Uji Manual di Perangkat — SKD Master
 
-Status saat ini: **V4 FINAL (`rilis\skd-master-v4-final.apk`, `73.223.132` byte) DIUJI DI EMULATOR `Medium_Phone_API_37.0` (AVD Android 17)** — `connectedDebugAndroidTest` 3/3 PASS, `adb install -r` berhasil, `Try Out segar tersisa: 3` (225 soal bersegel terverifikasi), stok 34–38 hari (20 soal/hari), terang/gelap, font 1,3×, rotasi lanskap, dialog `"tidak ada pengurangan nilai (minus)"`, ketahanan process death (`force-stop`), Logcat **0 crash `skdmaster`**. *Catatan: `rilis\sebelum-v4.apk` tidak ada lokal dan SHA-256 keystore debug mesin ini (`ae1f71cf...`) berbeda dari mesin lama `C:\Users\nesar` (`bbf97ba4...`).* Perangkat HP fisik belum diuji.
+Status saat ini: **V4 FINAL + 12 ILUSTRASI BARU (`rilis\skd-master-v4-final.apk`, `73.287.469` byte) DIUJI DI EMULATOR `Medium_Phone_API_37.0` (AVD Android 17)** — total 29 Vector Drawable (3 launcher + 26 ilustrasi), `92/92` unit test PASS, `lintDebug` 0 error (`0` drawable baru tak terpakai), `checkBank` lulus, terang/gelap **Beranda**, **Pengaturan**, dan **Statistik terisi** tajam tanpa cacat, Logcat **0 crash `skdmaster`**. *Catatan: `rilis\sebelum-v4.apk` tidak ada lokal dan SHA-256 keystore debug mesin ini (`ae1f71cf...`) berbeda dari mesin lama `C:\Users\nesar` (`bbf97ba4...`).* Perangkat HP fisik belum diuji.
 
 Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android Studio:
 

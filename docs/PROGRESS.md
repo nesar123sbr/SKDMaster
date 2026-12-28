@@ -621,3 +621,22 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
   - **`reviewed: true = 0`** (hanya manusia yang boleh menandai tinjauan manusia).
   - **`rilis\sebelum-v4.apk`** tidak ada di mesin lokal ini; SHA-256 keystore debug mesin ini berbeda dari mesin sebelumnya (`C:\Users\nesar`: `bbf97ba4...`). Ekspor Cadangan Progres (JSON) wajib sebelum menimpa APK lama dari mesin berbeda.
   - PDF mentah resmi JDIH/KBBI belum terunduh (berkas `content/sources/` berupa ringkasan verifikasi).
+
+---
+
+## Integrasi 12 Ilustrasi Vector Drawable Baru (28 Desember 2026)
+
+- **Pilihan terbaik dari 3 akun Claude (36 XML diaudit, 0 error palet/tag/AAPT2)**:
+  - **11 file dari akun #3**: `img_buku_kesalahan_kosong`, `img_diagnostik`, `img_latihan_hari_ini`, `img_kesiapan_belum`, `img_stok_habis`, `img_waktu_habis`, `img_lanjutkan_sesi`, `img_cadangan_progres`, `img_offline`, `img_lapor_soal`, `img_peta_penguasaan`.
+  - **1 file dari akun #4**: `img_kesiapan_siap` (target merah-putih serasi dengan `img_beranda_hero.xml` + 3 bintang simetris).
+- **Integrasi Compose tanpa tint + 12 `contentDescription` (`strings.xml`)**:
+  - `HomeScreen.kt` (`img_latihan_hari_ini`), `HomeDashboardCards.kt` (`img_lanjutkan_sesi`), `MistakeBookScreen.kt` (`img_buku_kesalahan_kosong`), `StatsReadinessCards.kt` (`img_kesiapan_siap`/`img_kesiapan_belum`), `StatsMasteryAndMistakeCards.kt` (`img_diagnostik`/`img_peta_penguasaan`/`img_buku_kesalahan_kosong`), `LiveTestScreen.kt` (`img_waktu_habis`/`img_lanjutkan_sesi`/`img_stok_habis`), `LessonBlockRenderer.kt` (`img_stok_habis`), `SettingsSections.kt` (`img_cadangan_progres`), `SettingsScreen.kt` (`img_offline`), `QuestionFeedbackComponents.kt` (`img_lapor_soal`).
+- **Gerbang penuh**:
+  - `clean assembleDebug --no-build-cache`: **BUILD SUCCESSFUL in 4m 50s** (43/43 executed).
+  - `testDebugUnitTest lintDebug checkBank`: **BUILD SUCCESSFUL in 6m 5s** (`92/92` unit test PASS, `lintDebug` **0 error** / 106 warning / **`unused_new_drawables=[]`**, `checkBank` 18/18 statis + 49/49 GEN+TPL + 3/3 clf + 58/58 kutipan + 5/5 meta-test + **37.455 variasi unik TIU** + segel 225/3 Try Out).
+  - APK diperbarui: `rilis\skd-master-v4-final.apk` (**`73.287.469` byte**).
+- **Uji visual nyata di `Medium_Phone_API_37.0` (Android 17)**:
+  - Terpasang via `adb install -r` (progres sebelumnya `1 / 20 soal hari ini` & `110 soal baru` utuh).
+  - Cold launch bersih `12,4 dtk`, Logcat **0 crash/ANR/FATAL `skdmaster`**.
+  - Screenshot terang & gelap tajam tanpa cacat: Beranda (`img_latihan_hari_ini`), Pengaturan (`img_cadangan_progres`), dan **Statistik terisi** (`img_kesiapan_belum`, `img_peta_penguasaan`, `Perbandingan Ambang vs Target (Umum)`, `"Lolos ambang belum tentu lulus."`).
+  - *Catatan jujur*: layar `Buku Kesalahan` kosong, dialog `img_lapor_soal`, `img_kesiapan_siap`, `img_diagnostik`, `img_waktu_habis`, `img_stok_habis`, dan bagian paling bawah Pengaturan (`img_offline`) sudah lulus kompilasi & lint `UnusedResources=0`, namun belum difoto ulang di emulator pada putaran ini.

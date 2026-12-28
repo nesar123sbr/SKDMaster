@@ -74,14 +74,30 @@ fun LiveTestScreen(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(
-                                text = stringResource(R.string.livetest_auto_submitted_title),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            Text(
-                                text = stringResource(R.string.livetest_auto_submitted_body),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Image(
+                                    painter = painterResource(R.drawable.img_waktu_habis),
+                                    contentDescription = stringResource(R.string.cd_img_waktu_habis),
+                                    modifier = Modifier.size(68.dp),
+                                )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.livetest_auto_submitted_title),
+                                        style = MaterialTheme.typography.titleMedium,
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.livetest_auto_submitted_body),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                            }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(onClick = {
                                     viewModel.dismissAutoSubmittedNotice()
@@ -111,18 +127,34 @@ fun LiveTestScreen(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(
-                                text = stringResource(R.string.livetest_resume_title),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            Text(
-                                text = stringResource(
-                                    R.string.livetest_resume_body_fmt,
-                                    active.title,
-                                    remMins,
-                                ),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Image(
+                                    painter = painterResource(R.drawable.img_lanjutkan_sesi),
+                                    contentDescription = stringResource(R.string.cd_img_lanjutkan_sesi),
+                                    modifier = Modifier.size(68.dp),
+                                )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.livetest_resume_title),
+                                        style = MaterialTheme.typography.titleMedium,
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            R.string.livetest_resume_body_fmt,
+                                            active.title,
+                                            remMins,
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                            }
                             Button(
                                 onClick = { onOpenLiveSession(active.id) },
                                 modifier = Modifier.fillMaxWidth(),
@@ -320,20 +352,36 @@ fun LiveTestScreen(
                                     Text(stringResource(R.string.livetest_start_button))
                                 }
                             } else {
-                                Text(
-                                    text = stringResource(R.string.livetest_shortage_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                                avail.shortages.forEach { sh ->
-                                    Text(
-                                        text = stringResource(
-                                            R.string.livetest_shortage_item_fmt,
-                                            sh.category.name,
-                                            sh.available,
-                                            sh.required,
-                                        ),
-                                        style = MaterialTheme.typography.bodyMedium,
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Image(
+                                        painter = painterResource(R.drawable.img_stok_habis),
+                                        contentDescription = stringResource(R.string.cd_img_stok_habis),
+                                        modifier = Modifier.size(68.dp),
                                     )
+                                    Column(
+                                        modifier = Modifier.weight(1f),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.livetest_shortage_title),
+                                            style = MaterialTheme.typography.titleMedium,
+                                        )
+                                        avail.shortages.forEach { sh ->
+                                            Text(
+                                                text = stringResource(
+                                                    R.string.livetest_shortage_item_fmt,
+                                                    sh.category.name,
+                                                    sh.available,
+                                                    sh.required,
+                                                ),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                            )
+                                        }
+                                    }
                                 }
                                 if (avail.canRunMini) {
                                     FilledTonalButton(

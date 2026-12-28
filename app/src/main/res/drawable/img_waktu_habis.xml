@@ -1,0 +1,260 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Latar lingkaran lembut -->
+    <group android:name="latar_lembut">
+        <path
+            android:fillColor="#6E95D6"
+            android:fillAlpha="0.16"
+            android:pathData="M12,78 A68,68 0 1,1 148,78 A68,68 0 1,1 12,78 Z" />
+    </group>
+
+    <!-- Bayangan lantai tipis -->
+    <group android:name="bayangan_lantai">
+        <path
+            android:fillColor="#1B3A6B"
+            android:fillAlpha="0.14"
+            android:pathData="M20,139 A60,6 0 1,1 140,139 A60,6 0 1,1 20,139 Z" />
+    </group>
+
+    <!-- Lembar jawaban -->
+    <group android:name="lembar_jawaban">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#102544"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M77,32 H129 A7,7 0 0,1 136,39 V121 A7,7 0 0,1 129,128 H77 A7,7 0 0,1 70,121 V39 A7,7 0 0,1 77,32 Z" />
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M92.5,41 H119.5 A2.5,2.5 0 0,1 122,43.5 V43.5 A2.5,2.5 0 0,1 119.5,46 H92.5 A2.5,2.5 0 0,1 90,43.5 V43.5 A2.5,2.5 0 0,1 92.5,41 Z" />
+        <path
+            android:fillColor="#9AA5B8"
+            android:pathData="M92,50 H110 A2,2 0 0,1 112,52 V52 A2,2 0 0,1 110,54 H92 A2,2 0 0,1 90,52 V52 A2,2 0 0,1 92,50 Z" />
+    </group>
+
+    <!-- Bulatan jawaban yang sudah terisi -->
+    <group android:name="bulatan_jawaban">
+        <path
+            android:strokeColor="#7A8CA8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M86,64 L89,64" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M94.2,64 A3.8,3.8 0 1,1 101.8,64 A3.8,3.8 0 1,1 94.2,64 Z" />
+        <path
+            android:fillColor="#3461A8"
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M105.2,64 A3.8,3.8 0 1,1 112.8,64 A3.8,3.8 0 1,1 105.2,64 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M116.2,64 A3.8,3.8 0 1,1 123.8,64 A3.8,3.8 0 1,1 116.2,64 Z" />
+        <path
+            android:strokeColor="#7A8CA8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M86,76.5 L89,76.5" />
+        <path
+            android:fillColor="#3461A8"
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M94.2,76.5 A3.8,3.8 0 1,1 101.8,76.5 A3.8,3.8 0 1,1 94.2,76.5 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M105.2,76.5 A3.8,3.8 0 1,1 112.8,76.5 A3.8,3.8 0 1,1 105.2,76.5 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M116.2,76.5 A3.8,3.8 0 1,1 123.8,76.5 A3.8,3.8 0 1,1 116.2,76.5 Z" />
+        <path
+            android:strokeColor="#7A8CA8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M86,89 L89,89" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M94.2,89 A3.8,3.8 0 1,1 101.8,89 A3.8,3.8 0 1,1 94.2,89 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M105.2,89 A3.8,3.8 0 1,1 112.8,89 A3.8,3.8 0 1,1 105.2,89 Z" />
+        <path
+            android:fillColor="#3461A8"
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M116.2,89 A3.8,3.8 0 1,1 123.8,89 A3.8,3.8 0 1,1 116.2,89 Z" />
+        <path
+            android:strokeColor="#7A8CA8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M86,101.5 L89,101.5" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M94.2,101.5 A3.8,3.8 0 1,1 101.8,101.5 A3.8,3.8 0 1,1 94.2,101.5 Z" />
+        <path
+            android:fillColor="#3461A8"
+            android:strokeColor="#1B3A6B"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M105.2,101.5 A3.8,3.8 0 1,1 112.8,101.5 A3.8,3.8 0 1,1 105.2,101.5 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#9AA5B8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M116.2,101.5 A3.8,3.8 0 1,1 123.8,101.5 A3.8,3.8 0 1,1 116.2,101.5 Z" />
+    </group>
+
+    <!-- Centang kecil: jawaban sudah terkumpul -->
+    <group android:name="centang_terkumpul">
+        <path
+            android:fillColor="#1F8A4C"
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M114,120 A14,14 0 1,1 142,120 A14,14 0 1,1 114,120 Z" />
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M121.5,120 L126,124.5 L135,115.5" />
+    </group>
+
+    <!-- Tiang penyangga jam pasir -->
+    <group android:name="tiang_jam_pasir">
+        <path
+            android:fillColor="#F2A53A"
+            android:strokeColor="#102544"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,39 H31 A2,2 0 0,1 33,41 V124 A2,2 0 0,1 31,126 H30 A2,2 0 0,1 28,124 V41 A2,2 0 0,1 30,39 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:strokeColor="#102544"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M73,39 H74 A2,2 0 0,1 76,41 V124 A2,2 0 0,1 74,126 H73 A2,2 0 0,1 71,124 V41 A2,2 0 0,1 73,39 Z" />
+    </group>
+
+    <!-- Tabung kaca: bagian atas sudah kosong -->
+    <group android:name="tabung_kaca">
+        <path
+            android:fillColor="#AEEAEA"
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M36,41 L68,41 C68,62 58,72 55,82.5 C58,93 68,103 68,124 L36,124 C36,103 46,93 49,82.5 C46,72 36,62 36,41 Z" />
+    </group>
+
+    <!-- Pasir sudah turun semua -->
+    <group android:name="pasir">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M37.5,123 C39,110 46,102 52,100 C58,102 65,110 66.5,123 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:pathData="M52,100 C58,102 65,110 66.5,123 L52,123 Z" />
+    </group>
+
+    <!-- Kilap pada kaca -->
+    <group android:name="kilap_kaca">
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M41,47 C42,56 45,64 49,70" />
+        <path
+            android:strokeColor="#F8FAFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M40.5,112 C41,108 43,104 45,101" />
+    </group>
+
+    <!-- Tutup atas dan bawah jam pasir -->
+    <group android:name="tutup_jam_pasir">
+        <path
+            android:fillColor="#C97A12"
+            android:strokeColor="#102544"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,30 H74 A4,4 0 0,1 78,34 V37 A4,4 0 0,1 74,41 H30 A4,4 0 0,1 26,37 V34 A4,4 0 0,1 30,30 Z" />
+        <path
+            android:fillColor="#C97A12"
+            android:strokeColor="#102544"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,124 H74 A4,4 0 0,1 78,128 V131 A4,4 0 0,1 74,135 H30 A4,4 0 0,1 26,131 V128 A4,4 0 0,1 30,124 Z" />
+        <path
+            android:strokeColor="#FFE0A8"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M32,34.5 L56,34.5 M32,128.5 L56,128.5" />
+    </group>
+
+    <!-- Kilau bintang kecil -->
+    <group android:name="kilau_bintang">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M19,56 Q20.2,60.8 25,62 Q20.2,63.2 19,68 Q17.8,63.2 13,62 Q17.8,60.8 19,56 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M145,20 Q146.2,24.8 151,26 Q146.2,27.2 145,32 Q143.8,27.2 139,26 Q143.8,24.8 145,20 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M62,14 Q62.8,17.2 66,18 Q62.8,18.8 62,22 Q61.2,18.8 58,18 Q61.2,17.2 62,14 Z" />
+    </group>
+</vector>

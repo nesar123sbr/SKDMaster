@@ -416,4 +416,18 @@
     <string name="livetest_stock_days_desc_fmt">Dihitung pada target %1$d soal/hari (rata-rata lintas 21 submateri). Yang paling tipis tampil di atas.</string>
     <string name="livetest_stock_days_row_fmt">%1$s: %2$d soal statis (~%3$.0f hari)</string>
     <string name="livetest_stock_days_dyn_fmt">%1$s: dinamis (ribuan variasi)</string>
+
+    <!-- Deskripsi Aksesibilitas Ilustrasi Vector Drawable -->
+    <string name="cd_img_buku_kesalahan_kosong">Ilustrasi buku catatan kesalahan kosong</string>
+    <string name="cd_img_diagnostik">Ilustrasi papan diagnostik 21 submateri</string>
+    <string name="cd_img_latihan_hari_ini">Ilustrasi kalender dan kartu latihan hari ini</string>
+    <string name="cd_img_kesiapan_siap">Ilustrasi target latihan tercapai</string>
+    <string name="cd_img_kesiapan_belum">Ilustrasi jalan menanjak menuju bendera tujuan</string>
+    <string name="cd_img_stok_habis">Ilustrasi kotak arsip soal yang kosong</string>
+    <string name="cd_img_waktu_habis">Ilustrasi waktu ujian telah habis</string>
+    <string name="cd_img_lanjutkan_sesi">Ilustrasi melanjutkan sesi ujian</string>
+    <string name="cd_img_cadangan_progres">Ilustrasi pencadangan dan pemulihan progres</string>
+    <string name="cd_img_offline">Ikon aplikasi bekerja tanpa internet</string>
+    <string name="cd_img_lapor_soal">Ikon melaporkan soal yang salah</string>
+    <string name="cd_img_peta_penguasaan">Ilustrasi peta penguasaan 21 submateri</string>
 </resources>

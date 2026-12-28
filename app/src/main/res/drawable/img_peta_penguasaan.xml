@@ -1,0 +1,173 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Latar lingkaran lembut -->
+    <group android:name="latar_lembut">
+        <path
+            android:fillColor="#3AB5B5"
+            android:fillAlpha="0.16"
+            android:pathData="M12,78 A68,68 0 1,1 148,78 A68,68 0 1,1 12,78 Z" />
+    </group>
+
+    <!-- Bayangan lantai tipis -->
+    <group android:name="bayangan_lantai">
+        <path
+            android:fillColor="#1B3A6B"
+            android:fillAlpha="0.14"
+            android:pathData="M18,137 A60,6 0 1,1 138,137 A60,6 0 1,1 18,137 Z" />
+    </group>
+
+    <!-- Kartu peta penguasaan -->
+    <group android:name="kartu_peta">
+        <path
+            android:fillColor="#F8FAFF"
+            android:strokeColor="#102544"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,34 H126 A10,10 0 0,1 136,44 V120 A10,10 0 0,1 126,130 H30 A10,10 0 0,1 20,120 V44 A10,10 0 0,1 30,34 Z" />
+        <path
+            android:fillColor="#1B3A6B"
+            android:pathData="M32.5,42 H59.5 A2.5,2.5 0 0,1 62,44.5 V44.5 A2.5,2.5 0 0,1 59.5,47 H32.5 A2.5,2.5 0 0,1 30,44.5 V44.5 A2.5,2.5 0 0,1 32.5,42 Z" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M69,44.5 A3,3 0 1,1 75,44.5 A3,3 0 1,1 69,44.5 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M79,44.5 A3,3 0 1,1 85,44.5 A3,3 0 1,1 79,44.5 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M89,44.5 A3,3 0 1,1 95,44.5 A3,3 0 1,1 89,44.5 Z" />
+    </group>
+
+    <!-- Kisi 21 submateri dengan warna bertingkat -->
+    <group android:name="kotak_penguasaan">
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M33,54 H39 A2.5,2.5 0 0,1 41.5,56.5 V62.5 A2.5,2.5 0 0,1 39,65 H33 A2.5,2.5 0 0,1 30.5,62.5 V56.5 A2.5,2.5 0 0,1 33,54 Z" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M47,54 H53 A2.5,2.5 0 0,1 55.5,56.5 V62.5 A2.5,2.5 0 0,1 53,65 H47 A2.5,2.5 0 0,1 44.5,62.5 V56.5 A2.5,2.5 0 0,1 47,54 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M61,54 H67 A2.5,2.5 0 0,1 69.5,56.5 V62.5 A2.5,2.5 0 0,1 67,65 H61 A2.5,2.5 0 0,1 58.5,62.5 V56.5 A2.5,2.5 0 0,1 61,54 Z" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M75,54 H81 A2.5,2.5 0 0,1 83.5,56.5 V62.5 A2.5,2.5 0 0,1 81,65 H75 A2.5,2.5 0 0,1 72.5,62.5 V56.5 A2.5,2.5 0 0,1 75,54 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M89,54 H95 A2.5,2.5 0 0,1 97.5,56.5 V62.5 A2.5,2.5 0 0,1 95,65 H89 A2.5,2.5 0 0,1 86.5,62.5 V56.5 A2.5,2.5 0 0,1 89,54 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M103,54 H109 A2.5,2.5 0 0,1 111.5,56.5 V62.5 A2.5,2.5 0 0,1 109,65 H103 A2.5,2.5 0 0,1 100.5,62.5 V56.5 A2.5,2.5 0 0,1 103,54 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M117,54 H123 A2.5,2.5 0 0,1 125.5,56.5 V62.5 A2.5,2.5 0 0,1 123,65 H117 A2.5,2.5 0 0,1 114.5,62.5 V56.5 A2.5,2.5 0 0,1 117,54 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M33,68 H39 A2.5,2.5 0 0,1 41.5,70.5 V76.5 A2.5,2.5 0 0,1 39,79 H33 A2.5,2.5 0 0,1 30.5,76.5 V70.5 A2.5,2.5 0 0,1 33,68 Z" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M47,68 H53 A2.5,2.5 0 0,1 55.5,70.5 V76.5 A2.5,2.5 0 0,1 53,79 H47 A2.5,2.5 0 0,1 44.5,76.5 V70.5 A2.5,2.5 0 0,1 47,68 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M61,68 H67 A2.5,2.5 0 0,1 69.5,70.5 V76.5 A2.5,2.5 0 0,1 67,79 H61 A2.5,2.5 0 0,1 58.5,76.5 V70.5 A2.5,2.5 0 0,1 61,68 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M75,68 H81 A2.5,2.5 0 0,1 83.5,70.5 V76.5 A2.5,2.5 0 0,1 81,79 H75 A2.5,2.5 0 0,1 72.5,76.5 V70.5 A2.5,2.5 0 0,1 75,68 Z" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M89,68 H95 A2.5,2.5 0 0,1 97.5,70.5 V76.5 A2.5,2.5 0 0,1 95,79 H89 A2.5,2.5 0 0,1 86.5,76.5 V70.5 A2.5,2.5 0 0,1 89,68 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M103,68 H109 A2.5,2.5 0 0,1 111.5,70.5 V76.5 A2.5,2.5 0 0,1 109,79 H103 A2.5,2.5 0 0,1 100.5,76.5 V70.5 A2.5,2.5 0 0,1 103,68 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M117,68 H123 A2.5,2.5 0 0,1 125.5,70.5 V76.5 A2.5,2.5 0 0,1 123,79 H117 A2.5,2.5 0 0,1 114.5,76.5 V70.5 A2.5,2.5 0 0,1 117,68 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M33,82 H39 A2.5,2.5 0 0,1 41.5,84.5 V90.5 A2.5,2.5 0 0,1 39,93 H33 A2.5,2.5 0 0,1 30.5,90.5 V84.5 A2.5,2.5 0 0,1 33,82 Z" />
+        <path
+            android:fillColor="#DCE3F2"
+            android:pathData="M47,82 H53 A2.5,2.5 0 0,1 55.5,84.5 V90.5 A2.5,2.5 0 0,1 53,93 H47 A2.5,2.5 0 0,1 44.5,90.5 V84.5 A2.5,2.5 0 0,1 47,82 Z" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M61,82 H67 A2.5,2.5 0 0,1 69.5,84.5 V90.5 A2.5,2.5 0 0,1 67,93 H61 A2.5,2.5 0 0,1 58.5,90.5 V84.5 A2.5,2.5 0 0,1 61,82 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M75,82 H81 A2.5,2.5 0 0,1 83.5,84.5 V90.5 A2.5,2.5 0 0,1 81,93 H75 A2.5,2.5 0 0,1 72.5,90.5 V84.5 A2.5,2.5 0 0,1 75,82 Z" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:pathData="M89,82 H95 A2.5,2.5 0 0,1 97.5,84.5 V90.5 A2.5,2.5 0 0,1 95,93 H89 A2.5,2.5 0 0,1 86.5,90.5 V84.5 A2.5,2.5 0 0,1 89,82 Z" />
+        <path
+            android:fillColor="#7DA8F0"
+            android:pathData="M103,82 H109 A2.5,2.5 0 0,1 111.5,84.5 V90.5 A2.5,2.5 0 0,1 109,93 H103 A2.5,2.5 0 0,1 100.5,90.5 V84.5 A2.5,2.5 0 0,1 103,82 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M117,82 H123 A2.5,2.5 0 0,1 125.5,84.5 V90.5 A2.5,2.5 0 0,1 123,93 H117 A2.5,2.5 0 0,1 114.5,90.5 V84.5 A2.5,2.5 0 0,1 117,82 Z" />
+    </group>
+
+    <!-- Grafik garis tipis yang naik -->
+    <group android:name="grafik_naik">
+        <path
+            android:strokeColor="#DCE3F2"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,110 L126,110" />
+        <path
+            android:fillColor="#2CB5B5"
+            android:fillAlpha="0.18"
+            android:pathData="M32,119 L46,113 L60,116 L74,108 L88,111 L102,103 L123,98 L123,123 L32,123 Z" />
+        <path
+            android:strokeColor="#9AA5B8"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,123 L126,123" />
+        <path
+            android:strokeColor="#0E8585"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M32,119 L46,113 L60,116 L74,108 L88,111 L102,103 L123,98" />
+        <path
+            android:fillColor="#0E8585"
+            android:pathData="M29.4,119 A2.6,2.6 0 1,1 34.6,119 A2.6,2.6 0 1,1 29.4,119 Z M43.4,113 A2.6,2.6 0 1,1 48.6,113 A2.6,2.6 0 1,1 43.4,113 Z M57.4,116 A2.6,2.6 0 1,1 62.6,116 A2.6,2.6 0 1,1 57.4,116 Z M71.4,108 A2.6,2.6 0 1,1 76.6,108 A2.6,2.6 0 1,1 71.4,108 Z M85.4,111 A2.6,2.6 0 1,1 90.6,111 A2.6,2.6 0 1,1 85.4,111 Z M99.4,103 A2.6,2.6 0 1,1 104.6,103 A2.6,2.6 0 1,1 99.4,103 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:strokeColor="#102544"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M119,98 A4,4 0 1,1 127,98 A4,4 0 1,1 119,98 Z" />
+    </group>
+
+    <!-- Pin penanda pada salah satu kotak -->
+    <group android:name="pin_lokasi">
+        <path
+            android:fillColor="#3461A8"
+            android:strokeColor="#102544"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M106,74 C102,68 97,63.5 97,57.5 A9,9 0 0,1 115,57.5 C115,63.5 110,68 106,74 Z" />
+        <path
+            android:fillColor="#F8FAFF"
+            android:pathData="M102.5,57.5 A3.5,3.5 0 1,1 109.5,57.5 A3.5,3.5 0 1,1 102.5,57.5 Z" />
+    </group>
+
+    <!-- Kilau bintang kecil -->
+    <group android:name="kilau_bintang">
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M142,20 Q143.2,24.8 148,26 Q143.2,27.2 142,32 Q140.8,27.2 136,26 Q140.8,24.8 142,20 Z" />
+        <path
+            android:fillColor="#F2A53A"
+            android:pathData="M22,17 Q23,21 27,22 Q23,23 22,27 Q21,23 17,22 Q21,21 22,17 Z" />
+    </group>
+</vector>

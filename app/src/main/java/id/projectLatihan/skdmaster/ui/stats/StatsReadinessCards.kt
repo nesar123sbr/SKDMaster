@@ -1,16 +1,21 @@
 package id.projectLatihan.skdmaster.ui.stats
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,25 +51,45 @@ internal fun ReadinessTargetCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                text = if (readiness.isReady) {
-                    stringResource(R.string.stats_readiness_title_ready)
-                } else {
-                    stringResource(R.string.stats_readiness_title_not_ready)
-                },
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text = stringResource(
-                    R.string.stats_target_desc_fmt,
-                    SkdTargets.TARGET_TOTAL,
-                    SkdTargets.TARGET_TWK,
-                    SkdTargets.TARGET_TIU,
-                    SkdTargets.TARGET_TKP,
-                ),
-                style = MaterialTheme.typography.bodySmall,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Image(
+                    painter = painterResource(
+                        if (readiness.isReady) R.drawable.img_kesiapan_siap else R.drawable.img_kesiapan_belum,
+                    ),
+                    contentDescription = stringResource(
+                        if (readiness.isReady) R.string.cd_img_kesiapan_siap else R.string.cd_img_kesiapan_belum,
+                    ),
+                    modifier = Modifier.size(76.dp),
+                )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        text = if (readiness.isReady) {
+                            stringResource(R.string.stats_readiness_title_ready)
+                        } else {
+                            stringResource(R.string.stats_readiness_title_not_ready)
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.stats_target_desc_fmt,
+                            SkdTargets.TARGET_TOTAL,
+                            SkdTargets.TARGET_TWK,
+                            SkdTargets.TARGET_TIU,
+                            SkdTargets.TARGET_TKP,
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
             Text(
                 text = readiness.summaryMessage,
                 style = MaterialTheme.typography.bodyMedium,

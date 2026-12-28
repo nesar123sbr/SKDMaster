@@ -1,0 +1,66 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+
+    <!-- Latar lingkaran lembut -->
+    <group android:name="latar_lembut">
+        <path android:fillColor="#6E95D6" android:fillAlpha="0.16" android:pathData="M12,78 A68,68 0 1,1 148,78 A68,68 0 1,1 12,78 Z" />
+    </group>
+
+    <!-- Bayangan lantai tipis -->
+    <group android:name="bayangan_lantai">
+        <path android:fillColor="#1B3A6B" android:fillAlpha="0.14" android:pathData="M22,139 A58,6 0 1,1 138,139 A58,6 0 1,1 22,139 Z" />
+    </group>
+
+    <!-- Kaki penyangga papan target -->
+    <group android:name="kaki_target">
+        <path android:fillColor="#3461A8" android:strokeColor="#102544" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M50,104 L60,109 L46,137 H36 Z" />
+        <path android:fillColor="#3461A8" android:strokeColor="#102544" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M98,104 L88,109 L102,137 H112 Z" />
+    </group>
+
+    <!-- Papan target bulat -->
+    <group android:name="papan_target">
+        <path android:fillColor="#F8FAFF" android:strokeColor="#102544" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M30,76 A44,44 0 1,1 118,76 A44,44 0 1,1 30,76 Z" />
+        <path android:fillColor="#D9433E" android:pathData="M39,76 A35,35 0 1,1 109,76 A35,35 0 1,1 39,76 Z" />
+        <path android:fillColor="#F8FAFF" android:pathData="M48,76 A26,26 0 1,1 100,76 A26,26 0 1,1 48,76 Z" />
+        <path android:fillColor="#D9433E" android:pathData="M57,76 A17,17 0 1,1 91,76 A17,17 0 1,1 57,76 Z" />
+        <path android:fillColor="#F2A53A" android:pathData="M66,76 A8,8 0 1,1 82,76 A8,8 0 1,1 66,76 Z" />
+        <path android:strokeColor="#DCE3F2" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M113,86 A40.5,40.5 0 0,1 90,113" />
+    </group>
+
+    <!-- Anak panah tepat di tengah -->
+    <group android:name="anak_panah">
+        <path android:strokeColor="#102544" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M78,72 L123,27" />
+        <path android:fillColor="#DCE3F2" android:strokeColor="#102544" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M74,76 L85,71.5 L78.5,65 Z" />
+        <path android:fillColor="#2CB5B5" android:strokeColor="#102544" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M107,43 V33 L119,21 V31 Z" />
+        <path android:fillColor="#0E8585" android:strokeColor="#102544" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M107,43 H117 L129,31 H119 Z" />
+    </group>
+
+    <!-- Pita medali -->
+    <group android:name="pita_medali">
+        <path android:fillColor="#3461A8" android:strokeColor="#102544" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M110,108 L102,134 L110,131 L115,138 L121,112 Z" />
+        <path android:fillColor="#3461A8" android:strokeColor="#102544" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M124,112 L126,138 L132,132 L140,134 L133,108 Z" />
+    </group>
+
+    <!-- Medali emas kecil -->
+    <group android:name="medali_emas">
+        <path android:fillColor="#F2A53A" android:strokeColor="#102544" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M105,106 A16,16 0 1,1 137,106 A16,16 0 1,1 105,106 Z" />
+        <path android:fillColor="#FFE0A8" android:pathData="M110,106 A11,11 0 1,1 132,106 A11,11 0 1,1 110,106 Z" />
+        <path android:fillColor="#C97A12" android:pathData="M121,98 L123.23,103.43 L129.08,103.87 L124.61,107.67 L126,113.38 L121,110.3 L116,113.38 L117.39,107.67 L112.92,103.87 L118.77,103.43 Z" />
+    </group>
+
+    <!-- Tiga bintang berjajar untuk tiga Try Out -->
+    <group android:name="tiga_bintang">
+        <path android:fillColor="#F2A53A" android:strokeColor="#102544" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M32,13 L34.47,18.6 L40.56,19.22 L35.99,23.3 L37.29,29.28 L32,26.2 L26.71,29.28 L28.01,23.3 L23.44,19.22 L29.53,18.6 Z" />
+        <path android:fillColor="#F2A53A" android:strokeColor="#102544" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M52,13 L54.47,18.6 L60.56,19.22 L55.99,23.3 L57.29,29.28 L52,26.2 L46.71,29.28 L48.01,23.3 L43.44,19.22 L49.53,18.6 Z" />
+        <path android:fillColor="#F2A53A" android:strokeColor="#102544" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M72,13 L74.47,18.6 L80.56,19.22 L75.99,23.3 L77.29,29.28 L72,26.2 L66.71,29.28 L68.01,23.3 L63.44,19.22 L69.53,18.6 Z" />
+    </group>
+
+    <!-- Kilau bintang kecil -->
+    <group android:name="kilau_bintang">
+        <path android:fillColor="#F2A53A" android:pathData="M140,60 Q141.44,64.56 146,66 Q141.44,67.44 140,72 Q138.56,67.44 134,66 Q138.56,64.56 140,60 Z" />
+        <path android:fillColor="#2CB5B5" android:pathData="M19,87 Q20.2,90.8 24,92 Q20.2,93.2 19,97 Q17.8,93.2 14,92 Q17.8,90.8 19,87 Z" />
+    </group>
+</vector>
