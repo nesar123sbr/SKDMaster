@@ -588,3 +588,36 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
   - **TIU = 21 statis** + **37.338 variasi unik** (10 generator).
 - **Bukti gerbang penuh Batch 3**: `assembleDebug testDebugUnitTest lintDebug checkBank` → **BUILD SUCCESSFUL in 1m 27s** (**91/91 unit test**, `lintDebug` 0 error, `checkBank` **18/18 statis PASS** — `BAHASA_INDONESIA 0,122`, `BELA_NEGARA 0,286`, `EMPAT_KONSENSUS 0,310`, `INTEGRITAS/NASIONALISME 0,326`, `PROFESIONALISME 3,225`, `ADAPTASI_TIK 3,395`, `PELAYANAN_PUBLIK 3,400`, `JEJARING_KERJA 3,421`, `ANTI_RADIKALISME 3,450`, `SOSIAL_BUDAYA 3,526`, 7 TIU `0,000` — **47/47 dinamis PASS**, meta-test **5/5**, **37.338 variasi TIU**). `rilis\skd-master-r5.apk` diperbarui (`72.942.777` byte).
 - **Target tersisa**: M1 (TWK `211/750`, TKP `234/900`), M2 (TWK `211/1.500`, TKP `234/1.800`), serta verifikasi ganda AI/sumber primer & tinjauan manusia.
+
+---
+
+## Audit & Penyempurnaan Menyeluruh V4 WP0–WP7 (28 Desember 2026)
+
+### Ringkasan Perbaikan & Komit
+- **WP0 (`ec7e32d`)**: Perbaikan `PlantedDefectMetaTest.runPython` (lewati stub Windows Store, utamakan `py`) dan batas 4 opsi `0,35` pada `scripts/check_static_pack.py`.
+- **WP1 (`d9fe35e`)**: 4 ringkasan sumber resmi baru di `content/sources/` (`uud_1945_ringkasan.md`, `uu_23_2019_bela_negara.md`, `uu_24_2009_lambang_negara.md`, `uu_20_2023_asn.md`), perbaikan KBBI/UUD/Bela Negara/`twk_facts.json`, `VerificationBadgeRow`, `ReportWrongReasonDialog`, `result_tkp_disclaimer`, dan bug alasan `getReportedVariations`.
+- **WP2 (`de0c795`)**: Penegakan `familyId` (`STATIC` + `TwkFactGenerator`), isolasi ketat segel Try Out, pengulangan berjarak tingkat konsep, pemuatan contoh materi hemat memori, replay eksplisit & soal saudara, perbaikan race `ResultViewModel`, skema Room v7 terjaga.
+- **WP3 (`635b282`)**: Reset 63 entri dinamis `reviewed: true` → `false`, tambah 5 verifier `DERET_ANGKA` + `InductiveVerifier` + `FiguralVerifier.verifyUnambiguousPrompt`, seimbangkan `SyllogismGenerator`, perketat `BankQualityGateTest` (trigram lintas paket, `verify_source_quotes.py`, CV tanpa kebocoran).
+- **WP4a (`9f5ed2d`) & WP4b (`8f233d2`)**: `MasteryMapCard` (21 submateri), `MistakeCauseBreakdownCard`, Ambang vs Target 440, pesan eksplisit *"tidak ada pengurangan nilai (minus)"*, perbaikan `TodayPlanCalculator` H-0/H-1, `DatePicker` bawaan `2 Feb 2027`, pembersihan baris 2024 usang, perbaikan `DUPLICATE_INTRA_PACK` (`prev.active` terjaga), backfill `VAR:` & cek izin SAF, perbaikan `computeStockBySubCategory` (hitung seluruh soal statis belum tampil), serta pemecahan 4 file Kotlin terbesar (`NumericGenerators.kt`, `ProgressBackupRepositoryImpl.kt`, `ResultScreen.kt`, `AttemptRepositoryImpl.kt`).
+- **WP5 (`2966dfd`)**: Pengayaan **21/21 materi belajar** (`TIPS` `"Cara Cepat"` + sitasi resmi) dan **466/466 soal statis** (pembahasan peringkat 5..1 TKP, kontras pengecoh TWK/TIU, 59 `conceptId` tanpa singleton, +18 `OFFICIAL_SOURCE`).
+- **WP6 (`3e99215`)**: Tambah Batch 4 & 5 (**+120 soal** → total **`586` statis + `65` dinamis**), perbaiki cacat hukum `twk-r5-b4-014` sesuai UU 23/2019 Pasal 4 ayat (2)-(3) (diverifikasi ulang 2 pemeriksa buta), selesaikan **Kerjakan Buta** (`150/150 TWK`, `150/206 TKP`; 56 gagal ditahan `UNVERIFIED`), segel **`225` soal terverifikasi** (**3 Try Out penuh**, `familyId` unik/submateri, sisa ≥ 26/sub untuk Latihan), perbarui `docs/PANDUAN_SOAL.md` §2.1 & `content/STATE.json`, tambah tes `sealedTryOutPoolIsVerifiedAndSupportsThreeFreshTryOuts`.
+- **WP7 Audit Akhir (`8f114bf`)**: Audit independen bersih (`4329d9ba`, 220 soal acak + >50 baca penuh) menemukan `0 KRITIS`, `2 TINGGI`, `2 SEDANG`, `3 RENDAH`. Memperbaiki `tiu-sil-002` (*modus tollens*), `tiu-sil-001/003`, 10 penjelasan TKP Batch 4–5 yang menyimpang, `tkp-r5-b5-015`, dan `twk-r5-b4-016/017/029`.
+
+### Bukti Gerbang Final WP7
+- `clean assembleDebug --no-build-cache`: **BUILD SUCCESSFUL in 8m 59s** (43/43 executed).
+- `testDebugUnitTest --rerun-tasks`: **BUILD SUCCESSFUL in 6m 56s** (**92/92 PASS**, 31 suite, 0 fail, 0 skip, 34/34 task executed).
+- `lintDebug`: **0 error** (`106 warning, 0 notes` SARIF).
+- `checkBank`: **18/18 submateri statis PASS**, **49/49 generator/template + 3/3 pengklasifikasi teks PASS**, `C12 = 0`, trigram lintas paket = `0`, **`verify_source_quotes = 58/58 OK`**, **`PlantedDefectMetaTest = 5/5 (100%)`**, **`TiuUniquenessAuditTest = 37.455 variasi unik TIU`**, **`sealedTryOutPoolIsVerifiedAndSupportsThreeFreshTryOuts` PASS**.
+- `dexdump`: `SkdMasterApp_GeneratedInjector` ada di `classes3.dex` (8 hits).
+- `rilis\skd-master-v4-final.apk`: **`73.223.132` byte** (SHA-256 keystore debug mesin ini: `ae1f71cf00160b445795a387999c609597056f5d52bb9489f649807e34e15ba0`).
+- **Uji Emulator `Medium_Phone_API_37.0` (Android 17)**:
+  - `connectedDebugAndroidTest`: **3/3 PASS** (`0` fail, `0` skip).
+  - `adb install -r rilis\skd-master-v4-final.apk` → `Success`; `COLD` launch (`LaunchState: COLD`, `TotalTime: 13824 ms` di AVD perangkat lunak); **Logcat 0 crash/ANR/FATAL `skdmaster`**.
+  - Terverifikasi screenshot biner asli & XML dump: Beranda terang/gelap/font 1,3× (`H-36 hari • 2 Feb 2027`), Pengaturan gelap (`2 Feb 2027 (bawaan)`), Hub Live Test (`Try Out segar tersisa: 3`, stok `50 soal (~34 hari)` & `48 soal (~38 hari)`), Sesi Live Test (potret, lanskap, dialog kumpul `"tidak ada pengurangan nilai (minus)"`), **ketahanan process death** (`force-stop` → kartu `Lanjutkan Live Test • Sisa waktu sekitar 98 menit` & jawaban soal #1 tersimpan), serta `Hasil & Pembahasan` (21 kuota submateri tepat & badge `Belum ditinjau`).
+  - Catatan visual kecil: pada potret 1080px, chip `Lewati` di baris chip metadata Live Test terpotong tepi kanan (`Lewa`) namun tetap bisa digeser dan tampil penuh di mode lanskap; layar `Statistik` hanya terambil pada status kosong (`Belum ada sesi dikerjakan`).
+- **Hal yang belum selesai / peringatan jujur**:
+  - **Uji Tanpa Stem LLM Batch 4+5 GAGAL** (`TWK 57/60 = 0,950 > 0,35`, `TKP 234/60 = 3,900 > 3,60`).
+  - **M1 (`TWK 271/750`, `TKP 294/900`) & M2 (`1.500 / 1.800`)** belum tercapai.
+  - **`reviewed: true = 0`** (hanya manusia yang boleh menandai tinjauan manusia).
+  - **`rilis\sebelum-v4.apk`** tidak ada di mesin lokal ini; SHA-256 keystore debug mesin ini berbeda dari mesin sebelumnya (`C:\Users\nesar`: `bbf97ba4...`). Ekspor Cadangan Progres (JSON) wajib sebelum menimpa APK lama dari mesin berbeda.
+  - PDF mentah resmi JDIH/KBBI belum terunduh (berkas `content/sources/` berupa ringkasan verifikasi).

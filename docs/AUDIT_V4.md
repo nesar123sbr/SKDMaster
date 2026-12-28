@@ -176,3 +176,51 @@ Seluruh 12 file paket statis dirapikan mengikuti `docs/PANDUAN_SOAL.md` (panjang
 - `ADAPTASI_TIK` `3,552` | `ANTI_RADIKALISME` `3,483` | `JEJARING_KERJA` `3,345` | `PELAYANAN_PUBLIK` `2,310` | `PROFESIONALISME` `3,138` | `SOSIAL_BUDAYA` `3,448`
 - `BAHASA_INDONESIA` `0,185` | `BELA_NEGARA` `0,323` | `EMPAT_KONSENSUS` `0,258` | `INTEGRITAS` `0,323` | `NASIONALISME` `0,323` | 7 TIU statis `0,000`
 - **47/47 generator & template PASS**, C12 `'+ -'` = 0, meta-test `5/5`, **37.338 variasi unik TIU**.
+
+## 6. Audit & Penyempurnaan Menyeluruh WP0–WP7 (28 Desember 2026 — Final V4)
+
+### A. Ringkasan Bank Soal Statis Final (`586 STATIC + 65 DYNAMIC = 651` item, `checkBank` **18/18 LULUS**)
+| Submateri | n | Pengklasifikasi NB (Final WP7) | Bersegel Try Out | Sisa Latihan | Status |
+|---|---:|---:|---:|---:|---|
+| `ADAPTASI_TIK` | 48 | **3,479** (≤ 3,60) | 21 | 27 | **LULUS** |
+| `ANTI_RADIKALISME` | 50 | **3,380** (≤ 3,60) | 24 | 26 | **LULUS** |
+| `JEJARING_KERJA` | 48 | **3,583** (≤ 3,60) | 21 | 27 | **LULUS** |
+| `PELAYANAN_PUBLIK` | 50 | **3,520** (≤ 3,60) | 24 | 26 | **LULUS** |
+| `PROFESIONALISME` | 50 | **3,320** (≤ 3,60) | 24 | 26 | **LULUS** |
+| `SOSIAL_BUDAYA` | 48 | **3,562** (≤ 3,60) | 21 | 27 | **LULUS** |
+| `BAHASA_INDONESIA` | 53 | **0,321** py / **0,302** kt (≤ 0,35) | 18 | 35 | **LULUS** |
+| `BELA_NEGARA` | 54 | **0,333** (≤ 0,35) | 18 | 36 | **LULUS** |
+| `EMPAT_KONSENSUS` | 54 | **0,315** (≤ 0,35) | 18 | 36 | **LULUS** |
+| `INTEGRITAS` | 55 | **0,345** (≤ 0,35) | 18 | 37 | **LULUS** |
+| `NASIONALISME` | 55 | **0,345** (≤ 0,35) | 18 | 37 | **LULUS** |
+| 7 Submateri TIU statis (`n=3`/sub) | 21 | **0,000** | 0 | 21 | **LULUS (7/7)** |
+
+- **Generator & Template (`checkBank`)**: **49/49 entri generator & template PASS** (2.000 seed/entri) + **3/3 pengklasifikasi teks generator PASS** (`logic.syllogism 0,256`, `twk.fact_table 0,034`, `twk.bahasa_indonesia(efektif) 0,219`).
+- **C12 (`+ -`)**: **0** temuan. **Trigram lintas paket ≥ 0,70 tanpa `familyId` sama**: **0** temuan.
+- **Kutipan sumber resmi (`scripts/verify_source_quotes.py`)**: **`58/58 OK, issues=0`**; self-test **`5/5 (100%)`**.
+- **Meta-test (`PlantedDefectMetaTest`)**: **`caught=5/5 (100%) missed=[]`**.
+- **Variasi unik TIU (`TiuUniquenessAuditTest`)**: **`37.455`** (`ANALITIS 4.488`, `BERHITUNG 3.732`, `DERET_ANGKA 2.188`, `FIGURAL_ANALOGI 3.934`, `FIGURAL_MATRIKS 3.324`, `FIGURAL_SERIAL 3.049`, `INDUKTIF 2.285`, `PERBANDINGAN_KUANTITATIF 1.731`, `SILOGISME 1.911`, `SOAL_CERITA 10.813`).
+
+### B. Kerjakan Buta (WP6) & Penyegelan 3 Try Out Penuh (225 Soal)
+- **TWK (150 soal R5 Batch 1–5)**: 2 pemeriksa buta independen + 2 *Devil's Advocate* → **149/150 LULUS langsung**; **1 cacat hukum tertangkap (`twk-r5-b4-014`)**: UU 23/2019 Pasal 4 ayat (2)-(3) & Penjelasan mendefinisikan *ancaman hibrida* sebagai perpaduan militer + nonmiliter, sehingga peretasan tanpa unsur bersenjata adalah **ancaman nonmiliter**. Redaksi ditulis ulang dan diverifikasi ulang oleh 2 pemeriksa buta (keduanya memilih kunci tepat tanpa jawaban alternatif; catatan kecil redaksi memakai frasa `"Bentuk nonmiliter ... sektor"` demi menjaga keseimbangan Naive Bayes `BELA_NEGARA = 0,333`).
+- **TKP (206 soal: 150 R5 Batch 1–5 + 56 `v2`)**: 2 penilai buta (`rank 5 == key`, `rank 1 == key`, `Spearman ≥ 0,80`) → **150/206 LULUS** (Wave 2: `125/168`, gagal B4–B5 `14/60 = 23,3% < 40%`; V2-extra: `25/38`). **56 soal TKP gagal ditahan berstatus `UNVERIFIED` dan TIDAK disegel**.
+- **Sebaran `verificationLevel` (586 statis)**: `OFFICIAL_SOURCE = 43`, `AI_DUAL_CHECKED = 276`, `UNVERIFIED = 267`, **`reviewed: true = 0`**.
+- **Try Out bersegel**: **`225` soal terverifikasi** (`90 TWK + 135 TKP`, `familyId` unik per submateri, `sealedTryOutPoolIsVerifiedAndSupportsThreeFreshTryOuts` LULUS → **3 Try Out penuh segar**).
+
+### C. Temuan Jujur **GAGAL** — Uji Tanpa Stem LLM (Batch 4+5)
+- **TWK Batch 4+5**: **`57/60 = 0,950`** (batas ≤ `0,35` → **GAGAL**). *(Catatan: file gabungan awal sempat menyimpan duplikat kunci `tkp-` yang memunculkan angka palsu `17/60`; kesalahan ini terdeteksi dan diuji ulang bersih terhadap 60/60 TWK.)*
+- **TKP Batch 4+5**: **`234/60 = 3,900`** (batas ≤ `3,60` → **GAGAL**).
+- **Akar masalah & tindak lanjut**: walau seluruh 18/18 heuristik + Naive Bayes `checkBank` lulus, LLM mampu menebak secara semantik karena pola *"1 opsi konstitusional/baik vs 4 opsi buruk/menyimpang"* pada TWK dan sifat inheren SJT pada TKP. **`docs/PANDUAN_SOAL.md` Bagian 2.1** telah diperbarui dengan aturan wajib *distraktor setara nilai* untuk Batch 6+ dan revisi TWK Batch 4+5.
+
+### D. Audit Independen Akhir WP7 (`Final V4 Independent Auditor`, 220 Soal Acak + >50 Baca Penuh)
+- **Temuan awal**: `0 KRITIS`, `2 TINGGI`, `2 SEDANG`, `3 RENDAH`.
+  - **`TINGGI #1` (DIPERBAIKI di commit `8f114bf`)**: cacat logika *modus tollens* pada `tiu-sil-002` (`pack_dasar_skd_2026.json`, unsealed) — kunci sebelumnya mempersempit `~p` menjadi *"Curah hujan ... ringan atau sedang"* padahal bisa tidak hujan sama sekali. Diperbaiki menjadi *"Kondisi hari ini tidak mengalami hujan deras."* beserta pembahasan *modus tollens* yang benar.
+  - **`TINGGI #2` (TERCATAT JUJUR, BELUM DIREVISI)**: pola semantik *"1 baik vs 4 buruk"* pada TWK Batch 1–5 & v2 (sejalan dengan hasil No-Stem LLM `0,950`).
+  - **`SEDANG #1` (DIPERBAIKI di commit `8f114bf`)**: 10 penjelasan TKP Batch 4–5 (6 bersegel, 4 non-segel) sempat menyebut rincian *"plus ..."* yang telah dipotong dari teks opsi; seluruhnya diselaraskan 1-untuk-1 dengan teks opsi aktual.
+  - **`SEDANG #2` (DIPERBAIKI di commit `8f114bf`)**: frasa kaku/kurang tepat pada `tiu-sil-001` (`Nol` → `Tidak ada`, hapus `resmi`), `tiu-sil-003`, `tkp-r5-b5-015`, `twk-r5-b4-016`, `twk-r5-b4-017`, dan `twk-r5-b4-029` (`sesuai arus`).
+  - **`RENDAH` (tercatat)**: 3 soal statis `PERBANDINGAN_KUANTITATIF` memang ber-4 opsi (sesuai aturan §8); `recordAnswer` memperbarui `timesSeen` tiap kali pilihan diubah di mode non-deferred; kutipan `twk-r5-b4-014` merujuk klausa umum Pasal 4 ayat (3).
+- **Invarian kode**: seluruhnya **LULUS** (`0` `import android.` di `domain/` & `core/`, `0` izin `INTERNET`, `0` `TODO()`/`@Ignore`, `0` `reviewed: true`, `0` referensi huruf opsi A–E di pembahasan, isolasi segel `LiveTestComposer`, `finishAttempt` atomik `IN_PROGRESS`, `TEBAK` tidak menaikkan penguasaan, `exposure_ledger` hanya dicatat saat tampil, backup/restore v2 lengkap).
+
+### E. Catatan Penandatanganan & Lingkungan Lokal
+- `rilis\sebelum-v4.apk` **tidak ada** di mesin lokal ini (`C:\Users\user\Documents\SKDMaster`), sehingga uji timpa dari APK pra-V4 tidak bisa diulang di sini (uji migrasi Room v1→v7 tetap lulus di `connectedDebugAndroidTest`).
+- Sertifikat debug APK (`rilis\skd-master-v4-final.apk`, `73.223.132` byte) di mesin ini memiliki SHA-256 **`ae1f71cf00160b445795a387999c609597056f5d52bb9489f649807e34e15ba0`**, berbeda dari catatan mesin sebelumnya (`C:\Users\nesar`: `bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) karena debug build memakai `~/.android/debug.keystore` masing-masing komputer.

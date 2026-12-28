@@ -1,6 +1,6 @@
 # Panduan Uji Manual di Perangkat — SKD Master
 
-Status saat ini: **R5 DIUJI DI EMULATOR `Pixel_7_Pro` (AVD Android 17)** — upgrade in-place dari `rilis\sebelum-v4.apk` (R4) → `skd-master-r5.apk`, banner auto-submit Live Test kadaluarsa terbukti nyata, `Try Out segar tersisa: 3`, `Buku Kesalahan (1)`, terang/gelap, rotasi, process death, huruf besar 1,3×, Logcat 0 crash `skdmaster`. Perangkat HP fisik belum diuji.
+Status saat ini: **V4 FINAL (`rilis\skd-master-v4-final.apk`, `73.223.132` byte) DIUJI DI EMULATOR `Medium_Phone_API_37.0` (AVD Android 17)** — `connectedDebugAndroidTest` 3/3 PASS, `adb install -r` berhasil, `Try Out segar tersisa: 3` (225 soal bersegel terverifikasi), stok 34–38 hari (20 soal/hari), terang/gelap, font 1,3×, rotasi lanskap, dialog `"tidak ada pengurangan nilai (minus)"`, ketahanan process death (`force-stop`), Logcat **0 crash `skdmaster`**. *Catatan: `rilis\sebelum-v4.apk` tidak ada lokal dan SHA-256 keystore debug mesin ini (`ae1f71cf...`) berbeda dari mesin lama `C:\Users\nesar` (`bbf97ba4...`).* Perangkat HP fisik belum diuji.
 
 Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android Studio:
 
@@ -132,3 +132,10 @@ Gunakan daftar berikut saat mencoba aplikasi di HP Android atau Emulator Android
 - [ ] Pasang `rilis/skd-master-r5.apk` di atas versi lama **tanpa uninstall**; cek `Try Out segar tersisa: 3` di tab Live Test.
 - [ ] Uji ekspor/pulihkan cadangan JSON sesudah menjawab soal bertanda **Tebak**; pastikan hitungan tebakan dikecualikan pada Beranda tetap sama setelah dipulihkan.
 - [ ] Atur folder SAF Cadangan Otomatis di Pengaturan, selesaikan 1 sesi singkat, lalu cek baris status **`Berhasil • ...`** (atau pesan error bila izin dicabut) di bawah tombol **Pilih Folder**.
+
+### V4 Final (WP6–WP7) — 5 Langkah Pasang & Cek Manual di HP Fisik
+1. **PENTING (cek asal APK lama)**: Jika APK di HP sebelumnya dibuat di komputer/akun ini (`SHA-256 ae1f71cf...`), langsung pasang `rilis\skd-master-v4-final.apk` tanpa uninstall. Jika dibuat di komputer/akun lama (`C:\Users\nesar`, `SHA-256 bbf97ba4...`), buka **Pengaturan → Cadangkan Progres (JSON)** dulu agar seluruh riwayat aman (Android menolak timpa beda sertifikat debug).
+2. Salin `rilis\skd-master-v4-final.apk` ke HP dan ketuk untuk memasang (aktifkan mode pesawat agar memastikan 100% offline).
+3. Buka **Beranda**: pastikan hitung mundur menuju **2 Feb 2027** tampil dan **Pengaturan** menampilkan **`2 Feb 2027 (bawaan)`**.
+4. Buka tab **Live Test**: pastikan **`Try Out segar tersisa: 3 (berdasarkan submateri paling tipis)`** dan kartu **Perkiraan Stok per Submateri (Hari)** menampilkan `50 soal statis (~34 hari)` / `48 soal statis (~38 hari)`.
+5. Mulai 1 Try Out lalu tekan **Kumpul**: pastikan dialog menampilkan **`tidak ada pengurangan nilai (minus)`**; uji putar layar, kunci layar lalu buka ulang, dan selesaikan sesi untuk mengecek kartu **Statistik** (`Status Kesiapan`, target 440, `Lolos ambang belum tentu lulus`).
