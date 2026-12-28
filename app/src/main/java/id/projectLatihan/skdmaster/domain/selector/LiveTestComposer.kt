@@ -137,7 +137,11 @@ object LiveTestComposer {
         return quotas.entries.map { (sub, quota) ->
             val inSub = activePool.filter { it.subCategory == sub }
             val hasDynamic = sub.category == TestCategory.TIU && inSub.any { it.kind != QuestionKind.STATIC }
-            val freshStatic = staticPoolForSub(inSub, permanentlyExposedKeys, permanentlyExposedFamilyIds).size
+            val freshStatic = inSub.count {
+                it.kind == QuestionKind.STATIC &&
+                    "STATIC:${it.id}" !in permanentlyExposedKeys &&
+                    (it.familyId.isBlank() || it.familyId !in permanentlyExposedFamilyIds)
+            }
             val subDailyShare = (perDay * quota.toDouble() / totalQuota.toDouble()).coerceAtLeast(0.1)
             val days = if (hasDynamic) 999.0 else freshStatic.toDouble() / subDailyShare
             SubCategoryStockInfo(
