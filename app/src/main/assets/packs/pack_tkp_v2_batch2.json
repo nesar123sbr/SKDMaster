@@ -43,8 +43,12 @@
           "score": 1
         }
       ],
-      "explanation": "Ringkasan keputusan tertulis mencegah salah paham dan menjaga keselarasan kerja lintas unit.",
-      "reviewed": false
+      "explanation": "Rapat lintas unit harus ditutup dengan kejelasan tindak lanjut: (5) mengirim rangkuman keputusan lengkap penanggung jawab dan tenggat > (4) menghubungi koordinator satu per satu kurang seragam dan rawan beda tafsir > (3) menanyakan ke pimpinan memperlambat distribusi > (2) menunggu notula pasif > (1) menganggap semua sudah mencatat memicu salah eksekusi. Cara cepat: kirim ringkasan tertulis berisi PIC dan tenggat.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-09",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-10",
@@ -84,8 +88,12 @@
           "score": 1
         }
       ],
-      "explanation": "Inisiatif membantu lintas unit atas izin atasan memperkuat kinerja kolektif organisasi.",
-      "reviewed": false
+      "explanation": "Solidaritas lintas unit dilakukan tetap taat jalur koordinasi: (5) memohon arahan pimpinan untuk menawarkan dukungan tenaga > (4) langsung menawarkan ke koordinator sebelah kurang izin atasan > (3) berbagi templat membantu namun tidak meringankan kekurangan tenaga > (2) memberi semangat saja minim dampak nyata > (1) fokus unit sendiri menutup empati kolaborasi. Cara cepat: izin pimpinan dulu lalu bantu unit yang kewalahan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-10",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-11",
@@ -125,8 +133,12 @@
           "score": 1
         }
       ],
-      "explanation": "Komunikasi solutif dengan mitra menjaga kelancaran acara tanpa mengorbankan kepatuhan kontrak.",
-      "reviewed": false
+      "explanation": "Kendala bahan mitra diatasi bersama agar acara tetap berjalan: (5) membahas alternatif kertas setara dan mengatur jadwal cetak bertahap > (4) meminta stok sebelum melapor belum membahas solusi > (3) meminta kiriman sebagian belum memastikan kepastian akhir > (2) kaku pada kontrak berisiko gagal tepat waktu > (1) memutus kerja sama merusak jadwal kegiatan. Cara cepat: cari opsi setara bersama mitra secara bertahap.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-11",
+      "conceptId": "jk-kemitraan-eksternal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-12",
@@ -166,8 +178,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kolaborasi pembinaan membuat tenaga magang produktif sekaligus melatih kepemimpinan tim.",
-      "reviewed": false
+      "explanation": "Pembinaan magang membutuhkan tugas jelas dan bimbingan: (5) menyusun penugasan terarah bersama koordinator lengkap bimbingan > (4) memberi pekerjaan ringan membantu namun kurang terkoordinasi > (3) menyerahkan pedoman saja minim pendampingan > (2) sekadar mengingatkan kurang konkret > (1) menunggu pasif membuang potensi belajar peserta magang. Cara cepat: koordinasikan tugas bermakna plus bimbingan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-12",
+      "conceptId": "jk-kolaborasi-tim",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-13",
@@ -207,8 +223,12 @@
           "score": 1
         }
       ],
-      "explanation": "Klarifikasi langsung yang hangat meredam kesalahpahaman komunikasi teks dan menjaga relasi mitra.",
-      "reviewed": false
+      "explanation": "Salah paham komunikasi tertulis paling efektif diluruskan langsung: (5) menelepon rekan agar intonasi dan maksud pesan langsung jernih > (4) membalas surel berisi maaf baik namun suara telepon lebih cepat meredam salah tafsir > (3) memakai perantara kurang langsung > (2) memberi jeda tidak menyelesaikan salah paham > (1) membela gaya singkat memperuncing ketegangan. Cara cepat: gunakan komunikasi lisan langsung untuk meluruskan nada.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-13",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-14",
@@ -248,8 +268,12 @@
           "score": 1
         }
       ],
-      "explanation": "Berbagi praktik kerja baik meningkatkan kecepatan dan mutu seluruh tim secara bersamaan.",
-      "reviewed": false
+      "explanation": "Inovasi kerja pribadi bernilai tertinggi saat ditularkan: (5) membagikan templat ke seluruh unit lengkap latihan singkat > (4) mengunggah dengan panduan baik namun latihan lebih memastikan adopsi > (3) menawarkan ke rekan dekat terbatas > (2) menunggu ditanya bersifat pasif > (1) menyimpan sendiri menghambat kinerja tim. Cara cepat: sebar templat ke seluruh tim plus panduan praktik.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-14",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-15",
@@ -289,8 +313,12 @@
           "score": 1
         }
       ],
-      "explanation": "Sintesis jalan tengah memadukan formalitas kelembagaan dan partisipasi publik secara produktif.",
-      "reviewed": false
+      "explanation": "Perbedaan format antarunsur panitia dipadukan secara kreatif: (5) memadukan pembukaan singkat dengan sesi dialog interaktif > (4) menampung usulan belum menghasilkan keputusan > (3) pemungutan suara berisiko menimbulkan kubu > (2) memilih seremonial karena anggaran mengabaikan kebutuhan peserta > (1) menahan keputusan menghambat persiapan. Cara cepat: kombinasikan kekuatan kedua usulan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-15",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-16",
@@ -330,8 +358,12 @@
           "score": 1
         }
       ],
-      "explanation": "Inisiatif membangun relasi dengan pejabat baru menjaga kesinambungan kolaborasi antarinstansi.",
-      "reviewed": false
+      "explanation": "Pergantian pejabat penghubung mitra disikapi proaktif: (5) menjadwalkan pertemuan perkenalan sambil membawa catatan progres terbaru > (4) mengirim surat resmi baik namun tatap muka mempercepat sinergi > (3) menghubungi staf lama kurang menghormati jalur baru > (2) menunggu dihubungi memperlambat program > (1) mengistirahatkan program merugikan layanan. Cara cepat: inisiatif kenalan langsung dengan ringkasan progres.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-16",
+      "conceptId": "jk-kemitraan-eksternal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-01",
@@ -371,8 +403,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menghormati hari raya dan waktu cuti rekan memperkuat toleransi serta keharmonisan tempat kerja.",
-      "reviewed": false
+      "explanation": "Menghormati hari raya rekan berarti menjaga hak cuti dan target tim: (5) menghormati cuti, menyampaikan ucapan, dan menuntaskan target kantor > (4) mengirim ucapan tanpa mengganggu cuti sudah sangat baik namun belum menegaskan penyelesaian target > (3) sekadar ikut grup kurang personal > (2) bertanya berkas saat hari libur mengganggu ibadah > (1) mengeluhkan cuti melanggar toleransi. Cara cepat: hormati libur ibadah sekaligus jaga target tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-01",
+      "conceptId": "sb-agama-toleransi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-02",
@@ -412,8 +448,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pendekatan kultural melibatkan tokoh masyarakat lokal membuat pesan program lebih mudah diterima.",
-      "reviewed": false
+      "explanation": "Sosialisasi daerah efektif bila merangkul tokoh yang dipercaya warga: (5) menemui tetua adat untuk menjelaskan manfaat program secara langsung > (4) mengundang ke forum baik namun pendekatan personal dulu lebih membangun kepercayaan > (3) mengandalkan kepala desa membacakan kurang dialogis > (2) menyebar selebaran minim daya tarik > (1) hanya papan pengumuman kaku. Cara cepat: libatkan tokoh adat sebelum sosialisasi massal.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-02",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-03",
@@ -453,8 +493,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepekaan budaya menjembatani perbedaan gaya komunikasi tanpa menghakimi latar belakang daerah.",
-      "reviewed": false
+      "explanation": "Perbedaan gaya tutur daerah dijembatani dengan pemahaman budaya: (5) menjelaskan latar budaya tutur ke staf dan menjalin obrolan akrab > (4) menjaga keramahan membantu tapi belum meluruskan prasangka staf > (3) menyuruh rekan melankan suara terkesan menyalahkan > (2) mengurangi interaksi memperjauh hubungan > (1) membicarakan di belakang memicu gosip. Cara cepat: edukasi pemahaman budaya dan jaga keakraban.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-03",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-04",
@@ -494,8 +538,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pengaturan ruang yang bijak menjaga kenyamanan baik bagi peserta yang berpuasa maupun tidak.",
-      "reviewed": false
+      "explanation": "Pengaturan jamuan bulan puasa harus menghormati kedua pihak: (5) menyiapkan jamuan di ruang terpisah agar nyaman bagi yang tidak maupun yang berpuasa > (4) mendata preferensi sangat membantu untuk proporsi > (3) bingkisan bawa pulang menjaga hormat namun mengurangi kebutuhan saat rapat panjang > (2) meniadakan konsumsi kurang memperhatikan peserta lain > (1) menaruh terbuka di meja rapat kurang tenggang rasa. Cara cepat: sediakan ruang terpisah yang inklusif.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-04",
+      "conceptId": "sb-agama-toleransi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-05",
@@ -535,8 +583,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menggunakan bahasa Indonesia dalam pergaulan majemuk menumbuhkan rasa kebersamaan yang inklusif.",
-      "reviewed": false
+      "explanation": "Penggunaan bahasa nasional menyatukan percakapan lintas daerah: (5) mengarahkan obrolan ke bahasa Indonesia agar seluruh rekan ikut aktif > (4) menerjemahkan membantu namun kurang alami dibanding bicara bahasa nasional > (3) mengajak topik lain memecah kelompok > (2) membiarkan saja membuat dua rekan terasing > (1) melanjutkan bahasa daerah mengabaikan inklusi. Cara cepat: gunakan bahasa Indonesia sebagai pemersatu.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-05",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-06",
@@ -576,8 +628,12 @@
           "score": 1
         }
       ],
-      "explanation": "Tenggang rasa terhadap tradisi warga sekitar membangun hubungan sosial harmonis di lingkungan tinggal.",
-      "reviewed": false
+      "explanation": "Tenggang rasa terhadap kegiatan adat warga ditunjukkan dengan tertib: (5) menghormati acara dengan memarkir kendaraan tertib > (4) berbincang ramah soal jalur juga baik untuk koordinasi > (3) parkir di luar tanpa sapa kurang hangat > (2) menanyakan izin terkesan kaku dan konfrontatif > (1) memprotes depan tamu merusak hubungan sosial. Cara cepat: tunjukkan empati dan jaga ketertiban bersama.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-06",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-07",
@@ -617,8 +673,12 @@
           "score": 1
         }
       ],
-      "explanation": "Adaptasi lintas generasi memadukan efisiensi komunikasi modern dan penghormatan budaya tatap muka.",
-      "reviewed": false
+      "explanation": "Gaya komunikasi lintas generasi disesuaikan menurut urgensi: (5) memakai tatap muka untuk hal penting dan pesan singkat untuk hal rutin > (4) menyesuaikan selera rekan fleksibel namun aturan berbasis kepentingan lebih jelas > (3) menyapa sebelum kirim pesan baru sopan santun dasar > (2) memakai cara sendiri mengabaikan kenyamanan rekan > (1) memaksa senior ikut pola muda tidak bijak. Cara cepat: padukan kedua saluran sesuai jenis urusan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-07",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-08",
@@ -658,8 +718,12 @@
           "score": 1
         }
       ],
-      "explanation": "Mempelajari makna budaya nusantara menumbuhkan kebanggaan serta penghormatan terhadap keragaman.",
-      "reviewed": false
+      "explanation": "Kegiatan budaya diikuti dengan rasa ingin tahu dan penghormatan: (5) mempelajari makna motif daerah agar penghormatan budaya tumbuh > (4) mengenakan busana sendiri rapi namun belum memperluas wawasan > (3) mengusulkan panduan membantu namun belum aktif memahami > (2) memakai batik seragam sekadar aman > (1) menganggap seremonial saja abai nilai kebinekaan. Cara cepat: pahami makna budaya sebelum mengenakannya.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-08",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-09",
@@ -699,8 +763,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepedulian sosial saat rekan berduka mempererat rasa kekeluargaan di lingkungan kerja.",
-      "reviewed": false
+      "explanation": "Empati kepada rekan lintas unit mempererat solidaritas: (5) menyampaikan belasungkawa langsung dan ikut iuran duka bersama sejawat > (4) mengirim doa lewat pesan pribadi sudah tulus > (3) menulis di grup umum kurang personal > (2) menitip salam berjarak > (1) bersikap biasa karena jarang berinteraksi kurang berempati. Cara cepat: beri simpati nyata walau beda bidang.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-09",
+      "conceptId": "sb-harmoni-lingkungan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-10",
@@ -740,8 +808,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepekaan terhadap kebutuhan konsumsi peserta mencerminkan pelayanan sosial yang inklusif.",
-      "reviewed": false
+      "explanation": "Konsumsi acara beragam wajib transparan bagi semua peserta: (5) memberi label jelas bahan halal maupun nabati > (4) mencantumkan kolom pantangan baik sebagai pendataan awal > (3) memilih menu mayoritas bisa mengabaikan minoritas > (2) menyuruh peserta mengurus sendiri merepotkan > (1) menyeragamkan demi anggaran tidak inklusif. Cara cepat: sediakan info label jelas untuk tiap kebutuhan diet.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-10",
+      "conceptId": "sb-agama-toleransi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-11",
@@ -781,8 +853,12 @@
           "score": 1
         }
       ],
-      "explanation": "Musyawarah terbuka dan netral menghasilkan kesepakatan adil yang menjaga kerukunan antarwarga.",
-      "reviewed": false
+      "explanation": "Sengketa fasilitas dua dusun diselesaikan lewat musyawarah adil: (5) mempertemukan wakil dua dusun dan sesepuh menyusun jadwal giliran adil > (4) menyimak keluhan dulu baik namun belum mengeksekusi jadwal > (3) menyarankan kades kurang turun tangan > (2) menutup lapangan menunda masalah > (1) memihak dusun terdekat tidak adil. Cara cepat: libatkan perwakilan semua pihak dan tokoh adat.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-11",
+      "conceptId": "sb-harmoni-lingkungan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-12",
@@ -822,8 +898,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kesempatan setara berdasar kompetensi dan keselamatan kerja menolak stereotip berbasis gender.",
-      "reviewed": false
+      "explanation": "Kesempatan tugas lapangan diberikan objektif tanpa bias gender: (5) menegaskan seleksi berbasis keahlian dilengkapi standar keselamatan > (4) menyatakan bebas bias gender baik namun aspek keselamatan melengkapi > (3) menanyakan ulang ke ketua membuka ruang keraguan > (2) memindahkan ke posko berdasar asumsi gender > (1) menyetujui pengecualian jelas diskriminatif. Cara cepat: ukur kompetensi dan lengkapi proteksi keselamatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-12",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-13",
@@ -863,8 +943,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menggeser prasangka menjadi aksi gotong royong meredakan gesekan sosial secara konstruktif.",
-      "reviewed": false
+      "explanation": "Stigma terhadap pendatang dihentikan dengan fakta dan kebersamaan: (5) menelusuri fakta bersama dan mengusulkan kerja bakti terbuka > (4) menulis pengingat halus baik tapi belum mengajak aksi pemersatu > (3) menghubungi RT saja kurang menyelesaikan prasangka warga > (2) diam membiarkan pesan salah menguat > (1) mendukung stigma memperdalam perpecahan. Cara cepat: cek fakta lalu bangun kebersamaan nyata.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-13",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-14",
@@ -904,8 +988,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menghargai nilai sejarah lokal melalui dialog menghasilkan penataan ruang yang didukung masyarakat.",
-      "reviewed": false
+      "explanation": "Penataan fisik kantor perlu mempertimbangkan nilai sosial lingkungan: (5) menggelar dialog warga dan mempertahankan pohon tua dalam desain taman > (4) menyampaikan aspirasi baik namun belum mengawal perubahan desain > (3) menanam pengganti belum menjawab nilai sejarah pohon > (2) berlindung di balik gambar kerja kaku > (1) melanjutkan pemotongan memicu penolakan warga. Cara cepat: dengarkan warga dan cari desain ramah lingkungan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-14",
+      "conceptId": "sb-harmoni-lingkungan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-15",
@@ -945,8 +1033,12 @@
           "score": 1
         }
       ],
-      "explanation": "Penataan aksesibilitas ruang kerja mendukung kemandirian dan kesetaraan rekan penyandang disabilitas.",
-      "reviewed": false
+      "explanation": "Ruang kerja inklusif memudahkan kemandirian rekan disabilitas: (5) menata ulang jalur ruang agar kursi roda leluasa melintas > (4) menanyakan kebutuhan meja sangat sopan dan tepat > (3) menawarkan dorong kursi membantu namun belum memperbaiki ruang > (2) memindah ke lantai dasar memisahkan rekan dari tim > (1) membiarkan tata ruang mengabaikan aksesibilitas. Cara cepat: pastikan akses mandiri dan inklusif di tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-15",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-sb-16",
@@ -986,8 +1078,12 @@
           "score": 1
         }
       ],
-      "explanation": "Empati dan aksi gotong royong cepat memperkuat kepedulian sosial aparatur terhadap masyarakat.",
-      "reviewed": false
+      "explanation": "Kepedulian bencana terwujud lewat bantuan nyata dan koordinasi: (5) menyumbang pangan sekaligus membantu menata alur distribusi > (4) berdonasi dan menyebar info resmi baik namun belum terlibat langsung > (3) menitip pakaian menunggu Senin lebih lambat > (2) mengirim doa saja tanpa bantuan > (1) menyerahkan penuh pada badan bencana pasif. Cara cepat: beri bantuan cepat dan dukung koordinasi distribusi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-sb-16",
+      "conceptId": "sb-harmoni-lingkungan",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

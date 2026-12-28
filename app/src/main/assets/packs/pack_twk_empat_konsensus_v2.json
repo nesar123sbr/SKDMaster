@@ -43,8 +43,15 @@
           "score": 0
         }
       ],
-      "explanation": "Sila pertama menumbuhkan sikap saling menghormati kebebasan menjalankan ibadah tanpa pemaksaan.",
-      "reviewed": false
+      "explanation": "Sila pertama menumbuhkan sikap saling menghormati kebebasan menjalankan ibadah tanpa pemaksaan. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-01",
+      "conceptId": "ek-pancasila-sila",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Ketuhanan Yang Maha Esa",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-02",
@@ -84,8 +91,15 @@
           "score": 0
         }
       ],
-      "explanation": "Sila kedua menempatkan martabat manusia secara setara dan menolak segala bentuk perlakuan sewenang-wenang.",
-      "reviewed": false
+      "explanation": "Sila kedua menempatkan martabat manusia secara setara dan menolak segala bentuk perlakuan sewenang-wenang. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-02",
+      "conceptId": "ek-pancasila-ideologi",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Kemanusiaan yang Adil dan Beradab",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-03",
@@ -125,8 +139,15 @@
           "score": 0
         }
       ],
-      "explanation": "Sila ketiga mengikat keberagaman Indonesia dalam persatuan dan kesediaan mendahulukan kepentingan bangsa.",
-      "reviewed": false
+      "explanation": "Sila ketiga mengikat keberagaman Indonesia dalam persatuan dan kesediaan mendahulukan kepentingan bangsa. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-03",
+      "conceptId": "ek-pancasila-ideologi",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Persatuan Indonesia",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-04",
@@ -166,8 +187,15 @@
           "score": 0
         }
       ],
-      "explanation": "Demokrasi Pancasila menjunjung musyawarah serta kedewasaan menghormati dan menjalankan keputusan bersama.",
-      "reviewed": false
+      "explanation": "Demokrasi Pancasila menjunjung musyawarah serta kedewasaan menghormati dan menjalankan keputusan bersama. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-04",
+      "conceptId": "ek-pancasila-sila",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-05",
@@ -207,8 +235,15 @@
           "score": 0
         }
       ],
-      "explanation": "Sila kelima menuntut keadilan proporsional, keseimbangan hak-kewajiban, hemat, dan menghargai karya sesama.",
-      "reviewed": false
+      "explanation": "Sila kelima menuntut keadilan proporsional, keseimbangan hak-kewajiban, hemat, dan menghargai karya sesama. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-05",
+      "conceptId": "ek-pancasila-ideologi",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-06",
@@ -248,8 +283,12 @@
           "score": 0
         }
       ],
-      "explanation": "Sebagai ideologi terbuka, nilai dasar Pancasila bersifat tetap sementara nilai instrumental dan praksisnya adaptif.",
-      "reviewed": false
+      "explanation": "Sebagai ideologi terbuka, nilai dasar Pancasila bersifat tetap sementara nilai instrumental dan praksisnya adaptif. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-06",
+      "conceptId": "ek-pancasila-ideologi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-07",
@@ -289,8 +328,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pancasila menjadi tolok ukur tertinggi agar seluruh produk hukum nasional maupun daerah selaras dengan cita bangsa.",
-      "reviewed": false
+      "explanation": "Pancasila menjadi tolok ukur tertinggi agar seluruh produk hukum nasional maupun daerah selaras dengan cita bangsa. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-07",
+      "conceptId": "ek-pancasila-ideologi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-08",
@@ -330,8 +373,12 @@
           "score": 0
         }
       ],
-      "explanation": "Konstitusi mengatur pembagian serta pembatasan kekuasaan negara dan menjadi pelindung hak-hak dasar warga.",
-      "reviewed": false
+      "explanation": "Konstitusi mengatur pembagian serta pembatasan kekuasaan negara dan menjadi pelindung hak-hak dasar warga. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-08",
+      "conceptId": "ek-uud-konstitusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-09",
@@ -371,8 +418,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pembukaan UUD 1945 menegaskan kemerdekaan adalah hak segala bangsa karena penjajahan melanggar perikemanusiaan dan perikeadilan.",
-      "reviewed": false
+      "explanation": "Pembukaan UUD 1945 menegaskan kemerdekaan adalah hak segala bangsa karena penjajahan melanggar perikemanusiaan dan perikeadilan. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-09",
+      "conceptId": "ek-uud-konstitusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-10",
@@ -412,8 +463,12 @@
           "score": 0
         }
       ],
-      "explanation": "Mekanisme checks and balances menjaga keseimbangan cabang eksekutif, legislatif, dan yudikatif agar tidak sewenang-wenang.",
-      "reviewed": false
+      "explanation": "Mekanisme checks and balances menjaga keseimbangan cabang eksekutif, legislatif, dan yudikatif agar tidak sewenang-wenang. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-10",
+      "conceptId": "ek-uud-konstitusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-11",
@@ -453,8 +508,15 @@
           "score": 0
         }
       ],
-      "explanation": "Negara hukum menjunjung supremasi hukum, persamaan di hadapan hukum, dan peradilan yang merdeka.",
-      "reviewed": false
+      "explanation": "Negara hukum menjunjung supremasi hukum, persamaan di hadapan hukum, dan peradilan yang merdeka. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-11",
+      "conceptId": "ek-uud-konstitusi",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 1 ayat (3)",
+      "sourceQuote": "Negara Indonesia adalah negara hukum.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-12",
@@ -494,8 +556,15 @@
           "score": 0
         }
       ],
-      "explanation": "Kedaulatan rakyat dijalankan secara demokratis dan tertib berdasarkan aturan konstitusi (demokrasi konstitusional).",
-      "reviewed": false
+      "explanation": "Kedaulatan rakyat dijalankan secara demokratis dan tertib berdasarkan aturan konstitusi (demokrasi konstitusional). Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-12",
+      "conceptId": "ek-uud-konstitusi",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 1 ayat (2)",
+      "sourceQuote": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-13",
@@ -535,8 +604,12 @@
           "score": 0
         }
       ],
-      "explanation": "Otonomi daerah dalam NKRI memperdekat layanan dan pembangunan sesuai kekhasan lokal dalam satu negara kesatuan.",
-      "reviewed": false
+      "explanation": "Otonomi daerah dalam NKRI memperdekat layanan dan pembangunan sesuai kekhasan lokal dalam satu negara kesatuan. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-13",
+      "conceptId": "ek-nkri-otonomi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-14",
@@ -576,8 +649,15 @@
           "score": 0
         }
       ],
-      "explanation": "NKRI menjaga soliditas bangsa kepulauan sekaligus tetap memberi ruang otonomi daerah yang selaras.",
-      "reviewed": false
+      "explanation": "NKRI menjaga soliditas bangsa kepulauan sekaligus tetap memberi ruang otonomi daerah yang selaras. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-14",
+      "conceptId": "ek-nkri-otonomi",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 1 ayat (1)",
+      "sourceQuote": "Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-15",
@@ -617,8 +697,15 @@
           "score": 0
         }
       ],
-      "explanation": "Bhinneka Tunggal Ika menghormati keunikan setiap unsur bangsa sambil merajut persatuan Indonesia.",
-      "reviewed": false
+      "explanation": "Bhinneka Tunggal Ika menghormati keunikan setiap unsur bangsa sambil merajut persatuan Indonesia. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-15",
+      "conceptId": "ek-bhinneka",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 36A",
+      "sourceQuote": "Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-ek-16",
@@ -658,8 +745,12 @@
           "score": 0
         }
       ],
-      "explanation": "Lingkungan kerja inklusif dan meritokratis mengubah keberagaman menjadi kekuatan kolaborasi organisasi.",
-      "reviewed": false
+      "explanation": "Lingkungan kerja inklusif dan meritokratis mengubah keberagaman menjadi kekuatan kolaborasi organisasi. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-16",
+      "conceptId": "ek-bhinneka",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-17",
@@ -699,8 +790,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kelima sila bersifat utuh dan hierarkis-piramidal, saling menjiwai sehingga tidak dapat dipisahkan sebagian.",
-      "reviewed": false
+      "explanation": "Kelima sila bersifat utuh dan hierarkis-piramidal, saling menjiwai sehingga tidak dapat dipisahkan sebagian. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-17",
+      "conceptId": "ek-pancasila-sila",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-18",
@@ -740,8 +835,12 @@
           "score": 0
         }
       ],
-      "explanation": "Hak asasi setiap warga negara berjalan beriringan dengan kewajiban menghormati hak orang lain dan ketertiban hukum.",
-      "reviewed": false
+      "explanation": "Hak asasi setiap warga negara berjalan beriringan dengan kewajiban menghormati hak orang lain dan ketertiban hukum. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-18",
+      "conceptId": "ek-uud-konstitusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-19",
@@ -781,8 +880,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pembukaan UUD 1945 Alinea IV menetapkan mencerdaskan kehidupan bangsa sebagai salah satu tujuan utama negara.",
-      "reviewed": false
+      "explanation": "Pembukaan UUD 1945 Alinea IV menetapkan mencerdaskan kehidupan bangsa sebagai salah satu tujuan utama negara. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-19",
+      "conceptId": "ek-uud-konstitusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-20",
@@ -822,8 +925,12 @@
           "score": 0
         }
       ],
-      "explanation": "Politik luar negeri bebas aktif Indonesia berlandaskan amanat ikut menjaga perdamaian abadi dan keadilan sosial dunia.",
-      "reviewed": false
+      "explanation": "Politik luar negeri bebas aktif Indonesia berlandaskan amanat ikut menjaga perdamaian abadi dan keadilan sosial dunia. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-20",
+      "conceptId": "ek-pancasila-sila",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-21",
@@ -863,8 +970,12 @@
           "score": 0
         }
       ],
-      "explanation": "Demokrasi ekonomi berasas kekeluargaan mendorong kesejahteraan merata dan mencegah ketimpangan ekstrem.",
-      "reviewed": false
+      "explanation": "Demokrasi ekonomi berasas kekeluargaan mendorong kesejahteraan merata dan mencegah ketimpangan ekstrem. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-21",
+      "conceptId": "ek-pancasila-sila",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-ek-22",
@@ -904,12 +1015,15 @@
           "score": 0
         }
       ],
-      "explanation": "Keempat konsensus saling melengkapi menjadi fondasi ideologis, konstitusional, struktural, dan kultural Indonesia.",
+      "explanation": "Keempat konsensus saling melengkapi menjadi fondasi ideologis, konstitusional, struktural, dan kultural Indonesia. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
       "reviewed": false,
       "sourceFile": "uud_1945_ringkasan.md",
       "sourceRef": "UUD 1945 Pasal 36A",
       "sourceQuote": "Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.",
-      "verificationLevel": "OFFICIAL_SOURCE"
+      "verificationLevel": "OFFICIAL_SOURCE",
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-ek-22",
+      "conceptId": "ek-pancasila-ideologi"
     }
   ]
 }

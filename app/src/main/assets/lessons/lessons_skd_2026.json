@@ -11,27 +11,79 @@
       "orderIndex": 1,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Hakikat Nasionalisme Indonesia", "level": 2},
-        {"type": "paragraph", "text": "Nasionalisme Indonesia berlandaskan Pancasila dan bersifat kewarganegaraan (civic nationalism): mencintai tanah air, mengutamakan persatuan lintas suku dan agama, serta tetap menghormati martabat bangsa lain."},
-        {"type": "bullets", "items": [
-          "Menjaga persatuan lintas suku, agama, bahasa, dan wilayah kepulauan (Wawasan Nusantara).",
-          "Mendukung produk dan karya anak bangsa yang bermutu demi kemandirian ekonomi.",
-          "Menolak chauvinisme (merendahkan bangsa lain), etnosentrisme (menganggap suku sendiri paling unggul), dan primordialisme sempit."
-        ]},
-        {"type": "table", "headers": ["Aspek", "Nasionalisme Sehat", "Chauvinisme / Primordialisme"], "rows": [
-          ["Pandangan ke dalam", "Inklusif, setara lintas daerah", "Mengutamakan golongan sendiri"],
-          ["Pandangan ke luar", "Terbuka & saling menghormati", "Merendahkan bangsa lain"]
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Baca kasus: ASN ditempatkan di luar provinsi asalnya dan diminta membantu warga lokal yang bahasanya berbeda.",
-          "Langkah 2 — Eliminasi opsi ekstrem: buang pilihan yang memprioritaskan warga sedaerah atau memaksakan budaya asal.",
-          "Langkah 3 — Pilih sikap pemersatu: melayani seluruh warga setara dalam bahasa persatuan sambil menghormati adat setempat."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Nasionalisme Sempit", "body": "Opsi yang berbunyi 'menolak seluruh budaya dan ilmu pengetahuan asing' sering menjebak. Nasionalisme Indonesia terbuka pada kemajuan ilmu global sambil menyaringnya dengan nilai Pancasila."},
-        {"type": "callout", "kind": "TIPS", "title": "Pola Jawaban TWK Nasionalisme", "body": "Cari kata kunci: persatuan NKRI, kepentingan umum di atas golongan, kesetaraan warga, dan pelestarian kekayaan bangsa."},
-        {"type": "example", "templateId": "twk-nas-gen-01", "title": "Contoh Dinamis Nasionalisme"},
-        {"type": "quiz", "subCategory": "NASIONALISME", "count": 3, "title": "Mini-Kuis Nasionalisme"}
+        {
+          "type": "heading",
+          "text": "Hakikat Nasionalisme Indonesia",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Nasionalisme Indonesia berlandaskan Pancasila dan bersifat kewarganegaraan (civic nationalism): mencintai tanah air, mengutamakan persatuan lintas suku dan agama, serta tetap menghormati martabat bangsa lain."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Menjaga persatuan lintas suku, agama, bahasa, dan wilayah kepulauan (Wawasan Nusantara).",
+            "Mendukung produk dan karya anak bangsa yang bermutu demi kemandirian ekonomi.",
+            "Menolak chauvinisme (merendahkan bangsa lain), etnosentrisme (menganggap suku sendiri paling unggul), dan primordialisme sempit."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Aspek",
+            "Nasionalisme Sehat",
+            "Chauvinisme / Primordialisme"
+          ],
+          "rows": [
+            [
+              "Pandangan ke dalam",
+              "Inklusif, setara lintas daerah",
+              "Mengutamakan golongan sendiri"
+            ],
+            [
+              "Pandangan ke luar",
+              "Terbuka & saling menghormati",
+              "Merendahkan bangsa lain"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Baca kasus: ASN ditempatkan di luar provinsi asalnya dan diminta membantu warga lokal yang bahasanya berbeda.",
+            "Langkah 2 — Eliminasi opsi ekstrem: buang pilihan yang memprioritaskan warga sedaerah atau memaksakan budaya asal.",
+            "Langkah 3 — Pilih sikap pemersatu: melayani seluruh warga setara dalam bahasa persatuan sambil menghormati adat setempat."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Nasionalisme Sempit",
+          "body": "Opsi yang berbunyi 'menolak seluruh budaya dan ilmu pengetahuan asing' sering menjebak. Nasionalisme Indonesia terbuka pada kemajuan ilmu global sambil menyaringnya dengan nilai Pancasila."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TWK Nasionalisme",
+          "body": "Saring opsi dalam 3 langkah: (1) utamakan persatuan NKRI dan kepentingan umum di atas kelompok, (2) pilih sikap terbuka pada kemajuan tanpa kehilangan jati diri bangsa, (3) eliminasi pilihan yang condong ke chauvinisme, separatisme, atau menutup diri total. Sumber acuan: KepmenPANRB 674/2026, Pembukaan UUD NRI 1945, dan UU 24/2009."
+        },
+        {
+          "type": "example",
+          "templateId": "twk-nas-gen-01",
+          "title": "Contoh Dinamis Nasionalisme"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "NASIONALISME",
+          "count": 3,
+          "title": "Mini-Kuis Nasionalisme"
+        }
       ]
     },
     {
@@ -43,23 +95,65 @@
       "orderIndex": 2,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Makna & Pilar Integritas ASN", "level": 2},
-        {"type": "paragraph", "text": "Integritas adalah keutuhan antara hati nurani, ucapan, kepatuhan aturan, dan tindakan nyata bahkan ketika tidak ada pengawasan. KPK merumuskan sembilan nilai integritas: jujur, disiplin, tanggung jawab, mandiri, kerja keras, sederhana, berani, peduli, dan adil."},
-        {"type": "bullets", "items": [
-          "Menolak suap, pemerasan, pungutan liar, serta melaporkan gratifikasi yang terkait jabatan.",
-          "Mengungkapkan benturan kepentingan secara terbuka dan menarik diri dari proses penilaian keluarga/kerabat.",
-          "Menyajikan data keuangan, kuitansi perjalanan dinas, dan laporan evaluasi sesuai fakta riil."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Identifikasi dilema: kerabat mendaftar seleksi beasiswa dan Anda menjadi anggota tim penilai.",
-          "Langkah 2 — Uji risiko konflik kepentingan: tetap menilai meski merasa objektif tetap mencederai keadilan prosedural.",
-          "Langkah 3 — Ambil tindakan berintegritas: laporkan hubungan keluarga secara resmi dan minta dialihkan dari penilaian peserta tersebut."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Gratifikasi & 'Uang Terima Kasih'", "body": "Pemberian rekanan setelah proyek selesai atau bingkisan yang dikirim ke rumah tetap berisiko gratifikasi meski tidak diminta. Jangan diterima atau sekadar dibagikan ke rekan; tolak sopan atau laporkan ke unit pengendali gratifikasi."},
-        {"type": "callout", "kind": "INGAT", "title": "Beda Suap vs Pemerasan", "body": "Suap melibatkan kesepakatan timbal balik terlarang dua pihak, sedangkan pemerasan mengandung unsur paksaan dari pejabat kepada warga."},
-        {"type": "example", "templateId": "twk-int-gen-01", "title": "Contoh Dinamis Integritas"},
-        {"type": "quiz", "subCategory": "INTEGRITAS", "count": 3, "title": "Mini-Kuis Integritas"}
+        {
+          "type": "heading",
+          "text": "Makna & Pilar Integritas ASN",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Integritas adalah keutuhan antara hati nurani, ucapan, kepatuhan aturan, dan tindakan nyata bahkan ketika tidak ada pengawasan. KPK merumuskan sembilan nilai integritas: jujur, disiplin, tanggung jawab, mandiri, kerja keras, sederhana, berani, peduli, dan adil."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Menolak suap, pemerasan, pungutan liar, serta melaporkan gratifikasi yang terkait jabatan.",
+            "Mengungkapkan benturan kepentingan secara terbuka dan menarik diri dari proses penilaian keluarga/kerabat.",
+            "Menyajikan data keuangan, kuitansi perjalanan dinas, dan laporan evaluasi sesuai fakta riil."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Identifikasi dilema: kerabat mendaftar seleksi beasiswa dan Anda menjadi anggota tim penilai.",
+            "Langkah 2 — Uji risiko konflik kepentingan: tetap menilai meski merasa objektif tetap mencederai keadilan prosedural.",
+            "Langkah 3 — Ambil tindakan berintegritas: laporkan hubungan keluarga secara resmi dan minta dialihkan dari penilaian peserta tersebut."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Gratifikasi & 'Uang Terima Kasih'",
+          "body": "Pemberian rekanan setelah proyek selesai atau bingkisan yang dikirim ke rumah tetap berisiko gratifikasi meski tidak diminta. Jangan diterima atau sekadar dibagikan ke rekan; tolak sopan atau laporkan ke unit pengendali gratifikasi."
+        },
+        {
+          "type": "callout",
+          "kind": "INGAT",
+          "title": "Beda Suap vs Pemerasan",
+          "body": "Suap melibatkan kesepakatan timbal balik terlarang dua pihak, sedangkan pemerasan mengandung unsur paksaan dari pejabat kepada warga."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TWK Integritas",
+          "body": "Tanyakan: apakah tindakan ini transparan, taat prosedur, dan bebas konflik kepentingan? Jika ada pemberian terkait jabatan, langsung tolak sopan atau laporkan lewat mekanisme pengendalian gratifikasi — jangan sekadar dibagi ke rekan. Sumber acuan: KepmenPANRB 674/2026 dan UU 20/2023 (Pasal 3 ayat 2 huruf b: Akuntabel; Pasal 4 ayat 1: Kode Etik)."
+        },
+        {
+          "type": "example",
+          "templateId": "twk-int-gen-01",
+          "title": "Contoh Dinamis Integritas"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "INTEGRITAS",
+          "count": 3,
+          "title": "Mini-Kuis Integritas"
+        }
       ]
     },
     {
@@ -71,25 +165,67 @@
       "orderIndex": 3,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Lima Nilai Dasar Bela Negara", "level": 2},
-        {"type": "paragraph", "text": "Bela negara bukan semata mengangkat senjata, melainkan sikap dan perilaku setiap warga negara untuk menjaga kedaulatan, keutuhan wilayah, dan keselamatan bangsa dari ancaman militer maupun nonmiliter (siber, hoaks, korupsi, narkoba, krisis pangan)."},
-        {"type": "bullets", "items": [
-          "Cinta Tanah Air: menjaga lingkungan, mencintai karya bangsa, menjaga nama baik Indonesia.",
-          "Sadar Berbangsa dan Bernegara: taat hukum, jujur membayar pajak, menjalankan hak dan kewajiban.",
-          "Setia pada Pancasila sebagai Ideologi Negara: mengamalkan nilai Pancasila dalam kehidupan bersama.",
-          "Rela Berkorban untuk Bangsa dan Negara: mendahulukan kepentingan umum dan siap membantu saat darurat.",
-          "Kemampuan Awal Bela Negara: menjaga kesehatan jasmani-rohani, disiplin, dan terus meningkatkan kompetensi profesi."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Kenali profesi atau konteks soal: misalnya seorang pegawai menghadapi gelombang hoaks pemecah belah.",
-          "Langkah 2 — Petakan jenis ancamannya: ancaman nonmiliter di bidang informasi dan persatuan sosial.",
-          "Langkah 3 — Pilih aksi bela negara konkret: verifikasi data dari sumber resmi, hentikan penyebaran hoaks, dan sebarkan literasi sehat."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Mengira Bela Negara Hanya Urusan Militer", "body": "Waspadai opsi yang menyatakan warga sipil tidak berperan dalam pertahanan. Berdasarkan UUD 1945 Pasal 30 ayat (2) dan UU 23/2019 (PSDN), TNI adalah komponen utama pertahanan negara, Polri bertugas menjaga keamanan dan ketertiban masyarakat, serta warga negara berperan sebagai komponen cadangan dan pendukung sesuai profesinya."},
-        {"type": "callout", "kind": "INGAT", "title": "Kata Kunci Tiap Nilai", "body": "Pajak & hukum → Sadar Berbangsa; Kesehatan & kompetensi → Kemampuan Awal; Lingkungan & produk lokal → Cinta Tanah Air."},
-        {"type": "example", "templateId": "twk-bn-gen-01", "title": "Contoh Dinamis Bela Negara"},
-        {"type": "quiz", "subCategory": "BELA_NEGARA", "count": 3, "title": "Mini-Kuis Bela Negara"}
+        {
+          "type": "heading",
+          "text": "Lima Nilai Dasar Bela Negara",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Bela negara bukan semata mengangkat senjata, melainkan sikap dan perilaku setiap warga negara untuk menjaga kedaulatan, keutuhan wilayah, dan keselamatan bangsa dari ancaman militer maupun nonmiliter (siber, hoaks, korupsi, narkoba, krisis pangan)."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Cinta Tanah Air: menjaga lingkungan, mencintai karya bangsa, menjaga nama baik Indonesia.",
+            "Sadar Berbangsa dan Bernegara: taat hukum, jujur membayar pajak, menjalankan hak dan kewajiban.",
+            "Setia pada Pancasila sebagai Ideologi Negara: mengamalkan nilai Pancasila dalam kehidupan bersama.",
+            "Rela Berkorban untuk Bangsa dan Negara: mendahulukan kepentingan umum dan siap membantu saat darurat.",
+            "Kemampuan Awal Bela Negara: menjaga kesehatan jasmani-rohani, disiplin, dan terus meningkatkan kompetensi profesi."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Kenali profesi atau konteks soal: misalnya seorang pegawai menghadapi gelombang hoaks pemecah belah.",
+            "Langkah 2 — Petakan jenis ancamannya: ancaman nonmiliter di bidang informasi dan persatuan sosial.",
+            "Langkah 3 — Pilih aksi bela negara konkret: verifikasi data dari sumber resmi, hentikan penyebaran hoaks, dan sebarkan literasi sehat."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Mengira Bela Negara Hanya Urusan Militer",
+          "body": "Waspadai opsi yang menyatakan warga sipil tidak berperan dalam pertahanan. Berdasarkan UUD 1945 Pasal 30 ayat (2) dan UU 23/2019 (PSDN), TNI adalah komponen utama pertahanan negara, Polri bertugas menjaga keamanan dan ketertiban masyarakat, serta warga negara berperan sebagai komponen cadangan dan pendukung sesuai profesinya."
+        },
+        {
+          "type": "callout",
+          "kind": "INGAT",
+          "title": "Kata Kunci Tiap Nilai",
+          "body": "Pajak & hukum → Sadar Berbangsa; Kesehatan & kompetensi → Kemampuan Awal; Lingkungan & produk lokal → Cinta Tanah Air."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TWK Bela Negara",
+          "body": "Cocokkan kasus ke 5 nilai dasar UU 23/2019 Pasal 7 ayat (3) (cinta tanah air, sadar berbangsa & bernegara, setia pada Pancasila, rela berkorban, kemampuan awal bela negara). Ingat: ancaman nonmiliter seperti siber dan hoaks tetap termasuk bela negara. Sumber acuan: UUD NRI 1945 Pasal 27 ayat (3) & Pasal 30 ayat (1)–(2), serta UU 23/2019 (PSDN) Pasal 1, 4, dan 7 ayat (3)."
+        },
+        {
+          "type": "example",
+          "templateId": "twk-bn-gen-01",
+          "title": "Contoh Dinamis Bela Negara"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "BELA_NEGARA",
+          "count": 3,
+          "title": "Mini-Kuis Bela Negara"
+        }
       ]
     },
     {
@@ -101,24 +237,82 @@
       "orderIndex": 4,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Kedudukan Empat Konsensus Dasar", "level": 2},
-        {"type": "paragraph", "text": "Keempat konsensus dasar saling mengikat: Pancasila menjadi dasar ideologi dan sumber segala sumber hukum, UUD 1945 menjadi konstitusi pembatas kekuasaan dan pelindung hak warga, NKRI menjadi bentuk negara kesatuan berotonomi daerah, dan Bhinneka Tunggal Ika menjadi semboyan persatuan dalam keragaman."},
-        {"type": "table", "headers": ["Konsensus", "Fungsi Utama dalam Bernegara"], "rows": [
-          ["Pancasila", "Ideologi terbuka & sumber segala sumber hukum"],
-          ["UUD 1945", "Hukum dasar tertinggi, checks and balances, hak warga"],
-          ["NKRI", "Negara kesatuan dengan otonomi daerah selaras"],
-          ["Bhinneka Tunggal Ika", "Merawat keragaman tanpa penyeragaman paksa"]
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah (Membedakan Sila 2 vs Sila 5)", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Perhatikan fokus tindakan: apakah menyangkut martabat/HAM/kemanusiaan individu atau keadilan sosial/pemerataan/keseimbangan hak-kewajiban?",
-          "Langkah 2 — Jika fokusnya empati bencana, anti-diskriminasi derajat manusia, dan membela korban sewenang-wenang → Sila ke-2.",
-          "Langkah 3 — Jika fokusnya pemerataan akses, koperasi/ekonomi adil, hemat, dan menghargai karya orang lain → Sila ke-5."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Otonomi Daerah vs Negara Serikat", "body": "Otonomi daerah dalam NKRI bukan berarti daerah boleh membuat aturan yang bertentangan dengan hukum nasional atau memisahkan diri; kewenangan tetap dalam satu negara kesatuan."},
-        {"type": "callout", "kind": "INGAT", "title": "Empat Tujuan Negara (Pembukaan UUD 1945 Alinea IV)", "body": "Melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia."},
-        {"type": "example", "templateId": "twk-ek-gen-01", "title": "Contoh Dinamis Empat Konsensus"},
-        {"type": "quiz", "subCategory": "EMPAT_KONSENSUS", "count": 3, "title": "Mini-Kuis Empat Konsensus"}
+        {
+          "type": "heading",
+          "text": "Kedudukan Empat Konsensus Dasar",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Keempat konsensus dasar saling mengikat: Pancasila menjadi dasar ideologi dan sumber segala sumber hukum, UUD 1945 menjadi konstitusi pembatas kekuasaan dan pelindung hak warga, NKRI menjadi bentuk negara kesatuan berotonomi daerah, dan Bhinneka Tunggal Ika menjadi semboyan persatuan dalam keragaman."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Konsensus",
+            "Fungsi Utama dalam Bernegara"
+          ],
+          "rows": [
+            [
+              "Pancasila",
+              "Ideologi terbuka & sumber segala sumber hukum"
+            ],
+            [
+              "UUD 1945",
+              "Hukum dasar tertinggi, checks and balances, hak warga"
+            ],
+            [
+              "NKRI",
+              "Negara kesatuan dengan otonomi daerah selaras"
+            ],
+            [
+              "Bhinneka Tunggal Ika",
+              "Merawat keragaman tanpa penyeragaman paksa"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah (Membedakan Sila 2 vs Sila 5)",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Perhatikan fokus tindakan: apakah menyangkut martabat/HAM/kemanusiaan individu atau keadilan sosial/pemerataan/keseimbangan hak-kewajiban?",
+            "Langkah 2 — Jika fokusnya empati bencana, anti-diskriminasi derajat manusia, dan membela korban sewenang-wenang → Sila ke-2.",
+            "Langkah 3 — Jika fokusnya pemerataan akses, koperasi/ekonomi adil, hemat, dan menghargai karya orang lain → Sila ke-5."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Otonomi Daerah vs Negara Serikat",
+          "body": "Otonomi daerah dalam NKRI bukan berarti daerah boleh membuat aturan yang bertentangan dengan hukum nasional atau memisahkan diri; kewenangan tetap dalam satu negara kesatuan."
+        },
+        {
+          "type": "callout",
+          "kind": "INGAT",
+          "title": "Empat Tujuan Negara (Pembukaan UUD 1945 Alinea IV)",
+          "body": "Melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TWK Empat Konsensus",
+          "body": "Bedakan ciri khas tiap pilar: Pancasila = nilai dasar/moral (Alinea IV), UUD 1945 = aturan konstitusi (Pasal 1 ayat 1–3), NKRI = bentuk negara kesatuan (bukan serikat), Bhinneka Tunggal Ika = persatuan dalam keberagaman (Pasal 36A). Cek kesesuaian simbol perisai dengan UU 24/2009 Pasal 48 ayat (2). Sumber acuan: UUD NRI 1945, UU 24/2009 Pasal 46–48, dan KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "twk-ek-gen-01",
+          "title": "Contoh Dinamis Empat Konsensus"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "EMPAT_KONSENSUS",
+          "count": 3,
+          "title": "Mini-Kuis Empat Konsensus"
+        }
       ]
     },
     {
@@ -130,22 +324,59 @@
       "orderIndex": 5,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Kebahasaan & Pemahaman Bacaan SKD", "level": 2},
-        {"type": "paragraph", "text": "Soal Bahasa Indonesia pada TWK menguji dua ranah utama: ketepatan kaidah (kata baku KBBI, peluluhan awalan meN-, keefektifan kalimat) serta penalaran bacaan (gagasan utama, simpulan, fakta vs opini, kalimat sumbang, dan evaluasi bukti)."},
-        {"type": "bullets", "items": [
-          "Peluluhan K-T-S-P: huruf awal tunggal k, t, s, p + vokal LULUH saat bertemu meN- (memengaruhi, mengonsumsi, menerjemahkan, menyukseskan, mengoordinasikan).",
-          "Gugus konsonan TIDAK luluh (memproduksi, mengkritik, mensyukuri).",
-          "Kalimat efektif: punya Subjek dan Predikat jelas tanpa preposisi di depan Subjek, hemat kata (tanpa pleonasme), dan sejajar bentuknya."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah (Evaluasi Bacaan)", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Baca pertanyaannya lebih dulu agar langsung tahu target (ide pokok, simpulan, kalimat sumbang, atau fakta/opini).",
-          "Langkah 2 — Cek kalimat pertama dan kalimat penutup untuk ide pokok; cari konjungsi pertentangan ('namun', 'akan tetapi') untuk simpulan kunci.",
-          "Langkah 3 — Buang opsi yang terlalu ekstrem ('seluruh', 'selalu', 'tidak pernah') bila bacaan tidak menyatakannya."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Pleonasme & Konjungsi Ganda", "body": "Hindari 'para hadirin sekalian', 'agar supaya', 'demi untuk', 'sejak dari', 'meskipun ... namun', 'karena ... maka', serta subjek berpreposisi ('Dalam rapat membahas...')."},
-        {"type": "example", "templateId": "twk-bi-gen-01", "title": "Contoh Dinamis Bahasa Indonesia"},
-        {"type": "quiz", "subCategory": "BAHASA_INDONESIA", "count": 3, "title": "Mini-Kuis Bahasa Indonesia"}
+        {
+          "type": "heading",
+          "text": "Kebahasaan & Pemahaman Bacaan SKD",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Soal Bahasa Indonesia pada TWK menguji dua ranah utama: ketepatan kaidah (kata baku KBBI, peluluhan awalan meN-, keefektifan kalimat) serta penalaran bacaan (gagasan utama, simpulan, fakta vs opini, kalimat sumbang, dan evaluasi bukti)."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Peluluhan K-T-S-P: huruf awal tunggal k, t, s, p + vokal LULUH saat bertemu meN- (memengaruhi, mengonsumsi, menerjemahkan, menyukseskan, mengoordinasikan).",
+            "Gugus konsonan TIDAK luluh (memproduksi, mengkritik, mensyukuri).",
+            "Kalimat efektif: punya Subjek dan Predikat jelas tanpa preposisi di depan Subjek, hemat kata (tanpa pleonasme), dan sejajar bentuknya."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah (Evaluasi Bacaan)",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Baca pertanyaannya lebih dulu agar langsung tahu target (ide pokok, simpulan, kalimat sumbang, atau fakta/opini).",
+            "Langkah 2 — Cek kalimat pertama dan kalimat penutup untuk ide pokok; cari konjungsi pertentangan ('namun', 'akan tetapi') untuk simpulan kunci.",
+            "Langkah 3 — Buang opsi yang terlalu ekstrem ('seluruh', 'selalu', 'tidak pernah') bila bacaan tidak menyatakannya."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Pleonasme & Konjungsi Ganda",
+          "body": "Hindari 'para hadirin sekalian', 'agar supaya', 'demi untuk', 'sejak dari', 'meskipun ... namun', 'karena ... maka', serta subjek berpreposisi ('Dalam rapat membahas...')."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TWK Bahasa Indonesia",
+          "body": "Untuk gagasan utama, baca kalimat pertama dan terakhir paragraf lebih dulu; pastikan satu inti mencakup seluruh isi. Untuk kalimat efektif, cek subjek-predikat jelas, hapus kata bermakna ganda (pleonasme), dan periksa peluluhan K-T-S-P pada imbuhan meN-. Untuk ejaan, rujuk KBBI VI dan EYD V. Sumber acuan: KBBI VI & EYD V Badan Bahasa serta KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "twk-bi-gen-01",
+          "title": "Contoh Dinamis Bahasa Indonesia"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "BAHASA_INDONESIA",
+          "count": 3,
+          "title": "Mini-Kuis Bahasa Indonesia"
+        }
       ]
     },
     {
@@ -157,24 +388,61 @@
       "orderIndex": 6,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Pola Silogisme Sah (Berlaku di Semua Model)", "level": 2},
-        {"type": "paragraph", "text": "Simpulan deduktif hanya sah jika pasti benar pada SEMUA kemungkinan diagram Venn yang memenuhi premis, tanpa menambah informasi dari luar teks."},
-        {"type": "bullets", "items": [
-          "Barbara: Semua A adalah B + Semua B adalah C ⇒ Semua A adalah C.",
-          "Celarent: Semua A adalah B + Tidak ada B yang C ⇒ Tidak ada A yang C.",
-          "Darii: Semua B adalah C + Sebagian A adalah B ⇒ Sebagian A adalah C.",
-          "Ferio: Tidak ada B yang C + Sebagian A adalah B ⇒ Sebagian A bukan C.",
-          "Camestres / Baroco: Semua A adalah B + Tidak ada C yang B ⇒ Tidak ada A yang C."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Ubah premis ke diagram lingkaran: 'Semua arsiparis adalah analis' berarti lingkaran Arsiparis berada di dalam lingkaran Analis.",
-          "Langkah 2 — Tambahkan premis kedua: 'Sebagian peserta bukan analis' berarti ada titik di dalam Peserta yang pasti berada di luar Analis.",
-          "Langkah 3 — Tarik simpulan pasti: karena di luar Analis otomatis di luar Arsiparis, maka 'Sebagian peserta bukan arsiparis'."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Membalik 'Semua' & Asumsi Himpunan Tak Kosong", "body": "'Semua A adalah B' TIDAK berarti 'Semua B adalah A'. Selain itu, dari dua premis 'Semua', jangan menyimpulkan 'Sebagian' bila tidak ada pernyataan eksistensi anggota."},
-        {"type": "example", "templateId": "tiu-sil-gen-01", "title": "Contoh Dinamis Silogisme"},
-        {"type": "quiz", "subCategory": "SILOGISME", "count": 3, "title": "Mini-Kuis Silogisme"}
+        {
+          "type": "heading",
+          "text": "Pola Silogisme Sah (Berlaku di Semua Model)",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Simpulan deduktif hanya sah jika pasti benar pada SEMUA kemungkinan diagram Venn yang memenuhi premis, tanpa menambah informasi dari luar teks."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Barbara: Semua A adalah B + Semua B adalah C ⇒ Semua A adalah C.",
+            "Celarent: Semua A adalah B + Tidak ada B yang C ⇒ Tidak ada A yang C.",
+            "Darii: Semua B adalah C + Sebagian A adalah B ⇒ Sebagian A adalah C.",
+            "Ferio: Tidak ada B yang C + Sebagian A adalah B ⇒ Sebagian A bukan C.",
+            "Camestres / Baroco: Semua A adalah B + Tidak ada C yang B ⇒ Tidak ada A yang C."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Ubah premis ke diagram lingkaran: 'Semua arsiparis adalah analis' berarti lingkaran Arsiparis berada di dalam lingkaran Analis.",
+            "Langkah 2 — Tambahkan premis kedua: 'Sebagian peserta bukan analis' berarti ada titik di dalam Peserta yang pasti berada di luar Analis.",
+            "Langkah 3 — Tarik simpulan pasti: karena di luar Analis otomatis di luar Arsiparis, maka 'Sebagian peserta bukan arsiparis'."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Membalik 'Semua' & Asumsi Himpunan Tak Kosong",
+          "body": "'Semua A adalah B' TIDAK berarti 'Semua B adalah A'. Selain itu, dari dua premis 'Semua', jangan menyimpulkan 'Sebagian' bila tidak ada pernyataan eksistensi anggota."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Silogisme",
+          "body": "Coret istilah tengah yang sama pada dua premis lalu cek kuantornya: 'Semua + Semua → Semua', 'Semua + Sebagian → Sebagian', dan untuk 'Jika P → Q' gunakan kontraposisi 'Jika tidak Q → tidak P'. Hati-hati: jangan membalik 'Semua A adalah B' menjadi 'Semua B adalah A'. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-sil-gen-01",
+          "title": "Contoh Dinamis Silogisme"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "SILOGISME",
+          "count": 3,
+          "title": "Mini-Kuis Silogisme"
+        }
       ]
     },
     {
@@ -186,18 +454,57 @@
       "orderIndex": 7,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Strategi Membaca Pola Induktif", "level": 2},
-        {"type": "paragraph", "text": "Penalaran induktif menuntut Anda merumuskan aturan umum dari sekumpulan data contoh lalu memprediksi nilai berikutnya secara tepat."},
-        {"type": "callout", "kind": "RUMUS", "title": "Pola Linier & Bertingkat pada Tabel", "body": "Linier: bila selisih tingkat-1 tetap sebesar m, maka y(x) = y(0) + m × x. Bertingkat (kuadratik): bila selisih tingkat-1 naik tetap sebesar dd setiap langkah, lanjutkan selisihnya selangkah demi selangkah."},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Data: 1 jam = Rp7.000, 2 jam = Rp10.000, 3 jam = Rp13.000, 4 jam = Rp16.000. Ditanya: 7 jam.",
-          "Langkah 2 — Hitung selisih berurutan: +3.000, +3.000, +3.000 (tetap setiap +1 jam).",
-          "Langkah 3 — Dari 4 jam ke 7 jam ada 3 langkah tambahan: Rp16.000 + 3 × Rp3.000 = Rp25.000."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Mengira Selalu Proporsional Langsung", "body": "Pada contoh di atas, 2 jam BUKAN 2 × Rp7.000 karena ada nilai awal tetap (biaya dasar Rp4.000). Selalu cek selisih antartahap, jangan langsung mengalikan data pertama!"},
-        {"type": "example", "templateId": "tiu-ind-gen-01", "title": "Contoh Dinamis Penalaran Induktif"},
-        {"type": "quiz", "subCategory": "INDUKTIF", "count": 3, "title": "Mini-Kuis Induktif"}
+        {
+          "type": "heading",
+          "text": "Strategi Membaca Pola Induktif",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Penalaran induktif menuntut Anda merumuskan aturan umum dari sekumpulan data contoh lalu memprediksi nilai berikutnya secara tepat."
+        },
+        {
+          "type": "callout",
+          "kind": "RUMUS",
+          "title": "Pola Linier & Bertingkat pada Tabel",
+          "body": "Linier: bila selisih tingkat-1 tetap sebesar m, maka y(x) = y(0) + m × x. Bertingkat (kuadratik): bila selisih tingkat-1 naik tetap sebesar dd setiap langkah, lanjutkan selisihnya selangkah demi selangkah."
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Data: 1 jam = Rp7.000, 2 jam = Rp10.000, 3 jam = Rp13.000, 4 jam = Rp16.000. Ditanya: 7 jam.",
+            "Langkah 2 — Hitung selisih berurutan: +3.000, +3.000, +3.000 (tetap setiap +1 jam).",
+            "Langkah 3 — Dari 4 jam ke 7 jam ada 3 langkah tambahan: Rp16.000 + 3 × Rp3.000 = Rp25.000."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Mengira Selalu Proporsional Langsung",
+          "body": "Pada contoh di atas, 2 jam BUKAN 2 × Rp7.000 karena ada nilai awal tetap (biaya dasar Rp4.000). Selalu cek selisih antartahap, jangan langsung mengalikan data pertama!"
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Penalaran Induktif",
+          "body": "Uji selisih antarbaris pada tabel/data terlebih dulu; bila selisih tetap = linier, bila selisih naik tetap = bertingkat/kuadrat. Untuk kode huruf, ubah huruf ke nomor urut A=1..Z=26 agar pola lompatan langsung terlihat. Selalu cek ulang aturan ke seluruh baris sebelum memilih jawaban. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-ind-gen-01",
+          "title": "Contoh Dinamis Penalaran Induktif"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "INDUKTIF",
+          "count": 3,
+          "title": "Mini-Kuis Induktif"
+        }
       ]
     },
     {
@@ -209,23 +516,60 @@
       "orderIndex": 8,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Langkah Cepat Menyelesaikan Soal Analitis", "level": 2},
-        {"type": "paragraph", "text": "Soal analitis menguji kemampuan menyatukan beberapa syarat posisi, urutan, atau jadwal hingga ditemukan posisi yang pasti konsisten."},
-        {"type": "bullets", "items": [
-          "Gambar slot kosong sesuai jumlah posisi (misalnya 1 – 2 – 3 – 4 – 5 atau Senin – Jumat).",
-          "Isi syarat mutlak terlebih dahulu (misalnya 'B di posisi ke-2').",
-          "Ikat pasangan bersebelahan sebagai satu blok padat seperti '[C-D]' sebelum menempatkan syarat 'lebih awal dari'.",
-          "Gunakan syarat 'di antara' dan 'tidak berada di' untuk menyingkirkan susunan yang melanggar."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Slot 1–5: diketahui A tepat di depan B ([A-B]), D di posisi ke-5, C bukan di posisi ke-1, dan E tepat di depan D.",
-          "Langkah 2 — Kunci posisi pasti: posisi 5 = D, maka karena E tepat di depan D → posisi 4 = E.",
-          "Langkah 3 — Sisa slot 1–2–3 untuk blok [A-B] dan C. Karena C ≠ 1, maka [A-B] wajib di slot 1–2 dan C di slot 3!"
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan 'Di Depan' vs 'Tepat di Depan'", "body": "'A di depan B' berarti posisi A < B (boleh diselingi orang lain), sedangkan 'A tepat di depan B' berarti langsung bersebelahan (posisi B = posisi A + 1)."},
-        {"type": "example", "templateId": "tiu-ana-gen-01", "title": "Contoh Dinamis Penalaran Analitis"},
-        {"type": "quiz", "subCategory": "ANALITIS", "count": 3, "title": "Mini-Kuis Analitis"}
+        {
+          "type": "heading",
+          "text": "Langkah Cepat Menyelesaikan Soal Analitis",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Soal analitis menguji kemampuan menyatukan beberapa syarat posisi, urutan, atau jadwal hingga ditemukan posisi yang pasti konsisten."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Gambar slot kosong sesuai jumlah posisi (misalnya 1 – 2 – 3 – 4 – 5 atau Senin – Jumat).",
+            "Isi syarat mutlak terlebih dahulu (misalnya 'B di posisi ke-2').",
+            "Ikat pasangan bersebelahan sebagai satu blok padat seperti '[C-D]' sebelum menempatkan syarat 'lebih awal dari'.",
+            "Gunakan syarat 'di antara' dan 'tidak berada di' untuk menyingkirkan susunan yang melanggar."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Slot 1–5: diketahui A tepat di depan B ([A-B]), D di posisi ke-5, C bukan di posisi ke-1, dan E tepat di depan D.",
+            "Langkah 2 — Kunci posisi pasti: posisi 5 = D, maka karena E tepat di depan D → posisi 4 = E.",
+            "Langkah 3 — Sisa slot 1–2–3 untuk blok [A-B] dan C. Karena C ≠ 1, maka [A-B] wajib di slot 1–2 dan C di slot 3!"
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan 'Di Depan' vs 'Tepat di Depan'",
+          "body": "'A di depan B' berarti posisi A < B (boleh diselingi orang lain), sedangkan 'A tepat di depan B' berarti langsung bersebelahan (posisi B = posisi A + 1)."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Penalaran Analitis",
+          "body": "Gambar garis urutan/slot kursi atau tabel singkat di kertas buram, lalu tempatkan petunjuk yang PALING PASTI lebih dulu (mis. 'di ujung', 'tepat di sebelah'). Setelah itu eliminasi opsi satu per satu yang melanggar syarat — sering lebih cepat daripada mencari seluruh susunan lengkap. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-ana-gen-01",
+          "title": "Contoh Dinamis Penalaran Analitis"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "ANALITIS",
+          "count": 3,
+          "title": "Mini-Kuis Analitis"
+        }
       ]
     },
     {
@@ -237,24 +581,92 @@
       "orderIndex": 9,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Trik Hitung Cepat dan Akurat", "level": 2},
-        {"type": "paragraph", "text": "Kunci kecepatan berhitung di CAT bukan menghitung angka besar secara kasar, melainkan menyederhanakan pola dengan sifat distributif, pecahan istimewa, dan urutan operasi yang disiplin."},
-        {"type": "callout", "kind": "RUMUS", "title": "Sifat Distributif & Urutan Operasi", "body": "a × k - b × k = (a - b) × k. Selalu dahulukan tanda kurung, pangkat, perkalian/pembagian, baru penjumlahan/pengurangan."},
-        {"type": "table", "headers": ["Persen", "Pecahan Istimewa", "Persen", "Pecahan Istimewa"], "rows": [
-          ["25%", "1/4", "12,5%", "1/8"],
-          ["20%", "1/5", "37,5%", "3/8"],
-          ["40%", "2/5", "62,5%", "5/8"],
-          ["75%", "3/4", "87,5%", "7/8"]
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Soal: 42 × 19 - 22 × 19 + 30.",
-          "Langkah 2 — Keluarkan faktor sama 19 dengan distributif: (42 - 22) × 19 + 30 = 20 × 19 + 30.",
-          "Langkah 3 — Hitung mudah: 380 + 30 = 410 (tanpa mengalikan 42 × 19 secara panjang!)."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Menjumlahkan Penyebut Pecahan & Salah Urutan", "body": "Jangan pernah menghitung 1/4 + 1/6 = 2/10 (samakan penyebut menjadi 3/12 + 2/12 = 5/12). Pada a + b × c, kalikan b × c dulu sebelum ditambah a."},
-        {"type": "example", "templateId": "tiu-hit-gen-01", "title": "Contoh Dinamis Berhitung"},
-        {"type": "quiz", "subCategory": "BERHITUNG", "count": 3, "title": "Mini-Kuis Berhitung"}
+        {
+          "type": "heading",
+          "text": "Trik Hitung Cepat dan Akurat",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Kunci kecepatan berhitung di CAT bukan menghitung angka besar secara kasar, melainkan menyederhanakan pola dengan sifat distributif, pecahan istimewa, dan urutan operasi yang disiplin."
+        },
+        {
+          "type": "callout",
+          "kind": "RUMUS",
+          "title": "Sifat Distributif & Urutan Operasi",
+          "body": "a × k - b × k = (a - b) × k. Selalu dahulukan tanda kurung, pangkat, perkalian/pembagian, baru penjumlahan/pengurangan."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Persen",
+            "Pecahan Istimewa",
+            "Persen",
+            "Pecahan Istimewa"
+          ],
+          "rows": [
+            [
+              "25%",
+              "1/4",
+              "12,5%",
+              "1/8"
+            ],
+            [
+              "20%",
+              "1/5",
+              "37,5%",
+              "3/8"
+            ],
+            [
+              "40%",
+              "2/5",
+              "62,5%",
+              "5/8"
+            ],
+            [
+              "75%",
+              "3/4",
+              "87,5%",
+              "7/8"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Soal: 42 × 19 - 22 × 19 + 30.",
+            "Langkah 2 — Keluarkan faktor sama 19 dengan distributif: (42 - 22) × 19 + 30 = 20 × 19 + 30.",
+            "Langkah 3 — Hitung mudah: 380 + 30 = 410 (tanpa mengalikan 42 × 19 secara panjang!)."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Menjumlahkan Penyebut Pecahan & Salah Urutan",
+          "body": "Jangan pernah menghitung 1/4 + 1/6 = 2/10 (samakan penyebut menjadi 3/12 + 2/12 = 5/12). Pada a + b × c, kalikan b × c dulu sebelum ditambah a."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Berhitung",
+          "body": "Manfaatkan sifat distributif (a×k − b×k = (a−b)×k), hafal pecahan–persen umum (1/4=25%, 1/8=12,5%, 3/4=75%), dan cek digit satuan atau taksiran kasar untuk menyingkirkan opsi yang jelas jauh sebelum menghitung penuh. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-hit-gen-01",
+          "title": "Contoh Dinamis Berhitung"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "BERHITUNG",
+          "count": 3,
+          "title": "Mini-Kuis Berhitung"
+        }
       ]
     },
     {
@@ -266,22 +678,56 @@
       "orderIndex": 10,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Urutan Pemeriksaan Pola Deret", "level": 2},
-        {"type": "bullets", "items": [
-          "Tahap 1 — Cek selisih tingkat-1: apakah tetap (+d) atau naik/turun teratur (selisih bertingkat)?",
-          "Tahap 2 — Cek lonjakan rasio: apakah dikali tetap (×2, ×3) atau bergantian (×2 lalu -k)?",
-          "Tahap 3 — Cek pola penjumlahan dua suku sebelumnya (Fibonacci: Uₙ = Uₙ₋₁ + Uₙ₋₂).",
-          "Tahap 4 — Jika naik-turun, pisahkan larik ganjil (suku 1, 3, 5, 7) dan larik genap (suku 2, 4, 6)."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Deret: 5, 32, 9, 28, 13, 24, ...",
-          "Langkah 2 — Karena angka naik-turun, pisahkan dua larik: ganjil (5, 9, 13) dan genap (32, 28, 24).",
-          "Langkah 3 — Yang ditanya adalah suku ke-7 (posisi ganjil): polanya +4, sehingga 13 + 4 = 17."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Mengambil Pola dari Dua Suku Terakhir Saja", "body": "Pola yang sah wajib cocok pada SELURUH suku yang tampak. Selain itu, pada deret dua larik jangan tertukar memakai aturan larik genap saat mencari suku ganjil!"},
-        {"type": "example", "templateId": "tiu-der-gen-01", "title": "Contoh Dinamis Deret Angka"},
-        {"type": "quiz", "subCategory": "DERET_ANGKA", "count": 3, "title": "Mini-Kuis Deret Angka"}
+        {
+          "type": "heading",
+          "text": "Urutan Pemeriksaan Pola Deret",
+          "level": 2
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Tahap 1 — Cek selisih tingkat-1: apakah tetap (+d) atau naik/turun teratur (selisih bertingkat)?",
+            "Tahap 2 — Cek lonjakan rasio: apakah dikali tetap (×2, ×3) atau bergantian (×2 lalu -k)?",
+            "Tahap 3 — Cek pola penjumlahan dua suku sebelumnya (Fibonacci: Uₙ = Uₙ₋₁ + Uₙ₋₂).",
+            "Tahap 4 — Jika naik-turun, pisahkan larik ganjil (suku 1, 3, 5, 7) dan larik genap (suku 2, 4, 6)."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Deret: 5, 32, 9, 28, 13, 24, ...",
+            "Langkah 2 — Karena angka naik-turun, pisahkan dua larik: ganjil (5, 9, 13) dan genap (32, 28, 24).",
+            "Langkah 3 — Yang ditanya adalah suku ke-7 (posisi ganjil): polanya +4, sehingga 13 + 4 = 17."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Mengambil Pola dari Dua Suku Terakhir Saja",
+          "body": "Pola yang sah wajib cocok pada SELURUH suku yang tampak. Selain itu, pada deret dua larik jangan tertukar memakai aturan larik genap saat mencari suku ganjil!"
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Deret Angka",
+          "body": "Tulis baris selisih pertama di bawah deret dalam 5 detik: konstan = aritmetika, naik teratur = tingkat dua, melonjak tajam = kali/pangkat/kuadrat. Jika naik-turun bergantian, pisahkan suku ganjil dan genap menjadi dua subderet berbeda. Selalu cocokkan pola hingga suku terakhir. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-der-gen-01",
+          "title": "Contoh Dinamis Deret Angka"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "DERET_ANGKA",
+          "count": 3,
+          "title": "Mini-Kuis Deret Angka"
+        }
       ]
     },
     {
@@ -293,17 +739,51 @@
       "orderIndex": 11,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Prinsip Pembuktian P vs Q", "level": 2},
-        {"type": "paragraph", "text": "Hubungan P > Q, P < Q, atau P = Q hanya benar jika berlaku untuk SELURUH nilai variabel pada syarat domain soal. Bila ada satu nilai membuat P > Q dan nilai lain membuat P < Q atau P = Q, barulah jawabannya tidak dapat ditentukan."},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah (Uji Domain x² vs kx)", "level": 3},
-        {"type": "bullets", "items": [
-          "Kasus A — Jika syaratnya x > 4 dan P = x², Q = 4x: hitung P - Q = x(x - 4). Karena x > 4, kedua faktor positif sehingga PASTI P > Q.",
-          "Kasus B — Jika syaratnya 0 < x < 4: maka x positif dan (x - 4) negatif sehingga P - Q < 0, PASTI P < Q.",
-          "Kasus C — Jika syaratnya hanya 'x bilangan bulat positif': saat x = 1 (P < Q), saat x = 4 (P = Q), saat x = 5 (P > Q) → tidak dapat ditentukan."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Mengira Domain Negatif atau Kuadrat Selalu Punya Jawaban Tetap", "body": "Jangan menebak dari pola! Perhatikan baik-baik arah koefisien pada x < 0 (mengali bilangan negatif membalik tanda pertidaksamaan) dan batas interval seperti 0 < x < k atau x > k."},
-        {"type": "example", "templateId": "tiu-pk-gen-01", "title": "Contoh Dinamis Perbandingan Kuantitatif"},
-        {"type": "quiz", "subCategory": "PERBANDINGAN_KUANTITATIF", "count": 3, "title": "Mini-Kuis Perbandingan Kuantitatif"}
+        {
+          "type": "heading",
+          "text": "Prinsip Pembuktian P vs Q",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Hubungan P > Q, P < Q, atau P = Q hanya benar jika berlaku untuk SELURUH nilai variabel pada syarat domain soal. Bila ada satu nilai membuat P > Q dan nilai lain membuat P < Q atau P = Q, barulah jawabannya tidak dapat ditentukan."
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah (Uji Domain x² vs kx)",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Kasus A — Jika syaratnya x > 4 dan P = x², Q = 4x: hitung P - Q = x(x - 4). Karena x > 4, kedua faktor positif sehingga PASTI P > Q.",
+            "Kasus B — Jika syaratnya 0 < x < 4: maka x positif dan (x - 4) negatif sehingga P - Q < 0, PASTI P < Q.",
+            "Kasus C — Jika syaratnya hanya 'x bilangan bulat positif': saat x = 1 (P < Q), saat x = 4 (P = Q), saat x = 5 (P > Q) → tidak dapat ditentukan."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Mengira Domain Negatif atau Kuadrat Selalu Punya Jawaban Tetap",
+          "body": "Jangan menebak dari pola! Perhatikan baik-baik arah koefisien pada x < 0 (mengali bilangan negatif membalik tanda pertidaksamaan) dan batas interval seperti 0 < x < k atau x > k."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Perbandingan Kuantitatif",
+          "body": "Bentuk selisih P − Q lalu uji 2–3 angka ekstrem sesuai domain (bilangan bulat besar, 1, pecahan 0<x<1, atau bilangan negatif bila diizinkan). Jika tanda berubah di dua uji berbeda, jawabannya langsung 'tidak dapat ditentukan' tanpa buang waktu aljabar panjang. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-pk-gen-01",
+          "title": "Contoh Dinamis Perbandingan Kuantitatif"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "PERBANDINGAN_KUANTITATIF",
+          "count": 3,
+          "title": "Mini-Kuis Perbandingan Kuantitatif"
+        }
       ]
     },
     {
@@ -315,24 +795,80 @@
       "orderIndex": 12,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Peta Rumus Cepat Soal Cerita TIU", "level": 2},
-        {"type": "table", "headers": ["Jenis Soal", "Rumus Pokok"], "rows": [
-          ["Berpapasan", "t = Jarak / (v₁ + v₂)"],
-          ["Saling Susul", "t = Jarak awal / (v₂ - v₁)"],
-          ["Kerja / Pipa Bersama", "t = (a × b) / (a + b) ; isi-kuras: (a × b) / (b - a)"],
-          ["Rata-rata / Campuran", "(n₁·x₁ + n₂·x₂) / (n₁ + n₂)"],
-          ["Bunga Tunggal", "Bunga = Modal × (r/100) × (bulan/12)"],
-          ["Himpunan 2 Grup", "Total = A + B - Keduanya + Tidak Keduanya"]
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah (Saling Susul)", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Adi berangkat 07.00 (40 km/jam), Bima menyusul 08.00 (60 km/jam).",
-          "Langkah 2 — Hitung selisih jarak saat Bima berangkat (selisih 1 jam): 40 × 1 = 40 km.",
-          "Langkah 3 — Waktu susul = 40 / (60 - 40) = 2 jam setelah 08.00 → pukul 10.00."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Waktu Mulai & Diskon Bertingkat", "body": "Pada saling susul, tambahkan waktu susul pada jam berangkat orang KEDUA (yang menyusul), bukan orang pertama. Pada diskon bertingkat 20% + 10%, bayarnya 0,8 × 0,9 = 72% (bukan 70%!)."},
-        {"type": "example", "templateId": "tiu-cerita-tpl-berpapasan-01", "title": "Contoh Dinamis Soal Cerita"},
-        {"type": "quiz", "subCategory": "SOAL_CERITA", "count": 3, "title": "Mini-Kuis Soal Cerita"}
+        {
+          "type": "heading",
+          "text": "Peta Rumus Cepat Soal Cerita TIU",
+          "level": 2
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Jenis Soal",
+            "Rumus Pokok"
+          ],
+          "rows": [
+            [
+              "Berpapasan",
+              "t = Jarak / (v₁ + v₂)"
+            ],
+            [
+              "Saling Susul",
+              "t = Jarak awal / (v₂ - v₁)"
+            ],
+            [
+              "Kerja / Pipa Bersama",
+              "t = (a × b) / (a + b) ; isi-kuras: (a × b) / (b - a)"
+            ],
+            [
+              "Rata-rata / Campuran",
+              "(n₁·x₁ + n₂·x₂) / (n₁ + n₂)"
+            ],
+            [
+              "Bunga Tunggal",
+              "Bunga = Modal × (r/100) × (bulan/12)"
+            ],
+            [
+              "Himpunan 2 Grup",
+              "Total = A + B - Keduanya + Tidak Keduanya"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah (Saling Susul)",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Adi berangkat 07.00 (40 km/jam), Bima menyusul 08.00 (60 km/jam).",
+            "Langkah 2 — Hitung selisih jarak saat Bima berangkat (selisih 1 jam): 40 × 1 = 40 km.",
+            "Langkah 3 — Waktu susul = 40 / (60 - 40) = 2 jam setelah 08.00 → pukul 10.00."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Waktu Mulai & Diskon Bertingkat",
+          "body": "Pada saling susul, tambahkan waktu susul pada jam berangkat orang KEDUA (yang menyusul), bukan orang pertama. Pada diskon bertingkat 20% + 10%, bayarnya 0,8 × 0,9 = 72% (bukan 70%!)."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Soal Cerita",
+          "body": "Kenali jenisnya dalam 5 detik: berpapasan (jumlahkan kecepatan), menyusul (selisihkan kecepatan), kerja bersama (1/t = 1/a + 1/b), diskon bertingkat (kalikan sisa harga), perbandingan berbalik (pekerja × hari = tetap). Selalu samakan satuan waktu dan jarak sebelum menghitung. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-cerita-tpl-berpapasan-01",
+          "title": "Contoh Dinamis Soal Cerita"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "SOAL_CERITA",
+          "count": 3,
+          "title": "Mini-Kuis Soal Cerita"
+        }
       ]
     },
     {
@@ -344,18 +880,68 @@
       "orderIndex": 13,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Cara Cepat Memecahkan Serial Gambar", "level": 2},
-        {"type": "paragraph", "text": "Jangan mencoba menebak seluruh gambar sekaligus. Pecah menjadi beberapa atribut terpisah: arah rotasi, posisi gerak di tepi kotak, perubahan jumlah, dan siklus pola isian (kosong → arsir → titik → penuh)."},
-        {"type": "figure", "caption": "Contoh elemen panah arsir menghadap kanan (rotasi 90°)", "figure": {"elements": [{"shape": "ARROW", "count": 1, "slot": "CENTER", "size": "LARGE", "rotationDeg": 90, "mirrored": false, "fill": "STRIPED"}]}},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Lacak satu elemen dulu (misal panah tengah): 0° → 90° → 180° → 270°, maka gambar ke-5 kembali ke 0° (ke atas).",
-          "Langkah 2 — Langsung eliminasi seluruh opsi yang panahnya tidak menghadap ke atas.",
-          "Langkah 3 — Cek atribut kedua (isian atau lingkaran kecil di tepi) hanya pada opsi tersisa."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Arah Jarum Jam vs Berlawanan", "body": "Periksa perubahan dari gambar 1 ke 2 lalu pastikan arahnya konsisten di gambar 2 ke 3. Arah 90° berlawanan jarum jam sering keliru terbaca sebagai 90° searah jarum jam saat terburu-buru."},
-        {"type": "example", "templateId": "tiu-fig-ser-gen-01", "title": "Contoh Dinamis Figural Serial"},
-        {"type": "quiz", "subCategory": "FIGURAL_SERIAL", "count": 3, "title": "Mini-Kuis Figural Serial"}
+        {
+          "type": "heading",
+          "text": "Cara Cepat Memecahkan Serial Gambar",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Jangan mencoba menebak seluruh gambar sekaligus. Pecah menjadi beberapa atribut terpisah: arah rotasi, posisi gerak di tepi kotak, perubahan jumlah, dan siklus pola isian (kosong → arsir → titik → penuh)."
+        },
+        {
+          "type": "figure",
+          "caption": "Contoh elemen panah arsir menghadap kanan (rotasi 90°)",
+          "figure": {
+            "elements": [
+              {
+                "shape": "ARROW",
+                "count": 1,
+                "slot": "CENTER",
+                "size": "LARGE",
+                "rotationDeg": 90,
+                "mirrored": false,
+                "fill": "STRIPED"
+              }
+            ]
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Lacak satu elemen dulu (misal panah tengah): 0° → 90° → 180° → 270°, maka gambar ke-5 kembali ke 0° (ke atas).",
+            "Langkah 2 — Langsung eliminasi seluruh opsi yang panahnya tidak menghadap ke atas.",
+            "Langkah 3 — Cek atribut kedua (isian atau lingkaran kecil di tepi) hanya pada opsi tersisa."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Arah Jarum Jam vs Berlawanan",
+          "body": "Periksa perubahan dari gambar 1 ke 2 lalu pastikan arahnya konsisten di gambar 2 ke 3. Arah 90° berlawanan jarum jam sering keliru terbaca sebagai 90° searah jarum jam saat terburu-buru."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Figural Serial",
+          "body": "Lacak SATU atribut per giliran (jangan semua sekaligus): posisi → rotasi (45°/90°/180°) → pola isian → jumlah unsur. Coret opsi yang salah pada atribut pertama; biasanya tersisa 1–2 opsi saja untuk diperiksa detailnya. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-fig-ser-gen-01",
+          "title": "Contoh Dinamis Figural Serial"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "FIGURAL_SERIAL",
+          "count": 3,
+          "title": "Mini-Kuis Figural Serial"
+        }
       ]
     },
     {
@@ -367,23 +953,73 @@
       "orderIndex": 14,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Jenis Transformasi Umum A → B", "level": 2},
-        {"type": "bullets", "items": [
-          "Rotasi 90°, 180°, atau 270° searah jarum jam.",
-          "Pencerminan horizontal (kiri ↔ kanan) termasuk perpindahan posisi sudutnya.",
-          "Perubahan jumlah elemen (+1/+2) dan pembalikan pola isian (kosong ↔ penuh).",
-          "Perpindahan posisi ke sisi berseberangan (4 langkah keliling)."
-        ]},
-        {"type": "figure", "caption": "Bentuk L kiral: pencerminan horizontal menghasilkan bentuk berbeda dari sekadar rotasi", "figure": {"elements": [{"shape": "L_SHAPE", "count": 1, "slot": "TOP_LEFT", "size": "MEDIUM", "rotationDeg": 0, "mirrored": false, "fill": "SOLID"}]}},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Bandingkan A dan B: misal bentuk berputar +90° searah jarum jam dan isian berpindah dari kosong ke arsir (+1 tingkat).",
-          "Langkah 2 — Terapkan aturan yang SAMA persis pada C: putar C +90° searah jarum jam, lalu geser isian C +1 tingkat.",
-          "Langkah 3 — Cocokkan hasil akhir dengan 5 gambar opsi."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Rotasi vs Cermin pada Bentuk Asimetris", "body": "Pada bentuk L yang dicerminkan kiri-kanan, kaki L menghadap arah berlawanan dan sudut posisinya ikut berpindah ke sisi seberang—ini berbeda dari memutar L 180°!"},
-        {"type": "example", "templateId": "tiu-fig-ana-gen-01", "title": "Contoh Dinamis Figural Analogi"},
-        {"type": "quiz", "subCategory": "FIGURAL_ANALOGI", "count": 3, "title": "Mini-Kuis Figural Analogi"}
+        {
+          "type": "heading",
+          "text": "Jenis Transformasi Umum A → B",
+          "level": 2
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Rotasi 90°, 180°, atau 270° searah jarum jam.",
+            "Pencerminan horizontal (kiri ↔ kanan) termasuk perpindahan posisi sudutnya.",
+            "Perubahan jumlah elemen (+1/+2) dan pembalikan pola isian (kosong ↔ penuh).",
+            "Perpindahan posisi ke sisi berseberangan (4 langkah keliling)."
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": "Bentuk L kiral: pencerminan horizontal menghasilkan bentuk berbeda dari sekadar rotasi",
+          "figure": {
+            "elements": [
+              {
+                "shape": "L_SHAPE",
+                "count": 1,
+                "slot": "TOP_LEFT",
+                "size": "MEDIUM",
+                "rotationDeg": 0,
+                "mirrored": false,
+                "fill": "SOLID"
+              }
+            ]
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Bandingkan A dan B: misal bentuk berputar +90° searah jarum jam dan isian berpindah dari kosong ke arsir (+1 tingkat).",
+            "Langkah 2 — Terapkan aturan yang SAMA persis pada C: putar C +90° searah jarum jam, lalu geser isian C +1 tingkat.",
+            "Langkah 3 — Cocokkan hasil akhir dengan 5 gambar opsi."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Rotasi vs Cermin pada Bentuk Asimetris",
+          "body": "Pada bentuk L yang dicerminkan kiri-kanan, kaki L menghadap arah berlawanan dan sudut posisinya ikut berpindah ke sisi seberang—ini berbeda dari memutar L 180°!"
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Figural Analogi",
+          "body": "Ucapkan aturan perubahan gambar A → B dalam satu kalimat singkat (mis. 'putar 90° searah jarum jam dan ubah arsir jadi penuh'). Terapkan kalimat yang sama persis ke gambar C. Waspadai bentuk asimetris seperti huruf L yang membedakan rotasi dan pencerminan. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-fig-ana-gen-01",
+          "title": "Contoh Dinamis Figural Analogi"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "FIGURAL_ANALOGI",
+          "count": 3,
+          "title": "Mini-Kuis Figural Analogi"
+        }
       ]
     },
     {
@@ -395,22 +1031,81 @@
       "orderIndex": 15,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Tiga Pola Utama Matriks 3×3", "level": 2},
-        {"type": "bullets", "items": [
-          "Distribusi Latin: setiap baris dan kolom memuat ketiga bentuk dan ketiga pola isian tepat satu kali.",
-          "Aturan dua sumbu: per baris berputar +90°, per kolom mempertahankan pola isian seragam.",
-          "Superposisi (gabungan): kolom ke-3 menggabungkan elemen dari kolom ke-1 dan kolom ke-2."
-        ]},
-        {"type": "figure", "caption": "Contoh hasil superposisi dua elemen pada sudut berlawanan", "figure": {"elements": [{"shape": "CIRCLE", "count": 1, "slot": "TOP_LEFT", "size": "SMALL", "rotationDeg": 0, "mirrored": false, "fill": "SOLID"}, {"shape": "SQUARE", "count": 1, "slot": "BOTTOM_RIGHT", "size": "SMALL", "rotationDeg": 0, "mirrored": false, "fill": "DOTTED"}]}},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Periksa baris ke-1 dan baris ke-2 dari kiri ke kanan untuk menemukan aturan baris.",
-          "Langkah 2 — Periksa kolom ke-1 dan kolom ke-2 dari atas ke bawah untuk mengonfirmasi aturan kolom.",
-          "Langkah 3 — Prediksi bentuk, rotasi, dan pola isian kotak pojok kanan bawah (?) sebelum melirik opsi."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Hanya Mengecek Baris Ketiga", "body": "Pada matriks Latin atau dua sumbu, mengecek baris ke-3 saja belum tentu mengunci pola isian. Selalu cek silang baris ke-3 DAN kolom ke-3 secara bersamaan."},
-        {"type": "example", "templateId": "tiu-fig-mat-gen-01", "title": "Contoh Dinamis Figural Matriks"},
-        {"type": "quiz", "subCategory": "FIGURAL_MATRIKS", "count": 3, "title": "Mini-Kuis Figural Matriks"}
+        {
+          "type": "heading",
+          "text": "Tiga Pola Utama Matriks 3×3",
+          "level": 2
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Distribusi Latin: setiap baris dan kolom memuat ketiga bentuk dan ketiga pola isian tepat satu kali.",
+            "Aturan dua sumbu: per baris berputar +90°, per kolom mempertahankan pola isian seragam.",
+            "Superposisi (gabungan): kolom ke-3 menggabungkan elemen dari kolom ke-1 dan kolom ke-2."
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": "Contoh hasil superposisi dua elemen pada sudut berlawanan",
+          "figure": {
+            "elements": [
+              {
+                "shape": "CIRCLE",
+                "count": 1,
+                "slot": "TOP_LEFT",
+                "size": "SMALL",
+                "rotationDeg": 0,
+                "mirrored": false,
+                "fill": "SOLID"
+              },
+              {
+                "shape": "SQUARE",
+                "count": 1,
+                "slot": "BOTTOM_RIGHT",
+                "size": "SMALL",
+                "rotationDeg": 0,
+                "mirrored": false,
+                "fill": "DOTTED"
+              }
+            ]
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Periksa baris ke-1 dan baris ke-2 dari kiri ke kanan untuk menemukan aturan baris.",
+            "Langkah 2 — Periksa kolom ke-1 dan kolom ke-2 dari atas ke bawah untuk mengonfirmasi aturan kolom.",
+            "Langkah 3 — Prediksi bentuk, rotasi, dan pola isian kotak pojok kanan bawah (?) sebelum melirik opsi."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Hanya Mengecek Baris Ketiga",
+          "body": "Pada matriks Latin atau dua sumbu, mengecek baris ke-3 saja belum tentu mengunci pola isian. Selalu cek silang baris ke-3 DAN kolom ke-3 secara bersamaan."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TIU Figural Matriks 3×3",
+          "body": "Cek baris 1 dan baris 2 untuk menemukan aturan (pola Latin unik per baris/kolom, penjumlahan elemen, atau XOR yang menghilangkan elemen kembar). Bila baris terasa samar, cek pola menurut kolom. Verifikasi opsi pada baris 3 DAN kolom 3 sekaligus. Acuan kisi: KepmenPANRB 674/2026."
+        },
+        {
+          "type": "example",
+          "templateId": "tiu-fig-mat-gen-01",
+          "title": "Contoh Dinamis Figural Matriks"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "FIGURAL_MATRIKS",
+          "count": 3,
+          "title": "Mini-Kuis Figural Matriks"
+        }
       ]
     },
     {
@@ -422,22 +1117,59 @@
       "orderIndex": 16,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Prinsip Jawaban Skor 5 Pelayanan Publik", "level": 2},
-        {"type": "paragraph", "text": "Pada TKP tidak ada jawaban skor 0 bila Anda memilih opsi (nilai 1–5). Untuk mengejar skor 5 pada Pelayanan Publik, fokuslah pada kepuasan warga yang tetap mematuhi prosedur sah."},
-        {"type": "bullets", "items": [
-          "Menjaga layanan tetap berjalan saat kendala teknis (solusi darurat tertib, bukan memulangkan warga).",
-          "Inklusif terhadap kelompok rentan: lansia, ibu hamil, dan penyandang disabilitas.",
-          "Menangani keluhan dengan tenang, memeriksa data faktual, memperbaiki kesalahan cepat, dan transparan biaya/waktu."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Kasus: antrean elektronik mati saat jam sibuk dan warga mulai berdesakan.",
-          "Langkah 2 — Nilai tiap respons: memulangkan warga (skor 1), hanya menunggu atasan tanpa layanan (skor 3), menyerahkan sepenuhnya ke satpam (skor 4).",
-          "Langkah 3 — Skor 5 adalah aksi langsung yang menenangkan dan menjaga layanan berjalan: membagikan nomor manual sambil mengumumkan prosedur sementara."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Melanggar Aturan demi Menyenangkan Warga", "body": "Ramah bukan berarti melanggar hukum! Membuka data pribadi pemohon tanpa surat kuasa atau menerima uang terima kasih demi 'menghargai warga' tetap bernilai rendah (1–2)."},
-        {"type": "example", "templateId": "tkp-pel-001", "title": "Contoh Dinamis Pelayanan Publik"},
-        {"type": "quiz", "subCategory": "PELAYANAN_PUBLIK", "count": 3, "title": "Mini-Kuis Pelayanan Publik"}
+        {
+          "type": "heading",
+          "text": "Prinsip Jawaban Skor 5 Pelayanan Publik",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada TKP tidak ada jawaban skor 0 bila Anda memilih opsi (nilai 1–5). Untuk mengejar skor 5 pada Pelayanan Publik, fokuslah pada kepuasan warga yang tetap mematuhi prosedur sah."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Menjaga layanan tetap berjalan saat kendala teknis (solusi darurat tertib, bukan memulangkan warga).",
+            "Inklusif terhadap kelompok rentan: lansia, ibu hamil, dan penyandang disabilitas.",
+            "Menangani keluhan dengan tenang, memeriksa data faktual, memperbaiki kesalahan cepat, dan transparan biaya/waktu."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Kasus: antrean elektronik mati saat jam sibuk dan warga mulai berdesakan.",
+            "Langkah 2 — Nilai tiap respons: memulangkan warga (skor 1), hanya menunggu atasan tanpa layanan (skor 3), menyerahkan sepenuhnya ke satpam (skor 4).",
+            "Langkah 3 — Skor 5 adalah aksi langsung yang menenangkan dan menjaga layanan berjalan: membagikan nomor manual sambil mengumumkan prosedur sementara."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Melanggar Aturan demi Menyenangkan Warga",
+          "body": "Ramah bukan berarti melanggar hukum! Membuka data pribadi pemohon tanpa surat kuasa atau menerima uang terima kasih demi 'menghargai warga' tetap bernilai rendah (1–2)."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TKP Pelayanan Publik",
+          "body": "Prioritaskan opsi yang langsung menuntaskan kebutuhan warga secara ramah, inklusif, tanpa pungli, DAN tetap memperbaiki prosedur/akses agar masalah tidak terulang. Opsi yang hanya menyelesaikan satu kasus atau menyuruh warga menunggu umumnya bernilai 3–4. Acuan: KepmenPANRB 674/2026 & UU 20/2023 Pasal 3 ayat (2) huruf a (Berorientasi Pelayanan)."
+        },
+        {
+          "type": "example",
+          "templateId": "tkp-pel-001",
+          "title": "Contoh Dinamis Pelayanan Publik"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "PELAYANAN_PUBLIK",
+          "count": 3,
+          "title": "Mini-Kuis Pelayanan Publik"
+        }
       ]
     },
     {
@@ -449,22 +1181,59 @@
       "orderIndex": 17,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Ciri Opsi Terbaik Jejaring Kerja", "level": 2},
-        {"type": "paragraph", "text": "Aspek Jejaring Kerja menilai kemampuan membangun dan membina hubungan kerja efektif lintas tim, lintas instansi, maupun dengan mitra masyarakat."},
-        {"type": "bullets", "items": [
-          "Menginisiasi pertemuan koordinasi lebih awal dan menyepakati format/jadwal bersama.",
-          "Menampung perbedaan pendapat mitra lalu memadukan solusi jalan tengah berbasis tujuan publik.",
-          "Mengakui kontribusi anggota tim secara terbuka serta membagikan templat dan ilmu hasil pelatihan."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Kasus: format data dari unit keuangan selalu berbeda dengan kebutuhan analisis unit Anda.",
-          "Langkah 2 — Bandingkan opsi: menegur lewat pimpinan menimbulkan friksi (skor 2); mengedit sendiri tiap bulan tidak menyentuh akar masalah (skor 3).",
-          "Langkah 3 — Pilih kolaborasi jangka panjang (skor 5): mengajak diskusi santun untuk menyepakati templat bersama yang memudahkan kedua pihak."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan 'Pahlawan Tunggal'", "body": "Mengambil alih semua tugas rekan atau bekerja sendirian demi cepat selesai sering terlihat baik, tetapi di Jejaring Kerja justru bernilai lebih rendah dibanding mengajak koordinasi dan memberdayakan tim."},
-        {"type": "example", "templateId": "tkp-var-jk-001", "title": "Contoh Dinamis Jejaring Kerja"},
-        {"type": "quiz", "subCategory": "JEJARING_KERJA", "count": 3, "title": "Mini-Kuis Jejaring Kerja"}
+        {
+          "type": "heading",
+          "text": "Ciri Opsi Terbaik Jejaring Kerja",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Aspek Jejaring Kerja menilai kemampuan membangun dan membina hubungan kerja efektif lintas tim, lintas instansi, maupun dengan mitra masyarakat."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Menginisiasi pertemuan koordinasi lebih awal dan menyepakati format/jadwal bersama.",
+            "Menampung perbedaan pendapat mitra lalu memadukan solusi jalan tengah berbasis tujuan publik.",
+            "Mengakui kontribusi anggota tim secara terbuka serta membagikan templat dan ilmu hasil pelatihan."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Kasus: format data dari unit keuangan selalu berbeda dengan kebutuhan analisis unit Anda.",
+            "Langkah 2 — Bandingkan opsi: menegur lewat pimpinan menimbulkan friksi (skor 2); mengedit sendiri tiap bulan tidak menyentuh akar masalah (skor 3).",
+            "Langkah 3 — Pilih kolaborasi jangka panjang (skor 5): mengajak diskusi santun untuk menyepakati templat bersama yang memudahkan kedua pihak."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan 'Pahlawan Tunggal'",
+          "body": "Mengambil alih semua tugas rekan atau bekerja sendirian demi cepat selesai sering terlihat baik, tetapi di Jejaring Kerja justru bernilai lebih rendah dibanding mengajak koordinasi dan memberdayakan tim."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TKP Jejaring Kerja",
+          "body": "Pilih tindakan yang membuka komunikasi setara lintas unit, menyepakati standar bersama, dan berbagi informasi secara transparan demi target organisasi — bukan kerja sendiri ('pahlawan tunggal') atau lempar tanggung jawab. Acuan: KepmenPANRB 674/2026 & UU 20/2023 Pasal 3 ayat (2) huruf g (Kolaboratif)."
+        },
+        {
+          "type": "example",
+          "templateId": "tkp-var-jk-001",
+          "title": "Contoh Dinamis Jejaring Kerja"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "JEJARING_KERJA",
+          "count": 3,
+          "title": "Mini-Kuis Jejaring Kerja"
+        }
       ]
     },
     {
@@ -476,22 +1245,59 @@
       "orderIndex": 18,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Sikap Inklusif di Tengah Masyarakat Majemuk", "level": 2},
-        {"type": "paragraph", "text": "Aspek Sosial Budaya mengukur kemampuan beradaptasi dan bekerja efektif di lingkungan kerja maupun masyarakat yang majemuk dari segi suku, agama, bahasa, usia, gender, dan kondisi fisik."},
-        {"type": "bullets", "items": [
-          "Menghormati adat, bahasa sapaan lokal, waktu ibadah rekan, serta melibatkan tokoh masyarakat setempat.",
-          "Menggunakan bahasa Indonesia di forum majemuk agar tidak ada rekan yang merasa terasing.",
-          "Menengahi perbedaan antarwarga secara objektif dan menata lingkungan inklusif bagi penyandang disabilitas."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Kasus: dalam rapat makan siang tim majemuk, sebagian rekan berbicara memakai bahasa daerah tertentu sehingga dua rekan lain terdiam.",
-          "Langkah 2 — Buang opsi pasif ('membiarkan saja') dan opsi eksklusif ('terus memakai bahasa daerah').",
-          "Langkah 3 — Pilih sikap pemersatu yang hangat (skor 5): mengalihkan obrolan ke bahasa Indonesia dengan ramah agar semua terlibat setara."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Sikap Pasif Berkedok Netral", "body": "Menghindari rapat warga atau diam saja ketika muncul candaan stereotip suku bukanlah netralitas yang baik. Skor 5 memilih tindakan ramah, aktif meluruskan tanpa mempermalukan, dan membangun dialog."},
-        {"type": "example", "templateId": "tkp-var-sb-001", "title": "Contoh Dinamis Sosial Budaya"},
-        {"type": "quiz", "subCategory": "SOSIAL_BUDAYA", "count": 3, "title": "Mini-Kuis Sosial Budaya"}
+        {
+          "type": "heading",
+          "text": "Sikap Inklusif di Tengah Masyarakat Majemuk",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Aspek Sosial Budaya mengukur kemampuan beradaptasi dan bekerja efektif di lingkungan kerja maupun masyarakat yang majemuk dari segi suku, agama, bahasa, usia, gender, dan kondisi fisik."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Menghormati adat, bahasa sapaan lokal, waktu ibadah rekan, serta melibatkan tokoh masyarakat setempat.",
+            "Menggunakan bahasa Indonesia di forum majemuk agar tidak ada rekan yang merasa terasing.",
+            "Menengahi perbedaan antarwarga secara objektif dan menata lingkungan inklusif bagi penyandang disabilitas."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Kasus: dalam rapat makan siang tim majemuk, sebagian rekan berbicara memakai bahasa daerah tertentu sehingga dua rekan lain terdiam.",
+            "Langkah 2 — Buang opsi pasif ('membiarkan saja') dan opsi eksklusif ('terus memakai bahasa daerah').",
+            "Langkah 3 — Pilih sikap pemersatu yang hangat (skor 5): mengalihkan obrolan ke bahasa Indonesia dengan ramah agar semua terlibat setara."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Sikap Pasif Berkedok Netral",
+          "body": "Menghindari rapat warga atau diam saja ketika muncul candaan stereotip suku bukanlah netralitas yang baik. Skor 5 memilih tindakan ramah, aktif meluruskan tanpa mempermalukan, dan membangun dialog."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TKP Sosial Budaya",
+          "body": "Cari opsi yang aktif merangkul keberagaman, adil tanpa memihak, menjaga empati dan dialog netral untuk meredakan ketegangan, serta menyesuaikan cara komunikasi dengan adat setempat tanpa melanggar aturan dinas. Acuan: KepmenPANRB 674/2026 & UU 20/2023 Pasal 3 ayat (2) huruf d (Harmonis)."
+        },
+        {
+          "type": "example",
+          "templateId": "tkp-var-sb-001",
+          "title": "Contoh Dinamis Sosial Budaya"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "SOSIAL_BUDAYA",
+          "count": 3,
+          "title": "Mini-Kuis Sosial Budaya"
+        }
       ]
     },
     {
@@ -503,22 +1309,59 @@
       "orderIndex": 19,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Skor Maksimal pada Aspek Adaptasi TIK", "level": 2},
-        {"type": "paragraph", "text": "Adaptasi TIK memadukan dua sisi penting: keterbukaan memanfaatkan teknologi untuk efisiensi kerja sekaligus kedisiplinan menjaga keamanan siber dan perlindungan data pribadi warga."},
-        {"type": "bullets", "items": [
-          "Belajar mandiri sistem baru (TTE, dasbor, aplikasi layanan) dan mendampingi rekan agar ikut lancar.",
-          "Disiplin keamanan siber: aktifkan 2FA, kunci layar saat meninggalkan meja, tolak USB asing dan aplikasi bajakan, hindari Wi-Fi terbuka untuk data sensitif.",
-          "Waspada tautan phishing dan larangan mengunggah data pribadi warga ke layanan AI publik."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Kasus: beredar tautan pemutakhiran data pegawai dengan domain tidak resmi di grup kantor.",
-          "Langkah 2 — Hindari rasa penasaran mengeklik tautan (skor 2) maupun langsung meneruskan (skor 1).",
-          "Langkah 3 — Ambil langkah protektif tim (skor 5): verifikasi ke bagian kepegawaian/TI dan peringatkan grup agar tidak mengeklik tautan tersebut."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Efisiensi yang Mengorbankan Keamanan Data", "body": "Mengirim data pribadi warga lewat aplikasi chat tidak resmi atau memakai software bajakan demi cepat selesai selalu berskor rendah. Inovasi digital harus tetap aman dan legal."},
-        {"type": "example", "templateId": "tkp-tik-001", "title": "Contoh Dinamis Adaptasi TIK"},
-        {"type": "quiz", "subCategory": "ADAPTASI_TIK", "count": 3, "title": "Mini-Kuis Adaptasi TIK"}
+        {
+          "type": "heading",
+          "text": "Skor Maksimal pada Aspek Adaptasi TIK",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Adaptasi TIK memadukan dua sisi penting: keterbukaan memanfaatkan teknologi untuk efisiensi kerja sekaligus kedisiplinan menjaga keamanan siber dan perlindungan data pribadi warga."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Belajar mandiri sistem baru (TTE, dasbor, aplikasi layanan) dan mendampingi rekan agar ikut lancar.",
+            "Disiplin keamanan siber: aktifkan 2FA, kunci layar saat meninggalkan meja, tolak USB asing dan aplikasi bajakan, hindari Wi-Fi terbuka untuk data sensitif.",
+            "Waspada tautan phishing dan larangan mengunggah data pribadi warga ke layanan AI publik."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Kasus: beredar tautan pemutakhiran data pegawai dengan domain tidak resmi di grup kantor.",
+            "Langkah 2 — Hindari rasa penasaran mengeklik tautan (skor 2) maupun langsung meneruskan (skor 1).",
+            "Langkah 3 — Ambil langkah protektif tim (skor 5): verifikasi ke bagian kepegawaian/TI dan peringatkan grup agar tidak mengeklik tautan tersebut."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Efisiensi yang Mengorbankan Keamanan Data",
+          "body": "Mengirim data pribadi warga lewat aplikasi chat tidak resmi atau memakai software bajakan demi cepat selesai selalu berskor rendah. Inovasi digital harus tetap aman dan legal."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TKP Adaptasi TIK",
+          "body": "Kombinasikan dua prinsip: mau cepat belajar/berbagi templat digital agar kerja efisien, TETAPI tidak pernah mengorbankan keamanan data, privasi warga, verifikasi tautan mencurigakan, atau etika penggunaan AI. Acuan: KepmenPANRB 674/2026 & UU 20/2023 Pasal 3 ayat (2) huruf c & f (Kompeten & Adaptif)."
+        },
+        {
+          "type": "example",
+          "templateId": "tkp-tik-001",
+          "title": "Contoh Dinamis Adaptasi TIK"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "ADAPTASI_TIK",
+          "count": 3,
+          "title": "Mini-Kuis Adaptasi TIK"
+        }
       ]
     },
     {
@@ -530,22 +1373,59 @@
       "orderIndex": 20,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Pilar Profesionalisme ASN", "level": 2},
-        {"type": "paragraph", "text": "Profesionalisme menuntut tanggung jawab penuh pada mutu hasil kerja, kepatuhan pada aturan meski di bawah tekanan, netralitas politik, serta kesediaan terus belajar dan menerima koreksi."},
-        {"type": "bullets", "items": [
-          "Memetakan prioritas saat tugas menumpuk dan mengomunikasikan rencana penyelesaian secara realistis.",
-          "Segera mengakui kesalahan angka/dokumen secara terbuka, mengirim revisi akurat, dan memperbaiki prosedur cek silang.",
-          "Menjaga aset negara, rahasia pengadaan, netralitas politik, serta menolak manipulasi kuitansi."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Kasus: atasan meminta meloloskan berkas yang belum lengkap syarat wajibnya demi mengejar serapan.",
-          "Langkah 2 — Opsi ekstrem salah: langsung meloloskan (skor 1) atau menolak kasar tanpa solusi.",
-          "Langkah 3 — Pilih keteguhan aturan yang solutif (skor 5): jelaskan celah regulasi dengan sopan sambil menawarkan langkah percepatan kelengkapan syarat secara resmi."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Mengutamakan Relasi Pribadi atau Mengeluh di Media Sosial", "body": "Meminjamkan kendaraan dinas ke kerabat atau mencurahkan keluhan prosedur kantor di media sosial pribadi melanggar etika profesi ASN. Salurkan masukan melalui forum evaluasi internal resmi."},
-        {"type": "example", "templateId": "tkp-var-pro-001", "title": "Contoh Dinamis Profesionalisme"},
-        {"type": "quiz", "subCategory": "PROFESIONALISME", "count": 3, "title": "Mini-Kuis Profesionalisme"}
+        {
+          "type": "heading",
+          "text": "Pilar Profesionalisme ASN",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Profesionalisme menuntut tanggung jawab penuh pada mutu hasil kerja, kepatuhan pada aturan meski di bawah tekanan, netralitas politik, serta kesediaan terus belajar dan menerima koreksi."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Memetakan prioritas saat tugas menumpuk dan mengomunikasikan rencana penyelesaian secara realistis.",
+            "Segera mengakui kesalahan angka/dokumen secara terbuka, mengirim revisi akurat, dan memperbaiki prosedur cek silang.",
+            "Menjaga aset negara, rahasia pengadaan, netralitas politik, serta menolak manipulasi kuitansi."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Kasus: atasan meminta meloloskan berkas yang belum lengkap syarat wajibnya demi mengejar serapan.",
+            "Langkah 2 — Opsi ekstrem salah: langsung meloloskan (skor 1) atau menolak kasar tanpa solusi.",
+            "Langkah 3 — Pilih keteguhan aturan yang solutif (skor 5): jelaskan celah regulasi dengan sopan sambil menawarkan langkah percepatan kelengkapan syarat secara resmi."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Mengutamakan Relasi Pribadi atau Mengeluh di Media Sosial",
+          "body": "Meminjamkan kendaraan dinas ke kerabat atau mencurahkan keluhan prosedur kantor di media sosial pribadi melanggar etika profesi ASN. Salurkan masukan melalui forum evaluasi internal resmi."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TKP Profesionalisme",
+          "body": "Pilih opsi yang menunjukkan tanggung jawab penuh terhadap kualitas hasil, kejujuran saat terjadi kesalahan, penataan prioritas terukur, dan netralitas dari tekanan pribadi maupun politik. Acuan: KepmenPANRB 674/2026 & UU 20/2023 Pasal 2 huruf f (Netralitas), Pasal 3 ayat (2) huruf b & e (Akuntabel & Loyal), serta Pasal 9 ayat (2)."
+        },
+        {
+          "type": "example",
+          "templateId": "tkp-var-pro-001",
+          "title": "Contoh Dinamis Profesionalisme"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "PROFESIONALISME",
+          "count": 3,
+          "title": "Mini-Kuis Profesionalisme"
+        }
       ]
     },
     {
@@ -557,22 +1437,59 @@
       "orderIndex": 21,
       "reviewed": false,
       "blocks": [
-        {"type": "heading", "text": "Sikap Tegas namun Santun Melawan Radikalisme", "level": 2},
-        {"type": "paragraph", "text": "Aspek Anti Radikalisme menguji komitmen terhadap Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika serta kesiapan mencegah intoleransi, kekerasan, disinformasi adu domba, dan paham anti-konstitusi."},
-        {"type": "bullets", "items": [
-          "Memutus sebaran pesan provokatif dan hoaks konflik serta membagikan klarifikasi fakta yang menyejukkan.",
-          "Melakukan pendekatan dialog humanis dan melaporkan indikasi radikalisasi secara objektif lewat saluran resmi tanpa main hakim sendiri.",
-          "Menjaga netralitas kurasi narasumber/bacaan di kantor dan memberi layanan setara tanpa stigma."
-        ]},
-        {"type": "heading", "text": "Contoh Langkah demi Langkah", "level": 3},
-        {"type": "bullets", "items": [
-          "Langkah 1 — Kasus: seorang pegawai mulai menjauhi rekan berbeda keyakinan dan mengunggah kutipan keras pembenaran kekerasan.",
-          "Langkah 2 — Buang opsi ekstrem: membiarkan saja (pasif, skor 2) atau langsung menuduh ekstrem di depan umum (stigmatisasi, skor 1).",
-          "Langkah 3 — Pilih langkah preventif dan terukur (skor 5): mengajaknya berdialog hangat dan melaporkan indikasi objektif kepada atasan untuk pembinaan resmi."
-        ]},
-        {"type": "callout", "kind": "JEBAKAN", "title": "Jebakan Pasif maupun Main Hakim Sendiri", "body": "Mendiamkan hasutan kebencian atas nama kebebasan berpendapat itu keliru, namun membalas dengan makian kasar atau kekerasan massa juga bernilai rendah. Pilih tindakan tegas, santun, edukatif, dan sesuai jalur hukum."},
-        {"type": "example", "templateId": "tkp-var-rad-001", "title": "Contoh Dinamis Anti Radikalisme"},
-        {"type": "quiz", "subCategory": "ANTI_RADIKALISME", "count": 3, "title": "Mini-Kuis Anti Radikalisme"}
+        {
+          "type": "heading",
+          "text": "Sikap Tegas namun Santun Melawan Radikalisme",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Aspek Anti Radikalisme menguji komitmen terhadap Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika serta kesiapan mencegah intoleransi, kekerasan, disinformasi adu domba, dan paham anti-konstitusi."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Memutus sebaran pesan provokatif dan hoaks konflik serta membagikan klarifikasi fakta yang menyejukkan.",
+            "Melakukan pendekatan dialog humanis dan melaporkan indikasi radikalisasi secara objektif lewat saluran resmi tanpa main hakim sendiri.",
+            "Menjaga netralitas kurasi narasumber/bacaan di kantor dan memberi layanan setara tanpa stigma."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Contoh Langkah demi Langkah",
+          "level": 3
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Langkah 1 — Kasus: seorang pegawai mulai menjauhi rekan berbeda keyakinan dan mengunggah kutipan keras pembenaran kekerasan.",
+            "Langkah 2 — Buang opsi ekstrem: membiarkan saja (pasif, skor 2) atau langsung menuduh ekstrem di depan umum (stigmatisasi, skor 1).",
+            "Langkah 3 — Pilih langkah preventif dan terukur (skor 5): mengajaknya berdialog hangat dan melaporkan indikasi objektif kepada atasan untuk pembinaan resmi."
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "JEBAKAN",
+          "title": "Jebakan Pasif maupun Main Hakim Sendiri",
+          "body": "Mendiamkan hasutan kebencian atas nama kebebasan berpendapat itu keliru, namun membalas dengan makian kasar atau kekerasan massa juga bernilai rendah. Pilih tindakan tegas, santun, edukatif, dan sesuai jalur hukum."
+        },
+        {
+          "type": "callout",
+          "kind": "TIPS",
+          "title": "Cara Cepat TKP Anti Radikalisme",
+          "body": "Waspadai dua ekstrem: pasif membiarkan atau main hakim sendiri. Nilai tertinggi diberikan pada langkah preventif dan proporsional: verifikasi fakta, dialog moderat, peneguhan Pancasila/NKRI, serta pelaporan berjenjang sesuai prosedur bila ada indikasi pelanggaran. Acuan: KepmenPANRB 674/2026 & UU 20/2023 Pasal 3 ayat (1) serta UUD NRI 1945."
+        },
+        {
+          "type": "example",
+          "templateId": "tkp-var-rad-001",
+          "title": "Contoh Dinamis Anti Radikalisme"
+        },
+        {
+          "type": "quiz",
+          "subCategory": "ANTI_RADIKALISME",
+          "count": 3,
+          "title": "Mini-Kuis Anti Radikalisme"
+        }
       ]
     }
   ]

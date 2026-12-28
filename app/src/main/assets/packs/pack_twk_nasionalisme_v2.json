@@ -43,8 +43,12 @@
           "score": 0
         }
       ],
-      "explanation": "Bahasa Indonesia menjadi pemersatu nasional sekaligus hidup berdampingan harmonis dengan bahasa daerah sebagai kekayaan bangsa.",
-      "reviewed": false
+      "explanation": "Bahasa Indonesia menjadi pemersatu nasional sekaligus hidup berdampingan harmonis dengan bahasa daerah sebagai kekayaan bangsa. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-01",
+      "conceptId": "nas-budaya-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-02",
@@ -84,8 +88,12 @@
           "score": 0
         }
       ],
-      "explanation": "Memilih produk dalam negeri bermutu mendorong perputaran ekonomi rakyat dan kemandirian bangsa.",
-      "reviewed": false
+      "explanation": "Memilih produk dalam negeri bermutu mendorong perputaran ekonomi rakyat dan kemandirian bangsa. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-02",
+      "conceptId": "nas-ekonomi-lokal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-03",
@@ -125,8 +133,15 @@
           "score": 0
         }
       ],
-      "explanation": "ASN berperan menyatukan bangsa melalui layanan adil tanpa membedakan suku, daerah asal, maupun golongan.",
-      "reviewed": false
+      "explanation": "ASN berperan menyatukan bangsa melalui layanan adil tanpa membedakan suku, daerah asal, maupun golongan. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-03",
+      "conceptId": "nas-persatuan-asn",
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "UU 20/2023 Pasal 3 ayat (1)",
+      "sourceQuote": "Pegawai ASN memegang teguh ideologi Pancasila, Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, setia kepada Negara Kesatuan Republik Indonesia serta pemerintahan yang sah.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-nas-04",
@@ -166,8 +181,12 @@
           "score": 0
         }
       ],
-      "explanation": "Etnosentrisme memicu sikap eksklusif dan prasangka yang melemahkan persatuan bangsa majemuk.",
-      "reviewed": false
+      "explanation": "Etnosentrisme memicu sikap eksklusif dan prasangka yang melemahkan persatuan bangsa majemuk. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-04",
+      "conceptId": "nas-budaya-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-05",
@@ -207,8 +226,12 @@
           "score": 0
         }
       ],
-      "explanation": "Primordialisme dalam birokrasi menciptakan ketidakadilan dan meruntuhkan kepercayaan publik terhadap negara.",
-      "reviewed": false
+      "explanation": "Primordialisme dalam birokrasi menciptakan ketidakadilan dan meruntuhkan kepercayaan publik terhadap negara. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-05",
+      "conceptId": "nas-terbuka-anti-sempit",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-06",
@@ -248,8 +271,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nasionalisme terbuka menyerap ilmu pengetahuan global tanpa kehilangan akar nilai dan jati diri bangsa.",
-      "reviewed": false
+      "explanation": "Nasionalisme terbuka menyerap ilmu pengetahuan global tanpa kehilangan akar nilai dan jati diri bangsa. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-06",
+      "conceptId": "nas-budaya-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-07",
@@ -289,8 +316,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nasionalisme menempatkan kepentingan bersama seluruh bangsa di atas ego sektoral maupun kedaerahan.",
-      "reviewed": false
+      "explanation": "Nasionalisme menempatkan kepentingan bersama seluruh bangsa di atas ego sektoral maupun kedaerahan. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-07",
+      "conceptId": "nas-persatuan-asn",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-08",
@@ -330,8 +361,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nasionalisme kewarganegaraan menyatukan seluruh warga melalui konstitusi, hak setara, dan komitmen bersama.",
-      "reviewed": false
+      "explanation": "Nasionalisme kewarganegaraan menyatukan seluruh warga melalui konstitusi, hak setara, dan komitmen bersama. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-08",
+      "conceptId": "nas-persatuan-asn",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-09",
@@ -371,8 +406,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pergerakan nasional memadukan kesadaran persatuan lintas daerah melalui pendidikan, pers, dan organisasi modern.",
-      "reviewed": false
+      "explanation": "Pergerakan nasional memadukan kesadaran persatuan lintas daerah melalui pendidikan, pers, dan organisasi modern. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-09",
+      "conceptId": "nas-sejarah-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-10",
@@ -412,8 +451,12 @@
           "score": 0
         }
       ],
-      "explanation": "Dokumentasi budaya menjaga kekayaan bangsa tetap lestari dan memperkuat kebanggaan kolektif.",
-      "reviewed": false
+      "explanation": "Dokumentasi budaya menjaga kekayaan bangsa tetap lestari dan memperkuat kebanggaan kolektif. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-10",
+      "conceptId": "nas-budaya-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-11",
@@ -453,8 +496,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nasionalisme menempatkan keutuhan persaudaraan sesama warga di atas perbedaan pilihan politik sementara.",
-      "reviewed": false
+      "explanation": "Nasionalisme menempatkan keutuhan persaudaraan sesama warga di atas perbedaan pilihan politik sementara. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-11",
+      "conceptId": "nas-persatuan-asn",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-12",
@@ -494,8 +541,12 @@
           "score": 0
         }
       ],
-      "explanation": "Wawasan Nusantara menegaskan Indonesia sebagai negara kepulauan utuh di mana laut mempersatukan, bukan memisahkan.",
-      "reviewed": false
+      "explanation": "Wawasan Nusantara menegaskan Indonesia sebagai negara kepulauan utuh di mana laut mempersatukan, bukan memisahkan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-12",
+      "conceptId": "nas-ekonomi-lokal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-13",
@@ -535,8 +586,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pengabdian di wilayah 3T mewujudkan keadilan sosial dan memperkuat ikatan kebangsaan di seluruh penjuru negeri.",
-      "reviewed": false
+      "explanation": "Pengabdian di wilayah 3T mewujudkan keadilan sosial dan memperkuat ikatan kebangsaan di seluruh penjuru negeri. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-13",
+      "conceptId": "nas-wilayah-gotong",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-14",
@@ -576,8 +631,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nasionalisme sehat menjunjung sportivitas dan menjaga kehormatan nama baik bangsa di mata dunia.",
-      "reviewed": false
+      "explanation": "Nasionalisme sehat menjunjung sportivitas dan menjaga kehormatan nama baik bangsa di mata dunia. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-14",
+      "conceptId": "nas-terbuka-anti-sempit",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-15",
@@ -617,8 +676,12 @@
           "score": 0
         }
       ],
-      "explanation": "Merawat simbol negara menunjukkan penghargaan tulus pada kedaulatan serta identitas bersama bangsa.",
-      "reviewed": false
+      "explanation": "Merawat simbol negara menunjukkan penghargaan tulus pada kedaulatan serta identitas bersama bangsa. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-15",
+      "conceptId": "nas-sejarah-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-16",
@@ -658,8 +721,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nasionalisme Indonesia berakar pada kemanusiaan yang adil dan beradab serta ikut melaksanakan ketertiban dunia.",
-      "reviewed": false
+      "explanation": "Nasionalisme Indonesia berakar pada kemanusiaan yang adil dan beradab serta ikut melaksanakan ketertiban dunia. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-16",
+      "conceptId": "nas-terbuka-anti-sempit",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-17",
@@ -699,8 +766,12 @@
           "score": 0
         }
       ],
-      "explanation": "Merawat fasilitas umum menunjukkan rasa memiliki bersama terhadap aset bangsa dan kepedulian sosial.",
-      "reviewed": false
+      "explanation": "Merawat fasilitas umum menunjukkan rasa memiliki bersama terhadap aset bangsa dan kepedulian sosial. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-17",
+      "conceptId": "nas-wilayah-gotong",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-18",
@@ -740,8 +811,12 @@
           "score": 0
         }
       ],
-      "explanation": "Rasa senasib sepenanggungan melampaui batas pulau, suku, dan agama merupakan fondasi kuat nasionalisme Indonesia.",
-      "reviewed": false
+      "explanation": "Rasa senasib sepenanggungan melampaui batas pulau, suku, dan agama merupakan fondasi kuat nasionalisme Indonesia. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-18",
+      "conceptId": "nas-wilayah-gotong",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-19",
@@ -781,8 +856,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pelestarian lingkungan merupakan bagian utuh dari menjaga kelangsungan tanah air untuk masa depan bangsa.",
-      "reviewed": false
+      "explanation": "Pelestarian lingkungan merupakan bagian utuh dari menjaga kelangsungan tanah air untuk masa depan bangsa. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-19",
+      "conceptId": "nas-wilayah-gotong",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-20",
@@ -822,8 +901,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kesadaran sejarah menumbuhkan penghormatan atas kontribusi seluruh daerah dan menuntun pembangunan bangsa.",
-      "reviewed": false
+      "explanation": "Kesadaran sejarah menumbuhkan penghormatan atas kontribusi seluruh daerah dan menuntun pembangunan bangsa. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-20",
+      "conceptId": "nas-sejarah-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-21",
@@ -863,8 +946,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nasionalisme modern diwujudkan melalui kontribusi keahlian dan inovasi nyata bagi kemajuan masyarakat.",
-      "reviewed": false
+      "explanation": "Nasionalisme modern diwujudkan melalui kontribusi keahlian dan inovasi nyata bagi kemajuan masyarakat. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-21",
+      "conceptId": "nas-persatuan-asn",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-nas-22",
@@ -904,8 +991,12 @@
           "score": 0
         }
       ],
-      "explanation": "Cinta tanah air tidak berarti diam terhadap kekurangan, melainkan ikut mendorong perbaikan secara tertib dan konstruktif.",
-      "reviewed": false
+      "explanation": "Cinta tanah air tidak berarti diam terhadap kekurangan, melainkan ikut mendorong perbaikan secara tertib dan konstruktif. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-nas-22",
+      "conceptId": "nas-persatuan-asn",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

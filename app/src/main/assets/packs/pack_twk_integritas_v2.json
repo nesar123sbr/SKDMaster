@@ -43,8 +43,12 @@
           "score": 0
         }
       ],
-      "explanation": "Integritas berarti utuh dan konsisten antara nilai moral, aturan hukum, ucapan, dan perbuatan dalam segala keadaan.",
-      "reviewed": false
+      "explanation": "Integritas berarti utuh dan konsisten antara nilai moral, aturan hukum, ucapan, dan perbuatan dalam segala keadaan. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-01",
+      "conceptId": "int-budaya-akuntabilitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-02",
@@ -84,8 +88,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pemberian terkait jabatan yang tidak sempat ditolak langsung wajib dilaporkan melalui mekanisme pengendalian gratifikasi.",
-      "reviewed": false
+      "explanation": "Pemberian terkait jabatan yang tidak sempat ditolak langsung wajib dilaporkan melalui mekanisme pengendalian gratifikasi. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-02",
+      "conceptId": "int-gratifikasi-suap",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-03",
@@ -125,8 +133,12 @@
           "score": 0
         }
       ],
-      "explanation": "Deklarasi benturan kepentingan dan penarikan diri menjaga keadilan serta kredibilitas hasil seleksi.",
-      "reviewed": false
+      "explanation": "Deklarasi benturan kepentingan dan penarikan diri menjaga keadilan serta kredibilitas hasil seleksi. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-03",
+      "conceptId": "int-konflik-nepotisme",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-04",
@@ -166,8 +178,12 @@
           "score": 0
         }
       ],
-      "explanation": "Akuntabilitas anggaran memastikan setiap rupiah uang rakyat dipakai sesuai peruntukan dan bukti sah.",
-      "reviewed": false
+      "explanation": "Akuntabilitas anggaran memastikan setiap rupiah uang rakyat dipakai sesuai peruntukan dan bukti sah. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-04",
+      "conceptId": "int-anggaran-pengadaan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-05",
@@ -207,8 +223,12 @@
           "score": 0
         }
       ],
-      "explanation": "Keberanian menegakkan kebenaran disalurkan lewat mekanisme pelaporan resmi (whistleblowing) berbasis bukti.",
-      "reviewed": false
+      "explanation": "Keberanian menegakkan kebenaran disalurkan lewat mekanisme pelaporan resmi (whistleblowing) berbasis bukti. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-05",
+      "conceptId": "int-anggaran-pengadaan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-06",
@@ -248,8 +268,12 @@
           "score": 0
         }
       ],
-      "explanation": "Nepotisme mendahulukan ikatan kekerabatan di atas kelayakan objektif, merugikan mutu pelayanan publik.",
-      "reviewed": false
+      "explanation": "Nepotisme mendahulukan ikatan kekerabatan di atas kelayakan objektif, merugikan mutu pelayanan publik. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-06",
+      "conceptId": "int-konflik-nepotisme",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-07",
@@ -289,8 +313,12 @@
           "score": 0
         }
       ],
-      "explanation": "Hidup wajar sesuai kemampuan menjaga kemandirian finansial dan membentengi diri dari suap maupun korupsi.",
-      "reviewed": false
+      "explanation": "Hidup wajar sesuai kemampuan menjaga kemandirian finansial dan membentengi diri dari suap maupun korupsi. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-07",
+      "conceptId": "int-disiplin-aset",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-08",
@@ -330,8 +358,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pemerasan bersifat sepihak memaksa warga memberi imbalan, sementara suap melibatkan kesepakatan terlarang dua pihak.",
-      "reviewed": false
+      "explanation": "Pemerasan bersifat sepihak memaksa warga memberi imbalan, sementara suap melibatkan kesepakatan terlarang dua pihak. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-08",
+      "conceptId": "int-gratifikasi-suap",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-09",
@@ -371,8 +403,12 @@
           "score": 0
         }
       ],
-      "explanation": "Data evaluasi yang jujur memungkinkan pengambilan keputusan tepat sasaran demi memperbaiki layanan publik.",
-      "reviewed": false
+      "explanation": "Data evaluasi yang jujur memungkinkan pengambilan keputusan tepat sasaran demi memperbaiki layanan publik. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-09",
+      "conceptId": "int-kejujuran-lapor",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-10",
@@ -412,8 +448,12 @@
           "score": 0
         }
       ],
-      "explanation": "Integritas dimulai dari disiplin hal kecil, termasuk memanfaatkan jam kerja secara jujur untuk tugas negara.",
-      "reviewed": false
+      "explanation": "Integritas dimulai dari disiplin hal kecil, termasuk memanfaatkan jam kerja secara jujur untuk tugas negara. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-10",
+      "conceptId": "int-anggaran-pengadaan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-11",
@@ -453,8 +493,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kolusi adalah persekongkolan terlarang yang menyingkirkan peserta lain secara tidak adil dan rawan mark-up.",
-      "reviewed": false
+      "explanation": "Kolusi adalah persekongkolan terlarang yang menyingkirkan peserta lain secara tidak adil dan rawan mark-up. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-11",
+      "conceptId": "int-anggaran-pengadaan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-12",
@@ -494,8 +538,12 @@
           "score": 0
         }
       ],
-      "explanation": "Keadilan menuntut perlakuan setara dan objektif bagi seluruh warga negara tanpa diskriminasi.",
-      "reviewed": false
+      "explanation": "Keadilan menuntut perlakuan setara dan objektif bagi seluruh warga negara tanpa diskriminasi. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-12",
+      "conceptId": "int-budaya-akuntabilitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-13",
@@ -535,8 +583,12 @@
           "score": 0
         }
       ],
-      "explanation": "Berani mengakui kesalahan dan memperbaikinya mencegah kerugian lebih besar sekaligus menjaga kepercayaan tim.",
-      "reviewed": false
+      "explanation": "Berani mengakui kesalahan dan memperbaikinya mencegah kerugian lebih besar sekaligus menjaga kepercayaan tim. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-13",
+      "conceptId": "int-budaya-akuntabilitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-14",
@@ -576,8 +628,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kemandirian membuat keputusan aparatur tidak mudah disetir oleh tekanan, balas budi, maupun kepentingan sempit.",
-      "reviewed": false
+      "explanation": "Kemandirian membuat keputusan aparatur tidak mudah disetir oleh tekanan, balas budi, maupun kepentingan sempit. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-14",
+      "conceptId": "int-budaya-akuntabilitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-15",
@@ -617,8 +673,12 @@
           "score": 0
         }
       ],
-      "explanation": "Empati pada dampak korupsi terhadap rakyat mendorong aparatur menjaga kebersihan anggaran dan layanan.",
-      "reviewed": false
+      "explanation": "Empati pada dampak korupsi terhadap rakyat mendorong aparatur menjaga kebersihan anggaran dan layanan. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-15",
+      "conceptId": "int-budaya-akuntabilitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-16",
@@ -658,8 +718,12 @@
           "score": 0
         }
       ],
-      "explanation": "Etos kerja keras menumbuhkan mental berproses jujur dan menolak cara instan yang melanggar hukum.",
-      "reviewed": false
+      "explanation": "Etos kerja keras menumbuhkan mental berproses jujur dan menolak cara instan yang melanggar hukum. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-16",
+      "conceptId": "int-disiplin-aset",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-17",
@@ -699,8 +763,12 @@
           "score": 0
         }
       ],
-      "explanation": "Budaya integritas tumbuh dari keteladanan pemimpin, sistem kerja terbuka, dan keadilan penegakan aturan.",
-      "reviewed": false
+      "explanation": "Budaya integritas tumbuh dari keteladanan pemimpin, sistem kerja terbuka, dan keadilan penegakan aturan. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-17",
+      "conceptId": "int-budaya-akuntabilitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-18",
@@ -740,8 +808,12 @@
           "score": 0
         }
       ],
-      "explanation": "Integritas menolak penyalahgunaan aset negara sekecil apa pun karena menyangkut amanah keuangan publik.",
-      "reviewed": false
+      "explanation": "Integritas menolak penyalahgunaan aset negara sekecil apa pun karena menyangkut amanah keuangan publik. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-18",
+      "conceptId": "int-disiplin-aset",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-19",
@@ -781,8 +853,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kepastian prosedur, transparansi biaya/waktu, dan respons atas aduan menutup ruang terjadinya pungutan liar.",
-      "reviewed": false
+      "explanation": "Kepastian prosedur, transparansi biaya/waktu, dan respons atas aduan menutup ruang terjadinya pungutan liar. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-19",
+      "conceptId": "int-budaya-akuntabilitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-20",
@@ -822,8 +898,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kejujuran intelektual mewajibkan pengutipan sumber sah dan penyusunan analisis orisinal yang dapat dipertanggungjawabkan.",
-      "reviewed": false
+      "explanation": "Kejujuran intelektual mewajibkan pengutipan sumber sah dan penyusunan analisis orisinal yang dapat dipertanggungjawabkan. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-20",
+      "conceptId": "int-anggaran-pengadaan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-21",
@@ -863,8 +943,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pertanggungjawaban perjalanan dinas wajib berdasarkan pengeluaran riil dan dilarang keras melakukan klaim ganda.",
-      "reviewed": false
+      "explanation": "Pertanggungjawaban perjalanan dinas wajib berdasarkan pengeluaran riil dan dilarang keras melakukan klaim ganda. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-21",
+      "conceptId": "int-anggaran-pengadaan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-int-22",
@@ -904,8 +988,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pembayaran non-tunai dengan kode tagihan resmi mengurangi peluang pungli dan mempermudah verifikasi audit.",
-      "reviewed": false
+      "explanation": "Pembayaran non-tunai dengan kode tagihan resmi mengurangi peluang pungli dan mempermudah verifikasi audit. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-int-22",
+      "conceptId": "int-anggaran-pengadaan",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

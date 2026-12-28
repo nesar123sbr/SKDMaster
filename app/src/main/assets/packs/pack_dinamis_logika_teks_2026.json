@@ -447,9 +447,12 @@
           "score": 1
         }
       ],
-      "explanation": "Penyediaan panduan persyaratan yang ringkas, jelas, dan mudah diakses menyelesaikan akar masalah secara berkelanjutan.",
+      "explanation": "Masalah informasi syarat yang berulang diselesaikan secara sistemik: (5) memasang daftar periksa singkat di meja info dan situs agar jelas sebelum datang > (4) menjelaskan lisan hanya membantu warga yang bertanya > (3) menambah petugas tanpa memperbaiki informasi kurang efisien > (2) menunjuk papan panjang menyulitkan warga > (1) langsung mengembalikan berkas menambah beban bolak-balik. Cara cepat: sediakan panduan ringkas multi-kanal agar masalah tak berulang.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-var-pel-001",
+      "conceptId": "pel-komunikasi-keluhan"
     },
     {
       "id": "tkp-var-jk-001",
@@ -499,9 +502,12 @@
           "score": 1
         }
       ],
-      "explanation": "Koordinasi inklusif menggunakan jajak waktu dan opsi hibrida menjaga keterlibatan seluruh mitra sekaligus menjaga ketepatan jadwal.",
+      "explanation": "Koordinasi lintas instansi dengan jadwal bentrok membutuhkan fleksibilitas: (5) membuka jajak waktu dengan opsi rapat hibrida > (4) memilih jadwal awal dan mengirim notulen kurang melibatkan semua pihak > (3) menghubungi terpisah menghambat penyatuan ide > (2) menunda rapat menghambat kegiatan > (1) menjalankan sendiri menghilangkan kolaborasi. Cara cepat: pakai jajak waktu dan opsi hibrida.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-var-jk-001",
+      "conceptId": "jk-koordinasi-jadwal"
     },
     {
       "id": "tkp-var-sb-001",
@@ -551,9 +557,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pendekatan komunikatif yang menghormati kearifan lokal dan melibatkan tokoh masyarakat membuat pesan layanan diterima hangat.",
+      "explanation": "Sosialisasi di pedesaan lebih efektif dengan pendekatan bahasa dan tokoh lokal: (5) mengajak tokoh lokal mendampingi dengan contoh keseharian > (4) memakai bahasa Indonesia pelan membantu namun masih kalah akrab > (3) membagikan brosur baku kurang efektif bagi yang nyaman lisan > (2) mengundang kepala desa saja membatasi partisipasi warga > (1) membaca cepat mengejar waktu mengabaikan pemahaman warga. Cara cepat: gandeng tokoh lokal dan sesuaikan bahasa.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-var-sb-001",
+      "conceptId": "sb-adat-bahasa"
     },
     {
       "id": "tkp-var-tik-001",
@@ -603,9 +612,12 @@
           "score": 1
         }
       ],
-      "explanation": "Penerapan pencadangan otomatis yang aman dan terstandar bersama tim melindungi kesinambungan layanan publik.",
+      "explanation": "Perlindungan data mencegah kehilangan berkas berulang: (5) merutinkan cadangan terenkripsi disertai pelatihan staf > (4) mencadangkan berkas pribadi saja belum melindungi unit > (3) mencetak tiap jam boros dan tidak aman > (2) menunggu komputer baru menunda mitigasi > (1) membiarkan pola lama mengulang risiko kehilangan data. Cara cepat: gabungkan cadangan aman/terenkripsi dengan peningkatan keterampilan staf.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-var-tik-001",
+      "conceptId": "tik-data-efisiensi"
     },
     {
       "id": "tkp-var-pro-001",
@@ -655,9 +667,12 @@
           "score": 1
         }
       ],
-      "explanation": "Akurasi data dan transparansi status merupakan standar profesionalisme yang tidak boleh dikorbankan demi sekadar mengejar cepat.",
+      "explanation": "Integritas data di atas sekadar memenuhi tenggat: (5) memeriksa rujukan asli dulu dan memberi kabar bila butuh waktu tambahan > (4) memeriksa mandiri tetap baik bila tenggat terkejar namun tanpa kabar saat perlu waktu kurang transparan > (3) mengirim angka sementara berisiko salah pakai > (2) menghapus tabel mengurangi kelengkapan > (1) mengirim tanpa verifikasi melanggar akuntabilitas. Cara cepat: verifikasi sumber asli dan komunikasikan transparan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-var-pro-001",
+      "conceptId": "pro-waktu-prioritas"
     },
     {
       "id": "tkp-var-rad-001",
@@ -707,9 +722,12 @@
           "score": 1
         }
       ],
-      "explanation": "Memutus rantai provokasi, memanfaatkan kanal pelaporan resmi, dan menebarkan narasi moderat membantu menjaga persatuan masyarakat.",
+      "explanation": "Ujaran kebencian daring ditangani melalui jalur resmi dan narasi penyejuk: (5) melapor ke kanal resmi lalu menyuarakan narasi damai > (4) menghapus dan menegur cukup baik namun tanpa kanal resmi kurang tuntas > (3) menghapus diam-diam belum meredam edukasi > (2) meneruskan tautan ke teman memperluas sebaran > (1) membalas keras memicu konflik terbuka. Cara cepat: lapor kanal resmi, hindari sebar ulang atau debat kasar.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-var-rad-001",
+      "conceptId": "rad-digital-disinformasi"
     }
   ]
 }

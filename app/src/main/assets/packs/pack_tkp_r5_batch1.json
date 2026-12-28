@@ -44,8 +44,12 @@
           "score": 1
         }
       ],
-      "explanation": "Layanan inklusif menempatkan pencatatan langsung disertai perbaikan akses portal (5) di atas penyelesaian satu kasus (4), alternatif teks manual (3), pengalihan ke keluarga (2), dan pembebanan datang fisik ke loket (1).",
-      "reviewed": false
+      "explanation": "Layanan inklusif menempatkan pencatatan langsung disertai perbaikan akses portal (5) di atas penyelesaian satu kasus (4), alternatif teks manual (3), pengalihan ke keluarga (2), dan pembebanan datang fisik ke loket (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-001",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-002",
@@ -86,8 +90,12 @@
           "score": 5
         }
       ],
-      "explanation": "Kepastian standar waktu layanan mengutamakan penelusuran aktif dengan transparansi estimasi baru (5), diikuti informasi status jelas (4), pencatatan kendali internal (3), jawaban normatif umum (2), dan menunggu pasif tanpa kabar (1).",
-      "reviewed": false
+      "explanation": "Kepastian standar waktu layanan mengutamakan penelusuran aktif dengan transparansi estimasi baru (5), diikuti informasi status jelas (4), pencatatan kendali internal (3), jawaban normatif umum (2), dan menunggu pasif tanpa kabar (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-002",
+      "conceptId": "pel-komunikasi-keluhan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-003",
@@ -128,8 +136,12 @@
           "score": 4
         }
       ],
-      "explanation": "Kesetaraan layanan digital mengutamakan bantuan langsung sekaligus panduan sistemik bagi lansia (5), bantuan langsung satu kasus (4), petunjuk fasilitas tanpa pendampingan (3), edukasi tidak langsung (2), dan penjadwalan ulang yang menyulitkan (1).",
-      "reviewed": false
+      "explanation": "Kesetaraan layanan digital mengutamakan bantuan langsung sekaligus panduan sistemik bagi lansia (5), bantuan langsung satu kasus (4), petunjuk fasilitas tanpa pendampingan (3), edukasi tidak langsung (2), dan penjadwalan ulang yang menyulitkan (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-003",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-004",
@@ -170,8 +182,12 @@
           "score": 3
         }
       ],
-      "explanation": "Respons berbasis data menempatkan analisis akar pola sekaligus perbaikan jadwal permanen (5) di atas tambahan petugas sementara (4), sekadar papan estimasi (3), bahasan kuartalan yang lambat (2), dan mempertahankan ritme lama (1).",
-      "reviewed": false
+      "explanation": "Respons berbasis data menempatkan analisis akar pola sekaligus perbaikan jadwal permanen (5) di atas tambahan petugas sementara (4), sekadar papan estimasi (3), bahasan kuartalan yang lambat (2), dan mempertahankan ritme lama (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-004",
+      "conceptId": "pel-antrean-kontinuitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-005",
@@ -212,8 +228,12 @@
           "score": 2
         }
       ],
-      "explanation": "Kepekaan terhadap tenggat warga memprioritaskan perbaikan tuntas dengan pencegahan gangguan serupa (5), pengiriman ulang langsung (4), penerusan tiket tanpa jaminan tenggat (3), saran uji mandiri ke warga (2), dan menunggu siklus rutin (1).",
-      "reviewed": false
+      "explanation": "Kepekaan terhadap tenggat warga memprioritaskan perbaikan tuntas dengan pencegahan gangguan serupa (5), pengiriman ulang langsung (4), penerusan tiket tanpa jaminan tenggat (3), saran uji mandiri ke warga (2), dan menunggu siklus rutin (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-005",
+      "conceptId": "pel-layanan-digital",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-006",
@@ -254,8 +274,12 @@
           "score": 4
         }
       ],
-      "explanation": "Kolaborasi lintas instansi yang aman menyeimbangkan kebutuhan mitra dan privasi melalui kesepakatan terenkripsi (5), data agregat sementara (4), penjadwalan diskusi teknis (3), penerusan surat biasa (2), dan menunggu regulasi pasif (1).",
-      "reviewed": false
+      "explanation": "Kolaborasi lintas instansi yang aman menyeimbangkan kebutuhan mitra dan privasi melalui kesepakatan terenkripsi (5), data agregat sementara (4), penjadwalan diskusi teknis (3), penerusan surat biasa (2), dan menunggu regulasi pasif (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-006",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-007",
@@ -296,8 +320,12 @@
           "score": 3
         }
       ],
-      "explanation": "Pengelolaan kemitraan menjaga komitmen kedua forum melalui pendelegasian substansial (5), diikuti negosiasi jadwal dini dengan mitra (4), kehadiran parsial (3), penyampaian bahan satu arah (2), dan melepas komitmen mitra (1).",
-      "reviewed": false
+      "explanation": "Pengelolaan kemitraan menjaga komitmen kedua forum melalui pendelegasian substansial (5), diikuti negosiasi jadwal dini dengan mitra (4), kehadiran parsial (3), penyampaian bahan satu arah (2), dan melepas komitmen mitra (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-007",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-008",
@@ -337,8 +365,12 @@
           "score": 2
         }
       ],
-      "explanation": "Sinergi lintas unit paling efektif merumuskan standar bersama (5), diikuti pembagian templat siap pakai (4), penyelarasan manual berulang (3), klarifikasi reaktif tiap bulan (2), dan penggabungan mentah dengan catatan kaki (1).",
-      "reviewed": false
+      "explanation": "Sinergi lintas unit paling efektif merumuskan standar bersama (5), diikuti pembagian templat siap pakai (4), penyelarasan manual berulang (3), klarifikasi reaktif tiap bulan (2), dan penggabungan mentah dengan catatan kaki (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-008",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-009",
@@ -379,8 +411,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepemimpinan kolaboratif menggerakkan jejaring melalui peta tugas berbatas waktu (5), pemetaan kendala per mitra (4), pengiriman ulang notula (3), evaluasi yang terlalu lambat (2), dan sikap menunggu undangan pasif (1).",
-      "reviewed": false
+      "explanation": "Kepemimpinan kolaboratif menggerakkan jejaring melalui peta tugas berbatas waktu (5), pemetaan kendala per mitra (4), pengiriman ulang notula (3), evaluasi yang terlalu lambat (2), dan sikap menunggu undangan pasif (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-009",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-010",
@@ -421,8 +457,12 @@
           "score": 5
         }
       ],
-      "explanation": "Kolaborasi sehat mengutamakan penyisiran langsung poin hukum krusial bersama unit terkait (5), revisi terarah dengan verifikasi ulang (4), pemilahan untuk rapat besok (3), penyalinan tanpa cek operasional (2), dan peluncuran tanpa kepatuhan (1).",
-      "reviewed": false
+      "explanation": "Kolaborasi sehat mengutamakan penyisiran langsung poin hukum krusial bersama unit terkait (5), revisi terarah dengan verifikasi ulang (4), pemilahan untuk rapat besok (3), penyalinan tanpa cek operasional (2), dan peluncuran tanpa kepatuhan (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-010",
+      "conceptId": "jk-kolaborasi-tim",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-011",
@@ -463,8 +503,12 @@
           "score": 2
         }
       ],
-      "explanation": "Kepekaan budaya menggabungkan penerjemahan akurat dengan pembelajaran bahasa lokal (5), bantuan rekan berbahasa setempat (4), komunikasi perlahan tanpa verifikasi (3), pengalihan tertulis ke aparat kampung (2), dan kekakuan bahasa resmi (1).",
-      "reviewed": false
+      "explanation": "Kepekaan budaya menggabungkan penerjemahan akurat dengan pembelajaran bahasa lokal (5), bantuan rekan berbahasa setempat (4), komunikasi perlahan tanpa verifikasi (3), pengalihan tertulis ke aparat kampung (2), dan kekakuan bahasa resmi (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-011",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-012",
@@ -505,8 +549,12 @@
           "score": 1
         }
       ],
-      "explanation": "Penghormatan budaya mengutamakan musyawarah bersama tokoh adat untuk jadwal selaras (5), pergeseran waktu ke sore hari (4), pembatasan lokasi tanpa dialog penuh (3), penyerahan kuesioner jarak jauh (2), dan tetap berjalan saat jam adat (1).",
-      "reviewed": false
+      "explanation": "Penghormatan budaya mengutamakan musyawarah bersama tokoh adat untuk jadwal selaras (5), pergeseran waktu ke sore hari (4), pembatasan lokasi tanpa dialog penuh (3), penyerahan kuesioner jarak jauh (2), dan tetap berjalan saat jam adat (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-012",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-013",
@@ -547,8 +595,12 @@
           "score": 5
         }
       ],
-      "explanation": "Inklusi sosial-budaya paling kuat saat melibatkan warga merancang bahasa lugas (5), diikuti penambahan ilustrasi ramah warga (4), penjelasan lisan reaktif (3), penyimpanan untuk renovasi jauh (2), dan bertahan pada istilah teknis (1).",
-      "reviewed": false
+      "explanation": "Inklusi sosial-budaya paling kuat saat melibatkan warga merancang bahasa lugas (5), diikuti penambahan ilustrasi ramah warga (4), penjelasan lisan reaktif (3), penyimpanan untuk renovasi jauh (2), dan bertahan pada istilah teknis (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-013",
+      "conceptId": "sb-harmoni-lingkungan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-014",
@@ -589,8 +641,12 @@
           "score": 4
         }
       ],
-      "explanation": "Pengelolaan keragaman budaya menempatkan fasilitasi dialog menuju kesepakatan bersama (5) di atas pengumpulan usulan tertulis (4), tanya jawab tanpa sintesis (3), pemaparan aturan satu arah (2), dan jeda pembahasan tanpa mediasi (1).",
-      "reviewed": false
+      "explanation": "Pengelolaan keragaman budaya menempatkan fasilitasi dialog menuju kesepakatan bersama (5) di atas pengumpulan usulan tertulis (4), tanya jawab tanpa sintesis (3), pemaparan aturan satu arah (2), dan jeda pembahasan tanpa mediasi (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-014",
+      "conceptId": "sb-agama-toleransi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-015",
@@ -631,8 +687,12 @@
           "score": 3
         }
       ],
-      "explanation": "Komunikasi lintas budaya paling efektif melalui adaptasi lokal hasil telaah sesepuh setempat (5), ilustrasi netral lintas budaya (4), sentuhan sapaan terbatas (3), catatan sisipan kecil (2), dan penyeragaman tanpa konteks daerah (1).",
-      "reviewed": false
+      "explanation": "Komunikasi lintas budaya paling efektif melalui adaptasi lokal hasil telaah sesepuh setempat (5), ilustrasi netral lintas budaya (4), sentuhan sapaan terbatas (3), catatan sisipan kecil (2), dan penyeragaman tanpa konteks daerah (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-015",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-016",
@@ -673,8 +733,12 @@
           "score": 5
         }
       ],
-      "explanation": "Perlindungan data pribadi menuntut pembatasan akses dengan audit berkas serupa (5), penguncian langsung disertai pemberitahuan (4), pengingat tanpa penutupan (3), pencatatan untuk rapat bulanan (2), dan menyalin lokal sambil membiarkan tautan terbuka (1).",
-      "reviewed": false
+      "explanation": "Perlindungan data pribadi menuntut pembatasan akses dengan audit berkas serupa (5), penguncian langsung disertai pemberitahuan (4), pengingat tanpa penutupan (3), pencatatan untuk rapat bulanan (2), dan menyalin lokal sambil membiarkan tautan terbuka (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-016",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-017",
@@ -715,8 +779,12 @@
           "score": 4
         }
       ],
-      "explanation": "Pemanfaatan AI bertanggung jawab memadukan efisiensi kerangka awal dengan validasi sumber resmi (5), verifikasi fakta sebelum pakai (4), inspirasi struktur terbatas (3), belum beradaptasi namun aman (2), dan memasukkan teks AI tanpa uji keakuratan (1).",
-      "reviewed": false
+      "explanation": "Pemanfaatan AI bertanggung jawab memadukan efisiensi kerangka awal dengan validasi sumber resmi (5), verifikasi fakta sebelum pakai (4), inspirasi struktur terbatas (3), belum beradaptasi namun aman (2), dan memasukkan teks AI tanpa uji keakuratan (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-017",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-018",
@@ -757,8 +825,12 @@
           "score": 3
         }
       ],
-      "explanation": "Literasi keamanan siber menggabungkan verifikasi kanal resmi dengan peringatan dini bagi tim (5), verifikasi langsung ke IT (4), permintaan surel tanpa peringatan tim (3), membuka celah keesokan hari (2), dan tanpa pengecekan risiko (1).",
-      "reviewed": false
+      "explanation": "Literasi keamanan siber menggabungkan verifikasi kanal resmi dengan peringatan dini bagi tim (5), verifikasi langsung ke IT (4), permintaan surel tanpa peringatan tim (3), membuka celah keesokan hari (2), dan tanpa pengecekan risiko (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-018",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-019",
@@ -799,8 +871,12 @@
           "score": 2
         }
       ],
-      "explanation": "Adaptasi sistem baru terbaik membangun kemandirian lewat panduan ringkas dengan praktik (5), pendampingan individu (4), rujukan manual digital (3), ketergantungan pada bantuan akun lain (2), dan bertahan pada arsip luring lama (1).",
-      "reviewed": false
+      "explanation": "Adaptasi sistem baru terbaik membangun kemandirian lewat panduan ringkas dengan praktik (5), pendampingan individu (4), rujukan manual digital (3), ketergantungan pada bantuan akun lain (2), dan bertahan pada arsip luring lama (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-019",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-020",
@@ -841,8 +917,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keseimbangan efisiensi TIK dan perlindungan data tercapai lewat penyamaran identitas penuh pada sistem resmi (5), penyamaran nama saja yang masih menyisakan risiko data lain (4), olah lokal manual yang lambat (3), bagi baca manual tanpa otomasi (2), dan tetap mengunggah data sensitif ke layanan publik (1).",
-      "reviewed": false
+      "explanation": "Keseimbangan efisiensi TIK dan perlindungan data tercapai lewat penyamaran identitas penuh pada sistem resmi (5), penyamaran nama saja yang masih menyisakan risiko data lain (4), olah lokal manual yang lambat (3), bagi baca manual tanpa otomasi (2), dan tetap mengunggah data sensitif ke layanan publik (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-020",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-021",
@@ -883,8 +963,12 @@
           "score": 3
         }
       ],
-      "explanation": "Profesionalisme saat tenggat bertabrakan memadukan prioritas berbasis urgensi dengan pengendalian draf (5), klarifikasi dua pihak (4), pengiriman parsial bertahap (3), pelimpahan parsial tanpa penyelarasan (2), dan urutan kaku yang mengorbankan tenggat audit (1).",
-      "reviewed": false
+      "explanation": "Profesionalisme saat tenggat bertabrakan memadukan prioritas berbasis urgensi dengan pengendalian draf (5), klarifikasi dua pihak (4), pengiriman parsial bertahap (3), pelimpahan parsial tanpa penyelarasan (2), dan urutan kaku yang mengorbankan tenggat audit (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-021",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-022",
@@ -925,8 +1009,12 @@
           "score": 2
         }
       ],
-      "explanation": "Integritas akurasi menuntut koreksi langsung dengan perbaikan cek silang (5), pembaruan sebelum tayang (4), keterangan sementara saat presentasi (3), ralat tertunda keesokan pagi (2), dan menormalisasi angka keliru karena kecil (1).",
-      "reviewed": false
+      "explanation": "Integritas akurasi menuntut koreksi langsung dengan perbaikan cek silang (5), pembaruan sebelum tayang (4), keterangan sementara saat presentasi (3), ralat tertunda keesokan pagi (2), dan menormalisasi angka keliru karena kecil (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-022",
+      "conceptId": "pro-adaptif-kompeten",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-023",
@@ -967,8 +1055,12 @@
           "score": 1
         }
       ],
-      "explanation": "Etika profesi ASN menjaga independensi lewat penyampaian aturan santun dengan solusi internal (5), penyelesaian mandiri (4), rujukan ke tim kepatuhan (3), diskusi informal rekan (2), dan menerima masukan langsung dari bekas penyedia (1).",
-      "reviewed": false
+      "explanation": "Etika profesi ASN menjaga independensi lewat penyampaian aturan santun dengan solusi internal (5), penyelesaian mandiri (4), rujukan ke tim kepatuhan (3), diskusi informal rekan (2), dan menerima masukan langsung dari bekas penyedia (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-023",
+      "conceptId": "pro-akuntabel-mutu",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-024",
@@ -1009,8 +1101,12 @@
           "score": 5
         }
       ],
-      "explanation": "Orientasi hasil menuntut pembenahan akar proses digital (5), daftar periksa preventif (4), jam khusus operasional (3), pengingat pasif ke pegawai (2), dan mempertahankan hambatan berulang (1).",
-      "reviewed": false
+      "explanation": "Orientasi hasil menuntut pembenahan akar proses digital (5), daftar periksa preventif (4), jam khusus operasional (3), pengingat pasif ke pegawai (2), dan mempertahankan hambatan berulang (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-024",
+      "conceptId": "pro-adaptif-kompeten",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-025",
@@ -1051,8 +1147,12 @@
           "score": 4
         }
       ],
-      "explanation": "Akuntabilitas kerja mengutamakan verifikasi bukti primer guna akurasi tepat waktu (5), konfirmasi langsung ke pihak terkait (4), draf dengan penanda cek (3), menunggu rekan cuti (2), dan menggeser jadwal tanpa upaya verifikasi (1).",
-      "reviewed": false
+      "explanation": "Akuntabilitas kerja mengutamakan verifikasi bukti primer guna akurasi tepat waktu (5), konfirmasi langsung ke pihak terkait (4), draf dengan penanda cek (3), menunggu rekan cuti (2), dan menggeser jadwal tanpa upaya verifikasi (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-025",
+      "conceptId": "pro-akuntabel-mutu",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-026",
@@ -1093,8 +1193,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pencegahan disinformasi di ruang kerja mengutamakan klarifikasi faktual dengan penguatan literasi cek fakta (5), berbagi rujukan resmi (4), konfirmasi pribadi sumber (3), pengalihan topik tanpa koreksi fakta (2), dan sikap diam terhadap hoaks (1).",
-      "reviewed": false
+      "explanation": "Pencegahan disinformasi di ruang kerja mengutamakan klarifikasi faktual dengan penguatan literasi cek fakta (5), berbagi rujukan resmi (4), konfirmasi pribadi sumber (3), pengalihan topik tanpa koreksi fakta (2), dan sikap diam terhadap hoaks (1). Cara cepat: hindari sikap pasif maupun main hakim sendiri; utamakan fakta, dialog moderat, Pancasila/NKRI, dan laporan resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-026",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-027",
@@ -1135,8 +1239,12 @@
           "score": 5
         }
       ],
-      "explanation": "Sikap anti-intoleransi mempertahankan komposisi berbasis kompetensi dengan budaya inklusif (5), apresiasi nilai keberagaman (4), peninjauan teknis tanpa menegaskan prinsip inklusi (3), kompromi sebagian (2), dan akomodasi pengelompokan eksklusif (1).",
-      "reviewed": false
+      "explanation": "Sikap anti-intoleransi mempertahankan komposisi berbasis kompetensi dengan budaya inklusif (5), apresiasi nilai keberagaman (4), peninjauan teknis tanpa menegaskan prinsip inklusi (3), kompromi sebagian (2), dan akomodasi pengelompokan eksklusif (1). Cara cepat: hindari sikap pasif maupun main hakim sendiri; utamakan fakta, dialog moderat, Pancasila/NKRI, dan laporan resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-027",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-028",
@@ -1177,8 +1285,12 @@
           "score": 4
         }
       ],
-      "explanation": "Netralitas ASN di ruang digital menuntut pencabutan tanda akun disertai pengarsipan bukti untuk perlindungan administratif (5), pencabutan tanda akun saja (4), imbauan tanpa menghapus kaitan publik (3), memprivat akun tanpa melepas tanda (2), dan sekadar pasif (1).",
-      "reviewed": false
+      "explanation": "Netralitas ASN di ruang digital menuntut pencabutan tanda akun disertai pengarsipan bukti untuk perlindungan administratif (5), pencabutan tanda akun saja (4), imbauan tanpa menghapus kaitan publik (3), memprivat akun tanpa melepas tanda (2), dan sekadar pasif (1). Cara cepat: hindari sikap pasif maupun main hakim sendiri; utamakan fakta, dialog moderat, Pancasila/NKRI, dan laporan resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-028",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-029",
@@ -1219,8 +1331,12 @@
           "score": 3
         }
       ],
-      "explanation": "Moderasi ruang publik membutuhkan penindakan sesuai tata tertib dengan peneguhan arah konstitusional (5), penegasan aturan dan fokus materi (4), peringatan santun tanpa pembatasan akses (3), pembatasan teknis menyeluruh (2), dan membiarkan provokasi berlalu (1).",
-      "reviewed": false
+      "explanation": "Moderasi ruang publik membutuhkan penindakan sesuai tata tertib dengan peneguhan arah konstitusional (5), penegasan aturan dan fokus materi (4), peringatan santun tanpa pembatasan akses (3), pembatasan teknis menyeluruh (2), dan membiarkan provokasi berlalu (1). Cara cepat: hindari sikap pasif maupun main hakim sendiri; utamakan fakta, dialog moderat, Pancasila/NKRI, dan laporan resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-029",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-r5-b1-030",
@@ -1261,8 +1377,12 @@
           "score": 2
         }
       ],
-      "explanation": "Penanganan disinformasi berbasis layanan menggabungkan edukasi fakta resmi dengan eskalasi humas daerah (5), bukti keterbukaan layanan langsung (4), testimoni informal (3), arahan membaca brosur pasif (2), dan membiarkan keraguan menghalangi layanan (1).",
-      "reviewed": false
+      "explanation": "Penanganan disinformasi berbasis layanan menggabungkan edukasi fakta resmi dengan eskalasi humas daerah (5), bukti keterbukaan layanan langsung (4), testimoni informal (3), arahan membaca brosur pasif (2), dan membiarkan keraguan menghalangi layanan (1). Cara cepat: hindari sikap pasif maupun main hakim sendiri; utamakan fakta, dialog moderat, Pancasila/NKRI, dan laporan resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-r5-b1-030",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

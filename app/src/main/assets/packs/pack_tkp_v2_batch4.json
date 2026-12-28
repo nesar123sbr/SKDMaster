@@ -43,8 +43,12 @@
           "score": 1
         }
       ],
-      "explanation": "Komitmen menyelesaikan tugas strategis secara teliti menunjukkan dedikasi dan integritas profesi.",
-      "reviewed": false
+      "explanation": "Komitmen pada tenggat organisasi dilakukan dengan komunikasi keluarga: (5) menuntaskan analisis tambahan sambil mengabari keluarga di rumah > (4) menyelesaikan poin utama dulu masih menyisakan beban > (3) mengonfirmasi bagian wajib cukup baik namun kurang tuntas > (2) menyusun kilat mengorbankan mutu > (1) meninggalkan tugas menghambat laporan tahunan. Cara cepat: tuntaskan target penting dan komunikasikan jadwal pribadi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-09",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-10",
@@ -84,8 +88,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepatuhan profesional terhadap keputusan organisasi disertai evaluasi berbasis bukti menjaga soliditas.",
-      "reviewed": false
+      "explanation": "Loyalitas profesional menjalankan keputusan sah sambil tetap membuka evaluasi: (5) menjalankan penuh keputusan disertai catatan evaluasi berkala tim > (4) mendukung stabilitas transisi baik tapi evaluasi terukur menyempurnakan > (3) ikut porsi pribadi pasif > (2) mengeluh ke rekan merusak kekompakan > (1) diam-diam memakai alur lama membangkang. Cara cepat: jalankan keputusan resmi dan kawal lewat evaluasi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-10",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-11",
@@ -125,8 +133,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pelaporan keuangan dinas sesuai bukti riil merupakan wujud integritas dan akuntabilitas anggaran.",
-      "reviewed": false
+      "explanation": "Kejujuran kuitansi perjalanan dinas adalah harga mati: (5) menolak sopan penggelembungan nominal dan menulis angka riil > (4) mencatat jujur sudah tepat namun kurang menegaskan penolakan tawaran > (3) menanyakan batas tarif tidak mengubah fakta angka riil > (2) menerima selisih kecil tetap korupsi > (1) menyetujui atas dasar pagu melanggar hukum. Cara cepat: tolak mark-up dan catat pengeluaran sebenarnya.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-11",
+      "conceptId": "pro-netral-integritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-12",
@@ -166,8 +178,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keterbukaan pada koreksi pimpinan mempercepat peningkatan mutu komunikasi kedinasan.",
-      "reviewed": false
+      "explanation": "Kritik atas hasil kerja diterima sebagai peluang berkembang: (5) menerima terbuka sebagai bahan perbaikan naskah > (4) langsung menyederhanakan sesuai pedoman baik dan cepat > (3) meminta senior mengecek masih baik namun ketergantungan > (2) beralasan meniru arsip lama defensif > (1) tersinggung menutup ruang belajar. Cara cepat: lapang menerima kritik dan langsung perbaiki.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-12",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-13",
@@ -207,8 +223,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kesigapan mengambil peran sementara demi kelancaran organisasi menunjukkan profesionalisme tinggi.",
-      "reviewed": false
+      "explanation": "Fleksibilitas menggantikan rekan mendadak menunjukkan dedikasi: (5) menerima peran sementara demi tersusunnya ringkasan hasil rapat > (4) mengambil tugas untuk pokok putusan sangat baik > (3) menerima sambil minta cek rekan menunjukkan kehati-hatian > (2) mengusulkan orang lain kurang siap membantu > (1) menolak berdasarkan uraian tugas terlalu kaku. Cara cepat: sigap bantu peran darurat demi kelancaran tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-13",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-14",
@@ -248,8 +268,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menghindari konflik kepentingan menjaga objektivitas dan tata kelola pemerintahan yang bersih.",
-      "reviewed": false
+      "explanation": "Konflik kepentingan keluarga dalam pengadaan wajib dicegah: (5) menjelaskan prosedur resmi guna mencegah benturan kepentingan > (4) mengimbau ikut lelang terbuka sudah tepat > (3) menyebut kewenangan bidang lain kurang jelas secara etik > (2) menitipkan brosur memberi kesan dukungan > (1) mendorong ke PPK melanggar hukum pengadaan. Cara cepat: arahkan ke lelang terbuka dan jaga batas etik.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-14",
+      "conceptId": "pro-netral-integritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-15",
@@ -289,8 +313,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pembagian tugas berbasis kompetensi disertai pemantauan menghasilkan kinerja tim yang efektif.",
-      "reviewed": false
+      "explanation": "Manajemen proyek efektif menuntut delegasi berbasis keahlian: (5) mengatur ulang urutan dan peran sesuai keahlian anggota > (4) menangani analisis utama sambil membagi rutin sudah efektif > (3) menggarap tenggat terdekat belum tentu paling optimal > (2) memegang sendiri semua menghambat tim > (1) membagi acak menurunkan mutu. Cara cepat: petakan prioritas dan delegasikan sesuai kompetensi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-15",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-16",
@@ -330,8 +358,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menyalurkan kritik melalui mekanisme internal menjaga etika profesi sekaligus mendorong perbaikan nyata.",
-      "reviewed": false
+      "explanation": "Keluhan internal disalurkan melalui mekanisme organisasi, bukan medsos: (5) membawa usul penyederhanaan birokrasi ke forum evaluasi unit > (4) mengurungkan unggahan dan berdiskusi dengan pimpinan sudah bijak > (3) mencatat di buku meredam emosi tapi belum memperbaiki > (2) menyindir halus tetap merusak citra instansi > (1) mengeluh terbuka di medsos melanggar etika ASN. Cara cepat: salurkan kritik membangun ke forum resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-16",
+      "conceptId": "pro-akuntabel-mutu",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-01",
@@ -371,8 +403,12 @@
           "score": 1
         }
       ],
-      "explanation": "Memutus rantai sebaran konten provokatif dan memberi edukasi sejuk mencegah penyebaran intoleransi.",
-      "reviewed": false
+      "explanation": "Video provokatif antaragama wajib dihentikan penyebarannya: (5) tidak meneruskan kiriman sambil mengulas bahaya adu domba > (4) menghapus dan menerangkan pelan sudah sangat baik > (3) melewati pesan menekan sebaran namun tanpa edukasi > (2) mengirim ke teman untuk cek memperluas sebaran > (1) membagikan ulang memperkeruh konflik. Cara cepat: putus rantai sebaran dan beri edukasi tenang.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-01",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-02",
@@ -412,8 +448,12 @@
           "score": 1
         }
       ],
-      "explanation": "Dialog persuasif yang kokoh pada konstitusi mempertahankan wawasan kebangsaan tanpa memicu permusuhan.",
-      "reviewed": false
+      "explanation": "Wacana anti-Pancasila di lingkungan kerja diluruskan secara rasional: (5) membuka diskusi seputar dasar negara sebagai pengikat keragaman > (4) menyampaikan pandangan rasional sudah tepat > (3) mengingatkan sumpah setia ASN baik namun kurang dialogis > (2) mengalihkan topik bersifat menghindar > (1) mengangguk seolah menyetujui sangat keliru. Cara cepat: tanggapi tenang dengan argumen nilai Pancasila.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-02",
+      "conceptId": "rad-konsensus-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-03",
@@ -453,8 +493,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kewaspadaan terhadap aliran dana tidak jelas mencegah penyalahgunaan donasi untuk jaringan ekstremis.",
-      "reviewed": false
+      "explanation": "Donasi tanpa lembaga jelas bernarasi hasutan harus diwaspadai: (5) mengarahkan donasi ke lembaga tepercaya dan mewaspadai pesan hasutan > (4) memeriksa legalitas penggalang dana tepat untuk mencegah penipuan > (3) memilih kanal terpercaya baik tapi tidak mengingatkan soal hasutan > (2) tetap mengirim dana kecil berisiko mendanai kelompok terlarang > (1) ikut menyebar rekening memperluas risiko. Cara cepat: pastikan legalitas lembaga dan waspadai narasi kebencian.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-03",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-04",
@@ -494,8 +538,12 @@
           "score": 1
         }
       ],
-      "explanation": "Deteksi dini yang humanis melalui dialog dan pelaporan terukur mencegah radikalisasi tanpa stigmatisasi.",
-      "reviewed": false
+      "explanation": "Indikasi radikalisme dini ditangani persuasif dan prosedural: (5) membuka dialog empat mata sekaligus mengusulkan pembinaan ke pejabat > (4) melaporkan indikasi awal secara terukur sangat penting > (3) mengajak kolaborasi lintas unit membantu merangkul > (2) mengucilkan justru memperdalam isolasi > (1) memberi cap ekstremis di depan umum kontraproduktif. Cara cepat: dekati persuasif dan laporkan berjenjang.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-04",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-05",
@@ -535,8 +583,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kolaborasi keluarga dan komunitas dalam literasi digital melindungi generasi muda dari paparan ekstremisme.",
-      "reviewed": false
+      "explanation": "Pencegahan radikalisme remaja butuh peran keluarga dan komunitas: (5) mengajak orang tua berembuk soal literasi digital remaja > (4) mengajak remaja ke kegiatan positif sangat membangun > (3) meneruskan ke ketua RT membantu koordinasi > (2) nasihat sekilas kurang mendalam > (1) membiarkan penuh tanpa peduli melewatkan pencegahan. Cara cepat: libatkan orang tua dan komunitas positif.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-05",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-06",
@@ -576,8 +628,12 @@
           "score": 1
         }
       ],
-      "explanation": "Seleksi narasumber berwawasan moderat menjaga ruang pembinaan kantor tetap teduh dan inklusif.",
-      "reviewed": false
+      "explanation": "Pemilihan narasumber rohani harus menjaga moderasi dan persatuan: (5) memilih pemateri penyejuk dan menjelaskan kriteria secara sopan > (4) menelaah rekam jejak bersama atasan sangat hati-hati > (3) membatasi tema saja masih berisiko penyimpangan > (2) menyetujui dengan janji kurang aman > (1) mengundang demi senioritas membahayakan kerukunan. Cara cepat: seleksi narasumber berwawasan damai sejak awal.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-06",
+      "conceptId": "rad-moderasi-inklusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-07",
@@ -617,8 +673,12 @@
           "score": 1
         }
       ],
-      "explanation": "Verifikasi sumber resmi dan distribusi klarifikasi memadamkan provokasi hoaks yang memicu konflik.",
-      "reviewed": false
+      "explanation": "Hoaks kerusuhan diredam lewat verifikasi resmi: (5) memeriksa rilis aparat dan membagikan kabar penenang secara luas > (4) mengecek media kredibel dan mengimbau keluarga baik tapi kurang luas > (3) menahan komentar mencegah sebaran namun belum meluruskan > (2) mengirim foto ke grup alumni memperluas kepanikan > (1) membuat status kabar belum pasti memperburuk situasi. Cara cepat: cek rilis resmi dan bagikan informasi penenang.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-07",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-08",
@@ -658,8 +718,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menolak kekerasan dan mengarahkan kritik melalui jalur konstitusional menjaga ketertiban demokrasi.",
-      "reviewed": false
+      "explanation": "Ajakan anarkis merusak pemilu ditolak tegas dengan edukasi demokrasi: (5) menghentikan ajakan anarkis dan menjelaskan jalur aspirasi legal > (4) menegaskan beda pendapat lumrah namun merusak melanggar > (3) menjelaskan saluran pengawasan resmi baik namun kurang tegas menghentikan > (2) mengakhiri obrolan menghindar > (1) memaklumi rencana merusak berbahaya. Cara cepat: cegah kekerasan dan arahkan ke saluran hukum.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-08",
+      "conceptId": "rad-konsensus-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-09",
@@ -699,8 +763,12 @@
           "score": 1
         }
       ],
-      "explanation": "Membela hak konstitusional beribadah yang telah berizin resmi menjaga toleransi dan supremasi hukum.",
-      "reviewed": false
+      "explanation": "Hak beribadah yang berizin sah wajib dihormati: (5) mendorong musyawarah berdasar izin sah dan hak ibadah warga > (4) menyuarakan dukungan kepatuhan izin dan kerukunan sangat baik > (3) meminta RT mengundang tokoh lintas iman konstruktif > (2) absen rapat demi netral pasif > (1) meneken penolakan melanggar konstitusi. Cara cepat: tegakkan aturan izin sah lewat musyawarah damai.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-09",
+      "conceptId": "rad-moderasi-inklusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-10",
@@ -740,8 +808,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menolak tindakan main hakim sendiri menegakkan prinsip negara hukum dan anti-kekerasan.",
-      "reviewed": false
+      "explanation": "Aksi main hakim sendiri wajib dicegah sambil memanggil aparat: (5) melerai massa dengan tenang dan menghubungi aparat keamanan > (4) mengingatkan larangan main hakim dan menjaga pelaku baik > (3) memanggil satpam memperlambat pencegahan langsung > (2) merekam saja membiarkan kekerasan terjadi > (1) membiarkan amarah melanggar hukum. Cara cepat: cegah kekerasan segera dan libatkan aparat.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-10",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-11",
@@ -781,8 +853,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kurasi ruang publik instansi mencegah penyebaran materi intoleransi dan paham anti-NKRI.",
-      "reviewed": false
+      "explanation": "Materi anti-negara di fasilitas publik diamankan sesuai prosedur: (5) menarik dan mencatat buku untuk diserahkan ke pimpinan > (4) menyisihkan dan memeriksa donasi lain sangat teliti > (3) menanyai petugas piket belum mengamankan buku > (2) menggeser ke rak bawah tetap membiarkan beredar > (1) membiarkan di rak salah memaknai kebebasan baca. Cara cepat: tarik, catat, dan laporkan ke pimpinan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-11",
+      "conceptId": "rad-konsensus-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-12",
@@ -822,8 +898,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pelayanan setara tanpa stigma mendukung reintegrasi sosial yang sah dan mencegah keterasingan kembali.",
-      "reviewed": false
+      "explanation": "Layanan publik tidak boleh mendiskriminasi warga yang telah dibina: (5) melayani setara sesuai syarat izin tanpa prasangka > (4) memproses mengikuti alur baku sudah tepat > (3) mengecek ekstra tanpa alasan memicu diskriminasi > (2) bersikap dingin melanggar etika pelayanan > (1) menunda izin melanggar hak warga. Cara cepat: terapkan SOP yang sama rata tanpa stigma.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-12",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-13",
@@ -863,8 +943,12 @@
           "score": 1
         }
       ],
-      "explanation": "Penghormatan tulus terhadap simbol negara menumbuhkan kesadaran kebangsaan dan solidaritas nasional.",
-      "reviewed": false
+      "explanation": "Simbol negara diperingati dengan kesadaran makna persatuan: (5) menjelaskan makna persatuan dan mengikuti upacara penuh kesadaran > (4) hadir khidmat dan mengajak rekan meresapi nilai perjuangan > (3) hadir sebatas kewajiban kurang mendalam > (2) sekadar mengisi presensi tidak tulus > (1) mengamini simbol tak relevan melemahkan kebangsaan. Cara cepat: pahami dan teladani makna persatuan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-13",
+      "conceptId": "rad-konsensus-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-14",
@@ -904,8 +988,12 @@
           "score": 1
         }
       ],
-      "explanation": "Klarifikasi berbasis bukti dengan bahasa santun menangkal disinformasi anti-kebijakan publik secara efektif.",
-      "reviewed": false
+      "explanation": "Teori konspirasi kesehatan diluruskan dengan data kredibel: (5) menjawab klaim memakai data Kemenkes dan bacaan ringan > (4) mengarahkan ke kanal dinas resmi aman dan tepat > (3) berbagi pengalaman pribadi baik tapi kurang kuat secara ilmiah > (2) diam membiarkan salah paham > (1) menegur keras memicu penolakan. Cara cepat: luruskan hoaks dengan data resmi secara ramah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-14",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-15",
@@ -945,8 +1033,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kolaborasi sosial lintas iman memperkuat kohesi masyarakat dan menangkal sekat eksklusivisme.",
-      "reviewed": false
+      "explanation": "Kolaborasi lintas iman untuk kegiatan sosial patut didukung: (5) membantu perizinan program agar staf dapat ikut terlibat > (4) menyambut hangat dan meneruskan ke pimpinan untuk restu > (3) meminta proposal resmi cukup prosedural tapi kurang sigap > (2) memberi izin tanpa dukungan keterlibatan kurang optimal > (1) menolak karena khawatir komentar miring menutup kerukunan. Cara cepat: fasilitasi sinergi sosial lintas iman sesuai prosedur.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-15",
+      "conceptId": "rad-moderasi-inklusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-rad-16",
@@ -986,8 +1078,12 @@
           "score": 1
         }
       ],
-      "explanation": "Moderasi terukur dengan dokumentasi dan eskalasi melindungi ruang digital publik dari hasutan kekerasan.",
-      "reviewed": false
+      "explanation": "Ancaman kekerasan di kanal resmi ditangani dengan bukti dan aturan: (5) menyimpan bukti lalu menutup komentar sesuai aturan unit > (4) menghapus komentar dan mencatat akun juga sangat tepat > (3) menutup sementara menunggu arahan kurang cepat menyimpan bukti > (2) membalas debat panjang tidak profesional > (1) membiarkan ujaran ancaman membahayakan publik. Cara cepat: arsipkan bukti digital lalu tindak sesuai aturan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-rad-16",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

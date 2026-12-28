@@ -43,8 +43,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepatuhan cepat terhadap autentikasi dua langkah melindungi data instansi dari peretasan akun.",
-      "reviewed": false
+      "explanation": "Keamanan akun wajib diterapkan segera dan didorong ke tim: (5) mengaktifkan 2FA hari itu dan mengirim petunjuk ke rekan > (4) memasang untuk sendiri sambil mengulas manfaat kurang menuntun langkah > (3) menunda sampai akhir migrasi memperpanjang risiko > (2) bertanya cara mematikan melemahkan keamanan > (1) menunda terus mengabaikan kebijakan TI. Cara cepat: adopsi keamanan baru segera dan bantu rekan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-01",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-02",
@@ -84,8 +88,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menguasai layanan digital sekaligus berbagi panduan ringkas mempercepat transformasi kerja tim.",
-      "reviewed": false
+      "explanation": "Transformasi TTE sukses bila diikuti panduan jelas bagi staf lama: (5) menguasai petunjuk TTE lalu mengenalkan bagan penomoran ke rekan > (4) menguasai sendiri dan bantu bila diminta lebih pasif > (3) memakai sendiri saja belum membantu tim > (2) menyiapkan tanda tangan basah menghambat transisi > (1) melempar ke TU menghindari pembelajaran. Cara cepat: pahami teknologi baru lalu bantu staf lain beradaptasi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-02",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-03",
@@ -125,8 +133,12 @@
           "score": 1
         }
       ],
-      "explanation": "Koneksi seluler pribadi dan VPN resmi mencegah penyadapan data dinas pada jaringan publik.",
-      "reviewed": false
+      "explanation": "Data sensitif tidak boleh dikirim lewat Wi-Fi publik terbuka: (5) memakai data seluler pribadi melalui VPN kantor > (4) memakai data seluler tanpa VPN sudah jauh lebih aman dari Wi-Fi publik > (3) menunda pengiriman aman namun kurang responsif bila mendesak > (2) memakai Wi-Fi terbuka walau logout tetap rentan penyadapan > (1) mengirim langsung lewat Wi-Fi publik sangat berisiko. Cara cepat: hindari Wi-Fi publik; gunakan jaringan pribadi + VPN.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-03",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-04",
@@ -166,8 +178,12 @@
           "score": 1
         }
       ],
-      "explanation": "Dokumen terpusat resmi dengan kontrol versi mencegah konflik penyuntingan dan kehilangan data.",
-      "reviewed": false
+      "explanation": "Pengelolaan versi dokumen harus terpusat dan terstandar: (5) mengajukan penyimpanan terpusat lengkap aturan kode versi bersama > (4) folder bersama bertanggal baik tapi aturan versi terpusat lebih rapi > (3) satu pintu pesan tetap rawan tertimbun > (2) memeriksa waktu kirim manual rawan salah > (1) menyimpan lokal saja menghambat kolaborasi. Cara cepat: terapkan satu sumber penyimpanan terpusat berversi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-04",
+      "conceptId": "tik-data-efisiensi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-05",
@@ -207,8 +223,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menghindari media USB asing pada komputer jaringan mencegah penyebaran malware dan kebocoran data.",
-      "reviewed": false
+      "explanation": "Media USB asing dilarang langsung masuk ke komputer jaringan kantor: (5) menolak colok USB dan mengarahkan pengiriman lewat kanal pemeriksaan aman > (4) meminta kirim surel baik namun kurang menekankan kanal aman > (3) memeriksa di PC terisolasi tetap ada risiko infeksi lokal > (2) mengandalkan antivirus saja tidak 100% aman > (1) mencetak langsung membahayakan jaringan instansi. Cara cepat: tolak USB asing di PC dinas, gunakan kanal terverifikasi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-05",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-06",
@@ -248,8 +268,12 @@
           "score": 1
         }
       ],
-      "explanation": "Otomatisasi dasbor memotong waktu rekap berulang sekaligus menekan risiko kesalahan salin-tempel.",
-      "reviewed": false
+      "explanation": "Kebutuhan rekap cepat dijawab lewat otomasi dasbor: (5) merancang dasbor data layanan agar angka mudah diakses setiap saat > (4) menggabung memakai rumus sudah efisien namun dasbor lebih siap pakai > (3) rekap manual sore masih tertinggal jika diminta mendadak > (2) menugaskan satu staf menguras tenaga > (1) bertahan manual lambat merespons pimpinan. Cara cepat: ubah data tersebar menjadi dasbor terpadu.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-06",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-07",
@@ -289,8 +313,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pembaruan keamanan tepat waktu menutup celah kerentanan perangkat tanpa mengganggu produktivitas.",
-      "reviewed": false
+      "explanation": "Pembaruan keamanan penting tanpa mengorbankan pekerjaan: (5) menyimpan berkas rapi lalu menjalankan pembaruan saat jeda > (4) memasang saat pulang tetap baik tapi lebih tertunda dari jeda terdekat > (3) menanyakan tenggat menunda pengamanan > (2) membiarkan hingga restart sendiri berisiko hilang data > (1) mematikan pembaruan membuka celah siber. Cara cepat: simpan kerja dan jalankan patch keamanan di jeda aman.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-07",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-08",
@@ -330,8 +358,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pemanfaatan teknologi modern wajib mematuhi kerahasiaan data dan verifikasi akurasi manusia.",
-      "reviewed": false
+      "explanation": "Pemakaian AI publik harus bebas data pribadi dan tetap diverifikasi manusia: (5) mengingatkan rekan menyaring data warga dan mengecek ulang angka > (4) menyarankan hapus identitas baik tapi verifikasi hasil AI tetap wajib > (3) mengecek angka saja belum mencegah kebocoran data warga > (2) mengikuti cara rekan berisiko melanggar privasi > (1) mengunggah dokumen utuh sangat berbahaya. Cara cepat: anonimkan data sebelum ke AI, lalu verifikasi hasilnya.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-08",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-09",
@@ -371,8 +403,12 @@
           "score": 1
         }
       ],
-      "explanation": "Inisiatif belajar mandiri membuat pegawai siap menghadapi transisi teknologi tanpa bergantung penuh.",
-      "reviewed": false
+      "explanation": "Persiapan perangkat baru bisa dimulai mandiri dan kolaboratif: (5) menelaah dokumentasi sendiri lalu berdiskusi dengan peserta pelatihan awal > (4) menonton tayangan ajar mandiri baik tapi belum berdiskusi tim > (3) meminta modul pasif menunggu > (2) menunggu pelatihan gelombang dua terlambat > (1) memakai versi lama menolak perubahan. Cara cepat: belajar mandiri sejak awal dan kolaborasi dengan yang sudah dilatih.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-09",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-10",
@@ -412,8 +448,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kebiasaan mengunci layar perangkat adalah langkah dasar disiplin keamanan informasi di ruang kerja.",
-      "reviewed": false
+      "explanation": "Layar berisi data kependudukan wajib dikunci setiap ditinggal: (5) selalu mengaktifkan kunci layar walau pergi sejenak > (4) menutup jendela lalu kunci juga baik > (3) meminimalkan jendela tidak melindungi akses fisik > (2) meminta rekan mengawasi rawan lalai > (1) membiarkan menyala melanggar keamanan data warga. Cara cepat: biasakan kunci layar setiap meninggalkan meja.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-10",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-11",
@@ -453,8 +493,12 @@
           "score": 1
         }
       ],
-      "explanation": "Digitalisasi efektif membutuhkan tata kelola penamaan dan indeks agar arsip mudah ditemukan kembali.",
-      "reviewed": false
+      "explanation": "Arsip digital berguna bila tertata dengan penamaan standar: (5) menyusun format penamaan dan indeks arsip bersama rekan secara bertahap > (4) merapikan berkas baru belum membenahi arsip lama > (3) mencatat indeks populer hanya mencakup sebagian > (2) membuka satu per satu sangat lambat > (1) kembali ke kertas memundurkan digitalisasi. Cara cepat: standarkan penamaan dan indeks arsip bersama.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-11",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-12",
@@ -494,8 +538,12 @@
           "score": 1
         }
       ],
-      "explanation": "Perencanaan unggah lebih awal dan dokumentasi cadangan mengantisipasi lonjakan trafik akhir tenggat.",
-      "reviewed": false
+      "explanation": "Antisipasi kepadatan peladen nasional dimulai dari disiplin waktu: (5) menyiapkan isian jauh lebih awal dan menyimpan bukti lokal > (4) mengunggah di jam sepi dengan bukti gangguan baik sebagai cadangan > (3) meminta kelonggaran bersifat reaktif > (2) menunggu pengumuman pasif > (1) mengeluh di media sosial tidak etis. Cara cepat: kirim lebih awal sebelum hari tenggat dan simpan bukti.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-12",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-13",
@@ -535,8 +583,12 @@
           "score": 1
         }
       ],
-      "explanation": "Memeriksa keaslian domain dan memberi peringatan dini melindungi pegawai dari serangan phishing.",
-      "reviewed": false
+      "explanation": "Tautan non-resmi di grup wajib diverifikasi sebelum disebar/dibuka: (5) memverifikasi ke bagian SDM dan menulis imbauan di grup unit > (4) tidak mengklik dan mengecek portal resmi aman bagi diri sendiri namun belum melindungi rekan > (3) bertanya di grup bisa memancing diskusi keliru > (2) membuka tautan sekilas berisiko malware > (1) mengisi formulir sangat membahayakan data pegawai. Cara cepat: verifikasi ke unit resmi dan peringatkan rekan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-13",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-14",
@@ -576,8 +628,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menggunakan perangkat lunak resmi atau sumber terbuka mencegah risiko malware dan pelanggaran hukum.",
-      "reviewed": false
+      "explanation": "Software bajakan dilarang karena ilegal dan rawan malware: (5) memilih aplikasi berlisensi resmi atau sumber terbuka > (4) mengajukan lisensi sambil mencoba opsi gratis baik namun langsung memilih legal lebih ringkas > (3) memakai aplikasi bawaan aman namun terbatas > (2) memasang di laptop pribadi tetap melanggar lisensi/etika > (1) memakai bajakan di PC kantor melanggar hukum. Cara cepat: gunakan perangkat lunak resmi atau open-source.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-14",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-15",
@@ -617,8 +673,12 @@
           "score": 1
         }
       ],
-      "explanation": "Digitalisasi formulir yang tetap ramah bagi warga non-digital meningkatkan akurasi sekaligus inklusi.",
-      "reviewed": false
+      "explanation": "Digitalisasi pendaftaran tetap harus ramah semua peserta: (5) menyediakan kode QR daring sekaligus mempertahankan meja bantuan kertas > (4) membuat formulir daring tanpa alternatif belum ramah peserta non-digital > (3) mengetik ulang kertas boros tenaga > (2) meminta huruf balok belum mencegah salah ketik > (1) mempertahankan kertas penuh menghambat efisiensi. Cara cepat: digitalkan dengan opsi bantuan inklusif.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-15",
+      "conceptId": "tik-adopsi-aplikasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-tik-16",
@@ -658,8 +718,12 @@
           "score": 1
         }
       ],
-      "explanation": "Uji teknis menyeluruh dan rencana cadangan mencegah gangguan pada agenda koordinasi penting.",
-      "reviewed": false
+      "explanation": "Kesiapan rapat hibrida menuntut uji awal dan koneksi cadangan: (5) menyiapkan jaringan cadangan saat menguji perangkat sejak awal > (4) mengetes satu jam sebelumnya baik namun tanpa cadangan rentan gagal > (3) menyimpan berkas saja belum menjamin audio/video > (2) menyiapkan 15 menit menjelang acara terlalu mepet > (1) mengandalkan sinyal ruang tanpa uji berisiko kacau. Cara cepat: uji lebih awal dan siapkan koneksi cadangan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-tik-16",
+      "conceptId": "tik-adopsi-aplikasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-01",
@@ -699,8 +763,12 @@
           "score": 1
         }
       ],
-      "explanation": "Netralitas ASN berlaku baik di dalam maupun di luar jam kerja demi menjaga integritas pelayanan.",
-      "reviewed": false
+      "explanation": "Netralitas ASN berlaku di dalam maupun luar jam kantor: (5) mengalihkan sesi foto demi menjaga netralitas tanpa memihak > (4) melewati sesi foto sudah baik namun mengalihkan lebih elegan > (3) hadir tanpa atribut belum menjamin aman jika ikut foto kampanye > (2) foto tanpa seragam tetap melanggar asas netralitas > (1) mengira netralitas hanya jam kantor keliru besar. Cara cepat: jaga netralitas penuh dari aktivitas/atribut kampanye.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-01",
+      "conceptId": "pro-netral-integritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-02",
@@ -740,8 +808,12 @@
           "score": 1
         }
       ],
-      "explanation": "Profesionalisme memadukan keteguhan pada aturan hukum dengan komunikasi santun dan solusi legal.",
-      "reviewed": false
+      "explanation": "Syarat administratif wajib dipatuhi meski ada tekanan percepatan: (5) memaparkan rincian syarat kurang beserta alternatif resmi yang sah > (4) mengirim catatan tertulis sesuai pedoman jelas namun tanpa opsi solusi > (3) meminta arahan tertulis masih membuka celah kompromi > (2) menyetujui sementara melanggar prosedur > (1) langsung meloloskan melanggar akuntabilitas. Cara cepat: tolak pintas ilegal secara profesional dan tawarkan jalur sah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-02",
+      "conceptId": "pro-akuntabel-mutu",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-03",
@@ -781,8 +853,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keteladanan tepat waktu dan perbaikan tata kelola rapat membangun budaya disiplin profesional.",
-      "reviewed": false
+      "explanation": "Disiplin waktu rapat dibangun dengan keteladanan dan aturan durasi: (5) hadir tepat waktu sambil mengusulkan batas durasi tiap agenda > (4) hadir tepat waktu saja memberi teladan namun belum memperbaiki alur > (3) datang lima menit awal tanpa usulan > (2) sengaja telat 10 menit ikut budaya buruk > (1) menunda masuk hingga lengkap memperparah molor. Cara cepat: teladani tepat waktu plus usulkan perbaikan agenda.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-03",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-04",
@@ -822,8 +898,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menjaga peruntukan aset negara secara disiplin mencegah penyalahgunaan wewenang dan fasilitas.",
-      "reviewed": false
+      "explanation": "Aset negara hanya untuk kepentingan dinas: (5) menolak halus peminjaman dan menawarkan opsi sewa mobil pribadi > (4) menjelaskan aturan aset negara sudah tepat dan tegas > (3) menawarkan tumpangan pribadi baik namun kurang menegaskan aturan aset dinas > (2) meminjamkan dengan syarat BBM tetap menyalahgunakan aset > (1) meminjamkan asal kembali melanggar aturan. Cara cepat: tolak tegas penggunaan aset dinas untuk urusan pribadi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-04",
+      "conceptId": "pro-netral-integritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-05",
@@ -863,8 +943,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menjaga rahasia jabatan menjamin persaingan sehat dan integritas proses pengadaan pemerintah.",
-      "reviewed": false
+      "explanation": "Kerahasiaan pengadaan mutlak dijaga dari siapa pun: (5) menyimpan rapat data rahasia dan meminta teman menunggu rilis resmi > (4) menjelaskan sifat rahasia sampai rilis tepat namun kurang tegas menolak > (3) mengalihkan topik kurang jelas batas etiknya > (2) membocorkan kisaran tetap melanggar kerahasiaan > (1) mengirim perkiraan jelas pelanggaran berat. Cara cepat: jaga kerahasiaan penuh dan arahkan ke rilis resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-05",
+      "conceptId": "pro-netral-integritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-06",
@@ -904,8 +988,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pengendalian emosi dan penggunaan daftar periksa menjaga mutu pekerjaan tetap profesional.",
-      "reviewed": false
+      "explanation": "Profesionalisme berarti menjaga kendali emosi agar mutu kerja tetap utuh: (5) menenangkan pikiran terlebih dulu agar fokus telaah berkas terjaga > (4) mengandalkan panduan tertulis membantu menjaga konsistensi > (3) meminta bantuan pimpinan tepat bila benar-benar terganggu > (2) menggeser tugas utama menunda tanggung jawab > (1) bersikap ketus pada rekan tidak profesional. Cara cepat: kelola emosi mandiri dan jaga kualitas kerja.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-06",
+      "conceptId": "pro-akuntabel-mutu",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-07",
@@ -945,8 +1033,12 @@
           "score": 1
         }
       ],
-      "explanation": "Manajemen ritme kerja dan kontrol mutu menjaga ketelitian tinggi bahkan pada tugas repetitif.",
-      "reviewed": false
+      "explanation": "Tugas monoton rawan salah diatasi dengan sistem kerja terukur: (5) membagi target per blok pendek disertai pemeriksaan ulang rekan > (4) memakai validasi otomatis dan jeda peregangan sangat efektif > (3) mengecek sampel acak rawan melewatkan galat > (2) mempercepat ketikan menurunkan akurasi > (1) minta pindah menghindari tanggung jawab. Cara cepat: pecah pekerjaan jadi blok terukur plus verifikasi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-07",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pro-08",
@@ -986,8 +1078,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kesiapan mempelajari regulasi baru lebih awal mencerminkan tanggung jawab menjaga kompetensi profesi.",
-      "reviewed": false
+      "explanation": "Perubahan regulasi disiapkan sebelum tanggal berlaku: (5) membaca tuntas bersama rekan untuk persiapan penerapan > (4) menelaah mandiri dan mencatat poin kunci baik tapi kurang selaras tim > (3) menyerahkan pemetaan ke bagian hukum kurang proaktif > (2) membaca saat mulai berlaku terlambat > (1) memakai cara lama sampai ada temuan melanggar aturan. Cara cepat: kuasai aturan baru sejak dini bersama tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pro-08",
+      "conceptId": "pro-adaptif-kompeten",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

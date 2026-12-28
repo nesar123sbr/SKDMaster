@@ -43,8 +43,12 @@
           "score": 0
         }
       ],
-      "explanation": "Sumpah Pemuda menegaskan persatuan lintas suku dan daerah dengan bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan tanpa menghapus kekayaan budaya daerah.",
-      "reviewed": false
+      "explanation": "Sumpah Pemuda menegaskan persatuan lintas suku dan daerah dengan bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan tanpa menghapus kekayaan budaya daerah. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-nas-001",
+      "conceptId": "nas-sejarah-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-nas-002",
@@ -84,8 +88,12 @@
           "score": 5
         }
       ],
-      "explanation": "Nasionalisme yang sehat menumbuhkan cinta tanah air sekaligus menghargai martabat bangsa lain, sedangkan chauvinisme memandang bangsa sendiri secara berlebihan dan merendahkan bangsa lain.",
-      "reviewed": false
+      "explanation": "Nasionalisme yang sehat menumbuhkan cinta tanah air sekaligus menghargai martabat bangsa lain, sedangkan chauvinisme memandang bangsa sendiri secara berlebihan dan merendahkan bangsa lain. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-nas-002",
+      "conceptId": "nas-terbuka-anti-sempit",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-nas-003",
@@ -125,8 +133,12 @@
           "score": 0
         }
       ],
-      "explanation": "Mengutamakan produk dalam negeri yang sesuai standar mutu dan aturan mendukung kemandirian ekonomi nasional sekaligus menjaga akuntabilitas anggaran negara.",
-      "reviewed": false
+      "explanation": "Mengutamakan produk dalam negeri yang sesuai standar mutu dan aturan mendukung kemandirian ekonomi nasional sekaligus menjaga akuntabilitas anggaran negara. Opsi pengecoh lain condong pada sikap sempit (etnosentrisme/chauvinisme), menutup diri, atau mengutamakan golongan. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-nas-003",
+      "conceptId": "nas-ekonomi-lokal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-int-001",
@@ -166,8 +178,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pemberian yang berkaitan dengan jabatan dan bertentangan dengan kewajiban merupakan gratifikasi yang harus ditolak atau dilaporkan sesuai prosedur.",
-      "reviewed": false
+      "explanation": "Pemberian yang berkaitan dengan jabatan dan bertentangan dengan kewajiban merupakan gratifikasi yang harus ditolak atau dilaporkan sesuai prosedur. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-int-001",
+      "conceptId": "int-gratifikasi-suap",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-int-002",
@@ -207,8 +223,12 @@
           "score": 0
         }
       ],
-      "explanation": "Integritas berarti bersikap jujur, konsisten, dan bertanggung jawab sehingga ucapan dan perbuatan selalu sejalan dengan norma hukum dan etika publik.",
-      "reviewed": false
+      "explanation": "Integritas berarti bersikap jujur, konsisten, dan bertanggung jawab sehingga ucapan dan perbuatan selalu sejalan dengan norma hukum dan etika publik. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-int-002",
+      "conceptId": "int-kejujuran-lapor",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-int-003",
@@ -247,8 +267,12 @@
           "score": 5
         }
       ],
-      "explanation": "Mengungkapkan konflik kepentingan secara terbuka dan menarik diri dari proses penilaian menjaga objektivitas serta kepercayaan publik terhadap keputusan panitia.",
-      "reviewed": false
+      "explanation": "Mengungkapkan konflik kepentingan secara terbuka dan menarik diri dari proses penilaian menjaga objektivitas serta kepercayaan publik terhadap keputusan panitia. Opsi pengecoh lain melonggarkan prosedur, menyembunyikan risiko, atau membuka celah penyalahgunaan wewenang. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-int-003",
+      "conceptId": "int-konflik-nepotisme",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bn-001",
@@ -288,8 +312,15 @@
           "score": 0
         }
       ],
-      "explanation": "Bela negara tidak terbatas pada upaya fisik militer, melainkan mencakup pengabdian sesuai profesi, kepatuhan hukum, dan kontribusi nyata bagi ketahanan nasional.",
-      "reviewed": false
+      "explanation": "Bela negara tidak terbatas pada upaya fisik militer, melainkan mencakup pengabdian sesuai profesi, kepatuhan hukum, dan kontribusi nyata bagi ketahanan nasional. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-bn-001",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 27 ayat (3)",
+      "sourceQuote": "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-bn-002",
@@ -329,8 +360,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ketahanan informasi di ruang digital dijaga dengan verifikasi fakta, literasi digital, dan menahan diri dari penyebaran provokasi yang merusak kohesi sosial.",
-      "reviewed": false
+      "explanation": "Ketahanan informasi di ruang digital dijaga dengan verifikasi fakta, literasi digital, dan menahan diri dari penyebaran provokasi yang merusak kohesi sosial. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-bn-002",
+      "conceptId": "bn-siber-informasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bn-003",
@@ -370,8 +405,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pajak merupakan sumber utama pembiayaan negara untuk pendidikan, kesehatan, infrastruktur, dan pertahanan demi kesejahteraan bersama.",
-      "reviewed": false
+      "explanation": "Pajak merupakan sumber utama pembiayaan negara untuk pendidikan, kesehatan, infrastruktur, dan pertahanan demi kesejahteraan bersama. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-bn-003",
+      "conceptId": "bn-ekonomi-pajak",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-ek-001",
@@ -411,8 +450,15 @@
           "score": 0
         }
       ],
-      "explanation": "Sila keempat Pancasila menempatkan musyawarah mufakat dan penghormatan terhadap hasil keputusan bersama sebagai landasan pengambilan keputusan demokratis.",
-      "reviewed": false
+      "explanation": "Sila keempat Pancasila menempatkan musyawarah mufakat dan penghormatan terhadap hasil keputusan bersama sebagai landasan pengambilan keputusan demokratis. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-ek-001",
+      "conceptId": "ek-pancasila-sila",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-ek-002",
@@ -452,8 +498,12 @@
           "score": 5
         }
       ],
-      "explanation": "Alinea keempat Pembukaan UUD 1945 memuat empat tujuan negara: melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.",
-      "reviewed": false
+      "explanation": "Alinea keempat Pembukaan UUD 1945 memuat empat tujuan negara: melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia. Opsi pengecoh lain menukar fungsi sila/pilar konstitusi atau bertentangan dengan bentuk negara kesatuan dan supremasi hukum. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-ek-002",
+      "conceptId": "ek-uud-konstitusi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-ek-003",
@@ -493,8 +543,15 @@
           "score": 0
         }
       ],
-      "explanation": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu, menegaskan bahwa keragaman bukan pemecah melainkan kekuatan pemersatu NKRI.",
-      "reviewed": false
+      "explanation": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu, menegaskan bahwa keragaman bukan pemecah melainkan kekuatan pemersatu NKRI. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-ek-003",
+      "conceptId": "ek-bhinneka",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 36A",
+      "sourceQuote": "Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-bi-001",
@@ -534,8 +591,12 @@
           "score": 0
         }
       ],
-      "explanation": "Menurut KBBI, bentuk baku yang benar adalah apotek (bukan apotik), risiko (bukan resiko), dan praktik (bukan praktek).",
-      "reviewed": false
+      "explanation": "Menurut KBBI, bentuk baku yang benar adalah apotek (bukan apotik), risiko (bukan resiko), dan praktik (bukan praktek). Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-bi-001",
+      "conceptId": "bi-kbbi-ejaan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bi-002",
@@ -574,8 +635,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kalimat efektif menghindari kata bermakna ganda atau pleonasme seperti 'para hadirin sekalian', 'demi untuk', 'sejak dari', dan 'banyak beberapa'.",
-      "reviewed": false
+      "explanation": "Kalimat efektif menghindari kata bermakna ganda atau pleonasme seperti 'para hadirin sekalian', 'demi untuk', 'sejak dari', dan 'banyak beberapa'. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-bi-002",
+      "conceptId": "bi-efektif-kohesi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bi-003",
@@ -616,8 +681,12 @@
           "score": 0
         }
       ],
-      "explanation": "Paragraf menjelaskan keuntungan digitalisasi arsip (kecepatan, hemat ruang, kemudahan audit) sekaligus menekankan bahwa pelaksanaannya tetap membutuhkan kedisiplinan petugas.",
-      "reviewed": false
+      "explanation": "Paragraf menjelaskan keuntungan digitalisasi arsip (kecepatan, hemat ruang, kemudahan audit) sekaligus menekankan bahwa pelaksanaannya tetap membutuhkan kedisiplinan petugas. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-bi-digitalisasi-arsip",
+      "conceptId": "bi-gagasan-ringkasan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-sil-001",
@@ -657,8 +726,12 @@
           "score": 0
         }
       ],
-      "explanation": "Karena sebagian pegawai dinas termasuk himpunan arsiparis, dan setiap arsiparis memiliki sertifikat kearsipan, maka pasti ada sebagian pegawai dinas yang memiliki sertifikat kearsipan.",
-      "reviewed": false
+      "explanation": "Karena sebagian pegawai dinas termasuk himpunan arsiparis, dan setiap arsiparis memiliki sertifikat kearsipan, maka pasti ada sebagian pegawai dinas yang memiliki sertifikat kearsipan. Opsi pengecoh lain membalik kuantor tanpa dasar logis atau menarik simpulan di luar premis. Cara cepat: coret istilah tengah yang sama; 'Semua+Sebagian → Sebagian' dan untuk implikasi cek kontraposisinya.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-sil-001",
+      "conceptId": "tiu-silogisme-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-sil-002",
@@ -698,8 +771,12 @@
           "score": 5
         }
       ],
-      "explanation": "Berdasarkan aturan modus tollens (p -> q dan ~q menghasilkan ~p), karena akibatnya tidak terjadi (upacara tidak dipindahkan ke aula), maka syaratnya (hujan turun deras) tidak terjadi.",
-      "reviewed": false
+      "explanation": "Berdasarkan aturan modus tollens (p -> q dan ~q menghasilkan ~p), karena akibatnya tidak terjadi (upacara tidak dipindahkan ke aula), maka syaratnya (hujan turun deras) tidak terjadi. Opsi pengecoh lain membalik kuantor tanpa dasar logis atau menarik simpulan di luar premis. Cara cepat: coret istilah tengah yang sama; 'Semua+Sebagian → Sebagian' dan untuk implikasi cek kontraposisinya.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-sil-002",
+      "conceptId": "tiu-silogisme-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-sil-003",
@@ -739,8 +816,12 @@
           "score": 0
         }
       ],
-      "explanation": "Himpunan kendaraan dinas berada di dalam himpunan objek yang menjalani uji emisi, sedangkan sepeda kayuh terpisah total dari himpunan uji emisi, sehingga sepeda kayuh tidak mungkin menjadi kendaraan dinas.",
-      "reviewed": false
+      "explanation": "Himpunan kendaraan dinas berada di dalam himpunan objek yang menjalani uji emisi, sedangkan sepeda kayuh terpisah total dari himpunan uji emisi, sehingga sepeda kayuh tidak mungkin menjadi kendaraan dinas. Cara cepat: coret istilah tengah yang sama; 'Semua+Sebagian → Sebagian' dan untuk implikasi cek kontraposisinya.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-sil-003",
+      "conceptId": "tiu-silogisme-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-ind-001",
@@ -780,8 +861,12 @@
           "score": 0
         }
       ],
-      "explanation": "Setiap penambahan 1 jam menaikkan tarif sebesar Rp2.000. Dari 4 jam (Rp9.000) ke 6 jam bertambah 2 jam, sehingga tarifnya Rp9.000 + 2 × Rp2.000 = Rp13.000.",
-      "reviewed": false
+      "explanation": "Setiap penambahan 1 jam menaikkan tarif sebesar Rp2.000. Dari 4 jam (Rp9.000) ke 6 jam bertambah 2 jam, sehingga tarifnya Rp9.000 + 2 × Rp2.000 = Rp13.000. Opsi pengecoh lain hanya cocok pada sebagian data atau salah menghitung lompatan antarlangkah. Cara cepat: cari selisih atau lompatan nomor huruf tetap antarbaris, lalu uji aturan itu ke seluruh data yang tersedia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-ind-001",
+      "conceptId": "tiu-induktif-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-ind-002",
@@ -821,8 +906,12 @@
           "score": 0
         }
       ],
-      "explanation": "Huruf melompat +2 posisi alfabet (A, C, E, G, I) dan angka bertambah +2 setiap langkah (2, 4, 6, 8, 10), sehingga kode berikutnya adalah I10.",
-      "reviewed": false
+      "explanation": "Huruf melompat +2 posisi alfabet (A, C, E, G, I) dan angka bertambah +2 setiap langkah (2, 4, 6, 8, 10), sehingga kode berikutnya adalah I10. Opsi pengecoh lain hanya cocok pada sebagian data atau salah menghitung lompatan antarlangkah. Cara cepat: cari selisih atau lompatan nomor huruf tetap antarbaris, lalu uji aturan itu ke seluruh data yang tersedia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-ind-002",
+      "conceptId": "tiu-induktif-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-ind-003",
@@ -862,8 +951,12 @@
           "score": 5
         }
       ],
-      "explanation": "Setiap penurunan suhu 2°C menambah konsumsi daya 150 watt. Dari 22°C ke 18°C turun 4°C (2 langkah), sehingga dayanya 900 + 2 × 150 = 1.200 watt.",
-      "reviewed": false
+      "explanation": "Setiap penurunan suhu 2°C menambah konsumsi daya 150 watt. Dari 22°C ke 18°C turun 4°C (2 langkah), sehingga dayanya 900 + 2 × 150 = 1.200 watt. Opsi pengecoh lain hanya cocok pada sebagian data atau salah menghitung lompatan antarlangkah. Cara cepat: cari selisih atau lompatan nomor huruf tetap antarbaris, lalu uji aturan itu ke seluruh data yang tersedia.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-ind-003",
+      "conceptId": "tiu-induktif-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-ana-001",
@@ -903,8 +996,12 @@
           "score": 0
         }
       ],
-      "explanation": "Karena posisi 1 = Andi, posisi 5 = Eka, Cika tepat di depan Dini, dan Budi di antara Andi dan Cika, satu-satunya susunan yang memenuhi adalah: 1-Andi, 2-Budi, 3-Cika, 4-Dini, 5-Eka.",
-      "reviewed": false
+      "explanation": "Karena posisi 1 = Andi, posisi 5 = Eka, Cika tepat di depan Dini, dan Budi di antara Andi dan Cika, satu-satunya susunan yang memenuhi adalah: 1-Andi, 2-Budi, 3-Cika, 4-Dini, 5-Eka. Opsi pengecoh lain melanggar minimal satu syarat urutan atau posisi yang tertulis di soal. Cara cepat: gambar slot urutan singkat, isi syarat paling pasti dulu, lalu eliminasi opsi yang melanggar petunjuk.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-ana-001",
+      "conceptId": "tiu-analitis-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-ana-002",
@@ -944,8 +1041,12 @@
           "score": 0
         }
       ],
-      "explanation": "Hari Selasa diisi R, sehingga dua hari berurutan yang tersisa untuk pasangan (P, Q) hanyalah Rabu dan Kamis. Dengan demikian P = Rabu, Q = Kamis, dan S = Senin.",
-      "reviewed": false
+      "explanation": "Hari Selasa diisi R, sehingga dua hari berurutan yang tersisa untuk pasangan (P, Q) hanyalah Rabu dan Kamis. Dengan demikian P = Rabu, Q = Kamis, dan S = Senin. Opsi pengecoh lain melanggar minimal satu syarat urutan atau posisi yang tertulis di soal. Cara cepat: gambar slot urutan singkat, isi syarat paling pasti dulu, lalu eliminasi opsi yang melanggar petunjuk.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-ana-002",
+      "conceptId": "tiu-analitis-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-ana-003",
@@ -985,8 +1086,12 @@
           "score": 0
         }
       ],
-      "explanation": "Dari seluruh perbandingan diperoleh urutan tunggal dari tertinggi ke terendah: Intan > Fajar > Gita > Hadi. Peringkat kedua tertinggi adalah Fajar.",
-      "reviewed": false
+      "explanation": "Dari seluruh perbandingan diperoleh urutan tunggal dari tertinggi ke terendah: Intan > Fajar > Gita > Hadi. Peringkat kedua tertinggi adalah Fajar. Opsi pengecoh lain melanggar minimal satu syarat urutan atau posisi yang tertulis di soal. Cara cepat: gambar slot urutan singkat, isi syarat paling pasti dulu, lalu eliminasi opsi yang melanggar petunjuk.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-ana-003",
+      "conceptId": "tiu-analitis-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-hit-001",
@@ -1025,8 +1130,12 @@
           "score": 5
         }
       ],
-      "explanation": "Samakan penyebut menjadi 20: 15/20 + 8/20 - 3/20 = 20/20 = 1 (ditulis desimal menjadi 1,0).",
-      "reviewed": false
+      "explanation": "Samakan penyebut menjadi 20: 15/20 + 8/20 - 3/20 = 20/20 = 1 (ditulis desimal menjadi 1,0). Opsi pengecoh lain berasal dari salah urutan operasi, lupa menyamakan penyebut, atau selisih hitung kecil. Cara cepat: pakai sifat distributif, pecahan-persen hafalan, dan cek digit akhir sebelum menghitung penuh.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-hit-001",
+      "conceptId": "tiu-berhitung-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-hit-002",
@@ -1065,8 +1174,12 @@
           "score": 0
         }
       ],
-      "explanation": "25% × 240 = 60 dan 15% × 200 = 30. Jumlah keduanya adalah 60 + 30 = 90.",
-      "reviewed": false
+      "explanation": "25% × 240 = 60 dan 15% × 200 = 30. Jumlah keduanya adalah 60 + 30 = 90. Opsi pengecoh lain berasal dari salah urutan operasi, lupa menyamakan penyebut, atau selisih hitung kecil. Cara cepat: pakai sifat distributif, pecahan-persen hafalan, dan cek digit akhir sebelum menghitung penuh.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-hit-002",
+      "conceptId": "tiu-berhitung-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-hit-003",
@@ -1105,8 +1218,12 @@
           "score": 0
         }
       ],
-      "explanation": "Gunakan sifat distributif: (24 - 14) × 17 = 10 × 17 = 170.",
-      "reviewed": false
+      "explanation": "Gunakan sifat distributif: (24 - 14) × 17 = 10 × 17 = 170. Opsi pengecoh lain berasal dari salah urutan operasi, lupa menyamakan penyebut, atau selisih hitung kecil. Cara cepat: pakai sifat distributif, pecahan-persen hafalan, dan cek digit akhir sebelum menghitung penuh.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-hit-003",
+      "conceptId": "tiu-berhitung-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-der-001",
@@ -1145,8 +1262,12 @@
           "score": 0
         }
       ],
-      "explanation": "Selisih antarsuku naik berturut-turut +3, +4, +5, +6, +7. Selisih berikutnya adalah +8, sehingga 29 + 8 = 37.",
-      "reviewed": false
+      "explanation": "Selisih antarsuku naik berturut-turut +3, +4, +5, +6, +7. Selisih berikutnya adalah +8, sehingga 29 + 8 = 37. Opsi pengecoh lain hanya melanjutkan pola sebagian suku atau keliru menentukan operasi langkah terakhir. Cara cepat: tulis baris selisih pertama; bila belum tetap cek rasio, pola selang-seling ganjil-genap, atau kuadrat/kubik.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-der-001",
+      "conceptId": "tiu-deret-angka-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-der-002",
@@ -1185,8 +1306,12 @@
           "score": 0
         }
       ],
-      "explanation": "Setiap suku dikalikan 2 dari suku sebelumnya, sehingga suku berikutnya adalah 48 × 2 = 96.",
-      "reviewed": false
+      "explanation": "Setiap suku dikalikan 2 dari suku sebelumnya, sehingga suku berikutnya adalah 48 × 2 = 96. Opsi pengecoh lain hanya melanjutkan pola sebagian suku atau keliru menentukan operasi langkah terakhir. Cara cepat: tulis baris selisih pertama; bila belum tetap cek rasio, pola selang-seling ganjil-genap, atau kuadrat/kubik.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-der-002",
+      "conceptId": "tiu-deret-angka-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-der-003",
@@ -1225,8 +1350,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pola operasi bergantian ×2 lalu -2: 5×2=10, 10-2=8, 8×2=16, 16-2=14, 14×2=28, sehingga berikutnya 28 - 2 = 26.",
-      "reviewed": false
+      "explanation": "Pola operasi bergantian ×2 lalu -2: 5×2=10, 10-2=8, 8×2=16, 16-2=14, 14×2=28, sehingga berikutnya 28 - 2 = 26. Opsi pengecoh lain hanya melanjutkan pola sebagian suku atau keliru menentukan operasi langkah terakhir. Cara cepat: tulis baris selisih pertama; bila belum tetap cek rasio, pola selang-seling ganjil-genap, atau kuadrat/kubik.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-der-003",
+      "conceptId": "tiu-deret-angka-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-pk-001",
@@ -1265,8 +1394,12 @@
           "pinned": true
         }
       ],
-      "explanation": "P = (3/5) × 150 = 90 dan Q = 40% × 200 = 80. Karena 90 lebih besar dari 80, maka P > Q.",
-      "reviewed": false
+      "explanation": "P = (3/5) × 150 = 90 dan Q = 40% × 200 = 80. Karena 90 lebih besar dari 80, maka P > Q. Opsi pengecoh lain mengabaikan kemungkinan domain variabel atau keliru mengevaluasi selisih P − Q. Cara cepat: hitung P − Q atau uji 2–3 angka ekstrem sesuai domain; bila tanda berubah maka hubungan tidak dapat ditentukan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-pk-001",
+      "conceptId": "tiu-perbandingan-kuantitatif-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-pk-002",
@@ -1305,8 +1438,12 @@
           "pinned": true
         }
       ],
-      "explanation": "Selisih Q - P = (2x + 9) - (2x + 5) = 4 > 0 untuk semua nilai x, sehingga selalu berlaku P < Q.",
-      "reviewed": false
+      "explanation": "Selisih Q - P = (2x + 9) - (2x + 5) = 4 > 0 untuk semua nilai x, sehingga selalu berlaku P < Q. Opsi pengecoh lain mengabaikan kemungkinan domain variabel atau keliru mengevaluasi selisih P − Q. Cara cepat: hitung P − Q atau uji 2–3 angka ekstrem sesuai domain; bila tanda berubah maka hubungan tidak dapat ditentukan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-pk-002",
+      "conceptId": "tiu-perbandingan-kuantitatif-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-pk-003",
@@ -1346,8 +1483,12 @@
           "pinned": true
         }
       ],
-      "explanation": "Untuk x = 1 diperoleh P = 1 < Q = 2, untuk x = 2 diperoleh P = 4 = Q = 4, sedangkan untuk x = 3 diperoleh P = 9 > Q = 6. Hubungannya berubah-ubah sehingga tidak dapat ditentukan.",
-      "reviewed": false
+      "explanation": "Untuk x = 1 diperoleh P = 1 < Q = 2, untuk x = 2 diperoleh P = 4 = Q = 4, sedangkan untuk x = 3 diperoleh P = 9 > Q = 6. Hubungannya berubah-ubah sehingga tidak dapat ditentukan. Cara cepat: hitung P − Q atau uji 2–3 angka ekstrem sesuai domain; bila tanda berubah maka hubungan tidak dapat ditentukan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-pk-003",
+      "conceptId": "tiu-perbandingan-kuantitatif-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-cer-001",
@@ -1387,8 +1528,12 @@
           "score": 0
         }
       ],
-      "explanation": "Waktu tempuh = jarak / kecepatan = 240 / 60 = 4 jam. Berangkat 07.30 + 4 jam = tiba pukul 11.30.",
-      "reviewed": false
+      "explanation": "Waktu tempuh = jarak / kecepatan = 240 / 60 = 4 jam. Berangkat 07.30 + 4 jam = tiba pukul 11.30. Opsi pengecoh lain memakai perbandingan searah/berbalik yang tertukar atau lupa langkah akhir soal. Cara cepat: identifikasi rumus inti (kecepatan=jarak/waktu, pekerja×hari=tetap, diskon bertingkat berurutan) dan samakan satuan dulu.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-cer-001",
+      "conceptId": "tiu-soal-cerita-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-cer-002",
@@ -1427,8 +1572,12 @@
           "score": 5
         }
       ],
-      "explanation": "Ini perbandingan berbalik nilai: 12 × 15 = n × 10, sehingga n = 180 / 10 = 18 orang.",
-      "reviewed": false
+      "explanation": "Ini perbandingan berbalik nilai: 12 × 15 = n × 10, sehingga n = 180 / 10 = 18 orang. Opsi pengecoh lain memakai perbandingan searah/berbalik yang tertukar atau lupa langkah akhir soal. Cara cepat: identifikasi rumus inti (kecepatan=jarak/waktu, pekerja×hari=tetap, diskon bertingkat berurutan) dan samakan satuan dulu.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-cer-002",
+      "conceptId": "tiu-soal-cerita-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tiu-cer-003",
@@ -1468,8 +1617,12 @@
           "score": 0
         }
       ],
-      "explanation": "Diskon = 25% × Rp80.000 = Rp20.000, sehingga harga setelah diskon adalah Rp80.000 - Rp20.000 = Rp60.000.",
-      "reviewed": false
+      "explanation": "Diskon = 25% × Rp80.000 = Rp20.000, sehingga harga setelah diskon adalah Rp80.000 - Rp20.000 = Rp60.000. Opsi pengecoh lain memakai perbandingan searah/berbalik yang tertukar atau lupa langkah akhir soal. Cara cepat: identifikasi rumus inti (kecepatan=jarak/waktu, pekerja×hari=tetap, diskon bertingkat berurutan) dan samakan satuan dulu.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tiu-cer-003",
+      "conceptId": "tiu-soal-cerita-dasar",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-pel-001",
@@ -1516,8 +1669,12 @@
           "score": 1
         }
       ],
-      "explanation": "Layanan publik harus tetap berjalan tertib, adil, dan memberi kepastian kepada masyarakat meskipun terjadi kendala teknis.",
-      "reviewed": false
+      "explanation": "Saat sistem antrean mati, layanan harus tetap berjalan tertib dan transparan: (5) membagi nomor manual dan mengumumkan alur darurat langsung menjaga akses warga > (4) menertibkan barisan sambil menunggu teknisi belum memberi kepastian urutan > (3) hanya melapor lalu menunggu arahan bersifat pasif > (2) melayani barisan depan tanpa nomor memicu keributan > (1) menyuruh warga pulang merugikan masyarakat. Cara cepat: utamakan solusi darurat langsung yang adil bagi warga.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-pel-001",
+      "conceptId": "pel-antrean-kontinuitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-pel-002",
@@ -1564,8 +1721,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pelayanan inklusif dan responsif menuntut petugas proaktif membantu kelompok rentan seperti lansia dengan sikap ramah dan jelas.",
-      "reviewed": false
+      "explanation": "Pelayanan inklusif bagi lansia menuntut bantuan langsung yang bermartabat: (5) menghampiri dengan ramah dan mendampingi pengisian sampai selesai > (4) menunjuk papan contoh membantu namun belum tuntas bagi lansia yang kesulitan > (3) membantu saat loket lengang membuat warga menunggu terlalu lama > (2) menyuruh pulang menambah beban > (1) meminta baca sendiri mengabaikan prinsip aksesibilitas. Cara cepat: pilih pendampingan langsung dan ramah untuk kelompok rentan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-pel-002",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-pel-003",
@@ -1605,8 +1766,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menghadapi komplain membutuhkan empati, pengendalian emosi, pengecekan fakta secara cepat, serta informasi penyelesaian yang transparan.",
-      "reviewed": false
+      "explanation": "Menghadapi keluhan bernada tinggi perlu empati sebelum fakta: (5) menyimak keluhan dengan tenang lalu memeriksa status berkas secara pasti > (4) meminta tenang sebelum mengecek data masih kurang empatik dibanding mendengar dulu > (3) menjelaskan antrean terdahulu terkesan defensif > (2) hanya mencatat nomor aduan menunda penyelesaian > (1) membela diri memicu eskalasi. Cara cepat: dengar dulu dengan tenang, baru cek dan beri kepastian.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-pel-003",
+      "conceptId": "pel-komunikasi-keluhan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-jk-001",
@@ -1646,8 +1811,12 @@
           "score": 1
         }
       ],
-      "explanation": "Jejaring kerja efektif dimulai dengan komunikasi terbuka dan kesepakatan standar kerja bersama agar kolaborasi lintas unit berjalan lancar.",
-      "reviewed": false
+      "explanation": "Kolaborasi lintas unit membutuhkan standar yang disepakati bersama: (5) menggagas pertemuan awal untuk menyepakati format baku dan jadwal > (4) membagikan format unit sendiri cenderung sepihak > (3) menghimpun data mentah menunda perapian > (2) menyerahkan penggabungan ke ketua melempar tanggung jawab > (1) menunda kerja menghambat target bersama. Cara cepat: pilih kesepakatan standar bersama di awal.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-jk-001",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-jk-002",
@@ -1687,8 +1856,12 @@
           "score": 1
         }
       ],
-      "explanation": "Membangun jejaring kerja mencakup membimbing rekan baru membangun koneksi lintas bagian agar tim bekerja sinergis dan mandiri.",
-      "reviewed": false
+      "explanation": "Membangun jejaring bagi pegawai baru harus memberdayakan, bukan membiarkan atau mengambil alih: (5) mengenalkan ke kontak tiap unit dan mendampingi alur awal > (4) sekadar membagikan daftar kontak kurang membimbing > (3) menunggu ditanya bersifat reaktif > (2) mengambil alih tugas menghambat kemandirian > (1) melepas sendiri berisiko memperlambat tim. Cara cepat: dampingi agar rekan mandiri berjejaring.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-jk-002",
+      "conceptId": "jk-kolaborasi-tim",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-jk-003",
@@ -1728,8 +1901,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kolaborasi yang sehat mengedepankan dialog objektif, keterbukaan terhadap sudut pandang mitra, dan solusi win-win demi kepentingan publik.",
-      "reviewed": false
+      "explanation": "Perbedaan teknis lintas instansi diselesaikan lewat musyawarah berbasis tujuan bersama: (5) menyimak alasan mitra lalu mencari titik temu demi kepentingan umum > (4) memaparkan data lalu voting cukup objektif namun kalah integratif dari titik temu > (3) menerima penuh usulan mitra tanpa telaah mengorbankan kualitas > (2) menunda rapat menghambat jadwal > (1) bersikukuh pada pola lama menghalangi sinergi. Cara cepat: dengarkan argumen mitra dan cari solusi bersama.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-jk-003",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-sb-001",
@@ -1769,8 +1946,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepekaan sosial budaya ditunjukkan lewat keterbukaan mempelajari adat dan bahasa sapaan setempat untuk membangun kedekatan dan kepercayaan masyarakat.",
-      "reviewed": false
+      "explanation": "Adaptasi sosial budaya menuntut penghormatan aktif pada adat setempat: (5) mempelajari ungkapan sopan lokal agar cepat akrab dan diterima > (4) memakai bahasa baku tetap sopan namun kurang mendekatkan > (3) bergaul hanya dengan perantau menutup inklusi > (2) meminta warga menyesuaikan gaya sendiri tidak empatik > (1) mengajukan mutasi menghindari adaptasi. Cara cepat: pelajari budaya lokal untuk membangun keakraban.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-sb-001",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-sb-002",
@@ -1810,8 +1991,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menghormati keberagaman keyakinan dengan mengatur jadwal secara inklusif memperkuat keharmonisan dan solidaritas lingkungan kerja.",
-      "reviewed": false
+      "explanation": "Penghormatan kebebasan beribadah menjaga harmoni tim: (5) menggeser jadwal agar seluruh peserta dapat beribadah dengan tenang > (4) memberi jeda ibadah tetap baik namun menggeser lebih utuh > (3) menyuruh membaca notulen menghilangkan hak partisipasi > (2) hanya mengutus satu wakil mengurangi representasi > (1) tetap jalan tanpa kompromi mengabaikan keberagaman. Cara cepat: utamakan jadwal yang mengakomodasi ibadah semua pihak.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-sb-002",
+      "conceptId": "sb-agama-toleransi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-sb-003",
@@ -1851,8 +2036,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menjadi penengah yang adil, netral, dan mengedepankan musyawarah membantu menyelesaikan perbedaan sosial secara damai dan berkelanjutan.",
-      "reviewed": false
+      "explanation": "Konflik fasilitas bersama diselesaikan secara adil dan partisipatif: (5) menggagas musyawarah netral untuk menyusun jadwal pakai yang adil > (4) mencatat aspirasi tokoh saja belum melibatkan semua kelompok > (3) memasang tata tertib tertulis tanpa dialog kurang efektif > (2) menutup gedung hanya menunda masalah > (1) mengutamakan pendaftar awal memicu ketimpangan. Cara cepat: buka dialog netral melibatkan seluruh pihak.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-sb-003",
+      "conceptId": "sb-harmoni-lingkungan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-tik-001",
@@ -1899,8 +2088,12 @@
           "score": 1
         }
       ],
-      "explanation": "Adaptasi TIK yang unggul tidak hanya mau mempelajari sistem baru secara mandiri, tetapi juga membantu lingkungan kerja ikut bertransformasi.",
-      "reviewed": false
+      "explanation": "Adaptasi sistem baru idealnya menular ke seluruh rekan: (5) mempelajari panduan sampai tuntas lalu berbagi catatan ringkas > (4) mengikuti pelatihan untuk diri sendiri belum membantu tim > (3) mencatat ganda memperlambat kerja > (2) membebankan input ke rekan muda tidak adil > (1) bertahan pada cara manual menolak transformasi digital. Cara cepat: kuasai sistem dulu lalu bantu rekan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-tik-001",
+      "conceptId": "tik-adopsi-aplikasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-tik-002",
@@ -1940,8 +2133,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kesadaran keamanan informasi mencegah kebocoran data instansi: hindari tautan phishing, verifikasi melalui kanal resmi, dan laporkan agar pegawai lain terlindungi.",
-      "reviewed": false
+      "explanation": "Surel phishing yang meminta kata sandi wajib dilaporkan tanpa interaksi: (5) mengabaikan tautan dan meneruskan pengirimnya ke tim TI > (4) menghapus saja menghilangkan peluang tim TI memblokir ancaman > (3) membalas pengirim memberi konfirmasi akun aktif > (2) membuka tautan tetap berisiko celah peramban > (1) menanyakan tenggat membuka peluang penipuan lanjutan. Cara cepat: jangan klik/balas tautan mencurigakan, langsung lapor tim TI.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-tik-002",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-tik-003",
@@ -1981,8 +2178,12 @@
           "score": 1
         }
       ],
-      "explanation": "Memanfaatkan perangkat digital secara kreatif untuk meminimalkan kesalahan manusia dan meningkatkan efisiensi tim merupakan ciri adaptasi TIK yang matang.",
-      "reviewed": false
+      "explanation": "Peningkatan efisiensi digital paling berdampak saat dipakai bersama: (5) membuat templat rumus siap pakai dan mendorong penggunaannya di tim > (4) memakai rumus sendiri hanya membantu pekerjaan pribadi > (3) mengecek manual dua kali tetap rawan lelah > (2) meminta tenaga bantu tidak menyelesaikan akar masalah > (1) mempertahankan pola lama menghambat kemajuan. Cara cepat: pilih otomasi sederhana yang bisa dibagikan ke tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-tik-003",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-pro-001",
@@ -2022,8 +2223,12 @@
           "score": 1
         }
       ],
-      "explanation": "Profesionalisme tercermin dari kemampuan mengelola prioritas, bekerja terstruktur, dan berkomunikasi transparan terkait target serta progres pekerjaan.",
-      "reviewed": false
+      "explanation": "Dua tenggat bersamaan dikelola dengan perencanaan prioritas terukur: (5) menata prioritas dengan jadwal pengerjaan yang jelas > (4) menggarap bergantian kurang fokus dibanding urutan prioritas > (3) mendahulukan tugas paling ringkas belum tentu paling mendesak/berdampak > (2) membagi porsi ke rekan melempar beban tanpa koordinasi pimpinan > (1) meminta mundur sebelum berusaha merugikan target. Cara cepat: petakan prioritas dan jadwal terukur sebelum eksekusi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-pro-001",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-pro-002",
@@ -2063,8 +2268,12 @@
           "score": 1
         }
       ],
-      "explanation": "Tanggung jawab profesional menuntut keberanian mengakui kesalahan dengan cepat, segera memperbaikinya, serta mencegah terulangnya kekeliruan serupa.",
-      "reviewed": false
+      "explanation": "Akuntabilitas saat terjadi kesalahan adalah terbuka sekaligus solutif: (5) mengakui kekeliruan secara terbuka disertai berkas revisi yang rapi > (4) mengirim revisi tanpa pengakuan jelas kurang transparan > (3) menunggu tanggapan menunda koreksi > (2) memperbarui folder bertahap berisiko penerima memakai angka lama > (1) hanya merangkum pembanding tidak segera mengoreksi. Cara cepat: akui jujur segera dan sertakan solusi perbaikan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-pro-002",
+      "conceptId": "pro-akuntabel-mutu",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-pro-003",
@@ -2104,8 +2313,12 @@
           "score": 1
         }
       ],
-      "explanation": "Sikap terbuka terhadap umpan balik dan komitmen meningkatkan kompetensi diri adalah pilar utama profesionalisme ASN.",
-      "reviewed": false
+      "explanation": "Evaluasi kinerja menjadi bahan perbaikan diri berkelanjutan: (5) mencatat masukan saksama untuk melatih paparan berikutnya > (4) menyimpan catatan saja tanpa aksi latihan kurang berdampak > (3) meminta rekan mendampingi menutupi kekurangan sendiri > (2) mengulas kendala waktu terkesan membela diri > (1) menyiapkan naskah lengkap tidak memperbaiki struktur presentasi. Cara cepat: terima kritik dan ubah menjadi rencana latihan nyata.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-pro-003",
+      "conceptId": "pro-adaptif-kompeten",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-rad-001",
@@ -2145,8 +2358,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pencegahan radikalisme menuntut sikap tegas namun santun dalam menjaga ruang komunikasi dari ujaran kebencian serta menegakkan komitmen kebangsaan.",
-      "reviewed": false
+      "explanation": "Penanganan konten intoleran di grup kantor harus tegas namun prosedural: (5) mengingatkan etika ASN secara santun dan mendokumentasikan bukti bila berulang > (4) menghubungi pribadi baik tetapi belum meneguhkan etika bersama di grup > (3) mengalihkan topik tanpa meluruskan bersifat menghindar > (2) diam saja membiarkan pesan menyebar > (1) ikut prasangka bertentangan dengan nilai ASN. Cara cepat: ingatkan etika dengan tenang dan simpan bukti.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-rad-001",
+      "conceptId": "rad-digital-disinformasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-rad-002",
@@ -2186,8 +2403,12 @@
           "score": 1
         }
       ],
-      "explanation": "ASN harus setia pada Pancasila, UUD 1945, dan NKRI dengan menolak tegas ajakan ekstremisme serta mempromosikan sikap moderat.",
-      "reviewed": false
+      "explanation": "Ajakan forum radikal wajib ditolak tegas disertai penguatan nilai damai: (5) menghentikan ajakan secara tegas dan menyebarkan pemahaman damai > (4) menolak dengan alasan pribadi kurang tegas secara prinsip > (3) hadir sekali menyimak berisiko terpapar > (2) ikut di luar jam dinas tetap melanggar sumpah setia > (1) aktif mengajak rekan sangat berbahaya. Cara cepat: tolak tegas paham anti-aturan negara tanpa kompromi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-rad-002",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-rad-003",
@@ -2227,8 +2448,12 @@
           "score": 1
         }
       ],
-      "explanation": "Anti radikalisme dalam tugas harian diwujudkan dengan menolak segala bentuk diskriminasi dan menjamin pelayanan publik yang adil bagi seluruh warga negara.",
-      "reviewed": false
+      "explanation": "Diskriminasi layanan bertentangan dengan sumpah netralitas dan anti-radikalisme: (5) menolak saran secara santun dan tetap memproses berkas adil sesuai SOP > (4) memproses adil tanpa menanggapi komentar belum meluruskan rekan > (3) menyerahkan berkas ke meja lain menghindari tanggung jawab > (2) menanyakan pendapat rekan soal penundaan membuka ruang diskriminasi > (1) menunda berkas melanggar hak warga. Cara cepat: layani setara sesuai SOP dan tolak bias secara santun.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-rad-003",
+      "conceptId": "rad-moderasi-inklusi",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

@@ -50,8 +50,12 @@
           "score": 1
         }
       ],
-      "explanation": "Layanan publik inklusif memastikan fasilitas aksesibilitas bebas hambatan dan langsung menolong warga secara bermartabat.",
-      "reviewed": false
+      "explanation": "Aksesibilitas disabilitas harus langsung dipulihkan: (5) menggeser barang penghalang agar jalur landai langsung terbuka bagi semua > (4) melayani di dekat pintu membantu sementara namun jalur tetap terhalang > (3) menunda hingga usai istirahat mengabaikan kebutuhan saat itu > (2) mengarahkan pendamping menghilangkan kemandirian pemohon > (1) membiarkan hambatan melanggar layanan inklusif. Cara cepat: hilangkan hambatan akses seketika.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pel-01",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-pel-02",
@@ -91,8 +95,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kepedulian pada warga yang telah menunggu diwujudkan melalui penyelesaian layanan tuntas atau sistem piket bergilir.",
-      "reviewed": false
+      "explanation": "Kepastian layanan menjaga kepercayaan warga yang sudah menunggu: (5) menuntaskan dua pemohon atau mengalihkan ke petugas piket > (4) hanya melayani satu membuat warga lain pulang kecewa > (3) menitip berkas tanpa kepastian proses langsung kurang optimal > (2) menutup tepat waktu tanpa solusi mengecewakan antrean > (1) meninggalkan meja tanpa kabar sangat tidak profesional. Cara cepat: selesaikan antrean atau pastikan serah terima piket.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pel-02",
+      "conceptId": "pel-antrean-kontinuitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-pel-03",
@@ -132,8 +140,12 @@
           "score": 1
         }
       ],
-      "explanation": "Masukan masyarakat adalah bahan berharga untuk perbaikan proses layanan berkelanjutan bersama tim.",
-      "reviewed": false
+      "explanation": "Masukan publik dipakai untuk perbaikan alur nyata: (5) mengkaji titik hambatan untuk menyusun usul perbaikan > (4) meneruskan saran ke rapat rutin masih pasif menunggu > (3) mempercepat kerja sendiri belum memperbaiki sistem > (2) menganggap wajar menghambat inovasi > (1) mengabaikan saran anonim membuang masukan berharga. Cara cepat: olah masukan menjadi perbaikan proses terukur.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pel-03",
+      "conceptId": "pel-antrean-kontinuitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-pel-04",
@@ -173,8 +185,12 @@
           "score": 1
         }
       ],
-      "explanation": "Petugas layanan wajib mengedukasi warga dengan sopan dan memfasilitasi kejelasan informasi resmi.",
-      "reviewed": false
+      "explanation": "Warga yang mendapat info keliru perlu diluruskan dengan ramah dan tuntas: (5) menerangkan aturan baru dan membagikan daftar resmi secara terpandu > (4) menunjuk papan syarat kurang membantu secara aktif > (3) menyuruh cek web menambah langkah warga > (2) mengembalikan berkas singkat kurang ramah > (1) menegur warga soal keaslian info terkesan menyalahkan. Cara cepat: beri penjelasan benar beserta panduan resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pel-04",
+      "conceptId": "pel-layanan-digital",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-jk-01",
@@ -214,8 +230,12 @@
           "score": 1
         }
       ],
-      "explanation": "Solidaritas tim dan koordinasi cepat menjaga keberlangsungan target bersama saat terjadi keadaan darurat.",
-      "reviewed": false
+      "explanation": "Cuti darurat rekan diatasi dengan gotong royong terkoordinasi: (5) membagi tugas rekan bersama ketua demi target tercapai > (4) menanyakan berkas terakhir saja belum mengoordinasikan pembagian > (3) hanya menyelesaikan bagian sendiri membiarkan laporan bolong > (2) langsung minta mundur tenggat kurang solutif > (1) memasang catatan kosong mengorbankan kualitas tim. Cara cepat: koordinasi pembagian tugas bersama pimpinan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-jk-01",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-jk-02",
@@ -262,8 +282,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kemitraan berkelanjutan dibangun dari komunikasi dua arah dan keterlibatan sejak tahap perencanaan.",
-      "reviewed": false
+      "explanation": "Kemitraan komunitas berhasil bila dimulai dengan mendengar: (5) menyerap aspirasi terlebih dulu sebelum mengatur pembagian peran > (4) mengirim konsep matang dari atas cenderung satu arah > (3) menghubungi satu tokoh saja belum mewakili seluruh warga > (2) menunggu proposal bersikap pasif > (1) berjalan sendiri kehilangan dukungan komunitas. Cara cepat: dengar kebutuhan mitra dulu, lalu bagi peran.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-jk-02",
+      "conceptId": "jk-kemitraan-eksternal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-jk-03",
@@ -303,8 +327,12 @@
           "score": 1
         }
       ],
-      "explanation": "Fokus pada solusi kolaboratif dan perbaikan alur komunikasi jauh lebih produktif daripada saling menyalahkan.",
-      "reviewed": false
+      "explanation": "Miskomunikasi lintas bagian diselesaikan tanpa saling menyalahkan: (5) mengabari tim sarana sekaligus membenahi alur konfirmasi agar tak terulang > (4) menata ruang sendiri sambil mengabari tetap baik namun belum mencegah ulang > (3) mengirim tangkapan layar terkesan mencari bukti salah > (2) menunda acara merugikan peserta > (1) langsung mengangkat ke pimpinan tanpa komunikasi langsung memperuncing masalah. Cara cepat: atasi masalah cepat lalu perbaiki alur konfirmasi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-jk-03",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-jk-04",
@@ -343,8 +371,12 @@
           "score": 1
         }
       ],
-      "explanation": "Berbagi pengetahuan secara aktif meningkatkan kapasitas kolektif tim dan memperkuat jejaring kerja.",
-      "reviewed": false
+      "explanation": "Berbagi ilmu pascadiklat paling efektif lewat praktik langsung: (5) menyusun ikhtisar ajar dan memandu simulasi di unit > (4) sekadar meneruskan salindia kurang menjamin pemahaman > (3) menunggu ditanya membatasi dampak > (2) menunggu jadwal SDM menunda manfaat > (1) menyimpan untuk diri sendiri merugikan organisasi. Cara cepat: bagikan ilmu lewat panduan singkat dan praktik bersama.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-jk-04",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-sb-01",
@@ -384,8 +416,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menghargai keramahan lokal dengan sikap hangat dan sopan memperkuat hubungan harmonis antara ASN dan masyarakat.",
-      "reviewed": false
+      "explanation": "Menghormati jamuan lokal menjaga ikatan baik dengan masyarakat: (5) mencicipi dengan hormat sesuai batas pantang pribadi > (4) menolak sopan sambil menerangkan bahan kurang cocok masih baik > (3) hanya mengambil minuman menjaga jarak > (2) makan bekal sendiri terkesan kurang menghargai > (1) mengomentari aroma terbuka menyinggung tuan rumah. Cara cepat: tunjukkan respek tulus sesuai batas wajar.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-sb-01",
+      "conceptId": "sb-adat-bahasa",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-sb-02",
@@ -425,8 +461,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menjaga lingkungan kerja yang saling menghormati menuntut keberanian mengingatkan secara santun terhadap candaan stereotip.",
-      "reviewed": false
+      "explanation": "Candaan stereotip perlu diluruskan dengan tenang agar lingkungan inklusif: (5) mengulas dampak candaan secara halus demi menjaga kesetaraan > (4) menggeser topik menghentikan sementara tanpa edukasi > (3) pergi meninggalkan meja tidak meluruskan > (2) menyimak tenang terkesan membiarkan > (1) menimpali memperparah stereotip. Cara cepat: luruskan dengan halus agar semua merasa dihargai.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-sb-02",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-sb-03",
@@ -466,8 +506,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keberagaman generasi adalah kekuatan tim bila dijembatani dengan saling menghargai pengalaman dan inovasi.",
-      "reviewed": false
+      "explanation": "Perbedaan generasi di tim menjadi kekuatan bila disinergikan: (5) memadukan kematangan senior dengan ide segar anggota baru > (4) menyesuaikan gaya bicara per usia membantu tapi belum menyatukan > (3) akrab hanya dengan sebaya memecah tim > (2) memaksa ikut pola lama mematikan inovasi > (1) memisahkan proyek berdasarkan usia merusak kolaborasi. Cara cepat: sinergikan kelebihan lintas generasi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-sb-03",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-sb-04",
@@ -507,8 +551,12 @@
           "score": 1
         }
       ],
-      "explanation": "Partisipasi aktif dalam gotong royong mempercepat pembauran sosial dan mencerminkan keteladanan aparatur di masyarakat.",
-      "reviewed": false
+      "explanation": "Keikutsertaan aktif di lingkungan baru membangun kepercayaan sosial: (5) ikut kerja bakti sambil berkenalan akrab bersama warga > (4) mengirim konsumsi dan izin tetap sopan namun kurang membaur > (3) bersih halaman sendiri tidak menjalin kebersamaan > (2) menunggu ajakan pasif > (1) memilih istirahat menjauhkan diri dari masyarakat. Cara cepat: hadir dan berbaur aktif dalam kegiatan warga.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-sb-04",
+      "conceptId": "sb-harmoni-lingkungan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-tik-01",
@@ -548,8 +596,12 @@
           "score": 1
         }
       ],
-      "explanation": "Perlindungan data pribadi masyarakat mewajibkan pertukaran data hanya melalui saluran resmi yang berwenang dan aman.",
-      "reviewed": false
+      "explanation": "Data pribadi warga wajib dilindungi sesuai keamanan informasi: (5) menolak kanal pribadi dan mengarahkan ke akses resmi > (4) meminta izin pimpinan tetap berisiko jika kanal tidak resmi > (3) mengirim rekap anonim masih perlu prosedur resmi > (2) mengirim dengan pesan hapus tetap melanggar keamanan data > (1) menyerahkan utuh membahayakan privasi warga. Cara cepat: hanya salurkan data pribadi lewat kanal resmi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-tik-01",
+      "conceptId": "tik-ai-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-tik-02",
@@ -589,8 +641,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kesiapan menghadapi kendala teknis rapat daring dengan langkah mitigasi cepat menjaga efektivitas koordinasi.",
-      "reviewed": false
+      "explanation": "Gangguan teknis rapat daring membutuhkan cadangan cepat: (5) beralih ke koneksi cadangan agar materi tetap tersampaikan > (4) meminta rekan lanjut membantu bila tersedia namun belum mengamankan koneksi utama > (3) mengetik poin di chat memperlambat komunikasi > (2) menjeda setengah jam membuang waktu peserta > (1) menutup rapat tanpa jadwal ganti merugikan agenda. Cara cepat: siapkan dan aktifkan koneksi cadangan segera.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-tik-02",
+      "conceptId": "tik-adopsi-aplikasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-tik-03",
@@ -630,8 +686,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keamanan siber dasar melarang menuliskan kata sandi di tempat terbuka dan mendorong penerapan kredensial aman.",
-      "reviewed": false
+      "explanation": "Sandi tertulis di monitor adalah celah keamanan serius: (5) membahas risikonya dan menyarankan sandi kuat atau SSO > (4) menyarankan simpan di arsip masih kurang aman dibanding pengelola sandi/SSO > (3) menjaga akun sendiri membiarkan celah unit terbuka > (2) melipat catatan tidak menghilangkan risiko > (1) ikut menempel melanggar keamanan sistem. Cara cepat: edukasi keamanan dan arahkan ke praktik sandi aman/SSO.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-tik-03",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-tik-04",
@@ -678,8 +738,12 @@
           "score": 1
         }
       ],
-      "explanation": "Sikap proaktif mempelajari pembaruan teknologi dan membantu rekan beradaptasi mencerminkan kelincahan digital ASN.",
-      "reviewed": false
+      "explanation": "Pembaruan aplikasi disikapi adaptif untuk membantu seluruh unit: (5) mengkaji panduan rilis lalu berbagi kiat ke rekan > (4) eksplorasi mandiri baik namun manfaatnya baru untuk sendiri > (3) bertanya terus ke TI kurang mandiri > (2) mengeluhkan perubahan menghambat adaptasi > (1) menghentikan layanan merugikan masyarakat. Cara cepat: pelajari panduan pembaruan lalu bagikan ke tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-tik-04",
+      "conceptId": "tik-keamanan-siber",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-pro-01",
@@ -719,8 +783,12 @@
           "score": 1
         }
       ],
-      "explanation": "Profesionalisme menuntut disiplin memisahkan urusan pribadi dari jam kerja produktif demi ketelitian hasil.",
-      "reviewed": false
+      "explanation": "Fokus kerja dijaga dengan mengatur distraksi digital: (5) mengaktifkan mode senyap dan membalas saat istirahat > (4) menaruh di laci baik namun mode senyap lebih disiplin terhadap gangguan suara > (3) mengecek sekilas memecah konsentrasi analisis > (2) menjeda kerja 10 menit menunda tugas penting > (1) terus mengobrol mengorbankan tenggat. Cara cepat: pisahkan waktu fokus kerja dari urusan pribadi.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pro-01",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-pro-02",
@@ -760,8 +828,12 @@
           "score": 1
         }
       ],
-      "explanation": "ASN profesional siap berkembang di penugasan baru dengan komitmen belajar cepat dan menjaga standar kinerja.",
-      "reviewed": false
+      "explanation": "Mutasi lintas bidang menuntut kesediaan belajar cepat: (5) mengkaji pedoman bersama rekan demi mencapai target baru > (4) menerima dan belajar bertahap baik tapi lebih lambat tanpa kolaborasi > (3) meminta tugas sesuai ijazah kurang adaptif > (2) berharap pindah melemahkan kinerja > (1) menolak mutasi melanggar disiplin ASN. Cara cepat: terima penugasan dan segera belajar bersama tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pro-02",
+      "conceptId": "pro-adaptif-kompeten",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-pro-03",
@@ -801,8 +873,12 @@
           "score": 1
         }
       ],
-      "explanation": "Efisiensi penggunaan sumber daya kantor mencerminkan tanggung jawab profesional terhadap anggaran publik.",
-      "reviewed": false
+      "explanation": "Efisiensi sumber daya dimulai dari kebiasaan lalu ditularkan: (5) mengoreksi naskah di layar dulu sebelum cetak bolak-balik sebagai kebiasaan bersama > (4) menerapkan pada tugas sendiri saja dampaknya terbatas > (3) memanfaatkan kertas bekas hanya mengurangi dampak pascacorek > (2) mengikuti stok saja belum menekan pemborosan > (1) selalu mencetak tiap revisi boros anggaran. Cara cepat: periksa digital dulu, cetak secukupnya.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pro-03",
+      "conceptId": "pro-waktu-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-pro-04",
@@ -842,8 +918,12 @@
           "score": 1
         }
       ],
-      "explanation": "Objektivitas berbasis rubrik dan keterbukaan konflik kepentingan menjaga keadilan serta kredibilitas institusi.",
-      "reviewed": false
+      "explanation": "Konflik kepentingan wajib dikelola transparan: (5) memakai rubrik penilaian utuh sambil membuka potensi benturan kepentingan > (4) menilai sesuai rubrik tanpa deklarasi belum cukup transparan > (3) meminta cek ulang tanpa membuka relasi kurang tegas > (2) sengaja memperketat nilai tetap bias > (1) menambah poin jelas curang. Cara cepat: nilai objektif dan ungkapkan konflik kepentingan sejak awal.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-pro-04",
+      "conceptId": "pro-netral-integritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-rad-01",
@@ -883,8 +963,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kesetiaan terhadap simbol dan momentum kebangsaan ditunjukkan dengan keteladanan serta ajakan positif.",
-      "reviewed": false
+      "explanation": "Sikap cinta tanah air diwujudkan sadar dan mengajak: (5) hadir khidmat sembari mengulas makna upacara bagi kebangsaan > (4) tetap hadir tepat waktu namun belum meluruskan pandangan rekan > (3) diam saja tidak memberi teladan > (2) hadir terlambat mengurangi kedisiplinan > (1) ikut absen mengabaikan kewajiban ASN. Cara cepat: tunjukkan teladan khidmat dan jelaskan makna kebangsaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-rad-01",
+      "conceptId": "rad-konsensus-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-rad-02",
@@ -924,8 +1008,12 @@
           "score": 1
         }
       ],
-      "explanation": "Mengamankan materi provokatif dan melaporkannya melalui jalur resmi mencegah penyebaran paham radikal di ruang publik.",
-      "reviewed": false
+      "explanation": "Temuan materi anti-konsensus harus diamankan sesuai prosedur: (5) mengamankan selebaran dan menyerahkan ke petugas keamanan resmi > (4) membuang menghilangkan barang bukti walau sudah melapor > (3) menyimpan di laci menunda penanganan resmi > (2) memotret ke grup informal menyebarkan konten > (1) membiarkan di meja membuka paparan ke warga. Cara cepat: amankan barang bukti dan serahkan ke pihak berwenang.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-rad-02",
+      "conceptId": "rad-konsensus-simbol",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-rad-03",
@@ -965,8 +1053,12 @@
           "score": 1
         }
       ],
-      "explanation": "Sikap moderat menenangkan suasana berbasis fakta serta mengarahkan masyarakat pada kolaborasi konstruktif.",
-      "reviewed": false
+      "explanation": "Narasi menyudutkan kelompok warga diredam dengan fakta dan solusi: (5) meluruskan isu berbasis bukti lalu mengarahkan pada jalan tengah > (4) mengingatkan fokus solusi cukup baik tapi belum meluruskan fakta > (3) meminta pindah agenda menghindar > (2) diam membiarkan prasangka menguat > (1) ikut menyalahkan memperkeruh perpecahan. Cara cepat: luruskan dengan fakta objektif dan cari solusi bersama.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-rad-03",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-ext-rad-04",
@@ -1006,8 +1098,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pembinaan kebangsaan paling efektif melalui dialog inklusif yang menghubungkan nilai Pancasila dengan pelayanan nyata.",
-      "reviewed": false
+      "explanation": "Pembinaan wawasan kebangsaan paling efektif melalui dialog aktif: (5) menggelar forum dialog lintas iman yang membangun kebersamaan > (4) seminar satu arah kurang interaktif > (3) modul baca sendiri rendah keterlibatan > (2) membatasi undangan mempersempit manfaat > (1) menunda kegiatan melemahkan pembinaan. Cara cepat: pilih pendekatan dialogis dan inklusif.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-ext-rad-04",
+      "conceptId": "rad-deteksi-pencegahan",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

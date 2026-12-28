@@ -43,8 +43,12 @@
           "score": 0
         }
       ],
-      "explanation": "Bela negara modern mencakup kontribusi nyata warga sipil di bidang profesi, sosial, ekonomi, lingkungan, dan hukum.",
-      "reviewed": false
+      "explanation": "Bela negara modern mencakup kontribusi nyata warga sipil di bidang profesi, sosial, ekonomi, lingkungan, dan hukum. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-01",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-02",
@@ -84,8 +88,15 @@
           "score": 0
         }
       ],
-      "explanation": "Ancaman siber merupakan ancaman nonmiliter strategis yang harus dihadapi dengan keamanan sistem dan disiplin digital.",
-      "reviewed": false
+      "explanation": "Ancaman siber merupakan ancaman nonmiliter strategis yang harus dihadapi dengan keamanan sistem dan disiplin digital. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-02",
+      "conceptId": "bn-siber-informasi",
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 4",
+      "sourceQuote": "Bentuk ancaman mencakup ancaman militer, ancaman nonmiliter, dan/atau ancaman hibrida.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-bn-03",
@@ -125,8 +136,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ketahanan pangan merupakan pilar strategis ketahanan nasional agar bangsa tidak rentan terhadap guncangan luar.",
-      "reviewed": false
+      "explanation": "Ketahanan pangan merupakan pilar strategis ketahanan nasional agar bangsa tidak rentan terhadap guncangan luar. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-03",
+      "conceptId": "bn-ekonomi-pajak",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-04",
@@ -166,8 +181,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ketangguhan menghadapi bencana alam menjaga keselamatan rakyat dan keberlanjutan kehidupan berbangsa.",
-      "reviewed": false
+      "explanation": "Ketangguhan menghadapi bencana alam menjaga keselamatan rakyat dan keberlanjutan kehidupan berbangsa. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-04",
+      "conceptId": "bn-tangguh-krisis",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-05",
@@ -207,8 +226,12 @@
           "score": 0
         }
       ],
-      "explanation": "Menolak dan mencegah peredaran narkotika melindungi kualitas sumber daya manusia sebagai kekuatan utama bangsa.",
-      "reviewed": false
+      "explanation": "Menolak dan mencegah peredaran narkotika melindungi kualitas sumber daya manusia sebagai kekuatan utama bangsa. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-05",
+      "conceptId": "bn-tangguh-krisis",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-06",
@@ -248,8 +271,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ketahanan informasi menuntut literasi digital kritis agar masyarakat tidak mudah diadu domba oleh disinformasi.",
-      "reviewed": false
+      "explanation": "Ketahanan informasi menuntut literasi digital kritis agar masyarakat tidak mudah diadu domba oleh disinformasi. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-06",
+      "conceptId": "bn-siber-informasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-07",
@@ -289,8 +316,15 @@
           "score": 0
         }
       ],
-      "explanation": "Sishankamrata memosisikan TNI dan Polri sebagai komponen utama serta seluruh rakyat dan sumber daya nasional sebagai pendukung.",
-      "reviewed": false
+      "explanation": "Sishankamrata memosisikan TNI dan Polri sebagai komponen utama serta seluruh rakyat dan sumber daya nasional sebagai pendukung. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-07",
+      "conceptId": "bn-sishankamrata-wilayah",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 30 ayat (2)",
+      "sourceQuote": "oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia, sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-bn-08",
@@ -330,8 +364,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pengabdian profesional sesuai bidang tugas merupakan bentuk bela negara paling konkret dan berdampak luas.",
-      "reviewed": false
+      "explanation": "Pengabdian profesional sesuai bidang tugas merupakan bentuk bela negara paling konkret dan berdampak luas. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-08",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-09",
@@ -371,8 +409,15 @@
           "score": 0
         }
       ],
-      "explanation": "Kesiapan jasmani, mental, dan kecerdasan emosional menjadi modal dasar ketangguhan warga negara.",
-      "reviewed": false
+      "explanation": "Kesiapan jasmani, mental, dan kecerdasan emosional menjadi modal dasar ketangguhan warga negara. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-09",
+      "conceptId": "bn-tangguh-krisis",
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf e",
+      "sourceQuote": "kemampuan awal Bela Negara.",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-bn-10",
@@ -412,8 +457,12 @@
           "score": 0
         }
       ],
-      "explanation": "Efisiensi energi dan kepedulian ekologis menjaga daya dukung lingkungan dan ketahanan sumber daya negara.",
-      "reviewed": false
+      "explanation": "Efisiensi energi dan kepedulian ekologis menjaga daya dukung lingkungan dan ketahanan sumber daya negara. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-10",
+      "conceptId": "bn-sishankamrata-wilayah",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-11",
@@ -453,8 +502,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kesadaran hukum tanpa perlu diawasi mencerminkan kedewasaan berbangsa serta melindungi keselamatan bersama.",
-      "reviewed": false
+      "explanation": "Kesadaran hukum tanpa perlu diawasi mencerminkan kedewasaan berbangsa serta melindungi keselamatan bersama. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-11",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-12",
@@ -494,8 +547,12 @@
           "score": 0
         }
       ],
-      "explanation": "Memberantas korupsi adalah wujud bela negara untuk menjaga daya tahan ekonomi dan kepercayaan rakyat.",
-      "reviewed": false
+      "explanation": "Memberantas korupsi adalah wujud bela negara untuk menjaga daya tahan ekonomi dan kepercayaan rakyat. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-12",
+      "conceptId": "bn-ekonomi-pajak",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-13",
@@ -535,8 +592,15 @@
           "score": 0
         }
       ],
-      "explanation": "Kesetiaan pada Pancasila diwujudkan lewat penghayatan nilai toleransi, musyawarah, dan penolakan kekerasan.",
-      "reviewed": false
+      "explanation": "Kesetiaan pada Pancasila diwujudkan lewat penghayatan nilai toleransi, musyawarah, dan penolakan kekerasan. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-13",
+      "conceptId": "bn-tangguh-krisis",
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf c",
+      "sourceQuote": "setia pada Pancasila sebagai ideologi negara;",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-bn-14",
@@ -576,8 +640,15 @@
           "score": 0
         }
       ],
-      "explanation": "Rela berkorban berarti tulus mendahulukan kepentingan umum saat dibutuhkan, tetap dengan prosedur keselamatan terukur.",
-      "reviewed": false
+      "explanation": "Rela berkorban berarti tulus mendahulukan kepentingan umum saat dibutuhkan, tetap dengan prosedur keselamatan terukur. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-14",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf d",
+      "sourceQuote": "rela berkorban untuk bangsa dan negara;",
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-v2-bn-15",
@@ -617,8 +688,12 @@
           "score": 0
         }
       ],
-      "explanation": "Penguatan daya saing UMKM menjaga ketahanan ekonomi nasional di tengah arus perdagangan global.",
-      "reviewed": false
+      "explanation": "Penguatan daya saing UMKM menjaga ketahanan ekonomi nasional di tengah arus perdagangan global. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-15",
+      "conceptId": "bn-siber-informasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-16",
@@ -658,8 +733,12 @@
           "score": 0
         }
       ],
-      "explanation": "Menjaga nama baik bangsa melalui prestasi, etika, dan diplomasi budaya merupakan wujud cinta tanah air.",
-      "reviewed": false
+      "explanation": "Menjaga nama baik bangsa melalui prestasi, etika, dan diplomasi budaya merupakan wujud cinta tanah air. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-16",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-17",
@@ -699,8 +778,12 @@
           "score": 0
         }
       ],
-      "explanation": "Menolak barang ilegal melindungi penerimaan negara, tenaga kerja dalam negeri, dan wibawa hukum nasional.",
-      "reviewed": false
+      "explanation": "Menolak barang ilegal melindungi penerimaan negara, tenaga kerja dalam negeri, dan wibawa hukum nasional. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-17",
+      "conceptId": "bn-ekonomi-pajak",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-18",
@@ -740,8 +823,12 @@
           "score": 0
         }
       ],
-      "explanation": "Disiplin kesehatan publik dan solidaritas sosial mempercepat pemulihan bangsa dari ancaman nonmiliter biologi.",
-      "reviewed": false
+      "explanation": "Disiplin kesehatan publik dan solidaritas sosial mempercepat pemulihan bangsa dari ancaman nonmiliter biologi. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-18",
+      "conceptId": "bn-tangguh-krisis",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-19",
@@ -781,8 +868,12 @@
           "score": 0
         }
       ],
-      "explanation": "Menjaga kekayaan laut merupakan inti pertahanan kedaulatan negara kepulauan dan kesejahteraan nelayan.",
-      "reviewed": false
+      "explanation": "Menjaga kekayaan laut merupakan inti pertahanan kedaulatan negara kepulauan dan kesejahteraan nelayan. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-19",
+      "conceptId": "bn-sishankamrata-wilayah",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-20",
@@ -822,8 +913,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pendidikan karakter melalui keteladanan membentuk warga negara kritis, jujur, toleran, dan berjiwa kebangsaan.",
-      "reviewed": false
+      "explanation": "Pendidikan karakter melalui keteladanan membentuk warga negara kritis, jujur, toleran, dan berjiwa kebangsaan. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-20",
+      "conceptId": "bn-sishankamrata-wilayah",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-21",
@@ -863,8 +958,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ketahanan nasional dibangun mulai dari ketahanan keluarga dan ketertiban lingkungan yang bekerja sama dengan aparat.",
-      "reviewed": false
+      "explanation": "Ketahanan nasional dibangun mulai dari ketahanan keluarga dan ketertiban lingkungan yang bekerja sama dengan aparat. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-21",
+      "conceptId": "bn-tangguh-krisis",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bn-22",
@@ -904,8 +1003,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ketahanan nasional yang dinamis menuntut adaptasi berkelanjutan di seluruh aspek kehidupan berbangsa.",
-      "reviewed": false
+      "explanation": "Ketahanan nasional yang dinamis menuntut adaptasi berkelanjutan di seluruh aspek kehidupan berbangsa. Opsi pengecoh lain menyempitkan bela negara hanya ke fisik militer, pasif menunggu, atau melampaui batas kewenangan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bn-22",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

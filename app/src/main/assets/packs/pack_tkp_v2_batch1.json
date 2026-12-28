@@ -43,8 +43,12 @@
           "score": 1
         }
       ],
-      "explanation": "Layanan ramah kelompok rentan mendahulukan kenyamanan dan prioritas layanan sesuai standar pelayanan publik.",
-      "reviewed": false
+      "explanation": "Prioritas layanan untuk kelompok rentan dilakukan santun dan tertib: (5) membimbing ibu hamil ke kursi prioritas lalu memanggil lebih awal > (4) mengajak duduk dengan izin antrean sangat baik namun sedikit lebih lambat > (3) menempatkan di ruang samping menjauhkan dari pantauan antrean > (2) berdalih ketertiban mengabaikan empati > (1) menyuruh pulang besok merugikan warga. Cara cepat: dahulukan fasilitas dan giliran prioritas kelompok rentan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-01",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-02",
@@ -84,8 +88,12 @@
           "score": 1
         }
       ],
-      "explanation": "Petugas bertanggung jawab memperbaiki kesalahan cetak secara cepat, sopan, dan tanpa membebani pemohon.",
-      "reviewed": false
+      "explanation": "Kesalahan penerbitan dokumen dikoreksi cepat tanpa menyalahkan warga: (5) meminta maaf, memeriksa data, dan mencetak ulang segera > (4) menjadwalkan sore membuat warga menunggu lama > (3) menyuruh antre ulang membebani warga > (2) mencoret paraf membuat dokumen tidak rapi/sah > (1) menyalahkan tulisan warga tidak profesional. Cara cepat: akui salah, cek ulang, terbitkan perbaikan seketika.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-02",
+      "conceptId": "pel-komunikasi-keluhan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-03",
@@ -125,8 +133,12 @@
           "score": 1
         }
       ],
-      "explanation": "Layanan publik harus bersih dari gratifikasi dengan penolakan santun serta edukasi transparansi biaya.",
-      "reviewed": false
+      "explanation": "Pungutan/uang terima kasih wajib ditolak tegas namun santun: (5) mengembalikan amplop sopan sambil menyampaikan prinsip layanan bebas pungutan > (4) menggeser balik tanpa penjelasan kurang mengedukasi > (3) meletakkan di sudut meja berisiko disalahpahami > (2) menyarankan kotak amal tetap menyalahi aturan penerimaan > (1) menerima uang adalah gratifikasi terlarang. Cara cepat: tolak santun dan tegaskan layanan bebas biaya/pungli.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-03",
+      "conceptId": "pel-integritas-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-04",
@@ -166,8 +178,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keterbukaan standar biaya dan waktu layanan perlu dijelaskan langsung sekaligus diperbaiki medianya.",
-      "reviewed": false
+      "explanation": "Transparansi biaya dan waktu harus jelas bagi warga saat itu dan ke depan: (5) memaparkan biaya resmi serta mengajukan pembaruan papan > (4) membagikan selebaran hanya menjangkau yang bertanya > (3) menjawab lisan tidak permanen > (2) menyuruh cek web merepotkan warga di lokasi > (1) menunda tahun depan membiarkan ketidakpastian. Cara cepat: beri info akurat sekarang + perbaiki media info.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-04",
+      "conceptId": "pel-integritas-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-05",
@@ -207,8 +223,12 @@
           "score": 1
         }
       ],
-      "explanation": "Komunikasi adaptif berbasis tulisan/visual memastikan akses setara bagi penyandang disabilitas rungu.",
-      "reviewed": false
+      "explanation": "Komunikasi dengan pemohon disabilitas rungu wajib memakai media visual jelas: (5) menyajikan syarat tertulis berurutan di layar tablet meja loket > (4) menulis di kertas membantu namun media terstruktur lebih rapi > (3) bicara pelan belum menjamin seluruh syarat terpahami > (2) melempar ke rekan tanpa menyesuaikan media > (1) menyuruh datang ulang bersama kerabat melanggar inklusivitas. Cara cepat: alihkan komunikasi ke teks/visual yang jelas.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-05",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-06",
@@ -248,8 +268,12 @@
           "score": 1
         }
       ],
-      "explanation": "Petugas berorientasi solusi mengecek fleksibilitas dokumen digital resmi agar warga tidak bolak-balik.",
-      "reviewed": false
+      "explanation": "Kemudahan layanan memanfaatkan dokumen digital sah: (5) meninjau salinan digital resmi sesuai ketentuan agar proses berlanjut > (4) mencatat berkas dulu mengharuskan warga kembali > (3) menyuruh cetak di kios menambah biaya > (2) mewajibkan lembar fisik mengabaikan transformasi digital > (1) menutup verifikasi merugikan warga dari jauh. Cara cepat: terima bukti digital resmi bila aturan memungkinkan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-06",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-07",
@@ -289,8 +313,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keluhan publik ditangani dengan verifikasi akar masalah, penyelesaian konkret, dan komunikasi terbuka.",
-      "reviewed": false
+      "explanation": "Keluhan publik di kanal resmi direspons berbasis fakta: (5) menelusuri posisi berkas agar kemajuan pasti dikabarkan ke pemohon > (4) melapor ke kepala unit tanpa segera mengecek posisi berkas lebih lambat > (3) meminta nomor ulang memperlama warga > (2) menyerahkan draf umum ke humas kurang solutif > (1) menyembunyikan keluhan merusak transparansi. Cara cepat: cek posisi berkas nyata dan beri kepastian progres.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-07",
+      "conceptId": "pel-komunikasi-keluhan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-08",
@@ -330,8 +358,12 @@
           "score": 1
         }
       ],
-      "explanation": "Mitigasi cepat menjaga kenyamanan warga sekaligus mempertahankan keberlangsungan pelayanan.",
-      "reviewed": false
+      "explanation": "Kenyamanan ruang tunggu tetap dijaga saat fasilitas rusak: (5) membuka ventilasi dan menambah kipas agar layanan tetap berjalan lancar > (4) memasang info dan air minum membantu namun udara belum sirkulasi > (3) hanya menelepon teknisi belum meringankan kondisi saat itu > (2) menyuruh bersabar pasif > (1) menghentikan layanan merugikan masyarakat. Cara cepat: ambil tindakan darurat langsung agar layanan tetap nyaman.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-08",
+      "conceptId": "pel-integritas-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-09",
@@ -371,8 +403,12 @@
           "score": 1
         }
       ],
-      "explanation": "Sikap proaktif melindungi warga dari pungutan liar dan memperkuat layanan langsung yang transparan.",
-      "reviewed": false
+      "explanation": "Pencegahan percaloan melindungi warga sekaligus menertibkan lingkungan: (5) memandu warga mengurus mandiri sekaligus mengabari petugas jaga > (4) memberi tahu bebas biaya belum menghentikan praktik perantara > (3) menunjuk poster pasif > (2) menunggu warga mendekat terlambat > (1) melepas tanggung jawab ke penjaga gedung abai. Cara cepat: pandu warga urus mandiri dan lapor petugas jaga.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-09",
+      "conceptId": "pel-integritas-privasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-10",
@@ -412,8 +448,12 @@
           "score": 1
         }
       ],
-      "explanation": "Layanan hibrida sementara disertai laporan perbaikan sistem menjaga warga tetap terlayani tuntas.",
-      "reviewed": false
+      "explanation": "Gangguan kanal daring wajib diikuti layanan cadangan dan laporan teknis: (5) membuka meja bantu tatap muka sekaligus melapor gangguan ke tim TI > (4) membantu unggah di meja mengatasi sementara tapi belum memperbaiki akar > (3) hanya menghimpun untuk rapat rutin lambat > (2) menyuruh coba peramban lain tidak pasti berhasil > (1) memaksa daring penuh menghambat layanan. Cara cepat: sediakan jalan keluar langsung + eskalasi ke TI.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-10",
+      "conceptId": "pel-layanan-digital",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-11",
@@ -453,8 +493,12 @@
           "score": 1
         }
       ],
-      "explanation": "Situasi darurat menuntut inovasi prosedur layanan yang responsif dan berpihak pada warga terdampak.",
-      "reviewed": false
+      "explanation": "Situasi bencana menuntut terobosan layanan yang cepat dan manusiawi: (5) mengusulkan meja khusus korban banjir dengan verifikasi ringkas > (4) mengelompokkan dan minta lembur membantu namun kurang adaptif dibanding jalur khusus > (3) menjadwal ulang bertahap memperlambat pemulihan warga > (2) tetap kuota biasa kurang empatik > (1) menunggu edaran membuat layanan lumpuh. Cara cepat: bentuk layanan darurat yang dipermudah.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-11",
+      "conceptId": "pel-antrean-kontinuitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-12",
@@ -494,8 +538,12 @@
           "score": 1
         }
       ],
-      "explanation": "Pelayanan ramah tetap wajib menjaga perlindungan data pribadi dan kepatuhan pada syarat kuasa.",
-      "reviewed": false
+      "explanation": "Perlindungan data pribadi pemohon wajib dijaga tanpa kecuali: (5) menjaga privasi utuh dan menjelaskan kewajiban surat kuasa > (4) menjelaskan alur umum tanpa buka data cukup baik namun kurang tegas soal syarat kuasa > (3) meminta pemohon hadir baik namun kurang menjelaskan mekanisme kuasa > (2) menyebutkan status lisan melanggar privasi > (1) menyerahkan dokumen dari foto KTP sangat berisiko penyalahgunaan. Cara cepat: tolak akses data tanpa kuasa resmi secara santun.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-12",
+      "conceptId": "pel-inklusi-prioritas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-13",
@@ -535,8 +583,12 @@
           "score": 1
         }
       ],
-      "explanation": "Survei kepuasan menjadi dasar perbaikan berkelanjutan tepat pada indikator yang paling lemah.",
-      "reviewed": false
+      "explanation": "Evaluasi layanan ditindaklanjuti pada kelemahan utama: (5) memetakan hambatan waktu berkas untuk menyempurnakan alur loket > (4) berdiskusi awal baik tapi belum memetakan data hambatan > (3) menambah info waktu tunggu tidak mempercepat proses > (2) puas karena ramah mengabaikan kecepatan > (1) menganggap lumrah menolak perbaikan. Cara cepat: petakan akar kelambatan dan benahi alur.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-13",
+      "conceptId": "pel-antrean-kontinuitas",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-14",
@@ -576,8 +628,12 @@
           "score": 1
         }
       ],
-      "explanation": "Sikap tenang, ramah, dan kolaboratif memastikan setiap pengunjung tetap mendapat informasi akurat.",
-      "reviewed": false
+      "explanation": "Hambatan bahasa diatasi dengan kolaborasi dan alat bantu visual: (5) memakai bagan gambar bersama bantuan rekan fasih > (4) meminta rekan fasih membantu sembari mendampingi sangat baik namun bagan visual memperkuat pemahaman > (3) memakai kamus komputer membantu dasar saja > (2) memberi brosur bahasa Indonesia tidak membantu > (1) bergeser menghindar tidak ramah. Cara cepat: gabungkan visual sederhana dan bantuan rekan fasih.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-14",
+      "conceptId": "pel-komunikasi-keluhan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-15",
@@ -617,8 +673,12 @@
           "score": 1
         }
       ],
-      "explanation": "Rujukan informatif plus perbaikan papan petunjuk mencegah warga lain mengalami kesalahan serupa.",
-      "reviewed": false
+      "explanation": "Salah tujuan loket diatasi dengan petunjuk jelas dan pencegahan ulang: (5) menuliskan alamat dinas tujuan sekaligus mengusulkan papan petunjuk baru > (4) menjelaskan tujuan dan syarat membantu saat itu tanpa mencegah warga lain tersasar > (3) menyebut nama saja kurang detail > (2) menyuruh tanya penjaga melempar warga > (1) langsung memanggil antrean berikutnya kurang empatik. Cara cepat: arahkan tuntas + cegah kejadian berulang.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-15",
+      "conceptId": "pel-komunikasi-keluhan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-pel-16",
@@ -658,8 +718,12 @@
           "score": 1
         }
       ],
-      "explanation": "Mencari opsi solusi struktural sambil berkomunikasi lebih awal menjaga kepercayaan publik.",
-      "reviewed": false
+      "explanation": "Ancaman keterlambatan wajib diantisipasi lewat delegasi dan kabar proaktif: (5) memproses pelimpahan wewenang dan mengabari warga sebelum tenggat > (4) mengabari sebelum tenggat baik tapi belum mencari solusi penanda tangan > (3) menata berkas menunggu pejabat pasif > (2) mengabari saat warga datang terlambat > (1) menyalahkan jadwal pejabat tidak bertanggung jawab. Cara cepat: cari pelimpahan sah dan kabari warga sebelum tenggat.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-pel-16",
+      "conceptId": "pel-komunikasi-keluhan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-01",
@@ -699,8 +763,12 @@
           "score": 1
         }
       ],
-      "explanation": "Menyepakati standar kerja bersama membangun sinergi jangka panjang dan mengurangi kerja ulang.",
-      "reviewed": false
+      "explanation": "Format data lintas unit disepakati melalui komunikasi setara: (5) mengajak diskusi santun untuk menyusun format tabel praktis bersama > (4) mengirim contoh sambil bertanya kendala bagus namun belum sampai kesepakatan > (3) mengolah ulang manual boros waktu > (2) langsung melapor ke pimpinan kurang kolaboratif > (1) mengembalikan berkas memicu hambatan. Cara cepat: ajak bicara setara untuk sepakati format bersama.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-01",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-02",
@@ -740,8 +808,12 @@
           "score": 1
         }
       ],
-      "explanation": "Mediasi netral memulihkan keharmonisan tim dan menjaga fokus pada target bersama.",
-      "reviewed": false
+      "explanation": "Ketegangan antaranggota diurai melalui mediasi netral: (5) memandu percakapan netral agar pembagian tugas objektif > (4) menyimak terpisah baik namun belum mempertemukan keduanya > (3) mengambil alih tugas tidak menyelesaikan konflik > (2) membiarkan berdua berisiko buntu > (1) memihak rekan akrab merusak keadilan tim. Cara cepat: fasilitasi dialog netral berbasis keadilan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-02",
+      "conceptId": "jk-standar-berbagi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-03",
@@ -781,8 +853,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kemitraan efektif mengedepankan fleksibilitas terukur dan pencarian jadwal solusi bersama.",
-      "reviewed": false
+      "explanation": "Permintaan ubah jadwal mitra dijawab fleksibel dan solutif: (5) mengecek jadwal luang tim untuk menawarkan tanggal pengganti yang pas > (4) membahas dampak dengan ketua belum menyiapkan opsi tanggal > (3) hanya menanyakan usulan mitra kurang proaktif > (2) memaksakan jadwal lama kaku > (1) menangguhkan kerja sama merugikan kedua pihak. Cara cepat: tawarkan opsi tanggal ganti sesuai ketersediaan tim.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-03",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-04",
@@ -822,8 +898,12 @@
           "score": 1
         }
       ],
-      "explanation": "Serah terima terstruktur dan perkenalan mitra menjaga kesinambungan jejaring kerja organisasi.",
-      "reviewed": false
+      "explanation": "Serah terima jabatan yang baik menjaga kesinambungan kemitraan: (5) menyusun catatan serah terima rinci lengkap pengenalan mitra kunci > (4) menyiapkan daftar kontak dan status belum sampai pengenalan langsung > (3) menjelaskan lisan saja rawan lupa > (2) menunggu dihubungi bersifat pasif > (1) langsung fokus unit baru meninggalkan masalah. Cara cepat: tinggalkan dokumentasi lengkap dan kenalkan mitra kunci.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-04",
+      "conceptId": "jk-kemitraan-eksternal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-05",
@@ -863,8 +943,12 @@
           "score": 1
         }
       ],
-      "explanation": "Keterbukaan menerima masukan lintas bidang menghasilkan panduan yang benar-benar bermanfaat di lapangan.",
-      "reviewed": false
+      "explanation": "Masukan lintas divisi menjadikan panduan lebih mudah diterapkan: (5) menerima lapang dan menyederhanakan bagian rumit bersama tim > (4) mencatat untuk nanti kalah cepat dari revisi kolaboratif > (3) menjelaskan dasar sambil minta contoh kurang langsung menerima > (2) mempertahankan istilah rumit menyulitkan lapangan > (1) menyuruh menyusun sendiri menolak sinergi. Cara cepat: serap masukan dan sederhanakan bersama.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-05",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-06",
@@ -904,8 +988,12 @@
           "score": 1
         }
       ],
-      "explanation": "Kolaborasi inklusif menggali potensi semua anggota tim tanpa memandang masa kerja.",
-      "reviewed": false
+      "explanation": "Moderator/rekan baik mendorong partisipasi anggota baru: (5) membuka ruang bicara luas bagi gagasan rekan baru > (4) menanyakan topik tertentu membantu tapi belum membuka leluasa > (3) mengajak bicara usai rapat melewatkan kontribusi di forum > (2) fokus anggota aktif saja mengesampingkan keberagaman ide > (1) menyuruh menyimak saja membungkam potensi. Cara cepat: beri panggung aman agar anggota baru bersuara.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-06",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-07",
@@ -945,8 +1033,12 @@
           "score": 1
         }
       ],
-      "explanation": "Partisipasi aktif di forum lintas instansi memperluas jejaring sekaligus membawa inovasi bagi unit.",
-      "reviewed": false
+      "explanation": "Forum antarinstansi memperluas jejaring dan praktik baik: (5) meminta izin pimpinan dan merangkum praktik baik untuk unit > (4) hadir penuh baik namun tanpa ringkasan dampaknya kurang bagi unit > (3) ikut pembukaan saja kurang maksimal > (2) mengalihkan ke rekan melewatkan kesempatan > (1) menolak undangan menutup peluang belajar. Cara cepat: izin atasan, hadir, lalu bawa pulang praktik baik.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-07",
+      "conceptId": "jk-koordinasi-jadwal",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-v2-jk-08",
@@ -986,8 +1078,12 @@
           "score": 1
         }
       ],
-      "explanation": "Mengakui kontribusi anggota tim secara terbuka menumbuhkan kepercayaan dan solidaritas kerja.",
-      "reviewed": false
+      "explanation": "Apresiasi tim wajib diberikan kepada kontributor sebenarnya: (5) menyebut terbuka kontribusi kedua staf dalam evaluasi rapat > (4) menyebut kerja kolektif baik tapi kurang spesifik mengakui staf kunci > (3) berterima kasih pribadi tidak terlihat pimpinan > (2) mengirim piagam setelah menerima pujian kurang tepat > (1) menyimpan pujian sendiri merusak kepercayaan tim. Cara cepat: akui peran nyata staf di forum terbuka.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-tkp-v2-jk-08",
+      "conceptId": "jk-kolaborasi-tim",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

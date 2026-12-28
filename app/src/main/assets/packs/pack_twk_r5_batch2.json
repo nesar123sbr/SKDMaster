@@ -17,7 +17,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-nas-01",
-      "conceptId": "nasionalisme-kemandirian-energi-lokal",
+      "conceptId": "nas-ekonomi-lokal",
       "stem": "Konsorsium kampus bersama industri daerah merancang panel surya rakitan lokal untuk sekolah terpencil agar ketergantungan impor komponen berkurang bertahap. Langkah tersebut paling tepat dikategorikan sebagai wujud...",
       "options": [
         {
@@ -46,9 +46,10 @@
           "score": 0
         }
       ],
-      "explanation": "Upaya kampus dan industri daerah membangun panel surya lokal bagi sekolah terpencil merupakan patriotisme produktif yang berfokus pada ketahanan energi domestik serta manfaat bagi masyarakat. Proteksionisme tertutup memutus kerja sama luar, chauvinisme melebihkan diri secara sempit, sentralisme memusatkan kendali di satu kawasan, sedangkan pragmatisme bisnis menitikberatkan keuntungan komersial semata.",
+      "explanation": "Upaya kampus dan industri daerah membangun panel surya lokal bagi sekolah terpencil merupakan patriotisme produktif yang berfokus pada ketahanan energi domestik serta manfaat bagi masyarakat. Proteksionisme tertutup memutus kerja sama luar, chauvinisme melebihkan diri secara sempit, sentralisme memusatkan kendali di satu kawasan, sedangkan pragmatisme bisnis menitikberatkan keuntungan komersial semata. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-002",
@@ -62,7 +63,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-nas-02",
-      "conceptId": "nasionalisme-kewarganegaraan-pendatang",
+      "conceptId": "nas-wilayah-gotong",
       "stem": "Sebuah kota industri menerima pekerja dari puluhan kabupaten berbeda. Pemerintah kota membuka forum musyawarah kampung yang melibatkan warga lama maupun pendatang secara setara dalam menentukan prioritas layanan lingkungan. Kebijakan itu berlandaskan...",
       "options": [
         {
@@ -91,9 +92,10 @@
           "score": 5
         }
       ],
-      "explanation": "Pelibatan warga lama dan pendatang secara setara dalam forum kota mencerminkan semangat kewarganegaraan (civic nationalism), yaitu ikatan kebangsaan berbasis hak dan kewajiban bersama sebagai warga negara. Asimilasi menuntut penyeragaman tradisi, primordialisme bertumpu pada asal kelahiran, ikatan berdasarkan lama domisili membeda-bedakan warga, sedangkan eksklusivitas mengutamakan kelompok lama.",
+      "explanation": "Pelibatan warga lama dan pendatang secara setara dalam forum kota mencerminkan semangat kewarganegaraan (civic nationalism), yaitu ikatan kebangsaan berbasis hak dan kewajiban bersama sebagai warga negara. Asimilasi menuntut penyeragaman tradisi, primordialisme bertumpu pada asal kelahiran, ikatan berdasarkan lama domisili membeda-bedakan warga, sedangkan eksklusivitas mengutamakan kelompok lama. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-003",
@@ -107,7 +109,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-nas-03",
-      "conceptId": "nasionalisme-indikasi-geografis-rempah",
+      "conceptId": "nas-ekonomi-lokal",
       "stem": "Asosiasi petani rempah kepulauan mendaftarkan sertifikasi indikasi geografis agar ciri khas hasil panen daerah terlindungi secara hukum saat dipasarkan pada pameran lintas negara. Tindakan ini mendukung kemandirian ekonomi kebangsaan karena...",
       "options": [
         {
@@ -136,9 +138,10 @@
           "score": 0
         }
       ],
-      "explanation": "Sertifikasi indikasi geografis melindungi keaslian dan nilai tambah rempah daerah di pasar dunia sehingga produsen lokal memperoleh kepastian hukum atas ciri khas wilayahnya. Langkah ini bersifat terbuka dan berdaya tahan, berbeda dari isolasi dagang, penyeragaman varietas, penundukan selera lokal pada asing, ataupun pelepasan hak kelola.",
+      "explanation": "Sertifikasi indikasi geografis melindungi keaslian dan nilai tambah rempah daerah di pasar dunia sehingga produsen lokal memperoleh kepastian hukum atas ciri khas wilayahnya. Langkah ini bersifat terbuka dan berdaya tahan, berbeda dari isolasi dagang, penyeragaman varietas, penundukan selera lokal pada asing, ataupun pelepasan hak kelola. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-004",
@@ -152,7 +155,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-nas-04",
-      "conceptId": "nasionalisme-narasi-sejarah-inklusif",
+      "conceptId": "nas-sejarah-simbol",
       "stem": "Sebuah museum daerah merancang pameran sejarah perjuangan kemerdekaan yang menampilkan kontribusi perempuan, pemuda, dan tokoh beragam suku secara berimbang. Pendekatan pameran tersebut bertujuan menumbuhkan kesadaran kebangsaan berupa...",
       "options": [
         {
@@ -181,9 +184,10 @@
           "score": 0
         }
       ],
-      "explanation": "Menampilkan peran perempuan, pemuda, dan berbagai suku secara seimbang membangun memori bersama bahwa kemerdekaan adalah hasil kerja kolektif beragam golongan. Sebaliknya, glorifikasi satu figur, romantisasi yang menghambat pembaruan, sentimen lokal satu kampung, maupun narasi seragam justru mengaburkan kontribusi nyata yang majemuk.",
+      "explanation": "Menampilkan peran perempuan, pemuda, dan berbagai suku secara seimbang membangun memori bersama bahwa kemerdekaan adalah hasil kerja kolektif beragam golongan. Sebaliknya, glorifikasi satu figur, romantisasi yang menghambat pembaruan, sentimen lokal satu kampung, maupun narasi seragam justru mengaburkan kontribusi nyata yang majemuk. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-005",
@@ -197,7 +201,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-nas-05",
-      "conceptId": "nasionalisme-diplomasi-gim-budaya",
+      "conceptId": "nas-budaya-bahasa",
       "stem": "Studio gim muda di Nusantara meriset arsitektur rumah adat bersama musik tradisional untuk dirancang ke dalam permainan petualangan multibahasa yang dipasarkan luas. Praktik kreatif tersebut mencerminkan prinsip diplomasi budaya modern karena...",
       "options": [
         {
@@ -226,9 +230,10 @@
           "score": 0
         }
       ],
-      "explanation": "Riset mendalam terhadap arsitektur dan musik tradisional yang dikemas dalam gim multibahasa memungkinkan kekayaan budaya Indonesia hadir setara di ruang digital global. Pemanfaatan simbol instan dangkal maknanya, penyesuaian penuh pada budaya luar menggerus kekhasan, lingkup terbatas menyempitkan jangkauan, sedangkan pengutamaan bahasa asing menggeser porsi identitas asli.",
+      "explanation": "Riset mendalam terhadap arsitektur dan musik tradisional yang dikemas dalam gim multibahasa memungkinkan kekayaan budaya Indonesia hadir setara di ruang digital global. Pemanfaatan simbol instan dangkal maknanya, penyesuaian penuh pada budaya luar menggerus kekhasan, lingkup terbatas menyempitkan jangkauan, sedangkan pengutamaan bahasa asing menggeser porsi identitas asli. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-006",
@@ -242,7 +247,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-nas-06",
-      "conceptId": "nasionalisme-solidaritas-transisi-ekonomi",
+      "conceptId": "nas-ekonomi-lokal",
       "stem": "Ketika penerimaan tambang di satu provinsi merosot akibat perubahan permintaan dunia, pemerintah pusat bersama provinsi tetangga mendampingi peralihan ekonomi warga menuju wisata bahari berkelanjutan. Langkah lintas daerah tersebut memperkuat...",
       "options": [
         {
@@ -271,9 +276,10 @@
           "score": 0
         }
       ],
-      "explanation": "Pendampingan bersama saat suatu daerah mengalami guncangan ekonomi merupakan kesetiakawanan antardaerah untuk menjaga kesatuan dan kemajuan nasional yang berimbang. Kompetisi fiskal memicu ketimpangan, kemandirian lepas koordinasi melemahkan persatuan, ketergantungan subsidi menghambat kemandirian, sedangkan sentralisasi ketat mematikan prakarsa lokal.",
+      "explanation": "Pendampingan bersama saat suatu daerah mengalami guncangan ekonomi merupakan kesetiakawanan antardaerah untuk menjaga kesatuan dan kemajuan nasional yang berimbang. Kompetisi fiskal memicu ketimpangan, kemandirian lepas koordinasi melemahkan persatuan, ketergantungan subsidi menghambat kemandirian, sedangkan sentralisasi ketat mematikan prakarsa lokal. Cara cepat: utamakan opsi yang menyatukan bangsa, melindungi kepentingan umum, dan terbuka tanpa menghilangkan jati diri Indonesia.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-007",
@@ -287,7 +293,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-int-01",
-      "conceptId": "integritas-rahasia-hps-lelang",
+      "conceptId": "int-konflik-nepotisme",
       "stem": "Seorang analis mengetahui perkiraan nilai harga dasar lelang di ruang kerja, sementara kerabat dekatnya berminat mengikuti tender tersebut. Tindakan paling sesuai prinsip integritas pengadaan publik bagi analis itu adalah...",
       "options": [
         {
@@ -316,9 +322,10 @@
           "score": 0
         }
       ],
-      "explanation": "Menjaga kerahasiaan harga dasar pengadaan sekaligus membuat catatan posisi resmi mengenai potensi benturan kepentingan melindungi persaingan sehat serta transparansi tender. Keluhan informal tidak menyelesaikan risiko, berbagi kisaran harga maupun mengarahkan format berkas menciptakan keunggulan tak wajar, sedangkan mundur mendadak menghilangkan kejelasan tanggung jawab.",
+      "explanation": "Menjaga kerahasiaan harga dasar pengadaan sekaligus membuat catatan posisi resmi mengenai potensi benturan kepentingan melindungi persaingan sehat serta transparansi tender. Keluhan informal tidak menyelesaikan risiko, berbagi kisaran harga maupun mengarahkan format berkas menciptakan keunggulan tak wajar, sedangkan mundur mendadak menghilangkan kejelasan tanggung jawab. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-008",
@@ -332,7 +339,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-int-02",
-      "conceptId": "integritas-ralat-infografik-publik",
+      "conceptId": "int-kejujuran-lapor",
       "stem": "Sehari setelah infografik kinerja layanan tersebar luas di kanal resmi instansi, penyusun laporan menemukan kekeliruan rumus pembagi pada satu indikator penting. Tindakan paling mencerminkan akuntabilitas publik adalah...",
       "options": [
         {
@@ -361,9 +368,10 @@
           "score": 0
         }
       ],
-      "explanation": "Penerbitan koreksi publik disertai penjelasan dasar rumus yang valid menunjukkan keberanian mengakui kekeliruan serta menjaga kepercayaan masyarakat atas informasi pemerintah. Mengganti berkas diam-diam mengurangi keterbukaan, catatan kecil di lampiran sulit dijangkau pembaca, klarifikasi lisan tidak merata, sedangkan mempertahankan data keliru menyesatkan publik.",
+      "explanation": "Penerbitan koreksi publik disertai penjelasan dasar rumus yang valid menunjukkan keberanian mengakui kekeliruan serta menjaga kepercayaan masyarakat atas informasi pemerintah. Mengganti berkas diam-diam mengurangi keterbukaan, catatan kecil di lampiran sulit dijangkau pembaca, klarifikasi lisan tidak merata, sedangkan mempertahankan data keliru menyesatkan publik. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-009",
@@ -377,7 +385,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-int-03",
-      "conceptId": "integritas-akomodasi-vendor-evaluasi",
+      "conceptId": "int-gratifikasi-suap",
       "stem": "Perusahaan penyedia perangkat lunak menawarkan fasilitas hotel mewah bagi tiga staf yang ditugaskan mengevaluasi purwarupa aplikasi sebelum pengadaan dimulai. Sikap paling tepat guna menjaga objektivitas penilaian adalah...",
       "options": [
         {
@@ -406,9 +414,10 @@
           "score": 5
         }
       ],
-      "explanation": "Menanggung penginapan dari pos anggaran dinas mencegah munculnya ikatan budi maupun benturan kepentingan selama proses evaluasi vendor. Memakai fasilitas demi jadwal, mengalihkan kepada staf lain, menukar menjadi voucer, atau sekadar menyimpan kuitansi pribadi tetap menyisakan potensi gratifikasi yang mengganggu independensi.",
+      "explanation": "Menanggung penginapan dari pos anggaran dinas mencegah munculnya ikatan budi maupun benturan kepentingan selama proses evaluasi vendor. Memakai fasilitas demi jadwal, mengalihkan kepada staf lain, menukar menjadi voucer, atau sekadar menyimpan kuitansi pribadi tetap menyisakan potensi gratifikasi yang mengganggu independensi. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-010",
@@ -422,7 +431,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-int-04",
-      "conceptId": "integritas-saluran-wbs-resmi",
+      "conceptId": "int-anggaran-pengadaan",
       "stem": "Seorang staf gudang mendapati selisih volume barang pengadaan secara berulang selama dua bulan pengiriman berturut-turut. Langkah yang paling tepat sesuai tata kelola pelaporan pelanggaran internal adalah...",
       "options": [
         {
@@ -451,9 +460,10 @@
           "score": 0
         }
       ],
-      "explanation": "Pengumpulan bukti tertulis untuk disampaikan kepada unit pengawasan internal melindungi keutuhan dokumen, menjaga kerahasiaan pelapor, serta menjamin tindak lanjut objektif. Unggahan forum daring maupun obrolan sesama pegawai berisiko memicu penghilangan bukti, sedangkan kontak langsung ke pemasok atau pengirim dapat menghambat proses pemeriksaan resmi.",
+      "explanation": "Pengumpulan bukti tertulis untuk disampaikan kepada unit pengawasan internal melindungi keutuhan dokumen, menjaga kerahasiaan pelapor, serta menjamin tindak lanjut objektif. Unggahan forum daring maupun obrolan sesama pegawai berisiko memicu penghilangan bukti, sedangkan kontak langsung ke pemasok atau pengirim dapat menghambat proses pemeriksaan resmi. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-011",
@@ -467,7 +477,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-int-05",
-      "conceptId": "integritas-antrean-kenalan-pribadi",
+      "conceptId": "int-kejujuran-lapor",
       "stem": "Rekan lama masa kuliah mendatangi loket perizinan usaha agar berkasnya didahulukan karena mengaku memiliki agenda mendadak di luar kota. Sikap pegawai loket yang mencerminkan asas keadilan pelayanan adalah...",
       "options": [
         {
@@ -496,9 +506,10 @@
           "score": 0
         }
       ],
-      "explanation": "Menjaga urutan antrean sesuai aturan layanan prioritas menjamin perlakuan setara bagi setiap pemohon. Memproses lebih awal saat lengang, mengoper berkas ke rekan, mengatur janji khusus di luar jam dinas, atau membebankan keputusan ke pengantre lain tetap menimbulkan perlakuan istimewa berbasis hubungan pribadi.",
+      "explanation": "Menjaga urutan antrean sesuai aturan layanan prioritas menjamin perlakuan setara bagi setiap pemohon. Memproses lebih awal saat lengang, mengoper berkas ke rekan, mengatur janji khusus di luar jam dinas, atau membebankan keputusan ke pengantre lain tetap menimbulkan perlakuan istimewa berbasis hubungan pribadi. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-012",
@@ -512,7 +523,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-int-06",
-      "conceptId": "integritas-validasi-seleksi-otomatis",
+      "conceptId": "int-budaya-akuntabilitas",
       "stem": "Unit pengelola beasiswa daerah memanfaatkan aplikasi penyaring otomatis untuk merangkum ribuan berkas pendaftar. Cara terbaik memastikan integritas keputusan seleksi tetap dapat dipertanggungjawabkan adalah...",
       "options": [
         {
@@ -541,9 +552,10 @@
           "score": 0
         }
       ],
-      "explanation": "Pemeriksaan manual disertai pencatatan dasar bobot penilaian menjamin tanggung jawab keputusan tetap berada pada pejabat berwenang dan mencegah bias alat otomatis. Mengandalkan peringkat mesin semata, hanya merilis skor akhir, menunggu protes pendaftar, maupun melimpahkan verifikasi ke vendor mengaburkan akuntabilitas seleksi.",
+      "explanation": "Pemeriksaan manual disertai pencatatan dasar bobot penilaian menjamin tanggung jawab keputusan tetap berada pada pejabat berwenang dan mencegah bias alat otomatis. Mengandalkan peringkat mesin semata, hanya merilis skor akhir, menunggu protes pendaftar, maupun melimpahkan verifikasi ke vendor mengaburkan akuntabilitas seleksi. Cara cepat: pilih tindakan transparan, taat prosedur, bebas konflik kepentingan, dan tolak/laporkan pemberian terkait jabatan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-013",
@@ -557,7 +569,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-bn-01",
-      "conceptId": "bela-negara-peringatan-dini-desa",
+      "conceptId": "bn-tangguh-krisis",
       "stem": "Warga desa di lereng perbukitan rutin memeriksa pengukur curah hujan sederhana, memetakan jalur evakuasi ramah lansia, serta melatih respons bahaya sebelum musim penghujan tiba. Aktivitas tersebut termasuk wujud bela negara karena...",
       "options": [
         {
@@ -586,9 +598,10 @@
           "score": 5
         }
       ],
-      "explanation": "Kesiapsiagaan berbasis komunitas memperkuat daya tahan dan melindungi jiwa warga dari ancaman bencana nonmiliter secara proaktif. Kegiatan itu tidak menunggu bencana terjadi, tidak mematikan ekonomi warga, bukan pengambilalihan fungsi lembaga pusat, serta berbeda dari proyek konstruksi besar semata.",
+      "explanation": "Kesiapsiagaan berbasis komunitas memperkuat daya tahan dan melindungi jiwa warga dari ancaman bencana nonmiliter secara proaktif. Kegiatan itu tidak menunggu bencana terjadi, tidak mematikan ekonomi warga, bukan pengambilalihan fungsi lembaga pusat, serta berbeda dari proyek konstruksi besar semata. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-014",
@@ -602,7 +615,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-bn-02",
-      "conceptId": "bela-negara-kemandirian-farmasi",
+      "conceptId": "bn-tangguh-krisis",
       "stem": "Lembaga riset dalam negeri bekerja sama dengan industri farmasi nasional untuk mengembangkan bahan baku obat generik dari tanaman obat lokal guna mengantisipasi gangguan pasokan luar negeri. Aspek ketahanan nasional yang paling terbantu adalah...",
       "options": [
         {
@@ -631,9 +644,10 @@
           "score": 0
         }
       ],
-      "explanation": "Pengembangan bahan baku obat dari sumber daya domestik mengurangi kerentanan rantai pasok medis sehingga menjamin kemandirian kesehatan saat krisis global. Bidang ini berbeda dari pengamanan armada laut, pemeriksaan imigrasi, ekspor bahan mentah, ataupun penataan pariwisata.",
+      "explanation": "Pengembangan bahan baku obat dari sumber daya domestik mengurangi kerentanan rantai pasok medis sehingga menjamin kemandirian kesehatan saat krisis global. Bidang ini berbeda dari pengamanan armada laut, pemeriksaan imigrasi, ekspor bahan mentah, ataupun penataan pariwisata. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-015",
@@ -647,7 +661,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-bn-03",
-      "conceptId": "bela-negara-higienitas-sandi-kantor",
+      "conceptId": "bn-siber-informasi",
       "stem": "Seorang pegawai mengingatkan rekannya untuk tidak menempelkan catatan kata sandi layanan kependudukan pada tepi layar serta mengunci komputer saat meninggalkan meja. Pada konteks bela negara nonmiliter, disiplin tersebut berperan utama dalam...",
       "options": [
         {
@@ -676,9 +690,10 @@
           "score": 0
         }
       ],
-      "explanation": "Menjaga kerahasiaan kata sandi dan mengunci perangkat kerja menutup celah akses ilegal sehingga memperkuat ketahanan siber terhadap pencurian data warga. Pilihan mengenai biaya perangkat, keseragaman persuratan, kecepatan antrean, atau penataan arsip audit berkaitan dengan tata usaha harian, bukan inti pertahanan siber.",
+      "explanation": "Menjaga kerahasiaan kata sandi dan mengunci perangkat kerja menutup celah akses ilegal sehingga memperkuat ketahanan siber terhadap pencurian data warga. Pilihan mengenai biaya perangkat, keseragaman persuratan, kecepatan antrean, atau penataan arsip audit berkaitan dengan tata usaha harian, bukan inti pertahanan siber. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-016",
@@ -692,7 +707,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-bn-04",
-      "conceptId": "bela-negara-tertib-lalu-lintas",
+      "conceptId": "bn-nilai-profesi-hukum",
       "stem": "Pengendara sepeda motor tetap mematuhi batas kecepatan, mengenakan helm berstandar, serta mendahulukan pejalan kaki di tempat penyeberangan meski arus jalan sedang sepi. Wujud nilai dasar bela negara yang paling tampak dari kebiasaan tersebut adalah...",
       "options": [
         {
@@ -721,9 +736,10 @@
           "score": 0
         }
       ],
-      "explanation": "Mematuhi aturan lalu lintas bahkan saat jalan sepi menunjukkan kesadaran berbangsa melalui kepatuhan hukum yang melindungi nyawa sesama pengguna jalan. Kerukunan komunitas, perawatan kendaraan, tradisi lokal, maupun ketangkasan fisik merupakan aspek berbeda yang tidak menjadi fokus utama kasus tersebut.",
+      "explanation": "Mematuhi aturan lalu lintas bahkan saat jalan sepi menunjukkan kesadaran berbangsa melalui kepatuhan hukum yang melindungi nyawa sesama pengguna jalan. Kerukunan komunitas, perawatan kendaraan, tradisi lokal, maupun ketangkasan fisik merupakan aspek berbeda yang tidak menjadi fokus utama kasus tersebut. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-017",
@@ -737,7 +753,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-bn-05",
-      "conceptId": "bela-negara-cek-fakta-konflik-warga",
+      "conceptId": "bn-siber-informasi",
       "stem": "Saat muncul kabar ketegangan antarkampung, seorang warga memeriksa keaslian video lewat dua kanal berita tepercaya sebelum berkomentar pada grup lingkungan agar suasana tidak memanas. Tindakan warga tersebut menguatkan dimensi bela negara berupa...",
       "options": [
         {
@@ -766,9 +782,10 @@
           "score": 0
         }
       ],
-      "explanation": "Verifikasi informasi sebelum bereaksi mencegah penyebaran kabar palsu yang berpotensi memicu perpecahan warga sehingga memperkuat kewaspadaan menghadapi ancaman nonmiliter. Tindakan ini tidak berfokus pada diplomasi luar negeri, ketahanan fisik militer, kepatuhan pajak daerah, ataupun rekayasa teknis jaringan.",
+      "explanation": "Verifikasi informasi sebelum bereaksi mencegah penyebaran kabar palsu yang berpotensi memicu perpecahan warga sehingga memperkuat kewaspadaan menghadapi ancaman nonmiliter. Tindakan ini tidak berfokus pada diplomasi luar negeri, ketahanan fisik militer, kepatuhan pajak daerah, ataupun rekayasa teknis jaringan. Cara cepat: kaitkan kasus ke 5 nilai dasar UU 23/2019 (termasuk ancaman nonmiliter seperti siber, hoaks, ekonomi, dan lingkungan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-018",
@@ -782,7 +799,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-ek-01",
-      "conceptId": "bti-akses-layanan-kesehatan-inklusif",
+      "conceptId": "ek-bhinneka",
       "stem": "Rumah sakit daerah melengkapi papan petunjuk berhuruf timbul, layanan juru bahasa isyarat daring, serta pendampingan bahasa lokal bagi lansia yang membutuhkan bantuan komunikasi medis. Praktik tersebut menerapkan semangat Bhinneka Tunggal Ika berupa...",
       "options": [
         {
@@ -811,9 +828,10 @@
           "score": 0
         }
       ],
-      "explanation": "Penyediaan fasilitas ramah disabilitas dan pendamping bahasa lokal menunjukkan bahwa keberagaman kondisi warga diterima serta dijamin haknya secara setara dalam bingkai persatuan. Pilihan lain menggambarkan penyeragaman budaya, mekanisme pengawasan lembaga, otonomi fiskal, atau perwakilan politik yang bukan inti semangat tersebut.",
+      "explanation": "Penyediaan fasilitas ramah disabilitas dan pendamping bahasa lokal menunjukkan bahwa keberagaman kondisi warga diterima serta dijamin haknya secara setara dalam bingkai persatuan. Pilihan lain menggambarkan penyeragaman budaya, mekanisme pengawasan lembaga, otonomi fiskal, atau perwakilan politik yang bukan inti semangat tersebut. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-019",
@@ -827,7 +845,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-ek-02",
-      "conceptId": "pancasila-sila2-martabat-penyintas",
+      "conceptId": "ek-pancasila-sila",
       "stem": "Di lokasi pengungsian bencana, relawan menyediakan ruang aman bagi kelompok rentan, layanan pemulihan psikologis, serta perlakuan sopan bagi setiap penyintas tanpa membedakan asal wilayah maupun status ekonomi. Pengamalan sila yang paling menonjol adalah...",
       "options": [
         {
@@ -856,9 +874,10 @@
           "score": 0
         }
       ],
-      "explanation": "Menjaga harkat, rasa aman, serta perlakuan beradab terhadap sesama manusia tanpa memandang latar belakang adalah ciri khas sila kedua Pancasila (Kemanusiaan yang Adil dan Beradab). Sila kesatu berfokus pada nilai ketuhanan, sila ketiga pada persatuan, sila keempat pada musyawarah, sedangkan sila kelima menekankan pemerataan kesejahteraan struktural bagi masyarakat luas.",
+      "explanation": "Menjaga harkat, rasa aman, serta perlakuan beradab terhadap sesama manusia tanpa memandang latar belakang adalah ciri khas sila kedua Pancasila (Kemanusiaan yang Adil dan Beradab). Sila kesatu berfokus pada nilai ketuhanan, sila ketiga pada persatuan, sila keempat pada musyawarah, sedangkan sila kelima menekankan pemerataan kesejahteraan struktural bagi masyarakat luas. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-020",
@@ -872,7 +891,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-ek-03",
-      "conceptId": "uud-prinsip-pembatasan-kewenangan",
+      "conceptId": "ek-uud-konstitusi",
       "stem": "Sebelum menata jam usaha pedagang kaki lima, pemerintah daerah menguji keselarasan rancangan aturan terhadap regulasi yang lebih tinggi serta membuka jalur keberatan hukum bagi warga terdampak. Langkah tersebut mewujudkan prinsip konstitusi berupa...",
       "options": [
         {
@@ -901,9 +920,10 @@
           "score": 5
         }
       ],
-      "explanation": "Uji keselarasan aturan serta penyediaan jalur keberatan warga menegaskan prinsip negara hukum dan konstitusionalisme yang membatasi kekuasaan agar tidak sewenang-wenang. Supremasi eksekutif, diskresi tak terbatas, kedaulatan lokal penuh, dan pemusatan regulasi justru mengurangi mekanisme kontrol hukum terhadap kewenangan pemerintah.",
+      "explanation": "Uji keselarasan aturan serta penyediaan jalur keberatan warga menegaskan prinsip negara hukum dan konstitusionalisme yang membatasi kekuasaan agar tidak sewenang-wenang. Supremasi eksekutif, diskresi tak terbatas, kedaulatan lokal penuh, dan pemusatan regulasi justru mengurangi mekanisme kontrol hukum terhadap kewenangan pemerintah. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-021",
@@ -917,7 +937,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-ek-04",
-      "conceptId": "nkri-laut-penghubung-antarpulau",
+      "conceptId": "ek-nkri-otonomi",
       "stem": "Pemerintah membuka rute pelayaran perintis yang menghubungkan pelabuhan kecil di kawasan timur menuju sentra logistik barat agar perairan Nusantara dipandang sebagai penghubung antarpulau, bukan pemisah wilayah. Konsep konsensus yang mendasari hal itu adalah...",
       "options": [
         {
@@ -946,9 +966,10 @@
           "score": 0
         }
       ],
-      "explanation": "Memandang laut sebagai penghubung satu kesatuan darat dan perairan merupakan inti Wawasan Nusantara dalam menjaga keutuhan negara kesatuan. Indonesia berbentuk negara kesatuan, bukan federasi pelabuhan mandiri, bukan pula otonomi tertutup, pemusatan logistik di kota besar, atau pemisahan wilayah perairan secara terpecah-pecah.",
+      "explanation": "Memandang laut sebagai penghubung satu kesatuan darat dan perairan merupakan inti Wawasan Nusantara dalam menjaga keutuhan negara kesatuan. Indonesia berbentuk negara kesatuan, bukan federasi pelabuhan mandiri, bukan pula otonomi tertutup, pemusatan logistik di kota besar, atau pemisahan wilayah perairan secara terpecah-pecah. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-022",
@@ -962,7 +983,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-ek-05",
-      "conceptId": "pancasila-ideologi-terbuka-praksis",
+      "conceptId": "ek-pancasila-ideologi",
       "stem": "Menghadapi perubahan layanan berbasis transaksi digital, sebuah kementerian memperbarui prosedur teknis pelayanan agar lebih lincah, namun asas perlakuan setara bagi warga tetap dipertahankan utuh. Penjelasan yang tepat mengenai nilai Pancasila di sini adalah...",
       "options": [
         {
@@ -991,9 +1012,10 @@
           "score": 0
         }
       ],
-      "explanation": "Sebagai ideologi terbuka, Pancasila membedakan nilai dasar yang tetap dari nilai praksis yang luwes mengikuti perkembangan zaman. Mengubah nilai dasar, menafsirkan asas secara bebas, menghapus seluruh rambu aturan, atau membekukan prosedur kerja bertentangan dengan keseimbangan keterbukaan dan keteguhan ideologi Pancasila.",
+      "explanation": "Sebagai ideologi terbuka, Pancasila membedakan nilai dasar yang tetap dari nilai praksis yang luwes mengikuti perkembangan zaman. Mengubah nilai dasar, menafsirkan asas secara bebas, menghapus seluruh rambu aturan, atau membekukan prosedur kerja bertentangan dengan keseimbangan keterbukaan dan keteguhan ideologi Pancasila. Cara cepat: pisahkan fungsi pilar (Pancasila=nilai dasar, UUD 1945=aturan hukum tertinggi, NKRI=negara kesatuan, Bhinneka=keberagaman dalam persatuan).",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-023",
@@ -1007,7 +1029,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-bi-01",
-      "conceptId": "bi-gagasan-utama-padang-lamun",
+      "conceptId": "bi-gagasan-ringkasan",
       "passage": "Padang lamun di perairan pesisir dangkal berfungsi sebagai tempat berlindung berbagai anakan ikan sebelum berpindah menuju laut lepas. Selain menopang keberlanjutan tangkapan nelayan tradisional, akar lamun yang rapat mampu menahan pergerakan sedimen sekaligus menyerap karbon biru. Dengan demikian, pemulihan padang lamun memberi manfaat ekologis sekaligus menopang penghidupan masyarakat pesisir.",
       "stem": "Gagasan utama paragraf mengenai padang lamun di atas adalah...",
       "options": [
@@ -1037,9 +1059,10 @@
           "score": 0
         }
       ],
-      "explanation": "Kalimat terakhir merangkum isi bacaan bahwa pemulihan padang lamun memberikan manfaat ekologis dan mendukung penghidupan warga pesisir. Perpindahan ikan hanyalah rincian penjelas, sedangkan pengukuran karbon di laut dalam, nelayan modern, serta teknik tanam di kawasan berbatu tidak dibahas dalam paragraf.",
+      "explanation": "Kalimat terakhir merangkum isi bacaan bahwa pemulihan padang lamun memberikan manfaat ekologis dan mendukung penghidupan warga pesisir. Perpindahan ikan hanyalah rincian penjelas, sedangkan pengukuran karbon di laut dalam, nelayan modern, serta teknik tanam di kawasan berbatu tidak dibahas dalam paragraf. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-024",
@@ -1053,7 +1076,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-bi-02",
-      "conceptId": "bi-inferensi-lumbung-benih-lokal",
+      "conceptId": "bi-simpulan-evaluasi",
       "passage": "Beberapa desa agraris menghidupkan kembali lumbung benih lokal dengan mengumpulkan varietas padi tahan kering milik warga secara bergilir. Saat musim kemarau panjang menurunkan pasokan bibit di pasar kabupaten, petani tetap dapat menanam tepat waktu karena cadangan benih telah dikeringkan dan disimpan di gudang bersama. Pengelola lumbung juga mencatat tingkat daya tumbuh tiap panen sebagai bekal pertukaran antardesa.",
       "stem": "Simpulan tersirat paling tepat dari paragraf lumbung benih desa di atas adalah...",
       "options": [
@@ -1083,9 +1106,10 @@
           "score": 0
         }
       ],
-      "explanation": "Kemampuan petani tetap menanam tepat waktu ketika pasokan bibit pasar menurun menunjukkan secara tersirat bahwa cadangan benih desa menekan risiko gagal tanam saat krisis kemarau. Bacaan tidak menyatakan pasar berhenti menjual benih lokal, tidak meniadakan pencatatan mutu, tidak menggantikan hujan, serta tidak membahas ongkos pertukaran.",
+      "explanation": "Kemampuan petani tetap menanam tepat waktu ketika pasokan bibit pasar menurun menunjukkan secara tersirat bahwa cadangan benih desa menekan risiko gagal tanam saat krisis kemarau. Bacaan tidak menyatakan pasar berhenti menjual benih lokal, tidak meniadakan pencatatan mutu, tidak menggantikan hujan, serta tidak membahas ongkos pertukaran. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-025",
@@ -1099,7 +1123,7 @@
       ],
       "difficulty": 1,
       "familyId": "twk-r5-b2-bi-03",
-      "conceptId": "bi-makna-kata-mengurai",
+      "conceptId": "bi-makna-pengembangan",
       "passage": "Penerapan dasbor pemantauan stok obat di puskesmas membantu dinas kesehatan mengurai hambatan distribusi yang selama ini memicu kekosongan di wilayah kepulauan. Data permintaan bulanan ditampilkan per jenis obat sehingga tim logistik dapat memetakan lokasi prioritas lebih awal. Langkah sederhana tersebut memangkas keterlambatan kirim yang sebelumnya berlarut-larut.",
       "stem": "Makna kata 'mengurai' sesuai konteks kalimat pertama paragraf di atas adalah...",
       "options": [
@@ -1129,9 +1153,10 @@
           "score": 0
         }
       ],
-      "explanation": "Dalam konteks kalimat tersebut, kata 'mengurai' bermakna kiasan memecahkan persoalan distribusi yang rumit secara bertahap agar alurnya terpetakan jelas. Pilihan menghapus catatan, mengumumkan daftar ke warga, menghitung ulang ongkos kapal, ataupun membatalkan pengiriman tidak selaras dengan konteks kalimat.",
+      "explanation": "Dalam konteks kalimat tersebut, kata 'mengurai' bermakna kiasan memecahkan persoalan distribusi yang rumit secara bertahap agar alurnya terpetakan jelas. Pilihan menghapus catatan, mengumumkan daftar ke warga, menghitung ulang ongkos kapal, ataupun membatalkan pengiriman tidak selaras dengan konteks kalimat. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-026",
@@ -1145,7 +1170,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-bi-04",
-      "conceptId": "bi-konjungsi-antarkalimat-sebaliknya",
+      "conceptId": "bi-makna-pengembangan",
       "passage": "Desa pesisir timur menekan laju abrasi melalui penanaman sabuk vegetasi bakau yang rapat di sepanjang garis pantai. [...], desa pesisir barat membangun dinding beton lurus yang justru memantulkan gelombang ke lahan warga di sisi sampingnya. Perbedaan pilihan mitigasi tersebut menghasilkan dampak lingkungan yang bertolak belakang.",
       "stem": "Konjungsi antarkalimat paling tepat untuk mengisi bagian rumpang pada bacaan adalah...",
       "options": [
@@ -1175,9 +1200,10 @@
           "score": 5
         }
       ],
-      "explanation": "Kalimat pertama dan kedua membandingkan dua subjek berbeda (desa timur dan desa barat) yang memilih pendekatan berlawanan sehingga 'Sebaliknya' tepat dipakai sebagai penghubung pertentangan paralel. 'Oleh karena itu' menyatakan sebab-akibat, 'Di samping itu' menambahkan informasi sejalan, 'Meskipun begitu' menyatakan konsesi pada subjek yang sama, sedangkan 'Setelah hal itu' menandai urutan waktu.",
+      "explanation": "Kalimat pertama dan kedua membandingkan dua subjek berbeda (desa timur dan desa barat) yang memilih pendekatan berlawanan sehingga 'Sebaliknya' tepat dipakai sebagai penghubung pertentangan paralel. 'Oleh karena itu' menyatakan sebab-akibat, 'Di samping itu' menambahkan informasi sejalan, 'Meskipun begitu' menyatakan konsesi pada subjek yang sama, sedangkan 'Setelah hal itu' menandai urutan waktu. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-027",
@@ -1191,7 +1217,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-bi-05",
-      "conceptId": "bi-kalimat-efektif-arsip-digital",
+      "conceptId": "bi-efektif-kohesi",
       "passage": "Dinas kearsipan mengadakan pelatihan literasi dokumen elektronik bagi petugas kelurahan di empat kecamatan. Pelatihan tersebut membahas penamaan berkas terpadu agar proses temu kembali surat berjalan lebih cepat. Panitia ingin menutup laporan kegiatan dengan satu kalimat penutup yang efektif, baku, serta bebas pemborosan kata.",
       "stem": "Rumusan kalimat penutup paling efektif untuk laporan kegiatan tersebut adalah...",
       "options": [
@@ -1221,9 +1247,10 @@
           "score": 0
         }
       ],
-      "explanation": "Kalimat 'Pelatihan itu membantu petugas menata berkas lebih rapi.' memiliki subjek serta predikat jelas tanpa pleonasme. Penggunaan 'Bagi' di awal menghilangkan subjek, 'adalah merupakan' menggandakan kopula, 'saling ... satu sama lain' berulang makna, dan 'disebabkan karena' boros konjungsi sebab.",
+      "explanation": "Kalimat 'Pelatihan itu membantu petugas menata berkas lebih rapi.' memiliki subjek serta predikat jelas tanpa pleonasme. Penggunaan 'Bagi' di awal menghilangkan subjek, 'adalah merupakan' menggandakan kopula, 'saling ... satu sama lain' berulang makna, dan 'disebabkan karena' boros konjungsi sebab. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-028",
@@ -1237,7 +1264,7 @@
       ],
       "difficulty": 3,
       "familyId": "twk-r5-b2-bi-06",
-      "conceptId": "bi-eyd-tanda-koma-antarkalimat",
+      "conceptId": "bi-kbbi-ejaan",
       "passage": "Panitia lokakarya tata kelola data daerah menutup tahap pendaftaran awal tepat pada Jumat sore. Beberapa instansi ternyata masih memerlukan waktu tambahan guna melengkapi surat tugas pejabat terkait. Kalimat berikut ini hendak dicantumkan pada pengumuman resmi sehingga wajib mematuhi kaidah tanda baca EYD.",
       "stem": "Penulisan kalimat pengumuman dengan tanda baca sesuai kaidah EYD adalah...",
       "options": [
@@ -1267,9 +1294,10 @@
           "score": 0
         }
       ],
-      "explanation": "Menurut EYD, ungkapan penghubung antarkalimat 'Meskipun demikian' wajib diikuti tanda koma. Selain itu, tanda koma tidak dipakai sebelum konjungsi 'karena' ketika induk kalimat mendahului anak kalimat. Tanda titik koma setelah ungkapan antarkalimat serta koma yang memisahkan subjek 'panitia' dari predikatnya melanggar kaidah baku.",
+      "explanation": "Menurut EYD, ungkapan penghubung antarkalimat 'Meskipun demikian' wajib diikuti tanda koma. Selain itu, tanda koma tidak dipakai sebelum konjungsi 'karena' ketika induk kalimat mendahului anak kalimat. Tanda titik koma setelah ungkapan antarkalimat serta koma yang memisahkan subjek 'panitia' dari predikatnya melanggar kaidah baku. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-029",
@@ -1283,7 +1311,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-bi-07",
-      "conceptId": "bi-eyd-kapitalisasi-geografi-jenis",
+      "conceptId": "bi-kbbi-ejaan",
       "passage": "Tim humas menyusun berita perjalanan dinas terkait peningkatan distribusi komoditas pertanian antarpulau. Berita tersebut menyebut jabatan tanpa diikuti nama orang, sebuah selat sebagai nama diri geografis, komoditas bernama jenis daerah, serta nama bulan. Penyunting harus memastikan penggunaan huruf kapital sesuai EYD.",
       "stem": "Kalimat berita dengan pemakaian huruf kapital sesuai kaidah EYD adalah...",
       "options": [
@@ -1313,9 +1341,10 @@
           "score": 5
         }
       ],
-      "explanation": "Jabatan 'gubernur' yang tidak diikuti nama orang atau tempat ditulis dengan huruf kecil, demikian pula kata 'bulan' dan nama jenis 'jeruk bali'. Sebaliknya, unsur nama geografis diri 'Selat Sunda' serta nama bulan 'Mei' wajib diawali huruf kapital sesuai kaidah EYD.",
+      "explanation": "Jabatan 'gubernur' yang tidak diikuti nama orang atau tempat ditulis dengan huruf kecil, demikian pula kata 'bulan' dan nama jenis 'jeruk bali'. Sebaliknya, unsur nama geografis diri 'Selat Sunda' serta nama bulan 'Mei' wajib diawali huruf kapital sesuai kaidah EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     },
     {
       "id": "twk-r5-b2-030",
@@ -1329,7 +1358,7 @@
       ],
       "difficulty": 2,
       "familyId": "twk-r5-b2-bi-08",
-      "conceptId": "bi-kbbi-nasihat-apotek-jadwal-konkret",
+      "conceptId": "bi-kbbi-ejaan",
       "passage": "Setelah memperoleh 'nasehat' dari dokter puskesmas, warga segera menebus obat pada 'apotik' kecamatan sesuai resep resmi. Selain menjalankan layanan harian, petugas setempat merancang 'jadual' penyuluhan kesehatan lingkungan secara berkala. Langkah 'kongkrit' tersebut membantu masyarakat menjaga kebugaran keluarga sepanjang tahun.",
       "stem": "Perbaikan bentuk baku keempat kata bertanda petik secara berurutan menurut KBBI adalah...",
       "options": [
@@ -1359,9 +1388,10 @@
           "score": 0
         }
       ],
-      "explanation": "Keempat bentuk baku sesuai KBBI secara berurutan ialah 'nasihat', 'apotek', 'jadwal', serta 'konkret'. Penulisan 'nasehat', 'apotik', 'jadual', maupun 'kongkrit' merupakan bentuk tidak baku yang masih kerap digunakan dalam percakapan sehari-hari.",
+      "explanation": "Keempat bentuk baku sesuai KBBI secara berurutan ialah 'nasihat', 'apotek', 'jadwal', serta 'konkret'. Penulisan 'nasehat', 'apotik', 'jadual', maupun 'kongkrit' merupakan bentuk tidak baku yang masih kerap digunakan dalam percakapan sehari-hari. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "UNVERIFIED",
+      "sealedForTryOut": false
     }
   ]
 }

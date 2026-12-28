@@ -44,8 +44,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kalimat utama dan penutup menekankan bahwa digitalisasi arsip memerlukan perubahan kebiasaan kerja, tata kelola, dan pelatihan.",
-      "reviewed": false
+      "explanation": "Kalimat utama dan penutup menekankan bahwa digitalisasi arsip memerlukan perubahan kebiasaan kerja, tata kelola, dan pelatihan. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-bi-digitalisasi-arsip",
+      "conceptId": "bi-gagasan-ringkasan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-02",
@@ -86,8 +90,12 @@
           "score": 0
         }
       ],
-      "explanation": "Bacaan membandingkan keandalan jadwal dan kenyamanan halte terhadap penurunan tarif, lalu menyimpulkan keandalan lebih menentukan.",
-      "reviewed": false
+      "explanation": "Bacaan membandingkan keandalan jadwal dan kenyamanan halte terhadap penurunan tarif, lalu menyimpulkan keandalan lebih menentukan. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-02",
+      "conceptId": "bi-simpulan-evaluasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-03",
@@ -128,8 +136,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kalimat pertama secara eksplisit menyatakan lonjakan pengunjung remaja dipicu ruang diskusi dan koleksi keterampilan praktis.",
-      "reviewed": false
+      "explanation": "Kalimat pertama secara eksplisit menyatakan lonjakan pengunjung remaja dipicu ruang diskusi dan koleksi keterampilan praktis. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-03",
+      "conceptId": "bi-simpulan-evaluasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-04",
@@ -170,8 +182,12 @@
           "score": 0
         }
       ],
-      "explanation": "Bacaan menyoroti bahwa larangan semata tidak efektif bila pedagang tidak memiliki pengganti kemasan yang terjangkau.",
-      "reviewed": false
+      "explanation": "Bacaan menyoroti bahwa larangan semata tidak efektif bila pedagang tidak memiliki pengganti kemasan yang terjangkau. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-04",
+      "conceptId": "bi-gagasan-ringkasan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-05",
@@ -212,8 +228,12 @@
           "score": 0
         }
       ],
-      "explanation": "Konteks bacaan menjelaskan ego sektoral sebagai fokus sempit pada target unit sendiri sehingga menghambat sinergi layanan.",
-      "reviewed": false
+      "explanation": "Konteks bacaan menjelaskan ego sektoral sebagai fokus sempit pada target unit sendiri sehingga menghambat sinergi layanan. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-05",
+      "conceptId": "bi-makna-pengembangan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-06",
@@ -254,8 +274,12 @@
           "score": 0
         }
       ],
-      "explanation": "Paragraf berupaya mendorong pembaca menerapkan kebiasaan membaca utuh dan cek silang sumber sebelum menyebarkan berita.",
-      "reviewed": false
+      "explanation": "Paragraf berupaya mendorong pembaca menerapkan kebiasaan membaca utuh dan cek silang sumber sebelum menyebarkan berita. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-06",
+      "conceptId": "bi-simpulan-evaluasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-07",
@@ -296,8 +320,12 @@
           "score": 0
         }
       ],
-      "explanation": "Konjungsi 'Namun' dan syarat 'jika' menunjukkan pembatasan kondisi agar manfaat yang disebut sebelumnya dapat bertahan.",
-      "reviewed": false
+      "explanation": "Konjungsi 'Namun' dan syarat 'jika' menunjukkan pembatasan kondisi agar manfaat yang disebut sebelumnya dapat bertahan. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-07",
+      "conceptId": "bi-efektif-kohesi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-08",
@@ -338,8 +366,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kalimat ketiga membahas cara kedatangan peserta naik kereta api, tidak mendukung gagasan utama tentang kejelasan bahasa naskah dinas.",
-      "reviewed": false
+      "explanation": "Kalimat ketiga membahas cara kedatangan peserta naik kereta api, tidak mendukung gagasan utama tentang kejelasan bahasa naskah dinas. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-08",
+      "conceptId": "bi-efektif-kohesi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-09",
@@ -380,8 +412,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ungkapan 'paling cemerlang sepanjang sejarah' bersifat penilaian subjektif (opini), sedangkan kalimat lain berupa fakta terukur.",
-      "reviewed": false
+      "explanation": "Ungkapan 'paling cemerlang sepanjang sejarah' bersifat penilaian subjektif (opini), sedangkan kalimat lain berupa fakta terukur. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-09",
+      "conceptId": "bi-simpulan-evaluasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-10",
@@ -422,8 +458,12 @@
           "score": 0
         }
       ],
-      "explanation": "Ringkasan merangkum tiga unsur pokok paragraf: penerapan pencatatan mutu, kenaikan harga jual petani, dan pelatihan ke desa sekitar.",
-      "reviewed": false
+      "explanation": "Ringkasan merangkum tiga unsur pokok paragraf: penerapan pencatatan mutu, kenaikan harga jual petani, dan pelatihan ke desa sekitar. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-10",
+      "conceptId": "bi-gagasan-ringkasan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-11",
@@ -464,8 +504,12 @@
           "score": 0
         }
       ],
-      "explanation": "Judul terbaik mencakup pokok bahasan antrean daring, penurunan waktu tunggu, dan sifat inklusif tetap menyediakan loket manual.",
-      "reviewed": false
+      "explanation": "Judul terbaik mencakup pokok bahasan antrean daring, penurunan waktu tunggu, dan sifat inklusif tetap menyediakan loket manual. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-11",
+      "conceptId": "bi-gagasan-ringkasan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-12",
@@ -506,8 +550,12 @@
           "score": 0
         }
       ],
-      "explanation": "Perbandingan kampung pada lereng yang sama menyiratkan peran penting sumur resapan dan tadah hujan untuk ketahanan air.",
-      "reviewed": false
+      "explanation": "Perbandingan kampung pada lereng yang sama menyiratkan peran penting sumur resapan dan tadah hujan untuk ketahanan air. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-12",
+      "conceptId": "bi-simpulan-evaluasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-13",
@@ -548,8 +596,12 @@
           "score": 0
         }
       ],
-      "explanation": "Pronomina 'Mereka' merujuk langsung pada subjek orang jamak terdekat di kalimat sebelumnya, yakni 'orang tua'.",
-      "reviewed": false
+      "explanation": "Pronomina 'Mereka' merujuk langsung pada subjek orang jamak terdekat di kalimat sebelumnya, yakni 'orang tua'. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-13",
+      "conceptId": "bi-efektif-kohesi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-14",
@@ -590,8 +642,12 @@
           "score": 0
         }
       ],
-      "explanation": "Evaluasi bukti menunjukkan adanya variabel pengganggu (gangguan listrik pada 60% peserta) yang belum diperhitungkan laporan.",
-      "reviewed": false
+      "explanation": "Evaluasi bukti menunjukkan adanya variabel pengganggu (gangguan listrik pada 60% peserta) yang belum diperhitungkan laporan. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-14",
+      "conceptId": "bi-simpulan-evaluasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-15",
@@ -632,8 +688,12 @@
           "score": 0
         }
       ],
-      "explanation": "Kalimat pertama menyampaikan pernyataan umum, lalu kalimat berikutnya memberi bukti rincian pendukung (pola deduktif).",
-      "reviewed": false
+      "explanation": "Kalimat pertama menyampaikan pernyataan umum, lalu kalimat berikutnya memberi bukti rincian pendukung (pola deduktif). Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-15",
+      "conceptId": "bi-gagasan-ringkasan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-16",
@@ -674,8 +734,12 @@
           "score": 0
         }
       ],
-      "explanation": "Paragraf membandingkan efek awal vs jangka panjang serta menjelaskan hubungan sebab-akibat perbaikan tanah dan biaya.",
-      "reviewed": false
+      "explanation": "Paragraf membandingkan efek awal vs jangka panjang serta menjelaskan hubungan sebab-akibat perbaikan tanah dan biaya. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-16",
+      "conceptId": "bi-gagasan-ringkasan",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-17",
@@ -716,8 +780,12 @@
           "score": 0
         }
       ],
-      "explanation": "Penulis mengakui manfaat kerja jarak jauh sambil memberi catatan penyeimbang berupa indikator kinerja dan koordinasi rutin.",
-      "reviewed": false
+      "explanation": "Penulis mengakui manfaat kerja jarak jauh sambil memberi catatan penyeimbang berupa indikator kinerja dan koordinasi rutin. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-17",
+      "conceptId": "bi-simpulan-evaluasi",
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-v2-bi-18",
@@ -758,8 +826,12 @@
           "score": 0
         }
       ],
-      "explanation": "Bentuk baku sesuai KBBI adalah standardisasi, sistem, risiko, analisis, dan respons.",
-      "reviewed": false
+      "explanation": "Bentuk baku sesuai KBBI adalah standardisasi, sistem, risiko, analisis, dan respons. Opsi pengecoh lain tidak mewakili keseluruhan paragraf, menambah tafsiran di luar teks, atau melanggar kaidah KBBI/EYD. Cara cepat: baca kalimat awal-akhir untuk ide pokok, coret kata bermakna ganda untuk kalimat efektif, dan rujuk KBBI VI/EYD V untuk ejaan.",
+      "reviewed": false,
+      "sealedForTryOut": false,
+      "familyId": "fam-twk-v2-bi-18",
+      "conceptId": "bi-kbbi-ejaan",
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }
