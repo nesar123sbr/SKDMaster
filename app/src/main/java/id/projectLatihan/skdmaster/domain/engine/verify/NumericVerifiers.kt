@@ -111,6 +111,54 @@ object NumberSeriesVerifier {
             val fits = (2 until t.size).all { t[it] == t[it - 1] + t[it - 2] }
             if (fits) t[t.lastIndex] + t[t.lastIndex - 1] else null
         },
+        // 8. Shifted cubes: n^3 + c for small starting index n0 in 1..10
+        SeriesRule { t ->
+            if (t.size < 5) return@SeriesRule null
+            for (n0 in 1L..10L) {
+                val c = t[0] - n0 * n0 * n0
+                if (t.indices.all { i -> val n = n0 + i; n * n * n + c == t[i] }) {
+                    val nextN = n0 + t.size
+                    return@SeriesRule nextN * nextN * nextN + c
+                }
+            }
+            null
+        },
+        // 9. Doubling step differences: diffs[i+1] = 2 * diffs[i]
+        SeriesRule { t ->
+            if (t.size < 5) return@SeriesRule null
+            val diffs = (0 until t.lastIndex).map { t[it + 1] - t[it] }
+            if (diffs[0] == 0L) return@SeriesRule null
+            val fits = (0 until diffs.lastIndex).all { diffs[it + 1] == diffs[it] * 2L }
+            if (fits) t.last() + diffs.last() * 2L else null
+        },
+        // 10. Linear recurrence t[i+1] = 2 * t[i] + c (c != 0)
+        SeriesRule { t ->
+            if (t.size < 5) return@SeriesRule null
+            val c = t[1] - 2L * t[0]
+            if (c == 0L) return@SeriesRule null
+            val fits = (0 until t.lastIndex).all { t[it + 1] == 2L * t[it] + c }
+            if (fits) 2L * t.last() + c else null
+        },
+        // 11. Interleaved arithmetic (even indices) + geometric x2 (odd indices)
+        SeriesRule { t ->
+            if (t.size < 6) return@SeriesRule null
+            val dEven = t[2] - t[0]
+            val fitsEven = (2 until t.size step 2).all { t[it] - t[it - 2] == dEven }
+            val fitsOdd = t[1] != 0L && (3 until t.size step 2).all { t[it] == t[it - 2] * 2L }
+            if (fitsEven && fitsOdd) {
+                if (t.size % 2 == 0) t[t.size - 2] + dEven else t[t.size - 2] * 2L
+            } else {
+                null
+            }
+        },
+        // 12. Prime-offset cumulative differences: +2, +3, +5, +7, +11, +13, +17, +19
+        SeriesRule { t ->
+            if (t.size < 5) return@SeriesRule null
+            val primes = longArrayOf(2L, 3L, 5L, 7L, 11L, 13L, 17L, 19L)
+            if (t.size - 1 >= primes.size) return@SeriesRule null
+            val fits = (0 until t.lastIndex).all { t[it + 1] - t[it] == primes[it] }
+            if (fits) t.last() + primes[t.lastIndex] else null
+        },
     )
 
     fun verify(visibleTerms: List<Long>, options: List<ResolvedOption>): Boolean {

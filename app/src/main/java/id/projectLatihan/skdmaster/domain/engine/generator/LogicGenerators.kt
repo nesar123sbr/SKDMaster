@@ -32,23 +32,44 @@ class SyllogismGenerator(
         val rng = randomProvider.create(seed)
         val diff = raw.difficulty.coerceIn(1, 3)
 
-        val allowedMoods = when (diff) {
-            1 -> listOf(0, 1, 2, 3, 6, 7) // Barbara, Celarent, Darii, Ferio, Cesare, Camenes
-            2 -> listOf(0, 1, 2, 3, 4, 6, 7, 8, 9, 11) // + Camestres, Disamis, Datisi, Festino
-            else -> listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) // + Baroco, Bocardo, Ferison (13 moods!)
+        val noMoods = if (diff == 1) listOf(1, 6, 7) else listOf(1, 4, 6, 7)
+        val someMoods = if (diff == 1) listOf(2) else listOf(2, 8, 9)
+        val someNotMoods = when (diff) {
+            1 -> listOf(3)
+            2 -> listOf(3, 11)
+            else -> listOf(3, 5, 10, 11, 12)
         }
 
-        repeat(80) {
+        repeat(80) { attemptIdx ->
             val t = triples[rng.nextInt(triples.size)]
             val terms = listOf(t.a, t.b, t.c)
 
-            val mood = allowedMoods[rng.nextInt(allowedMoods.size)]
+            // Balanced 25/25/25/25 conclusion quantifier selection so options-only classifiers cannot game priors
+            val qClass = if (attemptIdx == 0 && context.preferredPatternIndex != null) {
+                Math.floorMod(context.preferredPatternIndex, 4)
+            } else {
+                rng.nextInt(4)
+            }
+            val mood = when (qClass) {
+                0 -> 0 // ALL (Barbara)
+                1 -> noMoods[rng.nextInt(noMoods.size)]
+                2 -> someMoods[rng.nextInt(someMoods.size)]
+                else -> someNotMoods[rng.nextInt(someNotMoods.size)]
+            }
             val (basePremises, conclusion, explanationTemplate) = when (mood) {
-                0 -> Triple( // Barbara: ALL(0,1), ALL(1,2) => ALL(0,2)
-                    listOf(CategoricalStmt(Quantifier.ALL, 0, 1), CategoricalStmt(Quantifier.ALL, 1, 2)),
-                    CategoricalStmt(Quantifier.ALL, 0, 2),
-                    "Karena seluruh ${t.a} termasuk ${t.b} dan seluruh ${t.b} adalah ${t.c}, maka semua ${t.a} pasti ${t.c}.",
-                )
+                0 -> if (diff >= 2 && rng.nextBoolean()) {
+                    Triple( // Reversed-term Barbara: ALL(2,1), ALL(1,0) => ALL(2,0)
+                        listOf(CategoricalStmt(Quantifier.ALL, 2, 1), CategoricalStmt(Quantifier.ALL, 1, 0)),
+                        CategoricalStmt(Quantifier.ALL, 2, 0),
+                        "Karena seluruh ${t.c} termasuk ${t.b} dan seluruh ${t.b} adalah ${t.a}, maka semua ${t.c} pasti ${t.a}.",
+                    )
+                } else {
+                    Triple( // Barbara: ALL(0,1), ALL(1,2) => ALL(0,2)
+                        listOf(CategoricalStmt(Quantifier.ALL, 0, 1), CategoricalStmt(Quantifier.ALL, 1, 2)),
+                        CategoricalStmt(Quantifier.ALL, 0, 2),
+                        "Karena seluruh ${t.a} termasuk ${t.b} dan seluruh ${t.b} adalah ${t.c}, maka semua ${t.a} pasti ${t.c}.",
+                    )
+                }
                 1 -> Triple( // Celarent: ALL(0,1), NO(1,2) => NO(0,2)
                     listOf(CategoricalStmt(Quantifier.ALL, 0, 1), CategoricalStmt(Quantifier.NO, 1, 2)),
                     CategoricalStmt(Quantifier.NO, 0, 2),
@@ -130,7 +151,7 @@ class SyllogismGenerator(
                 difficulty = diff,
                 stem = stem,
                 options = options,
-                explanation = explanationTemplate,
+                explanation = "$explanationTemplate Cara cepat: gambar irisan 3 lingkaran/himpunan (atau uji satu kasus tandingan) dan jangan berasumsi himpunan tidak kosong.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )
@@ -268,7 +289,7 @@ class AnalyticalGenerator(
 
             val orderDesc = trueOrder.mapIndexed { pos, ent -> "${scenario.slotNames[pos]}: ${pickedNames[ent]}" }
                 .joinToString(", ")
-            val explanation = "Dari seluruh syarat yang diberikan, susunan yang memenuhi (misalnya: $orderDesc) selalu menempatkan ${pickedNames[expectedEntity]} pada $slotLabel."
+            val explanation = "Dari seluruh syarat yang diberikan, susunan yang memenuhi (misalnya: $orderDesc) selalu menempatkan ${pickedNames[expectedEntity]} pada $slotLabel. Cara cepat: kunci syarat posisi pasti lebih dulu, lalu susun blok yang berdekatan."
 
             return ResolvedQuestion(
                 questionId = raw.id,
@@ -439,7 +460,7 @@ class InductiveGenerator(
             )
         }
         val stepDisplay = fmtY(stepUnits * sc.scaleY)
-        val explanation = "Setiap penambahan 1 ${sc.xUnit} bertambah tetap sebesar $stepDisplay. Dari 4 ${sc.xUnit} ke $targetX ${sc.xUnit} bertambah ${targetX - 4} langkah, sehingga nilainya adalah ${fmtY(expected)}."
+        val explanation = "Setiap penambahan 1 ${sc.xUnit} bertambah tetap sebesar $stepDisplay. Dari 4 ${sc.xUnit} ke $targetX ${sc.xUnit} bertambah ${targetX - 4} langkah, sehingga nilainya adalah ${fmtY(expected)}. Cara cepat: hitung selisih per 1 satuan lalu kalikan jarak langkahnya."
 
         return ResolvedQuestion(
             questionId = raw.id,
@@ -498,7 +519,7 @@ class InductiveGenerator(
                 score = if (v == expected) 5 else 0,
             )
         }
-        val explanation = "Selisih antartahap meningkat tetap sebesar ${fmtY(2 * a * sc.scaleY)} setiap langkah (pola kuadratik), sehingga untuk $targetX ${sc.xUnit} diperoleh ${fmtY(expected)}."
+        val explanation = "Selisih antartahap meningkat tetap sebesar ${fmtY(2 * a * sc.scaleY)} setiap langkah (pola kuadratik), sehingga untuk $targetX ${sc.xUnit} diperoleh ${fmtY(expected)}. Cara cepat: cek selisih tingkat kedua; jika konstan, tambahkan ke selisih terakhir."
 
         return ResolvedQuestion(
             questionId = raw.id,
@@ -557,7 +578,7 @@ class InductiveGenerator(
                 score = if (p == expected) 5 else 0,
             )
         }
-        val explanation = "Huruf maju +$dL posisi alfabet dan angka bertambah +$dN setiap langkah, sehingga kode berikutnya adalah ${fmt(expected)}."
+        val explanation = "Huruf maju +$dL posisi alfabet dan angka bertambah +$dN setiap langkah, sehingga kode berikutnya adalah ${fmt(expected)}. Cara cepat: pisahkan pola huruf dan pola angka lalu hitung masing-masing secara terpisah."
 
         return ResolvedQuestion(
             questionId = raw.id,

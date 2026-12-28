@@ -127,20 +127,39 @@ object GuessabilityAuditor {
             if (isTkp) {
                 scores += scoreMetric(GuesserKind.TKP_KEYWORDS) { _, o -> countPhraseHits(o.text, TKP_KEYWORDS).toDouble() }
             }
-            // Numeric middle value (only on questions where all options parse as numbers/currency/clock/fraction)
+            // Numeric middle, smallest, and largest value detectors
             val numericQs = questions.filter { q -> parseAllOptionNumbers(q.options) != null }
             if (numericQs.size >= 20) {
-                var hits = 0.0
+                var midHits = 0.0
+                var minHits = 0.0
+                var maxHits = 0.0
                 for (q in numericQs) {
                     val parsed = parseAllOptionNumbers(q.options) ?: continue
                     val sorted = parsed.map { it.second }.sorted()
                     val median = if (sorted.size % 2 == 1) sorted[sorted.size / 2]
                     else (sorted[sorted.size / 2 - 1] + sorted[sorted.size / 2]) / 2.0
-                    val chosen = parsed.minByOrNull { abs(it.second - median) }?.first ?: continue
-                    if (chosen.score >= q.maxOptionScore && chosen.score > 0) hits += 1.0
+                    val minDist = parsed.minOf { abs(it.second - median) }
+                    val tiedMid = parsed.filter { abs(abs(it.second - median) - minDist) < 1e-9 }.map { it.first }
+                    midHits += tiedMid.count { it.score >= q.maxOptionScore && it.score > 0 }.toDouble() / tiedMid.size.toDouble()
+
+                    val minVal = sorted.first()
+                    val tiedMin = parsed.filter { abs(it.second - minVal) < 1e-9 }.map { it.first }
+                    minHits += tiedMin.count { it.score >= q.maxOptionScore && it.score > 0 }.toDouble() / tiedMin.size.toDouble()
+
+                    val maxVal = sorted.last()
+                    val tiedMax = parsed.filter { abs(it.second - maxVal) < 1e-9 }.map { it.first }
+                    maxHits += tiedMax.count { it.score >= q.maxOptionScore && it.score > 0 }.toDouble() / tiedMax.size.toDouble()
                 }
-                val acc = hits / numericQs.size.toDouble()
-                scores += GuesserScore(GuesserKind.MIDDLE_VALUE, numericQs.size, acc, limit, acc <= limit + 1e-9)
+                val midAcc = midHits / numericQs.size.toDouble()
+                val minAcc = minHits / numericQs.size.toDouble()
+                val maxAcc = maxHits / numericQs.size.toDouble()
+                val worstAcc = maxOf(midAcc, minAcc, maxAcc)
+                val detail = when (worstAcc) {
+                    minAcc -> "ekstrem=terkecil(${"%.3f".format(minAcc)})"
+                    maxAcc -> "ekstrem=terbesar(${"%.3f".format(maxAcc)})"
+                    else -> "median=${"%.3f".format(midAcc)}"
+                }
+                scores += GuesserScore(GuesserKind.MIDDLE_VALUE, numericQs.size, worstAcc, limit, worstAcc <= limit + 1e-9, detail)
             }
             // Comma-separated word position detector (catches C2 buildBakuQuestion!)
             val commaQs = questions.filter { q ->

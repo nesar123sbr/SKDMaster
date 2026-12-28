@@ -10,335 +10,652 @@
       "kind": "TEMPLATE",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["kecepatan", "berpapasan"],
+      "tags": [
+        "kecepatan",
+        "berpapasan"
+      ],
       "difficulty": 2,
       "params": {
-        "v1": {"type": "int", "min": 30, "max": 80, "step": 5},
-        "v2": {"type": "int", "min": 30, "max": 80, "step": 5},
-        "t": {"type": "int", "min": 2, "max": 5},
-        "h0": {"type": "int", "min": 6, "max": 11},
-        "shift": {"type": "int", "min": 0, "max": 4},
-        "n1": {"type": "choice", "pool": "names"},
-        "n2": {"type": "choice", "pool": "names", "distinctFrom": ["n1"]}
+        "v1": {
+          "type": "int",
+          "min": 30,
+          "max": 80,
+          "step": 5
+        },
+        "v2": {
+          "type": "int",
+          "min": 30,
+          "max": 80,
+          "step": 5
+        },
+        "t": {
+          "type": "int",
+          "min": 2,
+          "max": 5
+        },
+        "h0": {
+          "type": "int",
+          "min": 6,
+          "max": 11
+        },
+        "shift": {
+          "type": "int",
+          "min": 0,
+          "max": 4
+        },
+        "n1": {
+          "type": "choice",
+          "pool": "names"
+        },
+        "n2": {
+          "type": "choice",
+          "pool": "names",
+          "distinctFrom": [
+            "n1"
+          ]
+        }
       },
       "derived": {
         "d": "(v1+v2)*t",
         "tiba": "h0*60+t*60",
         "base": "tiba - shift * 60"
       },
-      "constraints": ["v1 != v2", "d <= 600", "base >= 360"],
-      "stem": "Jarak Kota P ke Kota Q adalah {d} km. Pukul {clock(h0*60)}, {n1} berangkat dari Kota P dengan kecepatan {v1} km/jam dan pada saat yang sama {n2} berangkat dari Kota Q menuju Kota P dengan kecepatan {v2} km/jam. Pukul berapa mereka berpapasan?",
-      "answer": {"value": "tiba", "format": "clock"},
-      "distractors": [
-        {"value": "base", "format": "clock"},
-        {"value": "base+60", "format": "clock"},
-        {"value": "base+120", "format": "clock"},
-        {"value": "base+180", "format": "clock"},
-        {"value": "base+240", "format": "clock"}
+      "constraints": [
+        "v1 != v2",
+        "d <= 600",
+        "base >= 360"
       ],
-      "explanation": "Waktu berpapasan = {d} / ({v1} + {v2}) = {t} jam. Berangkat pukul {clock(h0*60)}, sehingga mereka berpapasan pukul {clock(tiba)}.",
-      "reviewed": true
+      "stem": "Jarak Kota P ke Kota Q adalah {d} km. Pukul {clock(h0*60)}, {n1} berangkat dari Kota P dengan kecepatan {v1} km/jam dan pada saat yang sama {n2} berangkat dari Kota Q menuju Kota P dengan kecepatan {v2} km/jam. Pukul berapa mereka berpapasan?",
+      "answer": {
+        "value": "tiba",
+        "format": "clock"
+      },
+      "distractors": [
+        {
+          "value": "base",
+          "format": "clock"
+        },
+        {
+          "value": "base+60",
+          "format": "clock"
+        },
+        {
+          "value": "base+120",
+          "format": "clock"
+        },
+        {
+          "value": "base+180",
+          "format": "clock"
+        },
+        {
+          "value": "base+240",
+          "format": "clock"
+        }
+      ],
+      "explanation": "Waktu berpapasan = {d} / ({v1} + {v2}) = {t} jam. Berangkat pukul {clock(h0*60)}, sehingga mereka berpapasan pukul {clock(tiba)}. Cara cepat: jumlahkan kedua kecepatan lalu bagi jarak dengan jumlah tersebut.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cerita-tpl-diskon-01",
       "kind": "TEMPLATE",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["diskon", "rupiah"],
+      "tags": [
+        "diskon",
+        "rupiah"
+      ],
       "difficulty": 1,
       "params": {
-        "harga": {"type": "int", "min": 50000, "max": 450000, "step": 10000},
-        "persen": {"type": "int", "min": 10, "max": 45, "step": 5},
-        "shift": {"type": "int", "min": 0, "max": 4},
-        "barang": {"type": "choice", "pool": "items"}
+        "harga": {
+          "type": "int",
+          "min": 50000,
+          "max": 450000,
+          "step": 10000
+        },
+        "persen": {
+          "type": "int",
+          "min": 10,
+          "max": 45,
+          "step": 5
+        },
+        "shift": {
+          "type": "int",
+          "min": 0,
+          "max": 4
+        },
+        "barang": {
+          "type": "choice",
+          "pool": "items"
+        }
       },
       "derived": {
         "potongan": "harga*persen/100",
         "bayar": "harga-potongan",
         "base": "bayar - shift * 5000"
       },
-      "constraints": ["bayar > 0", "base > 0"],
-      "stem": "Harga sebuah {barang} adalah {rupiah(harga)} dan mendapat potongan harga {persen}%. Berapakah jumlah yang harus dibayar?",
-      "answer": {"value": "bayar", "format": "rupiah"},
-      "distractors": [
-        {"value": "base", "format": "rupiah"},
-        {"value": "base+5000", "format": "rupiah"},
-        {"value": "base+10000", "format": "rupiah"},
-        {"value": "base+15000", "format": "rupiah"},
-        {"value": "base+20000", "format": "rupiah"}
+      "constraints": [
+        "bayar > 0",
+        "base > 0"
       ],
-      "explanation": "Potongan harga = {persen}% × {rupiah(harga)} = {rupiah(potongan)}. Harga bayar = {rupiah(harga)} - {rupiah(potongan)} = {rupiah(bayar)}.",
-      "reviewed": true
+      "stem": "Harga sebuah {barang} adalah {rupiah(harga)} dan mendapat potongan harga {persen}%. Berapakah jumlah yang harus dibayar?",
+      "answer": {
+        "value": "bayar",
+        "format": "rupiah"
+      },
+      "distractors": [
+        {
+          "value": "base",
+          "format": "rupiah"
+        },
+        {
+          "value": "base+5000",
+          "format": "rupiah"
+        },
+        {
+          "value": "base+10000",
+          "format": "rupiah"
+        },
+        {
+          "value": "base+15000",
+          "format": "rupiah"
+        },
+        {
+          "value": "base+20000",
+          "format": "rupiah"
+        }
+      ],
+      "explanation": "Potongan harga = {persen}% × {rupiah(harga)} = {rupiah(potongan)}. Harga bayar = {rupiah(harga)} - {rupiah(potongan)} = {rupiah(bayar)}. Cara cepat: langsung kalikan harga dengan (100 - {persen})%.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cerita-tpl-kerjasama-01",
       "kind": "TEMPLATE",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["kecepatan_kerja", "pecahan"],
+      "tags": [
+        "kecepatan_kerja",
+        "pecahan"
+      ],
       "difficulty": 3,
       "params": {
-        "r": {"type": "int", "min": 1, "max": 6, "step": 1},
-        "s": {"type": "int", "min": 2, "max": 9, "step": 1},
-        "k": {"type": "int", "min": 1, "max": 4, "step": 1},
-        "n1": {"type": "choice", "pool": "names"},
-        "n2": {"type": "choice", "pool": "names", "distinctFrom": ["n1"]}
+        "r": {
+          "type": "int",
+          "min": 1,
+          "max": 6,
+          "step": 1
+        },
+        "s": {
+          "type": "int",
+          "min": 2,
+          "max": 9,
+          "step": 1
+        },
+        "k": {
+          "type": "int",
+          "min": 1,
+          "max": 4,
+          "step": 1
+        },
+        "n1": {
+          "type": "choice",
+          "pool": "names"
+        },
+        "n2": {
+          "type": "choice",
+          "pool": "names",
+          "distinctFrom": [
+            "n1"
+          ]
+        },
+        "shift": {
+          "type": "int",
+          "min": 0,
+          "max": 4
+        }
       },
       "derived": {
         "a": "k*r*(r+s)",
         "b": "k*s*(r+s)",
-        "bersama": "(a*b)/(a+b)"
+        "bersama": "(a*b)/(a+b)",
+        "base": "bersama - shift"
       },
-      "constraints": ["r != s", "a <= 96", "b <= 96"],
-      "stem": "{n1} dapat menyelesaikan penataan arsip dalam {a} jam, sedangkan {n2} menyelesaikannya dalam {b} jam. Jika keduanya bekerja bersama, berapa jam pekerjaan tersebut selesai?",
-      "answer": {"value": "bersama", "format": "int", "unit": "jam"},
-      "distractors": [
-        {"value": "bersama+1", "format": "int", "unit": "jam"},
-        {"value": "bersama+2", "format": "int", "unit": "jam"},
-        {"value": "round((a+b)/2)", "format": "int", "unit": "jam"},
-        {"value": "min(a,b)", "format": "int", "unit": "jam"}
+      "constraints": [
+        "r != s",
+        "a <= 96",
+        "b <= 96",
+        "base >= 1"
       ],
-      "explanation": "Laju gabungan = 1/{a} + 1/{b} = ({a}+{b})/({a}×{b}), sehingga waktu bersama = ({a}×{b})/({a}+{b}) = {bersama} jam.",
-      "reviewed": true
+      "stem": "{n1} dapat menyelesaikan penataan arsip dalam {a} jam, sedangkan {n2} menyelesaikannya dalam {b} jam. Jika keduanya bekerja bersama, berapa jam pekerjaan tersebut selesai?",
+      "answer": {
+        "value": "bersama",
+        "format": "int",
+        "unit": "jam"
+      },
+      "distractors": [
+        {
+          "value": "base",
+          "format": "int",
+          "unit": "jam"
+        },
+        {
+          "value": "base+1",
+          "format": "int",
+          "unit": "jam"
+        },
+        {
+          "value": "base+2",
+          "format": "int",
+          "unit": "jam"
+        },
+        {
+          "value": "base+3",
+          "format": "int",
+          "unit": "jam"
+        },
+        {
+          "value": "base+4",
+          "format": "int",
+          "unit": "jam"
+        }
+      ],
+      "explanation": "Laju gabungan = 1/{a} + 1/{b} = ({a}+{b})/({a}×{b}), sehingga waktu bersama = ({a}×{b})/({a}+{b}) = {bersama} jam. Cara cepat: rumus kali bagi jumlah = ({a}×{b}) ÷ ({a}+{b}).",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-hit-tpl-persen-01",
       "kind": "TEMPLATE",
       "category": "TIU",
       "subCategory": "BERHITUNG",
-      "tags": ["persen", "operasi"],
+      "tags": [
+        "persen",
+        "operasi"
+      ],
       "difficulty": 1,
       "params": {
-        "p": {"type": "int", "min": 10, "max": 65, "step": 5},
-        "n": {"type": "int", "min": 40, "max": 400, "step": 20},
-        "k": {"type": "int", "min": 5, "max": 95, "step": 5},
-        "shift": {"type": "int", "min": 0, "max": 4}
+        "p": {
+          "type": "int",
+          "min": 10,
+          "max": 65,
+          "step": 5
+        },
+        "n": {
+          "type": "int",
+          "min": 40,
+          "max": 400,
+          "step": 20
+        },
+        "k": {
+          "type": "int",
+          "min": 5,
+          "max": 95,
+          "step": 5
+        },
+        "shift": {
+          "type": "int",
+          "min": 0,
+          "max": 4
+        }
       },
       "derived": {
         "bagian": "p*n/100",
         "hasil": "bagian+k",
         "base": "hasil - shift * 5"
       },
-      "constraints": ["(p*n) % 100 == 0", "base > 0"],
-      "stem": "Hasil dari {p}% dari {n} ditambah {k} adalah...",
-      "answer": {"value": "hasil", "format": "int"},
-      "distractors": [
-        {"value": "base", "format": "int"},
-        {"value": "base+5", "format": "int"},
-        {"value": "base+10", "format": "int"},
-        {"value": "base+15", "format": "int"},
-        {"value": "base+20", "format": "int"}
+      "constraints": [
+        "(p*n) % 100 == 0",
+        "base > 0"
       ],
-      "explanation": "{p}% × {n} = {bagian}, kemudian {bagian} + {k} = {hasil}.",
-      "reviewed": true
+      "stem": "Hasil dari {p}% dari {n} ditambah {k} adalah...",
+      "answer": {
+        "value": "hasil",
+        "format": "int"
+      },
+      "distractors": [
+        {
+          "value": "base",
+          "format": "int"
+        },
+        {
+          "value": "base+5",
+          "format": "int"
+        },
+        {
+          "value": "base+10",
+          "format": "int"
+        },
+        {
+          "value": "base+15",
+          "format": "int"
+        },
+        {
+          "value": "base+20",
+          "format": "int"
+        }
+      ],
+      "explanation": "{p}% × {n} = {bagian}, kemudian {bagian} + {k} = {hasil}. Cara cepat: hitung 10% dari {n} terlebih dahulu lalu kalikan dan tambahkan {k}.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-hit-gen-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "BERHITUNG",
-      "tags": ["dinamis", "berhitung"],
+      "tags": [
+        "dinamis",
+        "berhitung"
+      ],
       "difficulty": 1,
       "generator": "numeric.arithmetic",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-hit-gen-02",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "BERHITUNG",
-      "tags": ["dinamis", "berhitung"],
+      "tags": [
+        "dinamis",
+        "berhitung"
+      ],
       "difficulty": 2,
       "generator": "numeric.arithmetic",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-hit-gen-03",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "BERHITUNG",
-      "tags": ["dinamis", "berhitung"],
+      "tags": [
+        "dinamis",
+        "berhitung"
+      ],
       "difficulty": 3,
       "generator": "numeric.arithmetic",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-der-gen-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "DERET_ANGKA",
-      "tags": ["dinamis", "deret"],
+      "tags": [
+        "dinamis",
+        "deret"
+      ],
       "difficulty": 1,
       "generator": "numeric.series",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-der-gen-02",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "DERET_ANGKA",
-      "tags": ["dinamis", "deret"],
+      "tags": [
+        "dinamis",
+        "deret"
+      ],
       "difficulty": 2,
       "generator": "numeric.series",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-der-gen-03",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "DERET_ANGKA",
-      "tags": ["dinamis", "deret"],
+      "tags": [
+        "dinamis",
+        "deret"
+      ],
       "difficulty": 2,
       "generator": "numeric.series",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-der-gen-04",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "DERET_ANGKA",
-      "tags": ["dinamis", "deret"],
+      "tags": [
+        "dinamis",
+        "deret"
+      ],
       "difficulty": 3,
       "generator": "numeric.series",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-pk-gen-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "PERBANDINGAN_KUANTITATIF",
-      "tags": ["dinamis", "kuantitatif"],
+      "tags": [
+        "dinamis",
+        "kuantitatif"
+      ],
       "difficulty": 1,
       "generator": "numeric.quant_compare",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-pk-gen-02",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "PERBANDINGAN_KUANTITATIF",
-      "tags": ["dinamis", "kuantitatif"],
+      "tags": [
+        "dinamis",
+        "kuantitatif"
+      ],
       "difficulty": 2,
       "generator": "numeric.quant_compare",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-pk-gen-03",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "PERBANDINGAN_KUANTITATIF",
-      "tags": ["dinamis", "kuantitatif"],
+      "tags": [
+        "dinamis",
+        "kuantitatif"
+      ],
       "difficulty": 3,
       "generator": "numeric.quant_compare",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "cerita"],
+      "tags": [
+        "dinamis",
+        "cerita"
+      ],
       "difficulty": 1,
       "generator": "numeric.word_problem",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-02",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "cerita"],
+      "tags": [
+        "dinamis",
+        "cerita"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tiu-cer-gen-03",
+      "kind": "GENERATOR",
+      "category": "TIU",
+      "subCategory": "SOAL_CERITA",
+      "tags": [
+        "dinamis",
+        "cerita"
+      ],
+      "difficulty": 3,
+      "generator": "numeric.word_problem",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-susul-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "saling_susul"],
+      "tags": [
+        "dinamis",
+        "saling_susul"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "config": {"type": "saling_susul"},
-      "reviewed": true
+      "config": {
+        "type": "saling_susul"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-campuran-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "campuran"],
+      "tags": [
+        "dinamis",
+        "campuran"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "config": {"type": "campuran"},
-      "reviewed": true
+      "config": {
+        "type": "campuran"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-untungrugi-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "untung_rugi"],
+      "tags": [
+        "dinamis",
+        "untung_rugi"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "config": {"type": "untung_rugi"},
-      "reviewed": true
+      "config": {
+        "type": "untung_rugi"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-bunga-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "bunga_tunggal"],
+      "tags": [
+        "dinamis",
+        "bunga_tunggal"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "config": {"type": "bunga_tunggal"},
-      "reviewed": true
+      "config": {
+        "type": "bunga_tunggal"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-ratarata-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "rata_rata_gabungan"],
+      "tags": [
+        "dinamis",
+        "rata_rata_gabungan"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "config": {"type": "rata_rata_gabungan"},
-      "reviewed": true
+      "config": {
+        "type": "rata_rata_gabungan"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-peluang-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "peluang"],
+      "tags": [
+        "dinamis",
+        "peluang"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "config": {"type": "peluang"},
-      "reviewed": true
+      "config": {
+        "type": "peluang"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-himpunan-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "himpunan"],
+      "tags": [
+        "dinamis",
+        "himpunan"
+      ],
       "difficulty": 2,
       "generator": "numeric.word_problem",
-      "config": {"type": "himpunan"},
-      "reviewed": true
+      "config": {
+        "type": "himpunan"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-cer-gen-pipa-01",
       "kind": "GENERATOR",
       "category": "TIU",
       "subCategory": "SOAL_CERITA",
-      "tags": ["dinamis", "pipa_kran"],
+      "tags": [
+        "dinamis",
+        "pipa_kran"
+      ],
       "difficulty": 3,
       "generator": "numeric.word_problem",
-      "config": {"type": "pipa_kran"},
-      "reviewed": true
+      "config": {
+        "type": "pipa_kran"
+      },
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     }
   ]
 }

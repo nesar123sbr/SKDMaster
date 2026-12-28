@@ -224,6 +224,56 @@ object InductiveVerifier {
                         predictions.add(a * targetX * targetX + b * targetX + c)
                     }
                 }
+                // Rule 3: Geometric (constant integer ratio r != 0, 1)
+                if (ys[0] != 0L && ys[1] % ys[0] == 0L) {
+                    val r = ys[1] / ys[0]
+                    if (r != 0L && r != 1L && (0 until ys.lastIndex).all { ys[it] * r == ys[it + 1] }) {
+                        var cur = ys.last()
+                        repeat((targetX - xs.last()).toInt().coerceAtLeast(0)) { cur *= r }
+                        predictions.add(cur)
+                    }
+                }
+                // Rule 4: Alternating two additive steps
+                if (ys.size >= 5) {
+                    val s0 = ys[1] - ys[0]
+                    val s1 = ys[2] - ys[1]
+                    if (s0 != s1 && (0 until ys.lastIndex).all { i -> ys[i + 1] - ys[i] == if (i % 2 == 0) s0 else s1 }) {
+                        var cur = ys.last()
+                        var idx = ys.lastIndex
+                        while (xs.last() + (idx - ys.lastIndex) < targetX) {
+                            cur += if (idx % 2 == 0) s0 else s1
+                            idx++
+                        }
+                        predictions.add(cur)
+                    }
+                }
+                // Rule 5: Fibonacci-like additive (y[i] = y[i-1] + y[i-2])
+                if (ys.size >= 4 && (2 until ys.size).all { ys[it] == ys[it - 1] + ys[it - 2] }) {
+                    var a = ys[ys.lastIndex - 1]
+                    var b = ys.last()
+                    var steps = (targetX - xs.last()).toInt()
+                    while (steps > 0) {
+                        val next = a + b
+                        a = b
+                        b = next
+                        steps--
+                    }
+                    predictions.add(b)
+                }
+                // Rule 6: Shifted cubic y = scale * (x^3 + c)
+                if (xs[0] == 1L && targetX > xs.last()) {
+                    val diffCube0 = ys[1] - ys[0]
+                    val diffCube1 = ys[2] - ys[1]
+                    if (diffCube1 - diffCube0 > 0L && (diffCube1 - diffCube0) % 12L == 0L) {
+                        val scale = (diffCube1 - diffCube0) / 12L
+                        if (scale > 0L && ys[0] % scale == 0L) {
+                            val c = (ys[0] / scale) - 1L
+                            if (visiblePoints.all { (x, y) -> scale * (x * x * x + c) == y }) {
+                                predictions.add(scale * (targetX * targetX * targetX + c))
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -239,6 +289,7 @@ object InductiveVerifier {
         if (visiblePairs.size < 4 || optionPairs.size != 5 || optionPairs.toSet().size != 5) return false
         val dL = visiblePairs[1].first - visiblePairs[0].first
         val dN = visiblePairs[1].second - visiblePairs[0].second
+        if (dL == 0 && dN == 0) return false
         val fitsLinear = (1 until visiblePairs.lastIndex).all { i ->
             visiblePairs[i + 1].first - visiblePairs[i].first == dL &&
                 visiblePairs[i + 1].second - visiblePairs[i].second == dN

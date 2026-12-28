@@ -155,4 +155,60 @@ object FiguralVerifier {
         val winner = matchingIndices.first()
         return scores[winner] == 5 && scores.count { it == 5 } == 1 && scores.count { it == 0 } == 4
     }
+
+    /**
+     * Checks that no alternative simple single-rule transform matches all visible prompt steps
+     * while predicting a distractor option (TUGAS V4 Section 9).
+     */
+    fun verifyUnambiguousPrompt(
+        prompt: FiguralPrompt,
+        expectedTarget: Figure,
+        optionFigures: List<Figure>,
+        scores: List<Int>,
+    ): Boolean {
+        if (!verifyOptions(expectedTarget, optionFigures, scores)) return false
+        val simpleRules: List<(Figure) -> Figure> = listOf(
+            { FigureTransforms.rotateFigureCw(it, 90) },
+            { FigureTransforms.rotateFigureCw(it, 180) },
+            { FigureTransforms.rotateFigureCw(it, 270) },
+            { FigureTransforms.mirrorHorizontal(it) },
+            { FigureTransforms.mirrorVertical(it) },
+            { FigureTransforms.cycleFill(it, 1) },
+            { FigureTransforms.cycleFill(it, 2) },
+            { FigureTransforms.movePerimeterCw(it, 1) },
+            { FigureTransforms.movePerimeterCw(it, 2) },
+            { FigureTransforms.addCount(it, 1) },
+            { FigureTransforms.addCount(it, -1) },
+        )
+        val targetKey = FigureCanonicalizer.canonicalKey(expectedTarget)
+        val distractorKeys = optionFigures.indices
+            .filter { scores[it] == 0 }
+            .map { FigureCanonicalizer.canonicalKey(optionFigures[it]) }
+            .toSet()
+
+        when (prompt) {
+            is FiguralPrompt.Serial -> {
+                if (prompt.sequence.size < 2) return true
+                for (rule in simpleRules) {
+                    val fitsAll = prompt.sequence.zipWithNext().all { (a, b) ->
+                        FigureCanonicalizer.areVisuallyIdentical(rule(a), b)
+                    }
+                    if (fitsAll) {
+                        val predKey = FigureCanonicalizer.canonicalKey(rule(prompt.sequence.last()))
+                        if (predKey != targetKey && predKey in distractorKeys) return false
+                    }
+                }
+            }
+            is FiguralPrompt.Analogy -> {
+                for (rule in simpleRules) {
+                    if (FigureCanonicalizer.areVisuallyIdentical(rule(prompt.a), prompt.b)) {
+                        val predKey = FigureCanonicalizer.canonicalKey(rule(prompt.c))
+                        if (predKey != targetKey && predKey in distractorKeys) return false
+                    }
+                }
+            }
+            is FiguralPrompt.Matrix -> Unit
+        }
+        return true
+    }
 }

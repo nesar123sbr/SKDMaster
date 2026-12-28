@@ -16,7 +16,8 @@
       ],
       "difficulty": 1,
       "generator": "logic.syllogism",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-sil-gen-02",
@@ -29,7 +30,8 @@
       ],
       "difficulty": 2,
       "generator": "logic.syllogism",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-sil-gen-03",
@@ -42,7 +44,8 @@
       ],
       "difficulty": 3,
       "generator": "logic.syllogism",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-ana-gen-01",
@@ -55,7 +58,8 @@
       ],
       "difficulty": 1,
       "generator": "logic.analytical",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-ana-gen-02",
@@ -68,7 +72,8 @@
       ],
       "difficulty": 2,
       "generator": "logic.analytical",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-ana-gen-03",
@@ -81,7 +86,8 @@
       ],
       "difficulty": 3,
       "generator": "logic.analytical",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-ind-gen-01",
@@ -94,7 +100,8 @@
       ],
       "difficulty": 1,
       "generator": "logic.inductive",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-ind-gen-02",
@@ -107,7 +114,8 @@
       ],
       "difficulty": 2,
       "generator": "logic.inductive",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tiu-ind-gen-03",
@@ -118,9 +126,10 @@
         "dinamis",
         "pola"
       ],
-      "difficulty": 2,
+      "difficulty": 3,
       "generator": "logic.inductive",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "twk-nas-gen-01",
@@ -132,7 +141,8 @@
       ],
       "difficulty": 1,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-nas-gen-02",
@@ -144,7 +154,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-nas-gen-03",
@@ -156,7 +167,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-nas-gen-04",
@@ -168,7 +180,8 @@
       ],
       "difficulty": 3,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-int-gen-01",
@@ -180,7 +193,8 @@
       ],
       "difficulty": 1,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-int-gen-02",
@@ -192,7 +206,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-int-gen-03",
@@ -204,7 +219,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-int-gen-04",
@@ -216,7 +232,8 @@
       ],
       "difficulty": 3,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bn-gen-01",
@@ -228,7 +245,8 @@
       ],
       "difficulty": 1,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bn-gen-02",
@@ -240,7 +258,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bn-gen-03",
@@ -252,7 +271,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bn-gen-04",
@@ -264,7 +284,8 @@
       ],
       "difficulty": 3,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-ek-gen-01",
@@ -277,7 +298,8 @@
       ],
       "difficulty": 1,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-ek-gen-02",
@@ -290,7 +312,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-ek-gen-03",
@@ -303,7 +326,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-ek-gen-04",
@@ -316,7 +340,8 @@
       ],
       "difficulty": 3,
       "generator": "twk.fact_table",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bi-gen-01",
@@ -329,7 +354,8 @@
       ],
       "difficulty": 1,
       "generator": "twk.bahasa_indonesia",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bi-gen-02",
@@ -342,7 +368,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.bahasa_indonesia",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bi-gen-03",
@@ -354,7 +381,8 @@
       ],
       "difficulty": 2,
       "generator": "twk.bahasa_indonesia",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "twk-bi-gen-04",
@@ -367,7 +395,8 @@
       ],
       "difficulty": 3,
       "generator": "twk.bahasa_indonesia",
-      "reviewed": true
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-var-pel-001",
@@ -419,7 +448,8 @@
         }
       ],
       "explanation": "Penyediaan panduan persyaratan yang ringkas, jelas, dan mudah diakses menyelesaikan akar masalah secara berkelanjutan.",
-      "reviewed": false
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-var-jk-001",
@@ -470,7 +500,8 @@
         }
       ],
       "explanation": "Koordinasi inklusif menggunakan jajak waktu dan opsi hibrida menjaga keterlibatan seluruh mitra sekaligus menjaga ketepatan jadwal.",
-      "reviewed": false
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-var-sb-001",
@@ -521,7 +552,8 @@
         }
       ],
       "explanation": "Pendekatan komunikatif yang menghormati kearifan lokal dan melibatkan tokoh masyarakat membuat pesan layanan diterima hangat.",
-      "reviewed": false
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-var-tik-001",
@@ -572,7 +604,8 @@
         }
       ],
       "explanation": "Penerapan pencadangan otomatis yang aman dan terstandar bersama tim melindungi kesinambungan layanan publik.",
-      "reviewed": false
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-var-pro-001",
@@ -623,7 +656,8 @@
         }
       ],
       "explanation": "Akurasi data dan transparansi status merupakan standar profesionalisme yang tidak boleh dikorbankan demi sekadar mengejar cepat.",
-      "reviewed": false
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     },
     {
       "id": "tkp-var-rad-001",
@@ -674,7 +708,8 @@
         }
       ],
       "explanation": "Memutus rantai provokasi, memanfaatkan kanal pelaporan resmi, dan menebarkan narasi moderat membantu menjaga persatuan masyarakat.",
-      "reviewed": false
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
     }
   ]
 }

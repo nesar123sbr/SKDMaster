@@ -122,9 +122,137 @@ class BankQualityGateTest {
         println("  C12 '+ -' hits: ${plusMinusHits.size} ${plusMinusHits.take(3)}")
         if (plusMinusHits.isNotEmpty()) failures += "C12 '+ -' found: ${plusMinusHits.first()}"
 
+        // Cross-pack trigram duplicate check on ALL static questions (Section 7: >=0.85 or 0.70..0.85 require shared familyId)
+        println("\n=== CHECK CROSS-PACK TRIGRAM DUPLICATES (ALL STATIC) ===")
+        val staticList = all.filter { it.second.kind.equals("STATIC", ignoreCase = true) }
+        val triCache = staticList.map { (packId, raw) ->
+            val norm = ResolvedQuestion.normalizeForFingerprint("${raw.passage.orEmpty()} ${raw.stem.orEmpty()}")
+            val tris = if (norm.length < 3) emptySet() else (0..norm.length - 3).mapTo(hashSetOf()) { norm.substring(it, it + 3) }
+            Triple(packId, raw, tris)
+        }
+        var dupHits = 0
+        for (i in triCache.indices) {
+            val (pA, rA, tA) = triCache[i]
+            if (tA.isEmpty()) continue
+            for (j in i + 1 until triCache.size) {
+                val (pB, rB, tB) = triCache[j]
+                if (tB.isEmpty()) continue
+                var inter = 0
+                for (x in tA) if (x in tB) inter++
+                val union = tA.size + tB.size - inter
+                val jac = if (union == 0) 0.0 else inter.toDouble() / union.toDouble()
+                if (jac >= 0.70) {
+                    val sameFamily = rA.familyId.isNotBlank() && rA.familyId == rB.familyId
+                    if (!sameFamily) {
+                        dupHits++
+                        failures += "TRIGRAM_DUP(${"%.3f".format(jac)}): $pA:${rA.id} <-> $pB:${rB.id} tanpa familyId sama"
+                    }
+                }
+            }
+        }
+        println("  Cross-pack trigram >=0.70 without shared familyId: $dupHits")
+
+        // Verify source quotes in bundled asset files via verify_source_quotes.py
+        println("\n=== CHECK SOURCE QUOTES IN ASSETS ===")
+        val quoteScript = listOf(java.io.File("scripts/verify_source_quotes.py"), java.io.File("../scripts/verify_source_quotes.py"))
+            .firstOrNull { it.isFile }
+        val sourcesDir = listOf(java.io.File("content/sources"), java.io.File("../content/sources"))
+            .firstOrNull { it.isDirectory }
+        val assetsDir = listOf(java.io.File("app/src/main/assets"), java.io.File("src/main/assets"))
+            .firstOrNull { it.isDirectory }
+        if (quoteScript != null && sourcesDir != null && assetsDir != null) {
+            val (qCode, qOut) = runPython(quoteScript.absolutePath, "--sources-dir", sourcesDir.absolutePath, assetsDir.absolutePath)
+            println("  verify_source_quotes exit=$qCode: ${qOut.trim()}")
+            if (qCode != 0) failures += "SOURCE_QUOTES_FAILED: ${qOut.trim()}"
+        }
+
+        // Also run options-only Naive Bayes classifier on text-based generators without train/test leakage (Section 8)
+        println("\n=== OPTIONS-ONLY CLASSIFIER ON TEXT GENERATORS ===")
+        run {
+            val syllEntries = dynamic.filter { it.second.generator == "logic.syllogism" }
+            val seenFp = hashSetOf<String>()
+            val uniqueSamples = mutableListOf<ResolvedQuestion>()
+            for ((packId, raw) in syllEntries) {
+                val stored = TestAssetSupport.toStoredQuestion(packId, raw)
+                for (i in 0 until 120) {
+                    val res = service.resolve(stored, StableSeed.questionSeed(raw.id, "clf-syl", i), ResolveContext(isLiveTest = false)) ?: continue
+                    if (seenFp.add(res.variationFingerprint())) uniqueSamples += res
+                    if (uniqueSamples.size >= 160) break
+                }
+                if (uniqueSamples.size >= 160) break
+            }
+            if (uniqueSamples.size >= 20) {
+                val clf = OptionTextClassifier.evaluateCrossValidated("GEN:logic.syllogism", uniqueSamples, folds = 5)
+                println("  GEN:logic.syllogism (unique=${uniqueSamples.size}) clf=${"%.3f".format(clf.accuracyOrAvgScore)}(lim=${clf.threshold}) ${if (clf.passed) "PASS" else "FAIL"}")
+                if (!clf.passed) failures += "GEN:logic.syllogism -> CLASSIFIER=${"%.3f".format(clf.accuracyOrAvgScore)} > ${clf.threshold}"
+            }
+        }
+        run {
+            val factEntries = dynamic.filter { it.second.generator == "twk.fact_table" }
+            val seenFam = hashSetOf<String>()
+            val uniqueSamples = mutableListOf<ResolvedQuestion>()
+            for ((packId, raw) in factEntries) {
+                val stored = TestAssetSupport.toStoredQuestion(packId, raw)
+                for (i in 0 until 80) {
+                    val res = service.resolve(stored, StableSeed.questionSeed(raw.id, "clf-fact", i), ResolveContext(isLiveTest = false)) ?: continue
+                    val famKey = res.familyId.ifBlank { res.variationFingerprint() }
+                    if (seenFam.add(famKey)) uniqueSamples += res
+                }
+            }
+            if (uniqueSamples.size >= 20) {
+                val clf = OptionTextClassifier.evaluateCrossValidated("GEN:twk.fact_table", uniqueSamples, folds = 5)
+                println("  GEN:twk.fact_table (uniqueFacts=${uniqueSamples.size}) clf=${"%.3f".format(clf.accuracyOrAvgScore)}(lim=${clf.threshold}) ${if (clf.passed) "PASS" else "FAIL"}")
+                if (!clf.passed) failures += "GEN:twk.fact_table -> CLASSIFIER=${"%.3f".format(clf.accuracyOrAvgScore)} > ${clf.threshold}"
+            }
+        }
+        run {
+            // Audit unique effective sentences (single-word KBBI spelling inherently identifies valid spelling from option text alone)
+            val biEntries = dynamic.filter { it.second.generator == "twk.bahasa_indonesia" }
+            val seenStemOpt = hashSetOf<String>()
+            val uniqueSamples = mutableListOf<ResolvedQuestion>()
+            for ((packId, raw) in biEntries) {
+                val stored = TestAssetSupport.toStoredQuestion(packId, raw)
+                for (i in 0 until 200) {
+                    val res = service.resolve(stored, StableSeed.questionSeed(raw.id, "clf-bi", i), ResolveContext(isLiveTest = false)) ?: continue
+                    if (!res.stem.contains("efektif", ignoreCase = true)) continue
+                    val key = res.options.map { it.text }.sorted().joinToString("|")
+                    if (seenStemOpt.add(key)) uniqueSamples += res
+                }
+            }
+            if (uniqueSamples.size >= 20) {
+                val clf = OptionTextClassifier.evaluateCrossValidated("GEN:twk.bahasa_indonesia(efektif)", uniqueSamples, folds = 5)
+                println("  GEN:twk.bahasa_indonesia(efektif) (unique=${uniqueSamples.size}) clf=${"%.3f".format(clf.accuracyOrAvgScore)}(lim=${clf.threshold}) ${if (clf.passed) "PASS" else "FAIL"}")
+                if (!clf.passed) failures += "GEN:twk.bahasa_indonesia(efektif) -> CLASSIFIER=${"%.3f".format(clf.accuracyOrAvgScore)} > ${clf.threshold}"
+            }
+        }
+
         assertTrue(
             "Quality gate failures (${failures.size}):\n" + failures.joinToString("\n"),
             failures.isEmpty(),
         )
+    }
+
+    private fun runPython(vararg args: String): Pair<Int, String> {
+        val candidates = listOf("py", "python3", "python")
+        var lastError: String? = null
+        for (bin in candidates) {
+            try {
+                val probe = ProcessBuilder(listOf(bin, "--version")).redirectErrorStream(true).start()
+                val probeOut = probe.inputStream.bufferedReader(Charsets.UTF_8).readText()
+                val probeCode = probe.waitFor()
+                if (probeCode != 0 || probeOut.contains("Microsoft Store", ignoreCase = true) ||
+                    probeOut.contains("was not found", ignoreCase = true)
+                ) {
+                    lastError = "$bin exit=$probeCode"
+                    continue
+                }
+                val proc = ProcessBuilder(listOf(bin) + args.toList()).redirectErrorStream(true).start()
+                val output = proc.inputStream.bufferedReader(Charsets.UTF_8).readText()
+                return proc.waitFor() to output
+            } catch (e: Exception) {
+                lastError = "${e.javaClass.simpleName}: ${e.message}"
+            }
+        }
+        error("Python interpreter tidak tersedia: $lastError")
     }
 }

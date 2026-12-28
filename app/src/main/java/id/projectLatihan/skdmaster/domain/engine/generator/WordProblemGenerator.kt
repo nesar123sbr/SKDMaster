@@ -93,7 +93,7 @@ class WordProblemGenerator(
                 difficulty = diff,
                 stem = built.stem,
                 options = built.options,
-                explanation = built.explanation,
+                explanation = "${built.explanation} Cara cepat: petakan besaran yang diketahui ke satu variabel/rasio lalu hitung ulang satuan akhir sebelum memilih.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )
@@ -357,11 +357,21 @@ class WordProblemGenerator(
             Rational.of(green, total),
             Rational.of(fav + 1, total),
             Rational.of((fav - 1).coerceAtLeast(1), total),
+            Rational.of(fav + 2, total),
+            Rational.of((fav - 2).coerceAtLeast(1), total),
+            Rational.of(fav + 3, total),
+            Rational.of((fav - 3).coerceAtLeast(1), total),
             Rational.of(fav, total + 1),
             Rational.of(fav, (total - 1).coerceAtLeast(fav + 1)),
         )
+        // Use shifted numerator window when possible so correct probability rank is uniform (not middle-biased)
+        val shift = rng.nextInt(5)
+        val shiftedNumCands = (0..4).map { offset ->
+            val n = fav - shift + offset
+            if (n in 1 until total && n != fav) Rational.of(n, total) else null
+        }.filterNotNull()
         val distTexts = linkedSetOf<String>()
-        for (c in rawCands) {
+        for (c in shiftedNumCands + rawCands) {
             if (distTexts.size >= 4) break
             if (c < Rational.ONE && !c.isNegative && c != ans) {
                 ValueFormatter.format(EvalValue.Num(c), "fraction")?.let { if (it != ansText) distTexts.add(it) }

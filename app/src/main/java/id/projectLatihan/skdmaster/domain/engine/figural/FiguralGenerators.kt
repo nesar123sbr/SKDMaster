@@ -34,6 +34,7 @@ private fun buildVerifiedFiguralOptions(
     distractorCandidates: List<Figure>,
     json: Json,
     rng: Random,
+    prompt: FiguralPrompt? = null,
 ): List<ResolvedOption>? {
     val uniqueDistractors = mutableListOf<Figure>()
     val usedKeys = hashSetOf(FigureCanonicalizer.canonicalKey(expected))
@@ -49,7 +50,12 @@ private fun buildVerifiedFiguralOptions(
     val paired = (listOf(expected to 5) + uniqueDistractors.map { it to 0 }).shuffled(rng)
     val figs = paired.map { it.first }
     val scores = paired.map { it.second }
-    if (!FiguralVerifier.verifyOptions(expected, figs, scores)) return null
+    val ok = if (prompt != null) {
+        FiguralVerifier.verifyUnambiguousPrompt(prompt, expected, figs, scores)
+    } else {
+        FiguralVerifier.verifyOptions(expected, figs, scores)
+    }
+    if (!ok) return null
 
     return paired.mapIndexed { idx, (fig, score) ->
         ResolvedOption(
@@ -70,22 +76,28 @@ class FiguralSerialGenerator(
     override fun generate(raw: RawQuestionJson, seed: Long, context: ResolveContext): ResolvedQuestion? {
         val rng = randomProvider.create(seed)
         val diff = raw.difficulty.coerceIn(1, 3)
-        repeat(60) {
+        repeat(60) { attemptIdx ->
+            fun pickIdx(size: Int): Int =
+                if (attemptIdx == 0 && context.preferredPatternIndex != null) {
+                    Math.floorMod(context.preferredPatternIndex, size)
+                } else {
+                    rng.nextInt(size)
+                }
             val built = when (diff) {
-                1 -> when (rng.nextInt(4)) {
+                1 -> when (pickIdx(4)) {
                     0 -> buildRotateAndFillSeries(rng)
                     1 -> buildCountAndFillSeries(rng)
                     2 -> FiguralExtraBuilders.buildSerialExtra(1, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                     else -> FiguralExtraBuilders.buildSerialExtra(2, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                 }
-                2 -> when (rng.nextInt(5)) {
+                2 -> when (pickIdx(5)) {
                     0 -> buildRotateAndFillSeries(rng)
                     1 -> buildPerimeterOrbitSeries(rng)
                     2 -> buildCountAndFillSeries(rng)
                     3 -> FiguralExtraBuilders.buildSerialExtra(0, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                     else -> FiguralExtraBuilders.buildSerialExtra(1, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                 }
-                else -> when (rng.nextInt(5)) {
+                else -> when (pickIdx(5)) {
                     0 -> buildDualElementSeries(rng)
                     1 -> buildPerimeterOrbitSeries(rng)
                     2 -> FiguralExtraBuilders.buildSerialExtra(0, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
@@ -93,8 +105,8 @@ class FiguralSerialGenerator(
                     else -> FiguralExtraBuilders.buildSerialExtra(3, rng).let { BuiltSerial(it.seq, it.target, it.distractors, it.explanation) }
                 }
             }
-            val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
             val prompt = FiguralPrompt.Serial(built.sequence)
+            val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng, prompt) ?: return@repeat
 
             return ResolvedQuestion(
                 questionId = raw.id,
@@ -105,7 +117,7 @@ class FiguralSerialGenerator(
                 stem = "Perhatikan urutan 4 gambar berikut. Manakah gambar ke-5 yang tepat melanjutkan pola?",
                 figurePromptJson = json.encodeToString(FiguralPrompt.serializer(), prompt),
                 options = options,
-                explanation = built.explanation,
+                explanation = "${built.explanation} Cara cepat: lacak satu atribut (arah/isi/posisi/jumlah) dari gambar 1 ke 4 untuk menyingkirkan opsi yang salah.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )
@@ -200,7 +212,7 @@ class FiguralSerialGenerator(
 
     private fun buildCountAndFillSeries(rng: Random): BuiltSerial {
         val shape = listOf(ShapeType.CIRCLE, ShapeType.SQUARE, ShapeType.TRIANGLE, ShapeType.PLUS, ShapeType.RECTANGLE)[rng.nextInt(5)]
-        val startCount = rng.nextInt(1, 3)
+        val startCount = 1 // keeps target=5 so addCount(target, +1)=6 never clamps and leaks count frequency
         val startFill = rng.nextInt(FillPattern.entries.size)
         val fillStep = listOf(1, 2, 3)[rng.nextInt(3)]
         val size = listOf(FigureSize.SMALL, FigureSize.MEDIUM)[rng.nextInt(2)]
@@ -318,8 +330,8 @@ class FiguralAnalogyGenerator(
                     else -> FiguralExtraBuilders.buildAnalogyExtra(3, rng).let { BuiltAnalogy(it.a, it.b, it.c, it.target, it.distractors, it.explanation) }
                 }
             }
-            val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
             val prompt = FiguralPrompt.Analogy(built.a, built.b, built.c)
+            val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng, prompt) ?: return@repeat
 
             return ResolvedQuestion(
                 questionId = raw.id,
@@ -330,7 +342,7 @@ class FiguralAnalogyGenerator(
                 stem = "Perhatikan hubungan gambar pertama terhadap gambar kedua (A : B). Terapkan aturan yang sama pada gambar ketiga (C : ?) untuk menentukan gambar keempat.",
                 figurePromptJson = json.encodeToString(FiguralPrompt.serializer(), prompt),
                 options = options,
-                explanation = built.explanation,
+                explanation = "${built.explanation} Cara cepat: catat perubahan tepat dari gambar pertama ke kedua (putar/cermin/isi/jumlah), lalu terapkan pada gambar ketiga.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )
@@ -467,8 +479,8 @@ class FiguralMatrixGenerator(
                     else -> FiguralExtraBuilders.buildMatrixExtra(6, rng).let { BuiltMatrix(it.cells, it.target, it.distractors, it.explanation) }
                 }
             }
-            val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng) ?: return@repeat
             val prompt = FiguralPrompt.Matrix(built.cells)
+            val options = buildVerifiedFiguralOptions(built.target, built.distractors, json, rng, prompt) ?: return@repeat
 
             return ResolvedQuestion(
                 questionId = raw.id,
@@ -479,7 +491,7 @@ class FiguralMatrixGenerator(
                 stem = "Perhatikan matriks 3×3 berikut. Tentukan gambar yang tepat untuk mengisi kotak kosong (?) berdasarkan aturan baris dan kolom.",
                 figurePromptJson = json.encodeToString(FiguralPrompt.serializer(), prompt),
                 options = options,
-                explanation = built.explanation,
+                explanation = "${built.explanation} Cara cepat: cocokkan aturan pada baris 1 dan baris 2 lebih dulu, lalu cek silang per kolom sebelum memilih.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )

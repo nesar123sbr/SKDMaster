@@ -129,6 +129,33 @@ class NumericFuzzTest {
         )
         assertTrue(NumberSeriesVerifier.verify(listOf(2, 4, 8, 16, 32), okOptions))
 
+        // Verify the 5 newly enabled DERET_ANGKA extra rules pass NumberSeriesVerifier!
+        // Shifted cubes: 1^3+2=3, 2^3+2=10, 3^3+2=29, 4^3+2=66, 5^3+2=127 -> 6^3+2=218
+        assertTrue(NumberSeriesVerifier.verify(listOf(3, 10, 29, 66, 127), listOf(
+            ResolvedOption("a", "218", 5), ResolvedOption("b", "210", 0), ResolvedOption("c", "220", 0),
+            ResolvedOption("d", "215", 0), ResolvedOption("e", "225", 0),
+        )))
+        // Doubling step diffs: +2, +4, +8, +16, +32 -> 5+2=7, 11, 19, 35, 67
+        assertTrue(NumberSeriesVerifier.verify(listOf(5, 7, 11, 19, 35), listOf(
+            ResolvedOption("a", "67", 5), ResolvedOption("b", "63", 0), ResolvedOption("c", "65", 0),
+            ResolvedOption("d", "69", 0), ResolvedOption("e", "71", 0),
+        )))
+        // Recurrence 2x + 3: 2, 7, 17, 37, 77 -> 157
+        assertTrue(NumberSeriesVerifier.verify(listOf(2, 7, 17, 37, 77), listOf(
+            ResolvedOption("a", "157", 5), ResolvedOption("b", "151", 0), ResolvedOption("c", "153", 0),
+            ResolvedOption("d", "155", 0), ResolvedOption("e", "159", 0),
+        )))
+        // Interleaved arithmetic (+4) + geometric (x2): 3, 2, 7, 4, 11, 8 -> 15
+        assertTrue(NumberSeriesVerifier.verify(listOf(3, 2, 7, 4, 11, 8), listOf(
+            ResolvedOption("a", "15", 5), ResolvedOption("b", "13", 0), ResolvedOption("c", "14", 0),
+            ResolvedOption("d", "16", 0), ResolvedOption("e", "17", 0),
+        )))
+        // Prime-offset cumulative: +2, +3, +5, +7, +11 -> 1, 3, 6, 11, 18, 29
+        assertTrue(NumberSeriesVerifier.verify(listOf(1, 3, 6, 11, 18), listOf(
+            ResolvedOption("a", "29", 5), ResolvedOption("b", "27", 0), ResolvedOption("c", "28", 0),
+            ResolvedOption("d", "30", 0), ResolvedOption("e", "31", 0),
+        )))
+
         // Ambiguous short series (< 5 terms) must be rejected
         assertTrue(!NumberSeriesVerifier.verify(listOf(2, 4, 8, 16), okOptions))
 

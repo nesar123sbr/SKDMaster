@@ -58,8 +58,13 @@ class TiuUniquenessAuditTest {
                 for (i in 0 until perEntry) {
                     val seed = StableSeed.questionSeed(raw.id, "uniq-v4", i)
                     val res = service.resolve(stored, seed, ResolveContext(isLiveTest = false)) ?: continue
-                    val winning = res.options.filter { it.score == 5 }.joinToString("|") { it.text.trim().lowercase() }
-                    val key = "${res.subCategory.name}\n${res.stem.trim().lowercase()}\n${res.figurePromptJson.orEmpty()}\n$winning"
+                    val winning = res.options
+                        .filter { it.score == 5 }
+                        .map { "${id.projectLatihan.skdmaster.domain.model.ResolvedQuestion.normalizeForFingerprint(it.text)}:${it.figureJson.orEmpty()}" }
+                        .sorted()
+                        .joinToString("|")
+                    val stemNorm = id.projectLatihan.skdmaster.domain.model.ResolvedQuestion.normalizeForFingerprint(res.stem)
+                    val key = "${res.subCategory.name}\n$stemNorm\n${res.figurePromptJson.orEmpty()}\n$winning"
                     val digest = md.digest(key.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
                     subFingerprints.add(digest)
                     allGlobalFingerprints.add(digest)

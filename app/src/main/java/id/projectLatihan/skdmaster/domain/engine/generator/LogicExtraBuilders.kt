@@ -5,6 +5,7 @@ import id.projectLatihan.skdmaster.domain.engine.expr.EvalValue
 import id.projectLatihan.skdmaster.domain.engine.expr.Rational
 import id.projectLatihan.skdmaster.domain.engine.expr.ValueFormatter
 import id.projectLatihan.skdmaster.domain.engine.verify.CategoricalStmt
+import id.projectLatihan.skdmaster.domain.engine.verify.InductiveVerifier
 import id.projectLatihan.skdmaster.domain.engine.verify.Quantifier
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
 import id.projectLatihan.skdmaster.domain.model.RawQuestionJson
@@ -115,6 +116,7 @@ internal object LogicExtraBuilders {
         ) ?: return null
         val allValues = optBuilt.map { it.text.toLong() }
         if (allValues.toSet().size != 5 || allValues.count { it == expected } != 1) return null
+        if (!InductiveVerifier.verifyLinearTable(points, targetX, allValues, expected)) return null
         val dataStr = points.joinToString(", ") { (x, y) -> "$x ${sc.xUnit} = ${fmtY(sc, y)}" }
         val stem = "$stemIntro $dataStr. Berapakah nilai untuk $targetX ${sc.xUnit}?"
         val options = allValues.mapIndexed { idx, v ->
@@ -295,6 +297,7 @@ internal object LogicExtraBuilders {
         if (distractors.size < 4) return null
         fun fmt(p: Pair<Int, Int>) = "${'A' + p.first}${p.second}"
         val allPairs = (listOf(expected) + distractors).shuffled(rng)
+        if (!InductiveVerifier.verifyAlphaNumericSequence(visible, allPairs, expected)) return null
         val seqStr = visible.joinToString(", ") { fmt(it) }
         return ResolvedQuestion(
             questionId = raw.id,
@@ -310,44 +313,32 @@ internal object LogicExtraBuilders {
         )
     }
 
-    // ===== 3. ANALITIS: Extra structure (circular 5-seat + two-team 2-vs-3 split) =====
+    // ===== 3. ANALITIS: Extra structure (circular 6-seat + two-team 2-vs-4 split so anchor is NEVER an option!) =====
     fun buildCircularSeating(raw: RawQuestionJson, namesPool: List<String>, rng: Random, diff: Int): ResolvedQuestion? {
-        if (namesPool.size < 5) return null
-        val picked = namesPool.shuffled(rng).take(5)
-        val trueOrder = (0 until 5).shuffled(rng).toIntArray()
-        val askPos = rng.nextInt(5)
+        if (namesPool.size < 6) return null
+        val picked = namesPool.shuffled(rng).take(6)
+        val trueOrder = (0 until 6).shuffled(rng).toIntArray()
+        val askPos = rng.nextInt(6)
         val expected = trueOrder[askPos]
-        val prevPos = (askPos + 4) % 5
+        val prevPos = (askPos + 5) % 6
         val anchor = trueOrder[prevPos]
 
-        // All circular permutations fixing seat 0 to avoid rotational duplicates (24 unique circular arrangements!)
+        // All circular permutations fixing seat 0 to avoid rotational duplicates (120 unique circular arrangements)
         val anchorEntity = trueOrder[0]
         val clues = mutableListOf<Pair<String, (IntArray) -> Boolean>>()
-        clues += ("${picked[trueOrder[0]]} duduk di kursi tepat di sebelah kiri ${picked[trueOrder[1]]}." to { p ->
-            val i0 = p.indexOf(trueOrder[0]); p[(i0 + 1) % 5] == trueOrder[1]
-        })
-        clues += ("${picked[trueOrder[1]]} duduk di kursi tepat di sebelah kiri ${picked[trueOrder[2]]}." to { p ->
-            val i1 = p.indexOf(trueOrder[1]); p[(i1 + 1) % 5] == trueOrder[2]
-        })
-        clues += ("${picked[trueOrder[2]]} tidak duduk bersebelahan dengan ${picked[trueOrder[4]]}." to { p ->
-            val d = kotlin.math.abs(p.indexOf(trueOrder[2]) - p.indexOf(trueOrder[4]))
-            d != 1 && d != 4
-        })
-        clues += ("${picked[trueOrder[3]]} duduk tepat di sebelah kiri ${picked[trueOrder[4]]}." to { p ->
-            val i3 = p.indexOf(trueOrder[3]); p[(i3 + 1) % 5] == trueOrder[4]
-        })
-        if (askPos != 0 && prevPos != 0) {
-            clues += ("${picked[trueOrder[4]]} duduk tepat di sebelah kiri ${picked[trueOrder[0]]}." to { p ->
-                val i4 = p.indexOf(trueOrder[4]); p[(i4 + 1) % 5] == trueOrder[0]
+        for (k in 0 until 5) {
+            val a = trueOrder[k]
+            val b = trueOrder[k + 1]
+            clues += ("${picked[a]} duduk tepat di sebelah kiri ${picked[b]}." to { p ->
+                val i0 = p.indexOf(a); p[(i0 + 1) % 6] == b
             })
         }
 
-        // Brute-force verify over all 24 circular permutations (anchorEntity fixed at seat 0)
         val perms = mutableListOf<IntArray>()
-        val rest = (0 until 5).filter { it != anchorEntity }.toIntArray()
+        val rest = (0 until 6).filter { it != anchorEntity }.toIntArray()
         fun permute(arr: IntArray, start: Int) {
             if (start == arr.size) {
-                perms += intArrayOf(anchorEntity, arr[0], arr[1], arr[2], arr[3])
+                perms += intArrayOf(anchorEntity, arr[0], arr[1], arr[2], arr[3], arr[4])
                 return
             }
             for (i in start until arr.size) {
@@ -360,13 +351,15 @@ internal object LogicExtraBuilders {
 
         val valid = perms.filter { p -> clues.all { it.second(p) } }
         if (valid.isEmpty()) return null
-        val targetAnswers = valid.map { p -> p[(p.indexOf(anchor) + 1) % 5] }.toSet()
+        val targetAnswers = valid.map { p -> p[(p.indexOf(anchor) + 1) % 6] }.toSet()
         if (targetAnswers != setOf(expected)) return null
 
-        val stem = "Lima pegawai (${picked.joinToString(", ")}) duduk melingkar di meja bundar (searah jarum jam = kanan ke kiri). " +
+        val stem = "Enam pegawai (${picked.joinToString(", ")}) duduk melingkar di meja bundar (searah jarum jam = kanan ke kiri). " +
             clues.shuffled(rng).joinToString(" ") { it.first } +
             " Siapakah yang duduk tepat di sebelah kanan ${picked[anchor]}?"
-        val options = (0 until 5).shuffled(rng).map { e ->
+        // Exclude anchor person so all 5 options are plausible distinct candidates!
+        val candidateEntities = (0 until 6).filter { it != anchor }.shuffled(rng)
+        val options = candidateEntities.map { e ->
             ResolvedOption(if (e == expected) "ans" else "d$e", picked[e], if (e == expected) 5 else 0)
         }
         return ResolvedQuestion(
@@ -377,57 +370,54 @@ internal object LogicExtraBuilders {
             difficulty = diff.coerceAtLeast(2),
             stem = stem,
             options = options,
-            explanation = "Mengikuti arah melingkar (${trueOrder.joinToString(" → ") { picked[it] }}), tepat di sebelah kanan ${picked[anchor]} duduk ${picked[expected]}.",
+            explanation = "Mengikuti arah melingkar (${trueOrder.joinToString(" → ") { picked[it] }}), tepat di sebelah kanan ${picked[anchor]} duduk ${picked[expected]}. Cara cepat: gambar lingkaran dan rangkai petunjuk pasangan bersebelahan secara berurutan.",
             sourceNote = raw.sourceNote,
             reviewed = raw.reviewed,
         )
     }
 
     fun buildTwoTeamSplit(raw: RawQuestionJson, namesPool: List<String>, rng: Random, diff: Int): ResolvedQuestion? {
-        if (namesPool.size < 5) return null
-        val picked = namesPool.shuffled(rng).take(5)
-        val perm = (0 until 5).shuffled(rng)
+        if (namesPool.size < 6) return null
+        val picked = namesPool.shuffled(rng).take(6)
+        val perm = (0 until 6).shuffled(rng)
         val teamA = setOf(perm[0], perm[1]) // size 2
-        val teamB = setOf(perm[2], perm[3], perm[4]) // size 3
+        val teamB = setOf(perm[2], perm[3], perm[4], perm[5]) // size 4
         val askEntity = perm[0]
         val expectedPartner = perm[1]
 
         val clueTexts = mutableListOf<String>()
         val predicates = mutableListOf<(Set<Int>) -> Boolean>()
-        // 1. perm[2] and perm[3] same team (forces them into teamB if paired with non-teamA)
         clueTexts += "${picked[perm[2]]} satu tim dengan ${picked[perm[3]]}."
         predicates += { a -> (perm[2] in a) == (perm[3] in a) }
-        // 2. perm[2] NOT same team as perm[0]
         clueTexts += "${picked[perm[2]]} tidak satu tim dengan ${picked[perm[0]]}."
         predicates += { a -> (perm[2] in a) != (perm[0] in a) }
-        // 3. perm[4] in team B (different from perm[1])
         clueTexts += "${picked[perm[4]]} berada di tim yang berbeda dari ${picked[perm[1]]}."
         predicates += { a -> (perm[4] in a) != (perm[1] in a) }
-        // 4. perm[3] NOT same team as perm[1]
+        clueTexts += "${picked[perm[5]]} satu tim dengan ${picked[perm[4]]}."
+        predicates += { a -> (perm[5] in a) == (perm[4] in a) }
         clueTexts += "${picked[perm[3]]} berbeda tim dengan ${picked[perm[1]]}."
         predicates += { a -> (perm[3] in a) != (perm[1] in a) }
 
-        // Brute-force verify over all C(5,2)=10 possible teamA subsets
         val validTeams = mutableListOf<Set<Int>>()
-        for (i in 0 until 5) {
-            for (j in i + 1 until 5) {
+        for (i in 0 until 6) {
+            for (j in i + 1 until 6) {
                 val candA = setOf(i, j)
                 if (predicates.all { it(candA) }) validTeams += candA
             }
         }
         if (validTeams.isEmpty()) return null
         val partners = validTeams.mapNotNull { candA ->
-            val teamOfAsk = if (askEntity in candA) candA else (0 until 5).toSet() - candA
-            if (teamOfAsk.size != 2) return@mapNotNull null
-            teamOfAsk.first { it != askEntity }
+            if (askEntity !in candA) return@mapNotNull null
+            candA.first { it != askEntity }
         }.toSet()
-        if (validTeams.any { candA -> (if (askEntity in candA) candA else (0 until 5).toSet() - candA).size != 2 }) return null
-        if (partners != setOf(expectedPartner)) return null
+        if (validTeams.any { askEntity !in it } || partners != setOf(expectedPartner)) return null
 
-        val stem = "Lima petugas (${picked.joinToString(", ")}) dibagi menjadi dua tim: Tim Alfa (2 orang) dan Tim Beta (3 orang). " +
+        val stem = "Enam petugas (${picked.joinToString(", ")}) dibagi menjadi dua tim: Tim Alfa (2 orang) dan Tim Beta (4 orang). " +
             clueTexts.shuffled(rng).joinToString(" ") +
             " Siapakah rekan satu tim ${picked[askEntity]} di Tim Alfa?"
-        val options = (0 until 5).shuffled(rng).map { e ->
+        // Exclude askEntity so all 5 options are distinct plausible partners!
+        val candidateEntities = (0 until 6).filter { it != askEntity }.shuffled(rng)
+        val options = candidateEntities.map { e ->
             ResolvedOption(if (e == expectedPartner) "ans" else "d$e", picked[e], if (e == expectedPartner) 5 else 0)
         }
         return ResolvedQuestion(
@@ -438,7 +428,7 @@ internal object LogicExtraBuilders {
             difficulty = diff,
             stem = stem,
             options = options,
-            explanation = "Karena ${picked[perm[2]]} dan ${picked[perm[3]]} bersama serta berbeda tim dengan ${picked[perm[0]]} dan ${picked[perm[1]]}, Tim Beta berisi ${teamB.joinToString(", ") { picked[it] }} dan Tim Alfa berisi ${teamA.joinToString(", ") { picked[it] }}. Rekan ${picked[askEntity]} adalah ${picked[expectedPartner]}.",
+            explanation = "Keempat petugas yang saling terkait (${teamB.joinToString(", ") { picked[it] }}) mengisi Tim Beta sehingga Tim Alfa berisi ${teamA.joinToString(", ") { picked[it] }}. Cara cepat: kelompokkan pasangan 'satu tim' terlebih dahulu untuk mengisi tim yang lebih besar.",
             sourceNote = raw.sourceNote,
             reviewed = raw.reviewed,
         )

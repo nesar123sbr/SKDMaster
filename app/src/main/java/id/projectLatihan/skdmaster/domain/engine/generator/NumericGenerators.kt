@@ -70,7 +70,7 @@ class ArithmeticGenerator(
                 difficulty = diff,
                 stem = "Hasil dari ${built.displayExpr} adalah...",
                 options = options,
-                explanation = built.explanation,
+                explanation = "${built.explanation} Cara cepat: dahulukan tanda kurung/pangkat, lalu perkalian/pembagian, dan cek digit akhir untuk menyaring opsi.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )
@@ -322,7 +322,7 @@ class NumberSeriesGenerator(
                 difficulty = diff,
                 stem = "Lanjutkan deret angka berikut: $displayTerms, ...",
                 options = options,
-                explanation = built.explanation,
+                explanation = "${built.explanation} Cara cepat: tulis selisih antarsuku dulu; bila tidak tetap, cek pola rasio, loncatan dua suku, atau kuadrat/kubik.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )
@@ -498,7 +498,7 @@ class QuantCompareGenerator(
                 difficulty = diff,
                 stem = spec.stem,
                 options = options,
-                explanation = spec.explanation,
+                explanation = "${spec.explanation} Cara cepat: uji 2–3 angka ekstrem sesuai domain (termasuk pecahan 0 < x < 1 bila diizinkan) pada P − Q.",
                 sourceNote = raw.sourceNote,
                 reviewed = raw.reviewed,
             )
