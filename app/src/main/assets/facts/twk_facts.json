@@ -9,7 +9,10 @@
       "attribute": "bunyi sila",
       "value": "Ketuhanan Yang Maha Esa",
       "sourceNote": "Pembukaan UUD 1945 Alinea IV",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Ketuhanan Yang Maha Esa"
     },
     {
       "id": "fact-pancasila-2",
@@ -20,7 +23,10 @@
       "attribute": "bunyi sila",
       "value": "Kemanusiaan yang Adil dan Beradab",
       "sourceNote": "Pembukaan UUD 1945 Alinea IV",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Kemanusiaan yang Adil dan Beradab"
     },
     {
       "id": "fact-pancasila-3",
@@ -31,7 +37,10 @@
       "attribute": "bunyi sila",
       "value": "Persatuan Indonesia",
       "sourceNote": "Pembukaan UUD 1945 Alinea IV",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Persatuan Indonesia"
     },
     {
       "id": "fact-pancasila-4",
@@ -42,7 +51,10 @@
       "attribute": "bunyi sila",
       "value": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
       "sourceNote": "Pembukaan UUD 1945 Alinea IV",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan"
     },
     {
       "id": "fact-pancasila-5",
@@ -53,7 +65,10 @@
       "attribute": "bunyi sila",
       "value": "Keadilan Sosial bagi Seluruh Rakyat Indonesia",
       "sourceNote": "Pembukaan UUD 1945 Alinea IV",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pembukaan UUD 1945 Alinea IV",
+      "sourceQuote": "Keadilan Sosial bagi Seluruh Rakyat Indonesia"
     },
     {
       "id": "fact-lambang-1",
@@ -64,7 +79,10 @@
       "attribute": "lambang pada perisai Garuda",
       "value": "Bintang bersudut lima",
       "sourceNote": "Lambang Negara Garuda Pancasila",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 48 ayat (2)",
+      "sourceQuote": "Ketuhanan Yang Maha Esa dilambangkan dengan cahaya berbentuk bintang bersudut lima"
     },
     {
       "id": "fact-lambang-2",
@@ -75,7 +93,10 @@
       "attribute": "lambang pada perisai Garuda",
       "value": "Rantai emas",
       "sourceNote": "Lambang Negara Garuda Pancasila",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 48 ayat (2)",
+      "sourceQuote": "Kemanusiaan yang Adil dan Beradab dilambangkan dengan tali rantai bermata bulatan dan persegi"
     },
     {
       "id": "fact-lambang-3",
@@ -86,7 +107,10 @@
       "attribute": "lambang pada perisai Garuda",
       "value": "Pohon beringin",
       "sourceNote": "Lambang Negara Garuda Pancasila",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 48 ayat (2)",
+      "sourceQuote": "Persatuan Indonesia dilambangkan dengan pohon beringin"
     },
     {
       "id": "fact-lambang-4",
@@ -97,7 +121,10 @@
       "attribute": "lambang pada perisai Garuda",
       "value": "Kepala banteng",
       "sourceNote": "Lambang Negara Garuda Pancasila",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 48 ayat (2)",
+      "sourceQuote": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan dilambangkan dengan kepala banteng"
     },
     {
       "id": "fact-lambang-5",
@@ -108,7 +135,10 @@
       "attribute": "lambang pada perisai Garuda",
       "value": "Padi dan kapas",
       "sourceNote": "Lambang Negara Garuda Pancasila",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 48 ayat (2)",
+      "sourceQuote": "Keadilan Sosial bagi Seluruh Rakyat Indonesia dilambangkan dengan kapas dan padi"
     },
     {
       "id": "fact-nas-1",
@@ -174,7 +204,10 @@
       "attribute": "wujud pengamalan utama",
       "value": "Menjaga kelestarian lingkungan dan bangga menggunakan karya anak bangsa",
       "sourceNote": "Modul Bela Negara",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf a",
+      "sourceQuote": "a. cinta tanah air;"
     },
     {
       "id": "fact-bn-2",
@@ -185,7 +218,10 @@
       "attribute": "wujud pengamalan utama",
       "value": "Menaati hukum serta melaksanakan hak dan kewajiban sebagai warga negara",
       "sourceNote": "Modul Bela Negara",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf b",
+      "sourceQuote": "b. sadar berbangsa dan bernegara;"
     },
     {
       "id": "fact-bn-3",
@@ -196,7 +232,10 @@
       "attribute": "wujud pengamalan utama",
       "value": "Mengamalkan nilai-nilai Pancasila dalam kehidupan bermasyarakat dan bernegara",
       "sourceNote": "Modul Bela Negara",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf c",
+      "sourceQuote": "c. setia pada Pancasila sebagai ideologi negara;"
     },
     {
       "id": "fact-bn-4",
@@ -207,7 +246,10 @@
       "attribute": "wujud pengamalan utama",
       "value": "Mendahulukan kepentingan umum dan bangsa di atas kepentingan pribadi",
       "sourceNote": "Modul Bela Negara",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf d",
+      "sourceQuote": "d. rela berkorban untuk bangsa dan negara;"
     },
     {
       "id": "fact-bn-5",
@@ -218,7 +260,10 @@
       "attribute": "wujud pengamalan utama",
       "value": "Menjaga kesehatan jasmani, rohani, serta meningkatkan kompetensi profesi",
       "sourceNote": "Modul Bela Negara",
-      "verified": true
+      "verified": true,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3) huruf e",
+      "sourceQuote": "e. kemampuan awal Bela Negara."
     },
     {
       "id": "fact-int-1",
@@ -291,17 +336,17 @@
     "sila_pancasila": [
       "Keunggulan Golongan di Atas Kepentingan Bersama",
       "Penyeragaman Adat dan Budaya Daerah",
-      "Kewenangan Mutlak Tanpa Musyawarah"
+      "Kewenangan Penuh Tanpa Musyawarah"
     ],
     "nilai_bela_negara": [
       "Mengutamakan kepentingan pribadi di atas kepentingan masyarakat sekitar",
-      "Menyebarkan berita belum terverifikasi sehingga meresahkan warga sekitar",
-      "Menolak seluruh bentuk keberagaman adat dan budaya daerah di masyarakat"
+      "Meneruskan berita belum terverifikasi yang dapat meresahkan warga sekitar",
+      "Menghindari keragaman adat dan budaya daerah di lingkungan masyarakat"
     ],
     "nilai_integritas": [
-      "Menerima pemberian rekanan untuk mempercepat persetujuan berkas",
-      "Menutupi kesalahan laporan agar kinerja terlihat selalu sempurna",
-      "Memberikan perlakuan khusus bagi kerabat dekat di luar antrean"
+      "Menerima pemberian rekanan guna mempercepat persetujuan berkas dinas",
+      "Menutupi kekeliruan laporan agar kinerja unit terlihat tetap rapi",
+      "Memberikan perlakuan khusus bagi kerabat dekat di luar urutan antrean"
     ]
   }
 }

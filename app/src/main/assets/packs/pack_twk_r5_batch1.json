@@ -812,9 +812,9 @@
       "difficulty": 1,
       "familyId": "twk-r5-b1-ek-01",
       "conceptId": "uu-asn-setia-pemerintahan-sah",
-      "sourceFile": "kepmenpanrb_674_2026_ringkasan.md",
-      "sourceRef": "UU Nomor 20 Tahun 2023 Pasal 3 ayat 1",
-      "sourceQuote": "Pegawai ASN memegang teguh ideologi Pancasila, Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, setia kepada Negara Kesatuan Republik Indonesia serta pemerintahan yang sah.",
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "UU 20/2023 Pasal 3 ayat (1)",
+      "sourceQuote": "setia kepada Negara Kesatuan Republik Indonesia serta pemerintahan yang sah.",
       "stem": "Setelah hasil pemilihan umum disahkan oleh lembaga berwenang, seorang ASN yang memiliki pandangan pribadi berbeda tetap menjalankan kebijakan pelayanan sesuai arah pemerintahan terpilih. Sikap tersebut selaras dengan amanat UU Nomor 20 Tahun 2023 Pasal 3 ayat (1) mengenai...",
       "options": [
         {
@@ -845,7 +845,7 @@
       ],
       "explanation": "Pasal 3 ayat (1) UU Nomor 20 Tahun 2023 menegaskan kewajiban pegawai ASN memegang teguh ideologi Pancasila, UUD NRI Tahun 1945, serta setia kepada NKRI dan pemerintahan yang sah. Kebebasan memilih program menurut pandangan pribadi, loyalitas personal kepada figur tertentu, penyeleksian arahan oleh kelompok pegawai, maupun penangguhan instruksi sah tidak sesuai dengan ketentuan tersebut.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-r5-b1-020",
@@ -859,9 +859,9 @@
       "difficulty": 1,
       "familyId": "twk-r5-b1-ek-02",
       "conceptId": "uu-asn-nilai-dasar-kolaborasi",
-      "sourceFile": "kepmenpanrb_674_2026_ringkasan.md",
-      "sourceRef": "UU Nomor 20 Tahun 2023 Pasal 3 ayat 2",
-      "sourceQuote": "Pegawai ASN mengimplementasikan nilai dasar ASN yang terdiri atas: a. Berorientasi pelayanan; b. Akuntabel; c. Kompeten; d. Harmonis; e. Loyal; f. Adaptif; dan g. Kolaboratif.",
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "UU 20/2023 Pasal 3 ayat (2)",
+      "sourceQuote": "a. berorientasi pelayanan; b. akuntabel; c. kompeten; d. harmonis; e. loyal; f. adaptif; dan g. kolaboratif.",
       "stem": "Upaya sebuah instansi menyatukan petugas perizinan, hukum, dan sistem informasi lewat satu portal digital yang transparan menunjukkan perwujudan nilai dasar ASN menurut UU Nomor 20 Tahun 2023 Pasal 3 ayat (2), khususnya...",
       "options": [
         {
@@ -892,7 +892,7 @@
       ],
       "explanation": "Mengintegrasikan tiga bidang lewat portal digital terbuka mencerminkan kolaboratif (kerja lintas unit), adaptif (pemanfaatan teknologi), dan akuntabel (proses terpantau) guna melayani warga sesuai Pasal 3 ayat (2) UU Nomor 20 Tahun 2023. Pemisahan tugas berjenjang, pengawasan tunggal, jam kerja fleksibel, serta penambahan verifikasi manual tidak menangkap inti integrasi digital tersebut.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "OFFICIAL_SOURCE"
     },
     {
       "id": "twk-r5-b1-021",
@@ -980,7 +980,10 @@
       ],
       "explanation": "Prinsip negara hukum menegaskan hierarki peraturan perundang-undangan sehingga surat edaran internal tidak boleh menetapkan pungutan baru yang bertentangan dengan peraturan lebih tinggi. Lamanya sosialisasi tidak membenarkan pelanggaran dasar hukum, persetujuan kepala bidang bukan legitimasi tarif, pungutan ringan tanpa dasar tetap menyalahi aturan, dan tarif pusat tidak bisa diubah sepihak oleh unit.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "OFFICIAL_SOURCE",
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 1 ayat (3)",
+      "sourceQuote": "Negara Indonesia adalah negara hukum."
     },
     {
       "id": "twk-r5-b1-023",
@@ -1309,8 +1312,8 @@
       "familyId": "twk-r5-b1-bi-06",
       "conceptId": "bi-ejaan-baku-kbbi-eyd",
       "sourceFile": "kbbi_eyd_verifikasi.md",
-      "sourceRef": "Bagian 2 — Pasangan Pengganti",
-      "sourceQuote": "| `kuesioner` | `kuisioner` | 9 / 9 | `kuesioner` baku (daftar pertanyaan alat riset/survei); `kuisioner` bentuk tidak baku. |",
+      "sourceRef": "Tabel Verifikasi KBBI",
+      "sourceQuote": "| `kuesioner` | `kuisioner` | 9 / 9 |",
       "passage": "Panitia survei layanan masyarakat membagikan 'kuisioner' kepada warga yang beribadah di sekitar 'mesjid' kecamatan pada bulan 'pebruari' lalu. Hasil pengisian tersebut kemudian diperiksa secara 'seksama' oleh tim evaluasi sebelum laporan 'kwantitas' pengunjung disahkan. Redaktur bahasa diminta memperbaiki ejaan kata yang bertanda petik sesuai kaidah KBBI dan EYD.",
       "stem": "Perbaikan bentuk baku kelima kata bertanda petik pada bacaan secara berurutan sesuai KBBI dan EYD adalah...",
       "options": [
@@ -1342,7 +1345,7 @@
       ],
       "explanation": "Bentuk baku menurut KBBI berturut-turut adalah kuesioner, masjid, Februari, saksama, dan kuantitas. Penulisan bulan Februari juga wajib diawali huruf kapital menurut EYD. Bentuk kuisioner, mesjid, Pebruari, seksama, serta kwantitas tergolong tidak baku.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "OFFICIAL_SOURCE"
     }
   ]
 }

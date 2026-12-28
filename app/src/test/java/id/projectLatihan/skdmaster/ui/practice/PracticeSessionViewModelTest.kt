@@ -17,7 +17,14 @@ import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
 import id.projectLatihan.skdmaster.domain.repo.PackAttemptStats
 import id.projectLatihan.skdmaster.domain.repo.PracticeAttemptRequest
+import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.domain.repo.StartLiveTestOutcome
+import id.projectLatihan.skdmaster.domain.model.PackSummary
+import id.projectLatihan.skdmaster.domain.model.QuestionMeta
+import id.projectLatihan.skdmaster.domain.model.ReportedVariationRecord
+import id.projectLatihan.skdmaster.domain.model.StoredQuestion
+import id.projectLatihan.skdmaster.domain.pack.ImportReportSummary
+import kotlinx.serialization.json.Json
 import id.projectLatihan.skdmaster.domain.selector.LiveTestAvailability
 import id.projectLatihan.skdmaster.domain.selector.LiveTestScope
 import kotlinx.coroutines.Dispatchers
@@ -62,6 +69,8 @@ class PracticeSessionViewModelTest {
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-test-1")),
             attemptRepository = fakeRepo,
             bookmarkRepository = fakeBookmarks,
+            questionRepository = FakePracticeQuestionRepository(),
+            json = Json { ignoreUnknownKeys = true },
             clock = fakeClock,
         )
         try {
@@ -115,6 +124,8 @@ class PracticeSessionViewModelTest {
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-pack-1")),
             attemptRepository = fakeRepo,
             bookmarkRepository = FakeBookmarkRepository(),
+            questionRepository = FakePracticeQuestionRepository(),
+            json = Json { ignoreUnknownKeys = true },
             clock = fakeClock,
         )
         try {
@@ -154,6 +165,8 @@ class PracticeSessionViewModelTest {
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-timed")),
             attemptRepository = fakeRepo,
             bookmarkRepository = FakeBookmarkRepository(),
+            questionRepository = FakePracticeQuestionRepository(),
+            json = Json { ignoreUnknownKeys = true },
             clock = fakeClock,
         )
         try {
@@ -181,6 +194,8 @@ class PracticeSessionViewModelTest {
             savedStateHandle = SavedStateHandle(mapOf("attemptId" to "att-pack-time")),
             attemptRepository = fakeRepo,
             bookmarkRepository = FakeBookmarkRepository(),
+            questionRepository = FakePracticeQuestionRepository(),
+            json = Json { ignoreUnknownKeys = true },
             clock = fakeClock,
         )
         try {
@@ -202,6 +217,29 @@ class PracticeSessionViewModelTest {
             vm.viewModelScope.cancel()
         }
     }
+}
+
+private class FakePracticeQuestionRepository : QuestionRepository {
+    override suspend fun ensureBundledPacksLoaded() = Unit
+    override fun observeActiveQuestionCount(): Flow<Int> = flowOf(0)
+    override fun observeCategoryCounts(): Flow<Map<TestCategory, Int>> = flowOf(emptyMap())
+    override fun observePacks(): Flow<List<PackSummary>> = flowOf(emptyList())
+    override fun observeImportReports(): Flow<List<ImportReportSummary>> = flowOf(emptyList())
+    override suspend fun getEligibleQuestions(category: TestCategory?, subCategories: Set<SubCategory>, packId: String?, onlyReviewed: Boolean): List<StoredQuestion> = emptyList()
+    override suspend fun getEligibleQuestionMetas(category: TestCategory?, subCategories: Set<SubCategory>, packId: String?, onlyReviewed: Boolean): List<QuestionMeta> = emptyList()
+    override suspend fun getQuestionsByIds(ids: List<String>): List<StoredQuestion> = emptyList()
+    override suspend fun setPackActive(packId: String, active: Boolean) = Unit
+    override suspend fun deletePack(packId: String) = Unit
+    override suspend fun markQuestionReportedWrong(questionId: String) = Unit
+    override suspend fun clearQuestionReportedWrong(questionId: String) = Unit
+    override suspend fun getReportedWrongIds(): List<String> = emptyList()
+    override suspend fun reportVariationWrong(resolved: ResolvedQuestion, snapshotJson: String, reason: String) = Unit
+    override suspend fun getReportedVariationFingerprints(): Set<String> = emptySet()
+    override suspend fun getReportedVariations(): List<ReportedVariationRecord> = emptyList()
+    override suspend fun clearReportedVariation(fingerprint: String) = Unit
+    override fun observeUnreviewedAiQuestions(): Flow<List<StoredQuestion>> = flowOf(emptyList())
+    override suspend fun markQuestionReviewed(questionId: String) = Unit
+    override suspend fun getExistingStemSnippets(subCategory: SubCategory, limit: Int): List<String> = emptyList()
 }
 
 private class FakeBookmarkRepository : BookmarkRepository {
@@ -292,9 +330,13 @@ private class FakeAttemptRepository(
     override suspend fun createSiblingQuestionAttempt(
         subCategory: SubCategory,
         profile: ThresholdProfile,
+        conceptId: String,
     ): String = "sibling"
 
-    override suspend fun createWrongRetryAttempt(sourceAttemptId: String): String = "retry-$sourceAttemptId"
+    override suspend fun createWrongRetryAttempt(
+        sourceAttemptId: String,
+        profile: ThresholdProfile,
+    ): String = "retry-$sourceAttemptId"
     override suspend fun countMatchingQuestions(request: PracticeAttemptRequest): Int = itemsFlow.value.size
     override fun observePackAttemptStats(): Flow<Map<String, PackAttemptStats>> = flowOf(emptyMap())
     override suspend fun inspectLiveTestAvailability(

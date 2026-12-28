@@ -45,7 +45,8 @@
     "TOTAL": 37338
   },
   "rejectedHistory": [
-    { "item": "bakuPairs: alpa/alfa, bus/bis, formal/formil", "reason": "Homonim baku / istilah hukum teknis di KBBI; diganti kuesioner/kuisioner, masjid/mesjid, saksama/seksama" }
+    { "item": "bakuPairs: alpa/alfa, bus/bis, formal/formil", "reason": "Homonim baku / istilah hukum teknis di KBBI; diganti kuesioner/kuisioner, masjid/mesjid, saksama/seksama" },
+    { "item": "bakuPairs: intelijen/inteligen", "reason": "Keduanya baku di KBBI (intelijen = nomina dinas rahasia, inteligen = adjektiva cerdas); diganti kuantitas/kwantitas" }
   ],
   "batchesCompleted": [
     { "batch": "R2-STATIC-REWRITE", "accepted": 271, "notes": "12 file paket statis dirapikan mengikuti PANDUAN_SOAL.md; 18/18 submateri lulus checkBank (heuristik + Naive Bayes)" },

@@ -292,6 +292,13 @@ internal fun AiQuestionTabContent(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        if (item.category == id.projectLatihan.skdmaster.domain.model.TestCategory.TKP) {
+                            Text(
+                                text = stringResource(R.string.result_tkp_disclaimer),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
                                 onClick = { onConfirmReviewed(item.id) },

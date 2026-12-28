@@ -188,7 +188,7 @@ internal fun QuestionsBrowserTabContent(
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
-                            text = "${row.category} • $subTitle • Kesulitan ${row.difficulty}/3",
+                            text = "${row.category} • $subTitle • ${stringResource(R.string.bank_difficulty_fmt, row.difficulty)}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

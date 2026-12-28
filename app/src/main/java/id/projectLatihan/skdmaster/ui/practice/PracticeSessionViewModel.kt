@@ -12,8 +12,11 @@ import id.projectLatihan.skdmaster.domain.model.AttemptItemRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptMode
 import id.projectLatihan.skdmaster.domain.model.AttemptRecord
 import id.projectLatihan.skdmaster.domain.model.AttemptStatus
+import id.projectLatihan.skdmaster.domain.model.QuestionKind
+import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.repo.AttemptRepository
 import id.projectLatihan.skdmaster.domain.repo.BookmarkRepository
+import id.projectLatihan.skdmaster.domain.repo.QuestionRepository
 import id.projectLatihan.skdmaster.ui.nav.AppRoute
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -23,6 +26,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
 data class PracticeSessionUiState(
@@ -33,6 +37,7 @@ data class PracticeSessionUiState(
     val pendingOptionId: String? = null,
     val selectedConfidence: AnswerConfidence? = null,
     val bookmarkedQuestionIds: Set<String> = emptySet(),
+    val reportedItemIds: Set<String> = emptySet(),
     val remainingSeconds: Long? = null,
     val isFinishing: Boolean = false,
     val navigateToResultAttemptId: String? = null,
@@ -61,6 +66,8 @@ class PracticeSessionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val attemptRepository: AttemptRepository,
     private val bookmarkRepository: BookmarkRepository,
+    private val questionRepository: QuestionRepository,
+    private val json: Json,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -245,6 +252,22 @@ class PracticeSessionViewModel @Inject constructor(
         val qid = _uiState.value.currentItem?.questionId ?: return
         viewModelScope.launch {
             bookmarkRepository.toggleBookmark(LessonRepositoryImpl.BOOKMARK_TYPE_QUESTION, qid)
+        }
+    }
+
+    fun reportCurrentItemWrong(reason: String) {
+        val item = _uiState.value.currentItem ?: return
+        viewModelScope.launch {
+            val snapshotJson = json.encodeToString(ResolvedQuestion.serializer(), item.resolved)
+            if (item.resolved.kind == QuestionKind.STATIC) {
+                questionRepository.markQuestionReportedWrong(item.questionId)
+                if (reason.isNotBlank()) {
+                    questionRepository.reportVariationWrong(item.resolved, snapshotJson, reason)
+                }
+            } else {
+                questionRepository.reportVariationWrong(item.resolved, snapshotJson, reason)
+            }
+            _uiState.update { it.copy(reportedItemIds = it.reportedItemIds + item.id) }
         }
     }
 

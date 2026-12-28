@@ -176,6 +176,7 @@ class QuestionRepositoryImpl @Inject constructor(
                 subCategory = sub,
                 snapshotJson = row.snapshotJson,
                 reportedAt = row.reportedAt,
+                reason = row.reason,
             )
         }
     }

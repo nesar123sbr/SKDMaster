@@ -54,6 +54,8 @@ import id.projectLatihan.skdmaster.domain.model.AnswerConfidence
 import id.projectLatihan.skdmaster.domain.model.TestCategory
 import id.projectLatihan.skdmaster.ui.components.FiguralPromptView
 import id.projectLatihan.skdmaster.ui.components.FigureFromJsonTile
+import id.projectLatihan.skdmaster.ui.components.ReportWrongReasonDialog
+import id.projectLatihan.skdmaster.ui.components.VerificationBadgeRow
 import id.projectLatihan.skdmaster.ui.theme.LocalSemanticColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,6 +69,17 @@ fun PracticeSessionScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val semantic = LocalSemanticColors.current
     var showPackSubmitDialog by remember { mutableStateOf(false) }
+    var showReportDialog by remember { mutableStateOf(false) }
+
+    if (showReportDialog) {
+        ReportWrongReasonDialog(
+            onSelectReason = { reason ->
+                viewModel.reportCurrentItemWrong(reason)
+                showReportDialog = false
+            },
+            onDismiss = { showReportDialog = false },
+        )
+    }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner, viewModel) {
@@ -437,6 +450,12 @@ fun PracticeSessionScreen(
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Text(text = bannerTitle, style = MaterialTheme.typography.titleMedium)
+                            VerificationBadgeRow(
+                                reviewed = resolved.reviewed,
+                                verificationLevel = resolved.verificationLevel,
+                                sourceNote = resolved.sourceNote,
+                                sourceRef = resolved.sourceRef,
+                            )
                             Text(
                                 text = stringResource(R.string.session_explanation_title),
                                 style = MaterialTheme.typography.labelLarge,
@@ -447,6 +466,23 @@ fun PracticeSessionScreen(
                                     text = stringResource(R.string.result_tkp_disclaimer),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            val isReported = item.id in state.reportedItemIds
+                            TextButton(
+                                onClick = { showReportDialog = true },
+                                enabled = !isReported,
+                            ) {
+                                Text(
+                                    text = if (isReported) {
+                                        if (resolved.kind == id.projectLatihan.skdmaster.domain.model.QuestionKind.STATIC) {
+                                            stringResource(R.string.result_reported_done)
+                                        } else {
+                                            stringResource(R.string.result_reported_variation_done)
+                                        }
+                                    } else {
+                                        stringResource(R.string.result_report_wrong)
+                                    },
                                 )
                             }
                         }

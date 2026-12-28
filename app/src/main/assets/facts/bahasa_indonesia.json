@@ -313,8 +313,8 @@
       "tidakBaku": "insyaf"
     },
     {
-      "baku": "intelijen",
-      "tidakBaku": "inteligen"
+      "baku": "kuantitas",
+      "tidakBaku": "kwantitas"
     },
     {
       "baku": "interogasi",
@@ -468,7 +468,7 @@
         "menubah",
         "meubah"
       ],
-      "reason": "Kata dasar 'ubah' dengan awalan meN- menjadi 'mengubah', bukan 'merubah' (yang berasal dari 'rubah')."
+      "reason": "Kata dasar 'ubah' dengan awalan meN- baku menjadi 'mengubah'. Bentuk 'merubah' tidak baku dalam KBBI, sedangkan 'menggubah' berasal dari kata dasar 'gubah'."
     },
     {
       "base": "pesona",
@@ -713,7 +713,7 @@
     {
       "effective": "Buku pedoman itu sudah saya baca sampai selesai.",
       "ineffective": [
-        "Buku pedoman itu saya sudah baca sampai halaman selesai.",
+        "Buku pedoman itu saya sudah baca sampai rampung.",
         "Buku pedoman itu sudah dibaca oleh saya sampai selesai.",
         "Buku pedoman itu telah saya sudah baca sampai selesai.",
         "Daripada buku pedoman itu sudah saya baca sampai selesai."
@@ -723,10 +723,10 @@
     {
       "effective": "Tim survei mencatat, mengolah, dan menyajikan data.",
       "ineffective": [
-        "Tim survei mencatat, pengolahan, dan menyajikan semua data.",
-        "Tim survei pencatatan, mengolah, dan menyajikan semua data.",
-        "Tim survei mencatat, mengolah, dan penyajian seluruh data.",
-        "Tim survei dicatat, mengolah, dan menyajikan seluruh data."
+        "Tim survei mencatat, pengolahan, dan menyajikan data.",
+        "Tim survei pencatatan, mengolah, dan menyajikan data.",
+        "Tim survei mencatat, mengolah, dan penyajian data.",
+        "Tim survei dicatat, mengolah, dan menyajikan data."
       ],
       "reason": "Kalimat efektif menjaga paralelisme bentuk kata: mencatat, mengolah, dan menyajikan sama-sama verba aktif berimbuhan meN-."
     },
@@ -753,7 +753,7 @@
     {
       "effective": "Kami berterima kasih atas perhatian Bapak hari ini.",
       "ineffective": [
-        "Atas perhatiannya Bapak, kami ucapkan banyak.",
+        "Atas perhatiannya Bapak, kami sampaikan banyak.",
         "Kami ucapkan terima kasih daripada perhatian.",
         "Atas perhatiannya, maka kami berterima kasih.",
         "Kami terima kasih atas perhatiannya Bapak itu."
@@ -816,7 +816,7 @@
         "Daftar nama-nama bantuan diumumkan di desa.",
         "Daftar bantuan sudah telah diumumkan di desa.",
         "Untuk daftar bantuan diumumkan di balai desa.",
-        "Adapun daftar nama-nama bantuan sudah diumum."
+        "Adapun daftar nama-nama bantuan sudah diumumkan."
       ],
       "reason": "Hindari aspek ganda 'sudah telah', penjamakan ganda 'nama-nama' setelah 'daftar', dan preposisi 'untuk' di awal subjek."
     },
