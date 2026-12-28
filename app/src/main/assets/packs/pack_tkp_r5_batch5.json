@@ -1,0 +1,1359 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "skd-2026-tkp-r5-batch5",
+  "title": "TKP R5 Batch 5 (Situasi ASN Modern 2026)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tkp-r5-b5-001",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "tunarungu",
+        "inklusi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-001",
+      "conceptId": "pel-inklusi-prioritas",
+      "sealedForTryOut": false,
+      "stem": "Pemohon disabilitas wicara datang mengurus surat keterangan pindah sementara petugas di loket depan belum memahami bahasa isyarat. Tindakan terbaik Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menuliskan panduan pokok di papan meja supaya warga cepat mengerti.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menulis daftar pertanyaan singkat di kertas agar mudah dibalas.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Meminta rekan meja sebelah turut membantu proses isi formulir.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Memberi nomor pesan teks guna berkonsultasi lanjutan dari rumah.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menganjurkan pemohon datang ulang bersama pendamping yang fasih.",
+          "score": 1
+        }
+      ],
+      "explanation": "Pelayanan inklusif menghadirkan media komunikasi visual langsung plus kartu gambar (5) di atas kertas tulis sesaat (4), meminta rekan membantu (3), mengarahkan pesan teks (2), dan meminta datang ulang (1). Cara cepat: sediakan sarana komunikasi yang langsung dapat dipakai warga.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b5-002",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "chatbot",
+        "layanan_digital"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-002",
+      "conceptId": "pel-layanan-digital",
+      "sealedForTryOut": false,
+      "stem": "Banyak warga mengeluhkan jawaban asisten otomatis di situs instansi kerap berputar tanpa menyelesaikan kendala unggah dokumen. Langkah Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mempertahankan asisten otomatis demi hemat jam kerja petugas.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Mengusulkan penambahan tombol bantu staf kepada tim pengembang.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Merangkum daftar jawaban keliru agar diperbaiki pengembang web.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Menaruh alamat surel aduan menonjol pada halaman beranda portal.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Mengarahkan warga membuka dokumen petunjuk pada menu informasi.",
+          "score": 2
+        }
+      ],
+      "explanation": "Layanan digital manusiawi memetakan masalah sekaligus membuka jalur staf (5) di atas merangkum galat saja (4), menaruh surel (3), mengarahkan PDF (2), dan membiarkan warga terjebak bot (1). Cara cepat: otomasi harus selalu punya jalur bantuan manusia.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b5-003",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "pungli",
+        "biaya_resmi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-003",
+      "conceptId": "pel-integritas-privasi",
+      "sealedForTryOut": true,
+      "stem": "Seorang warga kebingungan karena mendengar kabar tidak resmi adanya biaya tambahan untuk mempercepat penerbitan kartu layanan. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengingatkan warga supaya tak percaya isu luar kantor layanan.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Memproses berkas pengajuan wajar tanpa mengulas isu tarif lain.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Menyampaikan bahwa proses ini gratis merujuk pada papan tarif resmi.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Menerangkan ketentuan tarif nol secara ramah di hadapan warga.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Menulis nomor pengaduan kantor di secarik kertas buat pemohon.",
+          "score": 3
+        }
+      ],
+      "explanation": "Transparansi layanan menegaskan bebas biaya disertai papan aturan baku (5) di atas penjelasan lisan saja (4), memberi kontak aduan (3), komentar singkat (2), dan diam (1). Cara cepat: luruskan isu pungli secara terbuka dengan rujukan resmi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-004",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "jam_sibuk",
+        "antrean"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-004",
+      "conceptId": "pel-antrean-kontinuitas",
+      "sealedForTryOut": true,
+      "stem": "Saat hari terakhir batas pengajuan bantuan usaha mikro, jumlah pemohon melonjak dua kali lipat menjelang sore hari. Tindakan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membantu cek syarat berkas warga ketika menunggu giliran.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Mengingatkan jadwal tutup sore lewat pengeras suara ruangan.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Membatasi jumlah pendaftar tepat sesuai kursi tunggu tersedia.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Mendata berkas tertib ketika meminta bantuan petugas cadangan.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Mengatur urutan penerima memakai nomor kertas di meja depan.",
+          "score": 4
+        }
+      ],
+      "explanation": "Lonjakan akhir tenggat dikelola lewat pendataan tertib plus dukungan petugas cadangan (5) di atas antrean kertas saja (4), cek syarat tunggu (3), pengumuman tutup (2), dan pembatasan kaku (1). Cara cepat: kelola lonjakan dengan sistem rapi dan tambahan tenaga.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-005",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "evaluasi",
+        "survei"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-tkp-r5-b5-005",
+      "conceptId": "pel-komunikasi-keluhan",
+      "sealedForTryOut": true,
+      "stem": "Ulasan daring masyarakat menyoroti bahwa penjelasan petugas loket mengenai kekurangan syarat kerap terdengar terburu-buru dan sulit diikuti. Respons Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memperlambat laju bicara saat menjelaskan berkas pada warga.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Menghimpun ulasan daring sebagai topik rapat evaluasi bulanan.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Menambah rincian kalimat di brosur cetak supaya warga paham.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Mencatat ulasan itu sebagai catatan rutin beban meja pelayanan.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Merancang poin penjelasan ringkas mudah dicerna petugas maupun warga.",
+          "score": 5
+        }
+      ],
+      "explanation": "Perbaikan mutu berkelanjutan membuat lembar periksa bahasa awam plus latihan tim (5) di atas perbaikan diri sendiri (4), menghimpun untuk rapat (3), menambah teks brosur (2), dan memaklumi keluhan (1). Cara cepat: jadikan kritik warga pemicu perbaikan tim secara sistemik.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-006",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "JEJARING_KERJA",
+      "tags": [
+        "berbagi_pengetahuan",
+        "dokumen"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-006",
+      "conceptId": "jk-standar-berbagi",
+      "sealedForTryOut": true,
+      "stem": "Tim Anda berhasil menyusun panduan pemeriksaan data yang memangkas kesalahan hingga separuh, sedangkan bidang lain sering mengalami kendala serupa. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengenalkan metode baru lintas bidang berikut sesi tanya jawab.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mengirim berkas metode kerja ke pimpinan bidang lain via surel.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Memaparkan ringkasan cara kerja singkat saat rapat rutin umum.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menyimpan berkas rapi agar siap dibagi ketika ada yang meminta.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Memakai metode unggul itu khusus guna menaikkan nilai tim inti.",
+          "score": 1
+        }
+      ],
+      "explanation": "Nilai kolaboratif terlihat saat mengenalkan praktik baik lintas bidang lengkap diskusi (5) di atas mengirim berkas saja (4), paparan sekilas (3), menunggu diminta (2), dan menyimpan untuk tim sendiri (1). Cara cepat: tularkan praktik baik agar seluruh instansi maju.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-007",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "JEJARING_KERJA",
+      "tags": [
+        "komunitas",
+        "kolaborasi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-007",
+      "conceptId": "jk-kemitraan-eksternal",
+      "sealedForTryOut": true,
+      "stem": "Sekolah kejuruan sekitar menawarkan siswa magang membantu digitalisasi arsip kantor, tetapi belum ada rincian target kerja sama. Langkah Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyisihkan tawaran dulu hingga tenaga tambahan terasa kurang.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Membuat pertemuan guna mengatur jadwal belajar juga target magang.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menyampaikan rincian tugas dasar untuk ditelaah guru pembina.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Menata meja ruang arsip ketika menanti surat sekolah tiba.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Mencatat urutan arsip prioritas sebagai persiapan awal bidang.",
+          "score": 2
+        }
+      ],
+      "explanation": "Kemitraan efektif dibangun lewat kesepakatan jadwal dan bimbingan bersama (5) di atas mengirim daftar sepihak (4), menunggu surat pasif (3), mencatat internal (2), dan menyisihkan tawaran (1). Cara cepat: sambut tawaran mitra dengan pertemuan menyepakati target.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-008",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "JEJARING_KERJA",
+      "tags": [
+        "lintas_unit",
+        "tenggat"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-008",
+      "conceptId": "jk-koordinasi-jadwal",
+      "sealedForTryOut": false,
+      "stem": "Laporan gabungan triwulan tertahan karena satu bidang belum mengirim tabel anggaran padahal tenggat pelaporan tinggal dua hari lagi. Tindakan Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menulis catatan keterlambatan data pada lembar depan laporan.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Menjadwal ulang batas kirim sampai berkas bidang terkumpul.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Menghubungi staf terkait ramah menawarkan bantu merapikan tabel.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Mengirim pengingat santun lewat surel ke pengelola anggaran.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Merapikan draf bagian lain ketika menantikan tabel dikirim.",
+          "score": 3
+        }
+      ],
+      "explanation": "Sinergi menjelang tenggat menghubungi langsung sambil menawarkan bantuan (5) di atas pengingat surel (4), merapikan bagian lain (3), menulis catatan saja (2), dan menggeser jadwal (1). Cara cepat: bantu percepat hambatan mitra secara santun dan proaktif.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b5-009",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "JEJARING_KERJA",
+      "tags": [
+        "evaluasi",
+        "apresiasi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-009",
+      "conceptId": "jk-kolaborasi-tim",
+      "sealedForTryOut": true,
+      "stem": "Seorang rekan junior bekerja lembur membantu merapikan grafik paparan Anda sehingga presentasi di hadapan kepala dinas berjalan lancar. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengirim ucapan makasih pribadi sesudah acara rapat berakhir.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Mengajak rekan makan siang sebagai bentuk terima kasih akrab.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Mencatat hasil paparan sebagai capaian kolektif satu divisi.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Menyebut jasa rekan di forum terbuka lengkap catatan evaluasi.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Menyampaikan penghargaan tulus di hadapan anggota tim bidang.",
+          "score": 4
+        }
+      ],
+      "explanation": "Pengakuan adil di forum terbuka sekaligus catatan evaluasi (5) di atas apresiasi tim lisan (4), pesan pribadi (3), ajak makan saja (2), dan tidak menyebut peran spesifik (1). Cara cepat: akui kontribusi rekan secara terbuka dan resmi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-010",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "JEJARING_KERJA",
+      "tags": [
+        "perbedaan_pendapat",
+        "rapat"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-tkp-r5-b5-010",
+      "conceptId": "jk-kolaborasi-tim",
+      "sealedForTryOut": true,
+      "stem": "Dua unit mitra berselisih paham mengenai siapa yang bertanggung jawab memelihara alat ukur baru hasil hibah bersama. Peran terbaik Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memetakan rincian biaya rawat supaya beban tiap unit terukur.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Membuka ulang naskah hibah guna dibaca oleh kedua perwakilan.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Mengusulkan bagian umum merawat alat selama masa tahun awal.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Menangguhkan keputusan rapat menanti arahan dari kepala dinas.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Memfasilitasi diskusi guna menyusun jadwal perawatan alat merata.",
+          "score": 5
+        }
+      ],
+      "explanation": "Penyelesaian sengketa pemeliharaan paling produktif memandu obrolan netral (5) di atas pemetaan biaya (4), membaca ulang naskah (3), melempar ke bagian umum (2), dan berhenti pasif (1). Cara cepat: jembatani kedua pihak untuk menyepakati pembagian peran adil.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-011",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "kearifan_lokal",
+        "adat"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-011",
+      "conceptId": "sb-adat-bahasa",
+      "sealedForTryOut": true,
+      "stem": "Program penataan jalur wisata daerah melewati area sumber mata air yang dianggap sakral oleh tetua kampung setempat. Langkah Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Berembuk bersama warga adat merancang rute yang tetap santun.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Memasukkan unsur budaya lokal ke dalam kajian awal proyek.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Mengunjungi mata air didampingi pemuda desa sebagai kajian.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Memasang papan sopan santun di sepanjang jalur tepi mata air.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Membuka jalur sesuai rancangan teknis awal tim perencana.",
+          "score": 1
+        }
+      ],
+      "explanation": "Penghormatan kearifan lokal dilakukan lewat musyawarah merancang rute yang santun (5) di atas catatan kajian saja (4), kunjungan tanpa keputusan (3), papan imbauan (2), dan jalan sesuai rancangan awal (1). Cara cepat: libatkan tokoh masyarakat agar pembangunan selaras budaya.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-012",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "keragaman",
+        "acara_kantor"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-012",
+      "conceptId": "sb-agama-toleransi",
+      "sealedForTryOut": false,
+      "stem": "Acara buka bersama lintas bidang mengundang pegawai dari berbagai keyakinan, namun sebagian rekan khawatir menu atau susunan acara terasa kurang netral. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memakai susunan acara rutin seperti tahun kerja sebelumnya.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Memberi label bahan jelas pada menu netral yang bisa dinikmati.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menambah pilihan sayur nabati supaya lebih banyak rekan makan.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Menegaskan kehadiran bersifat sukarela bagi rekan yang minat.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Meringkas acara menjadi jamuan makan santai bersama di kantor.",
+          "score": 2
+        }
+      ],
+      "explanation": "Acara kebersamaan yang harmonis menjamin label menu dan suasana netral (5) di atas menambah menu nabati saja (4), sifat sukarela (3), ringkas tanpa perhatian inklusi (2), dan pola lama kaku (1). Cara cepat: rancang agenda lintas budaya yang nyaman bagi setiap peserta.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b5-013",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "disabilitas",
+        "tempat_kerja"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-013",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "sealedForTryOut": true,
+      "stem": "Tim merencanakan outing akhir tahun di bukit terjal padahal salah satu anggota memakai kursi roda untuk mobilitas harian. Usulan terbaik Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membagi peran supaya rekan tertentu menjaga posko area bawah.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Melanjutkan lokasi bukit menurut pilihan terbanyak anggota.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Memilih area ramah kursi roda agar tiap anggota bisa berbaur.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Menyiapkan taman datar bawah sebagai titik kumpul acara tim.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Membagikan survei akses lokasi kepada tiap anggota tim kerja.",
+          "score": 3
+        }
+      ],
+      "explanation": "Solidaritas inklusif memilih lokasi yang dapat diakses bersama (5) di atas area bawah terpisah (4), survei tanpa ganti rencana (3), memisah peran (2), dan mengabaikan minoritas (1). Cara cepat: pastikan tak ada rekan tertinggal akibat hambatan akses.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-014",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "gotong_royong",
+        "warga"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-014",
+      "conceptId": "sb-harmoni-lingkungan",
+      "sealedForTryOut": false,
+      "stem": "Saluran air di depan asrama dinas tersumbat saat musim hujan sehingga genangan meluap ke jalan yang biasa dilewati anak sekolah. Tindakan Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengirim foto genangan kepada petugas dinas kebersihan daerah.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Menanyakan jadwal pengerukan saluran ke pengurus lingkungan.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Mencatat lokasi genangan untuk usulan program perbaikan depan.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Mengajak bersih saluran bareng warga plus jadwal keruk rutin.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Mengangkat sampah penyumbat pintu air supaya aliran cepat surut.",
+          "score": 4
+        }
+      ],
+      "explanation": "Gotong royong preventif membersihkan bersama sekaligus jadwal rutin (5) di atas membersihkan sendiri (4), kirim foto (3), menanyakan jadwal (2), dan menunda catatan (1). Cara cepat: turun tangan bareng warga + pastikan perawatan rutin.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b5-015",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "stereotip",
+        "komunikasi"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-tkp-r5-b5-015",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "sealedForTryOut": true,
+      "stem": "Warga pendatang baru mengeluh kesulitan memahami pengumuman iuran lingkungan karena istilah lokal dipakai tanpa penjelasan singkat. Respons Anda sebagai tetangga adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Merangkum jadwal iuran memakai bahasa Indonesia mudah dibaca.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Mengenalkan tetangga dekat supaya mudah bertanya kabar warga.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Menyarankan warga rajin hadir dalam pertemuan bulanan blok.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Memakai istilah daerah guna menjaga ciri khas permukiman.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Menjelaskan arti istilah ramah ketika usul pesan dwibahasa.",
+          "score": 5
+        }
+      ],
+      "explanation": "Merangkul pendatang dilakukan dengan menjelaskan ramah plus usul dwibahasa (5) di atas ringkasan pribadi (4), mengenalkan tetangga (3), menyuruh rajin rapat (2), dan mempertahankan hambatan bahasa (1). Cara cepat: bantu paham hari ini lalu buat komunikasi lebih inklusif.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-016",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "ai",
+        "pdp"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-016",
+      "conceptId": "tik-ai-privasi",
+      "sealedForTryOut": true,
+      "stem": "Rekan menyerahkan draf kajian kebijakan yang disusun memakai alat bantu kecerdasan buatan tanpa memeriksa keakuratan rujukan pasalnya. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengecek ulang pasal asli ketika membagi tips pakai AI aman.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Memastikan daftar kutipan hukum sesuai dokumen peraturan asli.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menulis tanda tanya di samping pasal yang dirasa belum jelas.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Merapikan susunan bahasa draf sebelum diajukan ke penelaah.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menerima berkas kajian utuh sebab tata bahasanya sangat rapi.",
+          "score": 1
+        }
+      ],
+      "explanation": "Etika AI mewajibkan verifikasi penuh sumber hukum asli plus tips aman (5) di atas cek kutipan saja (4), catatan pinggir (3), merapikan bahasa tanpa cek fakta (2), dan percaya mentah hasil AI (1). Cara cepat: AI membantu draf, manusia wajib memverifikasi fakta dan rujukan.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-017",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "kata_sandi",
+        "akun_bersama"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-017",
+      "conceptId": "tik-keamanan-siber",
+      "sealedForTryOut": true,
+      "stem": "Ruang pelayanan memakai satu akun surel dinas bersama yang kata sandinya sama sejak tiga tahun lalu meski beberapa staf sudah mutasi. Langkah Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memakai sandi lama biar tidak merepotkan pengaturan ponsel.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Mengubah sandi berkala berikut pemisahan akses sesuai peran.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Membahas penggantian kata sandi baru agar staf mutasi keluar.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Memeriksa daftar pegawai aktif pemegang akses surel layanan.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Mengingatkan pegawai baru menjaga sandi yang sedang dipakai.",
+          "score": 2
+        }
+      ],
+      "explanation": "Keamanan akun mencegah akses mantan pegawai lewat rotasi sandi plus kontrol peran (5) di atas ganti sandi saja (4), daftar cek (3), pengingat lisan (2), dan membiarkan sandi usang (1). Cara cepat: cabut akses staf mutasi dengan rotasi sandi dan pemisahan peran.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-018",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "arsip_digital",
+        "penamaan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-018",
+      "conceptId": "tik-data-efisiensi",
+      "sealedForTryOut": true,
+      "stem": "Dokumen hasil rapat sering tercecer di komputer masing-masing pegawai sehingga sulit dicari kembali saat pemeriksaan audit tahunan. Usulan Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyalin cadangan folder kerja ke cakram luar tiap akhir bulan.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Mempertahankan simpan lokal dilengkapi pengingat label rapi.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Menyusun folder arsip bersama dilengkapi format nama berurut.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Menyiapkan satu folder bersama guna menyimpan berkas terbaru.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Membuat jadwal pengiriman berkas mingguan ke meja sekretaris.",
+          "score": 3
+        }
+      ],
+      "explanation": "Tata kelola arsip digital efektif memakai folder bersama plus format nama berurut (5) di atas folder tanpa format nama (4), kumpul ke sekretaris (3), cakram bulanan (2), dan arsip lokal (1). Cara cepat: satu tempat terpusat + standar penamaan konsisten.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-019",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "tanda_tangan_elektronik",
+        "digital"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-019",
+      "conceptId": "tik-adopsi-aplikasi",
+      "sealedForTryOut": true,
+      "stem": "Sebagian staf enggan memakai tanda tangan elektronik karena khawatir dokumen digital kurang kuat secara hukum dibanding cap basah. Respons Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memakai tanda digital rutin pada surat dinas yang dikerjakan.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Menyediakan cap basah sementara bagi surat jenis tertentu saja.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Memahami keraguan staf sampai surat perintah wajib diterbitkan.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Mengulas dasar hukum tanda digital ketika mendampingi praktik.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Mengirim info rujukan penerbit sertifikat ke grup bidang kerja.",
+          "score": 4
+        }
+      ],
+      "explanation": "Transformasi digital sukses lewat edukasi dasar hukum sekaligus pendampingan praktik (5) di atas mengirim info (4), memakai sendiri (3), mempertahankan cap basah (2), dan menunggu pasif (1). Cara cepat: jawab kekhawatiran dengan regulasi resmi dan praktik langsung.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-020",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "privasi",
+        "aplikasi_pihak_ketiga"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-tkp-r5-b5-020",
+      "conceptId": "tik-keamanan-siber",
+      "sealedForTryOut": true,
+      "stem": "Rekan menyarankan menyimpan jadwal piket berisi nomor telepon rumah pegawai di aplikasi papan publik gratisan tanpa kata sandi agar mudah dibuka dari ponsel. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengatur akses tautan jadwal khusus bagi akun kantor terdata.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Menghapus nomor telepon rumah sebelum lembar jadwal dibagikan.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Memakai papan publik sementara ketika berpesan jaga tautannya.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Mengikuti usulan rekan agar akses jadwal mudah lewat ponsel.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Menjelaskan risiko bocor data sebelum beralih ke portal berlogin.",
+          "score": 5
+        }
+      ],
+      "explanation": "Perlindungan privasi menghindari platform publik tanpa autentikasi dan beralih ke portal berlogin (5) di atas tautan privat (4), hapus nomor telepon (3), pesan jaga tautan (2), dan tetap terbuka (1). Cara cepat: jangan taruh data pegawai di platform publik tanpa proteksi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-021",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "gratifikasi",
+        "bingkisan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-021",
+      "conceptId": "pro-netral-integritas",
+      "sealedForTryOut": true,
+      "stem": "Panitia acara menerima parsel kue mahal dari penyedia jasa katering seusai kontrak selesai dibayar penuh tanpa cacat. Sikap profesional Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengembalikan parsel sopan berikut ulasan etika kerja panitia.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mengirim balik bingkisan utuh dilengkapi catatan tanda terima.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menanyakan status parsel ke unit pengawas internal terlebih dulu.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Meletakkan bingkisan utuh di ruang tamu tanpa disentuh panitia.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Membagikan kue merata ke tim sebab transaksi sudah selesai.",
+          "score": 1
+        }
+      ],
+      "explanation": "Penolakan gratifikasi berlaku meski kontrak telah selesai (5) di atas pengembalian tanpa edukasi (4), bertanya dulu (3), meletakkan di ruang tamu (2), dan membagi ke staf (1). Cara cepat: pemberian terkait kontrak dinas tetap berisiko gratifikasi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-022",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "fokus",
+        "kualitas"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-022",
+      "conceptId": "pro-waktu-prioritas",
+      "sealedForTryOut": true,
+      "stem": "Saat Anda sedang memverifikasi hitungan anggaran kritis, rekan meja mengajak membahas rencana liburan akhir bulan yang cukup panjang. Respons Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengikuti diskusi liburan penuh sebelum kembali cek angka.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Menggeser obrolan liburan ke jam istirahat agar fokus terjaga.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Meminta waktu hening singkat sampai pemeriksaan tabel berakhir.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Menjawab santai singkat di sela menatap baris angka anggaran.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Menjeda layar hitung sejenak supaya obrolan cepat rampung.",
+          "score": 2
+        }
+      ],
+      "explanation": "Disiplin fokus menggeser obrolan santai ke waktu istirahat (5) di atas meminta jeda tanpa menawarkan waktu (4), multitasking kurang teliti (3), menjeda kerja penting (2), dan larut obrolan (1). Cara cepat: jaga akurasi kerja kritis dari gangguan non-dinas.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-023",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "arsip",
+        "tanggung_jawab"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-023",
+      "conceptId": "pro-akuntabel-mutu",
+      "sealedForTryOut": true,
+      "stem": "Anda menyadari satu lampiran pendukung hilang dari bundel laporan yang akan ditandatangani pimpinan sepuluh menit lagi. Langkah Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyisipkan versi ringkasan surel sementara guna pelengkap map.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Mengajukan bundel apa adanya agar jadwal paraf tak terhambat.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Menjelaskan kondisi jujur ketika cepat mencari berkas aslinya.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Meminta jeda tanda tangan sebentar hingga lampiran tercetak.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Menempel catatan berkas kurang di bagian sampul depan bundel.",
+          "score": 3
+        }
+      ],
+      "explanation": "Kejujuran sebelum tanda tangan disertai pencarian cepat (5) di atas minta tunggu tanpa rincian transparan (4), tempel catatan tanpa lampiran (3), versi ringkas tidak lengkap (2), dan mengajukan berkas bolong (1). Cara cepat: cegah tanda tangan dokumen cacat dengan kejujuran dan aksi cepat.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-024",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "umpan_balik",
+        "peningkatan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-024",
+      "conceptId": "pro-adaptif-kompeten",
+      "sealedForTryOut": false,
+      "stem": "Hasil survei internal menunjukkan kemampuan Anda menyusun infografis data dinilai masih perlu diperbaiki agar mudah dipahami pejabat. Tanggapan Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mencatat kritik survei ke dalam target pengembangan tahunan.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Membagi tugas grafik secara bertahap ke staf baru di bidang.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Memakai tabel angka mentah lagi karena dianggap lebih lengkap.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Mengikuti kelas visual data singkat sebelum mempraktikkan polanya.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Mempelajari contoh laporan rapi milik rekan guna bahan revisi.",
+          "score": 4
+        }
+      ],
+      "explanation": "Pengembangan kompetensi nyata mengikuti kelas singkat plus langsung praktik (5) di atas belajar contoh (4), mencatat target (3), melempar tugas (2), dan mundur ke tabel mentah (1). Cara cepat: ubah kritik menjadi peningkatan keterampilan nyata.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b5-025",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "media_sosial",
+        "kode_etik"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-tkp-r5-b5-025",
+      "conceptId": "pro-netral-integritas",
+      "sealedForTryOut": true,
+      "stem": "Di kolom komentar berita lokal, seorang warganet melontarkan sindiran kasar terhadap kinerja instansi Anda padahal Anda tahu data faktualnya berbeda. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menuliskan tanggapan tenang memakai akun resmi atas izin unit.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Menyiapkan tautan rilis publik bila ditanya pimpinan pagi esok.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Melewati komentar lewat sebab tidak menyebut nama pribadi.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Membalas argumen terbuka lewat akun pribadi guna meluruskan.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Meneruskan fakta valid ke tim humas agar dijawab terstruktur.",
+          "score": 5
+        }
+      ],
+      "explanation": "Komunikasi publik ASN dikelola resmi lewat tim humas berbasis data (5) di atas menjawab resmi terizin (4), menyiapkan bahan pasif (3), membiarkan (2), dan berdebat pakai akun pribadi (1). Cara cepat: serahkan klarifikasi publik pada jalur humas resmi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-026",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "hoaks",
+        "ujaran_kebencian"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-026",
+      "conceptId": "rad-digital-disinformasi",
+      "sealedForTryOut": true,
+      "stem": "Akun anonim menyebar infografis palsu yang mengaitkan simbol keagamaan tertentu dengan kejahatan di wilayah lain disertai ajakan boikot. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengadukan unggahan itu memakai salinan layar ke admin situs.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Memeriksa kebenaran isu pada situs kredibel guna menenangkan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Memutus rantai sebar dengan tak menekan tombol bagikan ulang.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menelusuri asal gambar sendiri tanpa memberi respons balik.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Membalas komentar kecaman pedas supaya pengirim jadi kapok.",
+          "score": 1
+        }
+      ],
+      "explanation": "Penanganan konten adu domba menggabungkan laporan bukti ke layanan aduan plus pesan penyejuk (5) di atas edukasi kerabat (4), berhenti sebar (3), cek pribadi (2), dan debat pedas (1). Cara cepat: adukan ke kanal resmi dan sebarkan narasi penyejuk.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-027",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "nkri",
+        "dialog"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-027",
+      "conceptId": "rad-konsensus-simbol",
+      "sealedForTryOut": true,
+      "stem": "Dalam diskusi kampus alumni, seseorang menyebar gagasan bahwa perbedaan adat daerah justru menjadi penghambat kemajuan sehingga perlu dihapus. Tanggapan Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menerima gagasan itu sebagai pendapat bebas peserta forum.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Mencontohkan kisah sinergi lokal di hadapan peserta forum.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menjelaskan pandangan tandingan tentang kekayaan budaya kita.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Membagikan artikel sejarah persatuan di obrolan seusai acara.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Mengalihkan obrolan diskusi menuju bahasan karier yang netral.",
+          "score": 2
+        }
+      ],
+      "explanation": "Menjaga konsensus dilakukan lewat argumen sejuk dan contoh nyata Bhinneka Tunggal Ika (5) di atas bantahan santun (4), membagikan artikel (3), mengalihkan topik (2), dan melewati tenang (1). Cara cepat: luruskan pandangan anti-keberagaman secara rasional dan hangat.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-028",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "pelayanan_setara",
+        "moderasi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-028",
+      "conceptId": "rad-moderasi-inklusi",
+      "sealedForTryOut": true,
+      "stem": "Seorang warga berpakaian adat tradisional berbeda datang mengurus akta kelahiran sementara pegawai lain tampak berbisik menilai tampilannya. Tindakan Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memanggil urutan nomor warga wajar tanpa menambahkan ucapan.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Melanjutkan urusan meja kita tanpa ikut campur urusan rekan.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Melayani warga penuh empati ketika mengingatkan sikap rekan.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Menyelesaikan berkas warga cepat dengan senyum penuh ramah.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Mempersilakan warga duduk di kursi depan agar lebih nyaman.",
+          "score": 3
+        }
+      ],
+      "explanation": "Inklusi layanan memberi perlakuan setara sekaligus mengingatkan etika rekan (5) di atas layanan ramah saja (4), tempat duduk nyaman (3), netral datar (2), dan abai pada sikap rekan (1). Cara cepat: layani setara dan jaga budaya saling menghormati di kantor.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b5-029",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "deteksi_dini",
+        "etika"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-tkp-r5-b5-029",
+      "conceptId": "rad-deteksi-pencegahan",
+      "sealedForTryOut": false,
+      "stem": "Di papan pengumuman musala lingkungan kerja muncul tempelan poster ajakan menghadiri kajian tertutup yang dikenal kerap merendahkan konstitusi. Tindakan Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memotret tempelan untuk disimpan sebagai pengingat bila ulang.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Mencabut poster diam-diam ke tempat sampah area belakang.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Melewati tempelan terpajang sebab papan itu bersifat umum.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Menyimpan foto poster sebelum mengabari pengurus keamanan.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Menanyakan izin tempel tiap poster bersama pengurus musala.",
+          "score": 4
+        }
+      ],
+      "explanation": "Deteksi dini materi anti-konsensus mendokumentasikan bukti dan mengabari pengelola gedung (5) di atas cek izin pengurus saja (4), simpan pribadi (3), buang tanpa bukti (2), dan membiarkan (1). Cara cepat: dokumentasikan bukti lalu serahkan lewat jalur resmi.",
+      "reviewed": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b5-030",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "pemuda",
+        "pencegahan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-tkp-r5-b5-030",
+      "conceptId": "rad-moderasi-inklusi",
+      "sealedForTryOut": true,
+      "stem": "Komunitas lingkungan mengajak instansi membina festival olahraga pemuda antarkelurahan untuk meredam gesekan sosial yang sempat terjadi. Sikap Anda adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengajukan rancangan lomba tersebut agar dibahas bidangnya.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Memberi daftar syarat lapangan agar panitia mudah mengurus.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Mengusulkan hadir saat waktu kosong pegawai di akhir pekan.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Menyerahkan penuh acara kepada warga guna menekan konflik.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Menyokong pengurusan sarana olahraga guna mengikat kekompakan.",
+          "score": 5
+        }
+      ],
+      "explanation": "Pencegahan konflik sosial efektif lewat dukungan fasilitasi plus pesan persatuan (5) di atas meneruskan proposal (4), memberi syarat saja (3), hadir jika luang (2), dan melepas tangan (1). Cara cepat: dukung kegiatan pemersatu pemuda melalui jalur resmi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    }
+  ]
+}

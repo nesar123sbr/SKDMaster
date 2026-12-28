@@ -77,6 +77,10 @@ class Tahap4BankAndLiveTestDiversityTest {
                         reviewed = q.reviewed,
                         active = true,
                         reportedWrong = false,
+                        familyId = q.familyId,
+                        conceptId = q.conceptId,
+                        sealedForTryOut = q.sealedForTryOut,
+                        verificationLevel = q.verificationLevel,
                     ),
                 )
             }
@@ -171,6 +175,7 @@ class Tahap4BankAndLiveTestDiversityTest {
 
         val deckSeenStaticIds = mutableSetOf<String>()
         val permanentlyExposed = mutableSetOf<String>()
+        val permanentlyExposedFamilies = mutableSetOf<String>()
         val seenVariations = mutableMapOf<String, SeenVariationInfo>()
         val testIdentitySets = mutableListOf<Set<String>>()
         val staticIdSets = mutableListOf<Set<String>>()
@@ -190,6 +195,7 @@ class Tahap4BankAndLiveTestDiversityTest {
                 seenVariations = seenVariations.toMap(),
                 currentSessionSeq = runIdx,
                 permanentlyExposedKeys = permanentlyExposed.toSet(),
+                permanentlyExposedFamilyIds = permanentlyExposedFamilies.toSet(),
                 resolve = { q, seed -> resolver.resolve(q, seed, ResolveContext(isLiveTest = true)) },
             )
             assertTrue("Run #$runIdx expected full Live Test Ready, got $result", result is LiveTestCompositionResult.Ready)
@@ -208,6 +214,9 @@ class Tahap4BankAndLiveTestDiversityTest {
                     statics.add(item.questionId)
                     deckSeenStaticIds.add(item.questionId)
                     permanentlyExposed.add("STATIC:${item.questionId}")
+                    if (item.resolved.familyId.isNotBlank()) {
+                        permanentlyExposedFamilies.add(item.resolved.familyId)
+                    }
                 } else {
                     val fp = item.resolved.variationFingerprint()
                     ids.add("VAR:$fp")

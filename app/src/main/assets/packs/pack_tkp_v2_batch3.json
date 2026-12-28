@@ -135,10 +135,10 @@
       ],
       "explanation": "Data sensitif tidak boleh dikirim lewat Wi-Fi publik terbuka: (5) memakai data seluler pribadi melalui VPN kantor > (4) memakai data seluler tanpa VPN sudah jauh lebih aman dari Wi-Fi publik > (3) menunda pengiriman aman namun kurang responsif bila mendesak > (2) memakai Wi-Fi terbuka walau logout tetap rentan penyadapan > (1) mengirim langsung lewat Wi-Fi publik sangat berisiko. Cara cepat: hindari Wi-Fi publik; gunakan jaringan pribadi + VPN.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-tik-03",
       "conceptId": "tik-keamanan-siber",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-tik-04",
@@ -183,7 +183,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-tik-04",
       "conceptId": "tik-data-efisiensi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-tik-05",
@@ -228,7 +228,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-tik-05",
       "conceptId": "tik-keamanan-siber",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-tik-06",
@@ -273,7 +273,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-tik-06",
       "conceptId": "tik-ai-privasi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-tik-07",
@@ -765,10 +765,10 @@
       ],
       "explanation": "Netralitas ASN berlaku di dalam maupun luar jam kantor: (5) mengalihkan sesi foto demi menjaga netralitas tanpa memihak > (4) melewati sesi foto sudah baik namun mengalihkan lebih elegan > (3) hadir tanpa atribut belum menjamin aman jika ikut foto kampanye > (2) foto tanpa seragam tetap melanggar asas netralitas > (1) mengira netralitas hanya jam kantor keliru besar. Cara cepat: jaga netralitas penuh dari aktivitas/atribut kampanye.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pro-01",
       "conceptId": "pro-netral-integritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pro-02",
@@ -810,10 +810,10 @@
       ],
       "explanation": "Syarat administratif wajib dipatuhi meski ada tekanan percepatan: (5) memaparkan rincian syarat kurang beserta alternatif resmi yang sah > (4) mengirim catatan tertulis sesuai pedoman jelas namun tanpa opsi solusi > (3) meminta arahan tertulis masih membuka celah kompromi > (2) menyetujui sementara melanggar prosedur > (1) langsung meloloskan melanggar akuntabilitas. Cara cepat: tolak pintas ilegal secara profesional dan tawarkan jalur sah.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pro-02",
       "conceptId": "pro-akuntabel-mutu",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pro-03",
@@ -945,10 +945,10 @@
       ],
       "explanation": "Kerahasiaan pengadaan mutlak dijaga dari siapa pun: (5) menyimpan rapat data rahasia dan meminta teman menunggu rilis resmi > (4) menjelaskan sifat rahasia sampai rilis tepat namun kurang tegas menolak > (3) mengalihkan topik kurang jelas batas etiknya > (2) membocorkan kisaran tetap melanggar kerahasiaan > (1) mengirim perkiraan jelas pelanggaran berat. Cara cepat: jaga kerahasiaan penuh dan arahkan ke rilis resmi.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pro-05",
       "conceptId": "pro-netral-integritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pro-06",
@@ -1080,10 +1080,10 @@
       ],
       "explanation": "Perubahan regulasi disiapkan sebelum tanggal berlaku: (5) membaca tuntas bersama rekan untuk persiapan penerapan > (4) menelaah mandiri dan mencatat poin kunci baik tapi kurang selaras tim > (3) menyerahkan pemetaan ke bagian hukum kurang proaktif > (2) membaca saat mulai berlaku terlambat > (1) memakai cara lama sampai ada temuan melanggar aturan. Cara cepat: kuasai aturan baru sejak dini bersama tim.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pro-08",
       "conceptId": "pro-adaptif-kompeten",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     }
   ]
 }

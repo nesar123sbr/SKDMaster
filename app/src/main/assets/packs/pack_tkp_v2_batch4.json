@@ -48,7 +48,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-pro-09",
       "conceptId": "pro-waktu-prioritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pro-10",
@@ -93,7 +93,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-pro-10",
       "conceptId": "pro-waktu-prioritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pro-11",
@@ -138,7 +138,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-pro-11",
       "conceptId": "pro-netral-integritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pro-12",
@@ -450,10 +450,10 @@
       ],
       "explanation": "Wacana anti-Pancasila di lingkungan kerja diluruskan secara rasional: (5) membuka diskusi seputar dasar negara sebagai pengikat keragaman > (4) menyampaikan pandangan rasional sudah tepat > (3) mengingatkan sumpah setia ASN baik namun kurang dialogis > (2) mengalihkan topik bersifat menghindar > (1) mengangguk seolah menyetujui sangat keliru. Cara cepat: tanggapi tenang dengan argumen nilai Pancasila.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-02",
       "conceptId": "rad-konsensus-simbol",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-03",
@@ -495,10 +495,10 @@
       ],
       "explanation": "Donasi tanpa lembaga jelas bernarasi hasutan harus diwaspadai: (5) mengarahkan donasi ke lembaga tepercaya dan mewaspadai pesan hasutan > (4) memeriksa legalitas penggalang dana tepat untuk mencegah penipuan > (3) memilih kanal terpercaya baik tapi tidak mengingatkan soal hasutan > (2) tetap mengirim dana kecil berisiko mendanai kelompok terlarang > (1) ikut menyebar rekening memperluas risiko. Cara cepat: pastikan legalitas lembaga dan waspadai narasi kebencian.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-03",
       "conceptId": "rad-digital-disinformasi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-04",
@@ -630,10 +630,10 @@
       ],
       "explanation": "Pemilihan narasumber rohani harus menjaga moderasi dan persatuan: (5) memilih pemateri penyejuk dan menjelaskan kriteria secara sopan > (4) menelaah rekam jejak bersama atasan sangat hati-hati > (3) membatasi tema saja masih berisiko penyimpangan > (2) menyetujui dengan janji kurang aman > (1) mengundang demi senioritas membahayakan kerukunan. Cara cepat: seleksi narasumber berwawasan damai sejak awal.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-06",
       "conceptId": "rad-moderasi-inklusi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-07",
@@ -675,10 +675,10 @@
       ],
       "explanation": "Hoaks kerusuhan diredam lewat verifikasi resmi: (5) memeriksa rilis aparat dan membagikan kabar penenang secara luas > (4) mengecek media kredibel dan mengimbau keluarga baik tapi kurang luas > (3) menahan komentar mencegah sebaran namun belum meluruskan > (2) mengirim foto ke grup alumni memperluas kepanikan > (1) membuat status kabar belum pasti memperburuk situasi. Cara cepat: cek rilis resmi dan bagikan informasi penenang.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-07",
       "conceptId": "rad-digital-disinformasi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-08",
@@ -720,10 +720,10 @@
       ],
       "explanation": "Ajakan anarkis merusak pemilu ditolak tegas dengan edukasi demokrasi: (5) menghentikan ajakan anarkis dan menjelaskan jalur aspirasi legal > (4) menegaskan beda pendapat lumrah namun merusak melanggar > (3) menjelaskan saluran pengawasan resmi baik namun kurang tegas menghentikan > (2) mengakhiri obrolan menghindar > (1) memaklumi rencana merusak berbahaya. Cara cepat: cegah kekerasan dan arahkan ke saluran hukum.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-08",
       "conceptId": "rad-konsensus-simbol",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-09",
@@ -765,10 +765,10 @@
       ],
       "explanation": "Hak beribadah yang berizin sah wajib dihormati: (5) mendorong musyawarah berdasar izin sah dan hak ibadah warga > (4) menyuarakan dukungan kepatuhan izin dan kerukunan sangat baik > (3) meminta RT mengundang tokoh lintas iman konstruktif > (2) absen rapat demi netral pasif > (1) meneken penolakan melanggar konstitusi. Cara cepat: tegakkan aturan izin sah lewat musyawarah damai.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-09",
       "conceptId": "rad-moderasi-inklusi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-10",
@@ -855,10 +855,10 @@
       ],
       "explanation": "Materi anti-negara di fasilitas publik diamankan sesuai prosedur: (5) menarik dan mencatat buku untuk diserahkan ke pimpinan > (4) menyisihkan dan memeriksa donasi lain sangat teliti > (3) menanyai petugas piket belum mengamankan buku > (2) menggeser ke rak bawah tetap membiarkan beredar > (1) membiarkan di rak salah memaknai kebebasan baca. Cara cepat: tarik, catat, dan laporkan ke pimpinan.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-11",
       "conceptId": "rad-konsensus-simbol",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-12",
@@ -903,7 +903,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-rad-12",
       "conceptId": "rad-deteksi-pencegahan",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-13",
@@ -993,7 +993,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-rad-14",
       "conceptId": "rad-digital-disinformasi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-rad-15",
@@ -1083,7 +1083,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-rad-16",
       "conceptId": "rad-digital-disinformasi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     }
   ]
 }

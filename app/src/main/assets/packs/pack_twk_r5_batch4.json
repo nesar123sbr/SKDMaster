@@ -1,0 +1,1398 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "skd-2026-twk-r5-batch4",
+  "title": "TWK R5 Batch 4 (Kasus & Sumber Resmi 2026)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "twk-r5-b4-001",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "sastra_daerah",
+        "pelestarian"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-001",
+      "conceptId": "nas-budaya-bahasa",
+      "sealedForTryOut": false,
+      "stem": "Perpustakaan kabupaten menerjemahkan cerita rakyat lokal ke bahasa Indonesia untuk dibaca siswa lintas pulau dengan mencantumkan penulis aslinya. Langkah ini mencerminkan...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pemasyarakatan cerita rakyat lokal guna mengikat persaudaraan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pelestarian naskah daerah tanpa mencatat tradisi lokalnya.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Penjualan buku cerita bangsa demi pendapatan daerah semata.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pengalihan wewenang literasi daerah kepada penerbit besar.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pembatasan bahan bacaan luar bagi siswa tingkat menengah.",
+          "score": 0
+        }
+      ],
+      "explanation": "Menerjemahkan sastra lokal dengan atribusi resmi memperluas apresiasi budaya lintas pulau. Penyeragaman menghilangkan keunikan, komersialisasi berorientasi laba, pengalihan wewenang menggeser peran daerah, dan pembatasan bacaan asing menutup wawasan global. Cara cepat: utamakan opsi yang menjaga akar lokal sekaligus memperkuat persatuan nasional.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-002",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "umkm",
+        "pengadaan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-002",
+      "conceptId": "nas-ekonomi-lokal",
+      "sealedForTryOut": false,
+      "stem": "Dinas pendidikan memprioritaskan meja kayu produksi perajin kabupaten yang lolos uji mutu ketahanan dibandingkan produk impor berharga serupa. Kebijakan itu menguatkan...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pemutusan hubungan dagang dengan negara mitra kawasan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Dukungan bagi perajin lokal agar perputaran ekonomi menguat.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Pemberdayaan produsen tanpa menguji mutu barang daerah.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Monopoli pasokan perabot kantor bagi satu koperasi besar.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pengurangan ruang saing industri daerah di lingkup bebas.",
+          "score": 0
+        }
+      ],
+      "explanation": "Memilih produk dalam negeri yang lolos uji mutu menghidupkan ekonomi lokal secara akuntabel. Pemutusan dagang bersifat tertutup, pelonggaran mutu menurunkan kualitas layanan, monopoli merusak persaingan sehat, dan pengurangan ruang saing melemahkan inovasi. Cara cepat: pilih kemandirian ekonomi terbuka yang tetap berbasis standar mutu.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-003",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "maritim",
+        "wawasan_nusantara"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-003",
+      "conceptId": "nas-wilayah-gotong",
+      "sealedForTryOut": false,
+      "stem": "Pemerintah menambah rute kapal perintis antarpulau kecil agar harga bahan pangan warga kepulauan setara dengan daerah daratan utama. Prinsip yang diwujudkan adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Konektivitas laut utama di pelabuhan besar bagi daerah.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Otonomi tertutup tiap gugus pulau tanpa arus lintas laut.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Keterhubungan laut antarpulau agar distribusi pangan merata.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Pengalihan subsidi pangan daerah menjadi belanja pariwisata.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pembedaan tarif distribusi warga pulau terhadap area kota.",
+          "score": 0
+        }
+      ],
+      "explanation": "Konektivitas laut perintis menyatukan ekonomi kepulauan sesuai Wawasan Nusantara. Pemusatan logistik memperlebar ketimpangan, otonomi tertutup memutus integrasi, pengalihan subsidi mengorbankan kebutuhan pokok, dan pembedaan tarif tidak adil. Cara cepat: laut adalah pemersatu wilayah kepulauan dalam bingkai keadilan.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-004",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "diplomasi",
+        "sportivitas"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b4-004",
+      "conceptId": "nas-terbuka-anti-sempit",
+      "sealedForTryOut": false,
+      "stem": "Saat tim sains pelajar Indonesia kalah tipis di olimpiade internasional, warganet diajak tetap memberi apresiasi kepada pemenang negara lain. Sikap tersebut menunjukkan...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rasa bangga sempit yang merendahkan capaian bangsa lain.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Semangat daerah yang membatasi peran pelajar pada dunia.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Prasangka etnis yang meremehkan kemampuan tim asal sendiri.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Cinta tanah air yang wajar seraya menghargai negara lain.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Dorongan memboikot ajang ilmiah tingkat regional bersama.",
+          "score": 0
+        }
+      ],
+      "explanation": "Mengapresiasi prestasi lawan sambil mendukung tim sendiri mencerminkan nasionalisme terbuka dan sportif. Chauvinisme merendahkan bangsa lain, isolasionisme memutus pergaulan dunia, prasangka etnis memecah belah, dan boikot tidak konstruktif. Cara cepat: bedakan cinta tanah air yang sehat dari sikap merendahkan bangsa lain.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-005",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "lambang_negara",
+        "uu_24_2009"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-005",
+      "conceptId": "nas-sejarah-simbol",
+      "sealedForTryOut": true,
+      "stem": "Dalam desain publikasi resmi instansi, seorang desainer menampilkan gambar Garuda Pancasila menghadap lurus ke kiri agar seimbang dengan logo acara. Penilaian paling tepat sesuai UU 24/2009 adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tepat selama ukuran perisai jantung masih tampak proporsional.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Wajar sepanjang semboyan pada pita tercetak dengan huruf jelas.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Sah apabila mendapat izin lisan dari kepala seksi publikasi.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Dibenarkan cuma untuk media daring berukuran layar kecil.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Keliru sebab posisi kepala Garuda menoleh lurus ke arah kanan.",
+          "score": 5
+        }
+      ],
+      "explanation": "Menurut UU 24/2009 Pasal 46, kepala Garuda Pancasila menoleh lurus ke sebelah kanan. Variasi arah demi estetika, ukuran perisai, izin lisan, maupun format layar tidak dibenarkan. Cara cepat: cek detail baku lambang negara pada UU 24/2009 Pasal 46–48.",
+      "reviewed": false,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 46",
+      "sourceQuote": "Lambang Negara Kesatuan Republik Indonesia berbentuk Garuda Pancasila yang kepalanya menoleh lurus ke sebelah kanan, perisai berupa jantung yang digantung dengan rantai pada leher Garuda, dan semboyan Bhinneka Tunggal Ika ditulis di atas pita yang dicengkeram oleh Garuda.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-006",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "asn",
+        "pemersatu"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b4-006",
+      "conceptId": "nas-persatuan-asn",
+      "sealedForTryOut": false,
+      "stem": "Seorang dokter ASN ditempatkan di wilayah pedalaman berbeda suku dengan bahasa ibu warga setempat. Wujud nasionalisme profesionalnya di puskesmas adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Layanan kesehatan merata seraya menghormati tradisi daerah.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Memindahkan jadwal praktik utama bagi warga perantau dekat.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Menerapkan bahasa daerah asal sendiri saat menyuluh warga.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Membatasi diskusi kesehatan tanpa melibatkan tokoh kampung.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengajukan rotasi cepat ke kota besar sebelum tahun kedua.",
+          "score": 0
+        }
+      ],
+      "explanation": "ASN perekat bangsa memberi layanan setara sambil menghormati adat lokal. Mengutamakan perantau menimbulkan diskriminasi, memakai bahasa asal menyulitkan warga, menutup tokoh lokal menurunkan kepercayaan, dan rotasi dini mengurangi pengabdian. Cara cepat: layanan setara lintas suku adalah wujud nyata nasionalisme ASN.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-007",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "gratifikasi",
+        "rekonsiliasi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-007",
+      "conceptId": "int-gratifikasi-suap",
+      "sealedForTryOut": false,
+      "stem": "Pemasok alat laboratorium mengirimkan voucher belanja pribadi ke surel staf penerima barang dua pekan seusai serah terima resmi. Tindakan paling berintegritas adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membagikan bingkisan itu kepada rekan gudang untuk acara.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Melaporkan penerimaan bingkisan itu kepada tim pengawas.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Melaporkan separuh nilai bingkisan pada catatan pengawas.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menyimpan voucher di arsip pribadi tanpa catatan dinas.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menukar voucher menjadi perlengkapan kantor tanpa kuitansi.",
+          "score": 0
+        }
+      ],
+      "explanation": "Voucher dari pemasok terkait jabatan termasuk gratifikasi yang wajib ditolak atau dilaporkan ke unit pengendali gratifikasi. Membagi ke rekan, memakai sebagian, menyimpan diam-diam, maupun menukar tanpa kuitansi tetap melanggar etika integritas. Cara cepat: pemberian terkait jabatan wajib dilaporkan melalui kanal resmi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-008",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "konflik_kepentingan",
+        "seleksi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-008",
+      "conceptId": "int-konflik-nepotisme",
+      "sealedForTryOut": false,
+      "stem": "Ketua panitia seleksi magang mendapati salah satu pelamar adalah keponakan kandungnya yang memenuhi syarat berkas awal. Langkah paling tepat secara etis adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menilai keluarga sendiri memakai ukuran lebih ketat lagi.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Meminta anggota tim menaikkan skor wawancara pelamar itu.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pernyataan relasi keluarga guna menarik diri jadi penguji.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Merahasiakan hubungan keluarga sampai tahap akhir selesai.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menambah kuota magang agar pelamar lain tetap terakomodasi.",
+          "score": 0
+        }
+      ],
+      "explanation": "Transparansi konflik kepentingan menuntut deklarasi terbuka dan penarikan diri dari penilaian. Menilai sendiri meski lebih ketat tetap bias, memengaruhi tim curang, menyembunyikan relasi tidak transparan, dan menambah kuota tanpa dasar melanggar aturan. Cara cepat: deklarasikan benturan kepentingan dan tarik diri dari keputusan.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-009",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "spj",
+        "transparansi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-009",
+      "conceptId": "int-anggaran-pengadaan",
+      "sealedForTryOut": false,
+      "stem": "Bendahara kegiatan mencatat kelebihan dana perjalanan dinas sebesar Rp350.000 dibanding bukti pembayaran riil hotel peserta. Prinsip akuntabilitas mewajibkan...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengalihkan kelebihan dana dinas bagi konsumsi rapat tim.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Menyimpan kelebihan dana kas negara tanpa nota pembukuan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Membagikan sisa dana secara merata kepada peserta dinas.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pengembalian sisa biaya dinas pada rekening kas negara.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Menyesuaikan angka kuitansi agar persis sama dengan pagu.",
+          "score": 0
+        }
+      ],
+      "explanation": "Sisa anggaran belanja riil wajib disetor kembali ke kas negara dengan bukti resmi. Mengalihkan untuk kudapan, kas tak tercatat, pembagian peserta, maupun mengubah kuitansi melanggar akuntabilitas keuangan. Cara cepat: belanja negara mengikuti bukti riil, sisa wajib dikembalikan.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-010",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "data",
+        "evaluasi"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b4-010",
+      "conceptId": "int-kejujuran-lapor",
+      "sealedForTryOut": false,
+      "stem": "Laporan capaian vaksinasi satu kecamatan tampak turun karena kendala distribusi pendingin di wilayah pulau. Penyajian laporan yang berintegritas adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menggabung capaian nyata periode kemarin agar grafik naik.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Mengubah sasaran distribusi supaya laporan tampak merata.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mencoret kecamatan terdampak dari lampiran tabel ringkas.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menaksir capaian akhir berdasarkan rencana awal program.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pembuatan laporan aktual penuh rincian faktor lapangan.",
+          "score": 5
+        }
+      ],
+      "explanation": "Laporan publik harus jujur memuat data faktual dan akar kendala agar kebijakan perbaikan tepat sasaran. Menggabung periode lalu, mengubah sasaran, mencoret data, maupun memakai estimasi memanipulasi fakta. Cara cepat: sajikan data apa adanya disertai penyebab nyata.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-011",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "aset_negara",
+        "inventaris"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-011",
+      "conceptId": "int-disiplin-aset",
+      "sealedForTryOut": false,
+      "stem": "Seorang pegawai membawa pulang mesin proyektor kantor pada akhir pekan untuk memutar acara keluarga tanpa surat izin pemakaian. Perilaku tersebut mencerminkan...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Penggunaan proyektor kantor pada kegiatan keluarga pribadi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Penggunaan proyektor kantor di luar jadwal rapat dinas.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Penghematan biaya sewa acara warga lewat fasilitas kantor.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Kepercayaan pimpinan atas perawatan alat oleh staf senior.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Inovasi penggunaan perangkat kantor saat ruang rapat kosong.",
+          "score": 0
+        }
+      ],
+      "explanation": "Aset negara hanya boleh digunakan untuk tugas kedinasan sesuai aturan. Mengklaim keluwesan, penghematan pribadi, kepercayaan senior, maupun ruang kosong tidak membenarkan pemakaian pribadi. Cara cepat: aset kantor khusus dinas, tidak untuk urusan pribadi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-012",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "uu_20_2023",
+        "kode_etik"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b4-012",
+      "conceptId": "int-budaya-akuntabilitas",
+      "sealedForTryOut": true,
+      "stem": "Menurut UU 20/2023 Pasal 4 ayat (1), tujuan utama penetapan kode etik dan kode perilaku bagi setiap pegawai ASN adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membatasi ruang kreativitas kerja pegawai di unit layanan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Merawat marwah kehormatan pegawai demi kemaslahatan bangsa.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Mengatur kenaikan tunjangan jabatan tiap jenjang golongan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Menggantikan ketentuan pidana umum bagi pelanggaran berat.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menentukan jadwal rotasi pegawai lintas kementerian pusat.",
+          "score": 0
+        }
+      ],
+      "explanation": "UU 20/2023 Pasal 4 ayat (1) menegaskan kode etik bertujuan menjaga martabat dan kehormatan ASN serta kepentingan bangsa dan negara. Opsi membatasi kreativitas, tunjangan, pengganti pidana, maupun rotasi bukan tujuan pasal tersebut. Cara cepat: kaitkan kode etik ASN pada martabat, kehormatan, dan kepentingan bangsa.",
+      "reviewed": false,
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "UU 20/2023 Pasal 4 ayat (1)",
+      "sourceQuote": "Kode etik dan kode perilaku bertujuan untuk menjaga martabat dan kehormatan ASN serta kepentingan bangsa dan negara.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-013",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "uu_23_2019",
+        "komponen"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-013",
+      "conceptId": "bn-sishankamrata-wilayah",
+      "sealedForTryOut": true,
+      "stem": "Sesuai UU 23/2019 tentang PSDN, fungsi utama Komponen Cadangan dalam sistem pertahanan negara adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menggantikan komponen kepolisian di wilayah perkotaan RI.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Menjadi unsur pengganti operasi tempur TNI di perbatasan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Memperbesar kapasitas satuan TNI pada waktu mobilisasi.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Mengatur kebijakan anggaran belanja alat utama pertahanan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Mengelola diplomasi keamanan bilateral antarnegara sahabat.",
+          "score": 0
+        }
+      ],
+      "explanation": "UU 23/2019 Pasal 1 menyatakan Komponen Cadangan disiapkan lewat mobilisasi untuk memperbesar dan memperkuat Komponen Utama (TNI). Tugas kepolisian, pengganti penuh TNI, anggaran, dan diplomasi bukan fungsinya. Cara cepat: bedakan Utama (TNI), Cadangan (mobilisasi), dan Pendukung.",
+      "reviewed": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 1",
+      "sourceQuote": "Komponen Cadangan: Sumber Daya Nasional yang telah disiapkan untuk dikerahkan melalui mobilisasi guna memperbesar dan memperkuat kekuatan dan kemampuan Komponen Utama.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-014",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "siber",
+        "ancaman_nonmiliter"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-014",
+      "conceptId": "bn-siber-informasi",
+      "sealedForTryOut": true,
+      "stem": "Kampanye peretasan situs layanan kesehatan nasional tanpa unsur kekuatan bersenjata dikategorikan menurut UU 23/2019 sebagai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ancaman militer murni dari kekuatan senjata negara asing.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Ancaman hibrida karena melibatkan kekuatan militer asing.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pelanggaran disiplin jam kerja petugas pengelola peladen.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Bentuk nonmiliter pada sektor serangan siber nasional.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Kendala listrik lokal akibat beban pemakaian puncak harian.",
+          "score": 0
+        }
+      ],
+      "explanation": "UU 23/2019 Pasal 4 ayat (2) dan ayat (3) menyebut ancaman nonmiliter termasuk serangan siber yang membahayakan kedaulatan, keutuhan wilayah, atau keselamatan bangsa. Ancaman hibrida menuntut keterpaduan unsur militer dan nonmiliter, sedangkan ancaman militer bersenjata, pelanggaran disiplin jam kerja, dan kendala listrik lokal bukan kategori tepat bagi peretasan tanpa kekuatan bersenjata. Cara cepat: tanpa unsur militer berarti nonmiliter.",
+      "reviewed": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 4 ayat (2)-(3)",
+      "sourceQuote": "wujud Ancaman yang membahayakan kedaulatan negara, keutuhan wilayah Negara Kesatuan Republik Indonesia, dan keselamatan segenap bangsa.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-015",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "pajak",
+        "kepatuhan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-015",
+      "conceptId": "bn-ekonomi-pajak",
+      "sealedForTryOut": false,
+      "stem": "Usaha rintisan lokal melaporkan omzet penuh secara jujur guna menunaikan kewajiban pajak tepat waktu. Kontribusi itu merupakan bela negara karena...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menghapus aturan izin lingkungan bagi produsen yang taat.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Memberi hak istimewa khusus pada proses tender pemerintah.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengalihkan peran aparat pengawas keuangan daerah setempat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Membatasi hak perusahaan lain bersaing di sektor sejenis.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menopang biaya layanan publik untuk kesejahteraan rakyat.",
+          "score": 5
+        }
+      ],
+      "explanation": "Pajak jujur mendanai pendidikan, kesehatan, infrastruktur, dan pertahanan negara. Kepatuhan pajak tidak menghapus izin lingkungan, tidak memberi hak istimewa tender, tidak menggantikan pengawas, dan tidak membatasi pesaing. Cara cepat: taat pajak = dukung kemandirian pembiayaan negara.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-016",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "bencana",
+        "ketangguhan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-016",
+      "conceptId": "bn-tangguh-krisis",
+      "sealedForTryOut": false,
+      "stem": "Pemuda desa rutin mengadakan latihan jalur evakuasi banjir bandang bersama petugas penanggulangan bencana daerah. Perilaku tersebut mencerminkan nilai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kesiapan warga menghadapi gejala cuaca sekitar kampung.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Penyerahan urusan bencana lingkungan ke kantor kelurahan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kesiapsiagaan militer penuh bagi kelompok masyarakat sipil.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Penertiban batas lahan pertanian di kawasan tepi sungai.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pengalihan dana pembangunan desa menuju fasilitas wisata.",
+          "score": 0
+        }
+      ],
+      "explanation": "Kesiapsiagaan bencana mengasah tangguh fisik, mental, dan sigap warga sebagai kemampuan awal bela negara (UU 23/2019 Pasal 7 ayat 3 huruf e). Opsi kelurahan, wajib militer, batas lahan, dan wisata tidak tepat. Cara cepat: kesiapan sipil menghadapi krisis = kemampuan awal bela negara.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-017",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "uu_23_2019",
+        "nilai_dasar"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b4-017",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "sealedForTryOut": true,
+      "stem": "Seorang insinyur sipil merancang jembatan penghubung pulau sesuai standar gempa tanpa mengurangi mutu bahan meski diawasi minimal. Nilai bela negara utamanya adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedikasi biaya cepat demi keuntungan usaha tim kontraktor.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Ketekunan teknis bangunan demi keamanan para pengguna jalan.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Kepatuhan semata pada arahan lisan pengawas lapangan proyek.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pengurangan spesifikasi beton demi target waktu serah terima.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Ketergantungan penuh pada inspeksi lembaga konsultan asing.",
+          "score": 0
+        }
+      ],
+      "explanation": "Bekerja jujur sesuai keahlian demi keselamatan rakyat adalah wujud cinta tanah air dan sadar berbangsa-bernegara (UU 23/2019 Pasal 7 ayat 3). Orientasi margin, patuh lisan tanpa standar, menurunkan mutu, dan ketergantungan asing tidak tepat. Cara cepat: bela negara warga sipil = beri karya terbaik dan patuh standar.",
+      "reviewed": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "UU 23/2019 Pasal 7 ayat (3)",
+      "sourceQuote": "cinta tanah air;",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-018",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "pangan",
+        "kemandirian"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-018",
+      "conceptId": "bn-ekonomi-pajak",
+      "sealedForTryOut": false,
+      "stem": "Koperasi petani mengolah hasil panen lokal menjadi pangan tahan simpan guna mengurangi risiko kelangkaan saat musim paceklik. Hal ini memperkuat...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ketergantungan persediaan pangan daerah pada impor luar.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Penimbunan persediaan pangan guna menaikkan nilai jual.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kecukupan bahan pangan lokal ketika musim sulit melanda.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Pemusatan stok beras di kota besar menjauhi desa penghasil.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Penurunan keragaman pangan tradisional bagi masyarakat lokal.",
+          "score": 0
+        }
+      ],
+      "explanation": "Pengolahan panen lokal memperkuat ketersediaan pangan mandiri di masa krisis. Ketergantungan impor, penimbunan, pemusatan stok, dan pengurangan keragaman pangan justru melemahkan ketahanan nasional. Cara cepat: kemandirian pangan = daya tahan strategis negara.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-019",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "uu_24_2009",
+        "perisai"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-019",
+      "conceptId": "ek-pancasila-sila",
+      "sealedForTryOut": true,
+      "stem": "Sesuai UU 24/2009 Pasal 48 ayat (2), letak lambang kapas dan padi pada perisai Garuda Pancasila yang mewakili sila kelima berada di...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bagian kiri bawah perisai berdampingan tali rantai bermata.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Bagian kiri atas perisai mewakili pohon beringin peneduh.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Bagian kanan atas perisai menempati ruang kepala banteng.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Bagian kanan bawah perisai melambangkan sandang pangan warga.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Bagian tengah perisai menggantikan cahaya bintang bersudut.",
+          "score": 0
+        }
+      ],
+      "explanation": "Menurut UU 24/2009 Pasal 48 ayat (2), sila kelima (kapas dan padi) terletak di kanan bawah perisai; kiri bawah = rantai (sila 2), kiri atas = pohon beringin (sila 3), kanan atas = kepala banteng (sila 4), tengah = bintang (sila 1). Cara cepat: hafal posisi perisai searah 1 tengah, 2 kiri bawah, 3 kiri atas, 4 kanan atas, 5 kanan bawah.",
+      "reviewed": false,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 48 ayat (2)",
+      "sourceQuote": "Keadilan Sosial bagi Seluruh Rakyat Indonesia dilambangkan dengan kapas dan padi di bagian kanan bawah.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-020",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "uud_1945",
+        "pasal_1"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-020",
+      "conceptId": "ek-uud-konstitusi",
+      "sealedForTryOut": true,
+      "stem": "Ketika seorang pejabat daerah menolak menjalankan putusan pengadilan yang berkekuatan hukum tetap, prinsip UUD 1945 yang dilanggar secara langsung adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pembentukan bentuk negara republik sesuai alinea proklamasi.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Penetapan semboyan resmi lambang negara Garuda Pancasila.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Pengaturan hak cuti tahunan pegawai negeri sipil daerah.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pembagian masa jabatan panitia pemilihan tingkat kelurahan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Supremasi hukum sesuai Pasal 1 ayat (3) konstitusi negara.",
+          "score": 5
+        }
+      ],
+      "explanation": "UUD 1945 Pasal 1 ayat (3) menegaskan Indonesia negara hukum sehingga semua pejabat tunduk pada putusan peradilan sah. Opsi republik, lambang, cuti, dan panitia pemilihan tidak berkaitan langsung dengan pelanggaran supremasi hukum. Cara cepat: kepatuhan pejabat pada hukum = Pasal 1 ayat (3).",
+      "reviewed": false,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 1 ayat (3)",
+      "sourceQuote": "Negara Indonesia adalah negara hukum.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-021",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "nkri",
+        "otonomi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-021",
+      "conceptId": "ek-nkri-otonomi",
+      "sealedForTryOut": true,
+      "stem": "Perda tentang retribusi pasar lokal tetap harus selaras dengan undang-undang nasional karena Indonesia menganut bentuk negara...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kesatuan berbentuk republik dengan tata aturan terintegrasi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Serikat dengan konstitusi terpisah tiap negara bagiannya.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Konfederasi longgar antarprovinsi yang berdaulat mandiri.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Monarki konstitusional yang berpusat pada wilayah kerajaan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Federasi ekonomi yang membebaskan regulasi pajak daerah.",
+          "score": 0
+        }
+      ],
+      "explanation": "UUD 1945 Pasal 1 ayat (1) menetapkan NKRI sebagai Negara Kesatuan yang berbentuk Republik, sehingga perda berada di bawah UU nasional. Negara serikat, konfederasi, monarki, dan federasi bukan bentuk negara Indonesia. Cara cepat: otonomi daerah berjalan DI DALAM satu sistem hukum NKRI.",
+      "reviewed": false,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "UUD 1945 Pasal 1 ayat (1)",
+      "sourceQuote": "Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-022",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "uu_20_2023",
+        "berakhlak"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b4-022",
+      "conceptId": "ek-pancasila-ideologi",
+      "sealedForTryOut": true,
+      "stem": "Seorang ASN menolak menyebarkan petisi daring yang menyerukan penggantian Pancasila sebagai dasar negara. Sikap ini memenuhi kewajiban UU 20/2023 Pasal 3 ayat (1) mengenai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengoptimalkan target penyerapan belanja operasional kantor.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Berpegang pada dasar Pancasila sesuai undang-undang.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Meningkatkan jumlah pengikut akun resmi media sosial dinas.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengatur penempatan pegawai berdasarkan domisili keluarga.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Menentukan standar tarif retribusi pasar daerah setempat.",
+          "score": 0
+        }
+      ],
+      "explanation": "UU 20/2023 Pasal 3 ayat (1) mewajibkan ASN memegang teguh Pancasila, UUD 1945, NKRI, dan pemerintahan yang sah. Opsi belanja, pengikut medsos, domisili, dan tarif tidak menyentuh kewajiban ideologis tersebut. Cara cepat: netralitas dan kesetiaan ASN pada Pancasila adalah wajib sesuai UU 20/2023.",
+      "reviewed": false,
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "UU 20/2023 Pasal 3 ayat (1)",
+      "sourceQuote": "Pegawai ASN memegang teguh ideologi Pancasila, Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, setia kepada Negara Kesatuan Republik Indonesia serta pemerintahan yang sah.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-023",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "bhinneka",
+        "inklusi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-023",
+      "conceptId": "ek-bhinneka",
+      "sealedForTryOut": false,
+      "stem": "Panitia festival budaya tingkat kabupaten menampilkan tarian suku asli sekaligus kesenian perantau dalam satu panggung bersama. Nilai Bhinneka Tunggal Ika yang menonjol adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Penghapusan kesenian perantau agar tradisi asli mendominasi.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Pemisahan panggung per daerah supaya warga tidak berbaur.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Ragam tradisi daerah dihormati sebagai pengikat warga.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Penyeragaman kostum penari mengikuti satu corak kabupaten.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Penetapan kuota ketat bagi kesenian asal provinsi tetangga.",
+          "score": 0
+        }
+      ],
+      "explanation": "Bhinneka Tunggal Ika menyatukan perbedaan tanpa menyeragamkan identitas. Penghapusan, pemisahan, penyeragaman, dan kuota ketat bertentangan dengan semangat persatuan dalam keberagaman. Cara cepat: pilih inklusi yang merangkul semua unsur tanpa melebur keunikannya.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-024",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "uu_24_2009",
+        "bulu_garuda"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-024",
+      "conceptId": "ek-pancasila-sila",
+      "sealedForTryOut": true,
+      "stem": "Berdasarkan UU 24/2009 Pasal 47 ayat (2), jumlah bulu pada pangkal ekor Garuda Pancasila adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tujuh belas helai yang melambangkan tanggal hari proklamasi.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Delapan helai yang melambangkan bulan kemerdekaan Indonesia.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Empat puluh lima helai yang melambangkan dua digit tahunnya.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Sembilan belas helai melambangkan dua digit awal tahun 1945.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Dua puluh empat helai yang melambangkan jumlah wilayah awal.",
+          "score": 0
+        }
+      ],
+      "explanation": "UU 24/2009 Pasal 47 ayat (2) menetapkan sayap 17 helai, ekor 8 helai, pangkal ekor 19 helai, dan leher 45 helai. Angka 17 adalah sayap, 8 adalah ekor, 45 adalah leher, sedangkan 24 tidak tercantum. Cara cepat: ingat urutan 17 (sayap) - 8 (ekor) - 19 (pangkal ekor) - 45 (leher).",
+      "reviewed": false,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "UU 24/2009 Pasal 47 ayat (2)",
+      "sourceQuote": "Garuda memiliki sayap yang masing-masing berbulu 17, ekor berbulu 8, pangkal ekor berbulu 19, dan leher berbulu 45.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-025",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "gagasan_utama"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-025",
+      "conceptId": "bi-gagasan-ringkasan",
+      "sealedForTryOut": false,
+      "passage": "Program taman bacaan di halte bus kota semula dirancang hanya untuk mengisi waktu tunggu penumpang. Dalam enam bulan, pengelola mencatat banyak pekerja yang meminjam buku keterampilan teknis untuk dibaca di rumah. Kini halte tersebut juga menjadi titik pertukaran buku warga setiap akhir pekan.",
+      "stem": "Ide pokok dari uraian tentang perkembangan taman bacaan di halte bus kota adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Peningkatan tarif bus kota guna membiayai rak buku halte.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Penurunan minat baca pekerja karena jadwal bus terlalu cepat.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Rencana penutupan perpustakaan pusat di pusat kota besar.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Perbandingan mutu buku fiksi terhadap buku keterampilan.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Perluasan fungsi taman bacaan halte dari tunggu ke warga.",
+          "score": 5
+        }
+      ],
+      "explanation": "Ketiga kalimat menggambarkan perkembangan peran taman bacaan halte dari pengisi waktu tunggu menjadi pusat pinjam dan tukar buku warga. Opsi tarif, penurunan minat, penutupan perpustakaan, dan perbandingan fiksi tidak tertulis. Cara cepat: gabungkan kalimat awal dan penutup untuk melihat arah utama paragraf.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-026",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "simpulan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-026",
+      "conceptId": "bi-simpulan-evaluasi",
+      "sealedForTryOut": false,
+      "passage": "Sekolah yang menerapkan jam tidur siang singkat selama 15 menit melaporkan penurunan keluhan kantuk pada sesi pelajaran siang. Namun, guru juga menekankan bahwa manfaat tersebut hanya terasa bila ventilasi ruang kelas terbuka dan penerangan cukup. Di kelas yang pengap, siswa tetap sulit berkonsentrasi meski waktu istirahat bertambah.",
+      "stem": "Kesimpulan paling selaras mengenai efektivitas istirahat siang singkat di sekolah adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Efektivitas istirahat singkat bergantung pada kondisi ruang.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Tidur siang lama di kelas menjamin nilai ujian tetap tinggi.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Ventilasi ruang yang pengap mempercepat pemahaman materi.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Jam belajar pagi sebaiknya ditiadakan pada sekolah dasar.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kualitas guru kurang memengaruhi konsentrasi belajar siang.",
+          "score": 0
+        }
+      ],
+      "explanation": "Bacaan menyatakan istirahat singkat efektif bila ditopang ventilasi dan cahaya memadai. Opsi nilai ujian, ruang pengap efektif, penghapusan jam pagi, dan peran guru tidak didukung teks. Cara cepat: cari simpulan yang merangkum kondisi syarat di kalimat kedua-ketiga.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-027",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "makna_istilah"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-027",
+      "conceptId": "bi-makna-pengembangan",
+      "sealedForTryOut": false,
+      "passage": "Dalam tata kelola kota, konsep ruang ketiga merujuk pada tempat publik di luar rumah dan kantor yang memfasilitasi interaksi warga. Alun-alun teduh dan gelanggang seni terbuka menjadi contoh nyata ruang tersebut. Kehadirannya menurunkan rasa terasing sekaligus memicu lahirnya kegiatan sosial lintas generasi.",
+      "stem": "Arti istilah 'ruang ketiga' dalam uraian tata kelola interaksi sosial kota adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gedung perkantoran swasta khusus pertemuan bisnis tertutup.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Tempat publik nonhunian nonkerja bagi interaksi sosial warga.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Ruang penyimpanan arsip cadangan milik pemerintah daerah.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Kawasan perumahan baru bagi pegawai berpenghasilan rendah.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Jalur kendaraan cepat penghubung pusat kota menuju pelabuhan.",
+          "score": 0
+        }
+      ],
+      "explanation": "Kalimat pertama mendefinisikan ruang ketiga sebagai tempat publik di luar rumah dan kantor yang memfasilitasi interaksi. Keempat pengecoh bukan tempat interaksi sosial publik terbuka. Cara cepat: periksa kalimat definisi sebelum atau sesudah istilah.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-028",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "kalimat_sumbang"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-028",
+      "conceptId": "bi-efektif-kohesi",
+      "sealedForTryOut": false,
+      "passage": "(1) Audit kearsipan tahunan bertujuan memastikan dokumen pelayanan tersimpan rapi dan mudah ditelusuri. (2) Tim penilai memeriksa kesesuaian kode klasifikasi pada setiap rak penyimpanan fisik. (3) Warna cat dinding ruang tunggu lantai dua baru diganti menjadi biru muda bulan lalu. (4) Hasil audit selanjutnya digunakan sebagai dasar pelatihan staf pengelola dokumen.",
+      "stem": "Kalimat sumbang yang keluar dari pembahasan audit kearsipan tahunan adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kalimat (1) yang menjabarkan maksud audit arsip tahunan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Kalimat (2) yang mengurai pemeriksaan kode pada rak fisik.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kalimat (3) terkait perubahan warna dinding ruang tunggu.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Kalimat (4) yang menerangkan tindak lanjut hasil penilaian.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Keempat kalimat saling berkaitan membahas tata kelola arsip.",
+          "score": 0
+        }
+      ],
+      "explanation": "Kalimat (1), (2), dan (4) konsisten membahas audit kearsipan, sedangkan kalimat (3) membahas warna cat dinding ruang tunggu yang tidak relevan. Cara cepat: temukan satu kalimat yang melompat ke topik berbeda.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b4-029",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "kbbi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b4-029",
+      "conceptId": "bi-kbbi-ejaan",
+      "sealedForTryOut": true,
+      "passage": "Panitia survei kepuasan warga menyusun lembar kuisioner singkat agar mudah diisi pengunjung loket. Selain itu, petugas memeriksa seluruh isian secara saksama sebelum memasukkan angka ke dalam sistem laporan. Analisis mingguan tersebut membantu unit memperbaiki kualitas layanan publik.",
+      "stem": "Pembetulan ejaan tidak baku dalam laporan survei kepuasan warga sesuai KBBI adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengubah 'saksama' menjadi bentuk ejaan seksama sesuai arus.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Mengubah 'sistem' menjadi bentuk ejaan sistim pada laporan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Mengubah 'analisis' menjadi analisa pada laporan mingguan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Mengubah 'kuisioner' menjadi kuesioner sesuai daftar baku.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Mengubah 'survei' menjadi bentuk serapan survey pada teks.",
+          "score": 0
+        }
+      ],
+      "explanation": "Menurut KBBI VI, bentuk baku adalah kuesioner (bukan kuisioner). Adapun saksama, sistem, analisis, dan survei sudah merupakan bentuk baku. Cara cepat: hafal pasangan rawan bebas homonim seperti kuesioner, saksama, masjid, dan kuantitas.",
+      "reviewed": false,
+      "sourceFile": "kbbi_eyd_verifikasi.md",
+      "sourceRef": "KBBI VI — Pasangan Baku Pengganti",
+      "sourceQuote": "`kuesioner` baku (daftar pertanyaan alat riset/survei); `kuisioner` bentuk tidak baku.",
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b4-030",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "bacaan",
+        "kalimat_efektif"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b4-030",
+      "conceptId": "bi-efektif-kohesi",
+      "sealedForTryOut": false,
+      "passage": "Notulen rapat harus disusun secara ringkas agar mudah dipahami seluruh peserta yang berhalangan hadir. Penggunaan frasa bermakna ganda membuat pembaca bingung menafsirkan tenggat tugas. Kalimat efektif memastikan setiap poin keputusan tertulis tegas dan tidak menimbulkan tafsir berbeda.",
+      "stem": "Berdasarkan prinsip kalimat efektif pada bacaan, manakah pernyataan yang paling hemat tanpa pemborosan kata?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para hadirin sekalian diminta agar supaya mengirim berkasnya.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Demi untuk mempercepat tugas, staf segera mengolah laporan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Sejak dari pagi tadi, panitia telah memeriksa daftar hadir.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Banyak berbagai berkas penting disimpan dalam lemari besi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Para peserta rapat diminta mengumpulkan laporan pekan depan.",
+          "score": 5
+        }
+      ],
+      "explanation": "Kalimat efektif bebas pleonasme. 'Para hadirin sekalian' + 'agar supaya', 'demi untuk', 'sejak dari', serta 'banyak berbagai' adalah bentuk bermakna ganda yang tidak efektif. Cara cepat: coret pasangan kata bersinonim yang berdampingan.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    }
+  ]
+}

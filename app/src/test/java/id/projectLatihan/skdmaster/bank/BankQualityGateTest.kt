@@ -1,13 +1,16 @@
 package id.projectLatihan.skdmaster.bank
 
+import id.projectLatihan.skdmaster.core.SkdConfig
 import id.projectLatihan.skdmaster.core.StableSeed
 import id.projectLatihan.skdmaster.domain.engine.generator.ResolveContext
 import id.projectLatihan.skdmaster.domain.model.QuestionKind
 import id.projectLatihan.skdmaster.domain.model.ResolvedQuestion
 import id.projectLatihan.skdmaster.domain.quality.GuessabilityAuditor
 import id.projectLatihan.skdmaster.domain.quality.OptionTextClassifier
+import id.projectLatihan.skdmaster.domain.selector.LiveTestComposer
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 /**
  * Full SKD Master V4 quality gate executed by `./gradlew checkBank`:
@@ -230,6 +233,39 @@ class BankQualityGateTest {
             "Quality gate failures (${failures.size}):\n" + failures.joinToString("\n"),
             failures.isEmpty(),
         )
+    }
+
+    @Test
+    fun sealedTryOutPoolIsVerifiedAndSupportsThreeFreshTryOuts() {
+        val all = TestAssetSupport.loadAllPackQuestions()
+        val allStored = all.map { (packId, raw) -> TestAssetSupport.toStoredQuestion(packId, raw) }
+        val config = TestAssetSupport.json.decodeFromString(
+            SkdConfig.serializer(),
+            File(TestAssetSupport.assetsDir(), "config/skd_config.json").readText(),
+        )
+
+        val reviewedItems = all.filter { it.second.reviewed }.map { it.second.id }
+        assertTrue("Seluruh soal di aset wajib reviewed=false, ditemukan: $reviewedItems", reviewedItems.isEmpty())
+
+        val allowedVerification = setOf("AI_DUAL_CHECKED", "OFFICIAL_SOURCE")
+        val sealedStatic = allStored.filter { it.kind == QuestionKind.STATIC && it.sealedForTryOut }
+        val unverifiedSealed = sealedStatic.filter { it.verificationLevel !in allowedVerification }
+        assertTrue(
+            "Soal Try Out bersegel wajib terverifikasi (AI_DUAL_CHECKED/OFFICIAL_SOURCE), gagal: " +
+                unverifiedSealed.map { "${it.id}:${it.verificationLevel}" },
+            unverifiedSealed.isEmpty(),
+        )
+
+        val bySub = sealedStatic.groupBy { it.subCategory }
+        for ((sub, items) in bySub) {
+            val blankFam = items.filter { it.familyId.isBlank() }.map { it.id }
+            assertTrue("Soal bersegel $sub wajib punya familyId: $blankFam", blankFam.isEmpty())
+            val dupFam = items.groupingBy { it.familyId }.eachCount().filter { it.value > 1 }
+            assertTrue("familyId soal bersegel $sub harus unik: $dupFam", dupFam.isEmpty())
+        }
+
+        val freshRuns = LiveTestComposer.computeFreshTryOutsRemaining(config, allStored, emptySet(), emptySet())
+        assertTrue("Try Out segar bersegel harus >= 3, aktual=$freshRuns", freshRuns >= 3)
     }
 
     private fun runPython(vararg args: String): Pair<Int, String> {

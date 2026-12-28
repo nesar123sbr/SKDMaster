@@ -34,6 +34,18 @@ Setiap batch wajib lolos semua penebak otomatis dan pengklasifikasi teks opsi (`
 5. **Hindari kemiripan stem (trigram).** Jangan menyalin frasa khas dari stem hanya ke opsi kunci.
 6. **Sebar variasi awalan kata.** Jangan selalu memulai skor 5 dengan pola yang sama (mis. "Menyusun...", "Mengajak...") agar pengklasifikasi `OptionTextClassifier` (unigram + bigram + bucket panjang) tidak bisa menebak.
 
+### 2.1 Pelajaran Uji Tanpa Stem LLM (Batch 4+5) — Aturan Distraktor Setara Nilai
+Pada audit Uji Tanpa Stem memakai subagent LLM (Batch 4+5, tanpa melihat stem/bacaan), diperoleh hasil **jujur GAGAL** meski seluruh 18/18 submateri lulus heuristik dan Naive Bayes di `checkBank`:
+- **TWK Batch 4+5**: `57/60 = 0,950` (batas ≤ `0,35` → **GAGAL**).
+- **TKP Batch 4+5**: `234/60 = 3,900` (batas ≤ `3,60` → **GAGAL**).
+
+**Akar masalah**: Pada TWK, banyak soal masih memakai pola *"1 tindakan konstitusional/etis yang jelas baik vs 4 tindakan yang jelas menyimpang/buruk"* (mis. mengembalikan dana dinas vs menyimpan/mengalihkan dana). Model bahasa besar memahami semantik moral Bahasa Indonesia walaupun tidak melihat soal. Pada TKP (Situational Judgment Test), opsi terbaik secara inheren cenderung paling komprehensif, proaktif, dan sesuai nilai ASN meski tanpa konteks kasus.
+
+**Aturan wajib untuk Batch 6+ dan revisi TWK Batch 4+5**:
+1. **TWK Wajib Setara Nilai (Equal-Valence Distractors)**: Kelima opsi TWK harus **sama-sama bernada positif, profesional, legal, atau konstitusional secara permukaan** — misalnya lima penerapan sila/pasal/asas yang semuanya baik, atau lima istilah konsep resmi yang sama-sama sah — sehingga **satu-satunya cara memilih kunci adalah membaca stem/bacaan dan memahami konsepnya**. Dilarang membuat pengecoh yang jelas terdengar "curang", "egois", "malas", atau "menyimpang" bila stemnya tidak menuntut pilihan itu.
+2. **TKP Wajib Menjaga Ketegangan Dilema**: Hindari opsi skor 5 yang menggabungkan dua tindakan positif sekaligus sementara opsi lain hanya satu tindakan sederhana. Usahakan kelima opsi sama-sama terdengar wajar dan beritikad baik dengan panjang/kerumitan seimbang; pembeda skor berasal dari ketepatan **prioritas, batas kewenangan, prosedur, dan dampak** terhadap situasi spesifik di stem (bukan sekadar kebaikan umum).
+3. **Audit ganda wajib**: Setiap batch baru (Batch 6+) tetap dicek dengan Naive Bayes (`checkBank`) **dan** subagent Tanpa Stem LLM sebagai gerbang tambahan.
+
 ## 3. Struktur Soal per Kategori
 ### TWK (5 submateri sesuai Kepmen 674/2026)
 - `NASIONALISME`, `INTEGRITAS`, `BELA_NEGARA`, `EMPAT_KONSENSUS`, `BAHASA_INDONESIA`.

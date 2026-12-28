@@ -48,8 +48,8 @@
       ],
       "explanation": "Kepastian layanan publik menempatkan penyediaan daftar giliran cadangan yang disertai pembaruan alur pemulihan (5) di atas pencatatan sementara bagi satu hari (4), pengumuman jadwal buka ulang tanpa kepastian nomor (3), penerusan pesan satu per satu (2), dan menunggu modul utama pulih sebelum bertindak (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-002",
@@ -94,8 +94,8 @@
       ],
       "explanation": "Pemerataan akses menempatkan pencatatan luring terenkripsi sekaligus evaluasi rancangan rute (5) di atas pemrosesan luring satu kunjungan (4), perpanjangan waktu tunggu bergantung sinyal (3), penjadwalan ulang bulan depan (2), dan melayani yang terjangkau saja sesuai jam tugas (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-003",
@@ -140,8 +140,8 @@
       ],
       "explanation": "Empati prosedural menempatkan loket terpadu berbasis arsip internal untuk kesiapsiagaan darurat (5) di atas verifikasi arsip bagi korban saat ini (4), surat pengantar sementara (3), daftar bukti pengganti yang tetap membebani warga (2), dan mempertahankan syarat standar tanpa penyesuaian darurat (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-004",
@@ -232,8 +232,8 @@
       ],
       "explanation": "Pelayanan inklusif menempatkan penyediaan panduan multiformat permanen yang masuk standar revisi rutin (5) di atas tambahan media parsial di meja lobi (4), pendampingan lisan reaktif (3), mengandalkan perangkat pribadi warga (2), dan sekadar merapikan rak cetak tanpa akses alternatif (1). Cara cepat: pilih opsi yang langsung menuntaskan kebutuhan warga secara adil/inklusif sekaligus memperbaiki sistem.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-006",
@@ -278,8 +278,8 @@
       ],
       "explanation": "Kolaborasi antarlembaga menempatkan kesepakatan kamus data bersama uji silang rutin (5) di atas penyelarasan satu periode (4), catatan lampiran sepihak (3), klarifikasi reaktif saat selisih muncul (2), dan mempertahankan format sendiri tanpa penyesuaian bersama (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-007",
@@ -324,8 +324,8 @@
       ],
       "explanation": "Sinergi pusat-daerah menempatkan penyusunan matriks pemetaan indikator jangka panjang bersama (5) di atas klarifikasi teknis satu triwulan (4), pencatatan ganda internal (3), menunggu edaran resmi (2), dan pengarsipan pasif hingga rapat akhir (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-008",
@@ -416,8 +416,8 @@
       ],
       "explanation": "Jejaring berkelanjutan menempatkan kesepakatan peran beserta jadwal evaluasi terukur (5) di atas pembagian tugas operasional satu bulan (4), pencatatan agenda administratif (3), penyesuaian sepihak mengikuti jadwal dinas (2), dan melanjutkan pola lama tanpa kejelasan tanggung jawab (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-010",
@@ -462,8 +462,8 @@
       ],
       "explanation": "Tata kelola kemitraan teknis menempatkan pengaturan jadwal di luar jam layanan yang dilengkapi skema pemulihan (5) di atas pergeseran waktu sore satu kali disertai catatan ubahan (4), pemberitahuan pasif kepada petugas (3), pemantauan pasif (2), dan menyetujui jadwal berisiko tanpa pengamanan layanan (1). Cara cepat: utamakan dialog setara, standar bersama, dan berbagi info transparan lintas unit.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-011",
@@ -508,8 +508,8 @@
       ],
       "explanation": "Kepekaan budaya menempatkan pemaduan aturan lokal ke dalam rancangan program bersama warga (5) di atas memperkaya satu sesi penyuluhan (4), pencatatan laporan semata (3), apresiasi lisan tanpa penyesuaian isi (2), dan mempertahankan materi seragam tanpa ruang bagi tradisi setempat (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-012",
@@ -554,8 +554,8 @@
       ],
       "explanation": "Toleransi beragama menempatkan rotasi piket adil hasil musyawarah untuk agenda berjalan maupun lanjutan (5) di atas tukar giliran pekan ini (4), izin singkat tanpa penataan ulang beban (3), penyesuaian istirahat berbasis urutan hadir (2), dan pembagian otomatis tanpa memperhatikan waktu ibadah (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-013",
@@ -692,8 +692,8 @@
       ],
       "explanation": "Kebersamaan inklusif menempatkan penyusunan buklet pengenalan ruang bagi pegawai pindahan agar adaptasi berkelanjutan (5) di atas sapaan pribadi yang hangat (4), perkenalan formal saat rapat pagi (3), memberi jarak adaptasi tanpa pendampingan (2), dan menjalankan kebiasaan lama tanpa upaya menjangkau (1). Cara cepat: pilih sikap empatik, inklusif, menghormati adat/keyakinan, dan meredam gesekan lewat musyawarah.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-016",
@@ -738,8 +738,8 @@
       ],
       "explanation": "Keamanan perangkat kerja menempatkan penertiban izin lintas tim disertai jadwal audit berkala (5) di atas penyesuaian satu perangkat (4), imbauan umum tanpa pemeriksaan (3), pencatatan inventaris pasif (2), dan membiarkan setelan bawaan berisiko (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-017",
@@ -830,8 +830,8 @@
       ],
       "explanation": "Pemanfaatan AI bertanggung jawab menempatkan pencocokan draf terhadap data aktual sebelum rilis kebijakan (5) di atas perbaikan jadwal pada satu surat sebelum dikirim (4), catatan pengingat tanpa verifikasi mandiri (3), menyalin jawaban lama belum tentu mutakhir (2), dan memakai keluaran otomatis tanpa cek fakta (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-019",
@@ -876,8 +876,8 @@
       ],
       "explanation": "Ketahanan data ASN menempatkan penerapan cadangan 3-2-1 lengkap uji pemulihan berkala (5) di atas unggahan terenkripsi satu lokasi tambahan (4), salinan fisik lokal bulanan (3), pengingat tanpa sistem cadangan (2), dan merapikan folder pada perangkat tunggal (1). Cara cepat: gabungkan efisiensi/berbagi alat digital dengan disiplin keamanan data, privasi, dan verifikasi sumber.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-020",
@@ -1014,8 +1014,8 @@
       ],
       "explanation": "Akuntabilitas keuangan menempatkan koreksi kode akun yang dilengkapi daftar cek pencegahan (5) di atas koreksi satu kuitansi sebelum tutup buku (4), catatan lampiran tanpa pembetulan kode (3), penangguhan hingga akhir tahun (2), dan membiarkan salah klasifikasi karena nilai kecil (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-023",
@@ -1106,8 +1106,8 @@
       ],
       "explanation": "Penjagaan mutu menempatkan penyisihan waktu koreksi silang demi memperbaiki mutu prosedur penyusunan (5) di atas pemeriksaan angka kunci lampiran saja (4), unggah parsial yang berisiko tidak selaras (3), catatan pengecekan internal (2), dan menyetujui unggah cepat dengan melewatkan verifikasi (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-025",
@@ -1152,8 +1152,8 @@
       ],
       "explanation": "Adaptabilitas kerja menempatkan pemetaan ulang target tim sesuai bobot baru disertai pemantauan berkala (5) di atas penyesuaian daftar kerja bulan berjalan (4), penyampaian ringkasan tanpa rencana tindak lanjut (3), pencatatan pribadi yang pasif (2), dan tetap menjalankan agenda awal tanpa penyesuaian (1). Cara cepat: utamakan akuntabilitas, prioritas terukur, netralitas, dan keberanian mengakui/memperbaiki kekeliruan.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-026",
@@ -1198,8 +1198,8 @@
       ],
       "explanation": "Sikap kebangsaan ASN menempatkan pelurusan arah obrolan secara beretika mengenai jabatan publik milik warga (5) di atas penegasan prinsip layanan setara secara singkat (4), imbauan etika umum tanpa koreksi gagasan eksklusif (3), pengalihan topik demi suasana (2), dan diam mengikuti dengan alasan grup nonresmi (1). Cara cepat: hindari sikap pasif maupun main hakim sendiri; utamakan fakta, dialog moderat, Pancasila/NKRI, dan laporan resmi.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-027",
@@ -1336,8 +1336,8 @@
       ],
       "explanation": "Pencegahan radikalisme menempatkan penerusan bukti melalui jalur resmi disertai literasi digital warga (5) di atas teguran santun tanpa mekanisme penertiban (4), peringatan terbatas kepada orang terdekat (3), pengalihan topik demi suasana (2), dan membisukan notifikasi tanpa tindakan (1). Cara cepat: hindari sikap pasif maupun main hakim sendiri; utamakan fakta, dialog moderat, Pancasila/NKRI, dan laporan resmi.",
       "reviewed": false,
-      "verificationLevel": "UNVERIFIED",
-      "sealedForTryOut": false
+      "verificationLevel": "AI_DUAL_CHECKED",
+      "sealedForTryOut": true
     },
     {
       "id": "tkp-r5-b3-030",

@@ -1,23 +1,58 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-27",
-  "phase": "R5",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-28",
+  "phase": "V4-WP6",
   "milestones": {
     "M1": { "twkTarget": 750, "tkpTarget": 900, "perSubMin": 150, "achieved": false },
     "M2": { "twkTarget": 1500, "tkpTarget": 1800, "perSubMin": 250, "achieved": false }
   },
   "acceptedStaticCounts": {
-    "NASIONALISME": 43,
-    "INTEGRITAS": 43,
-    "BELA_NEGARA": 42,
-    "EMPAT_KONSENSUS": 42,
-    "BAHASA_INDONESIA": 41,
-    "PELAYANAN_PUBLIK": 40,
-    "JEJARING_KERJA": 38,
-    "SOSIAL_BUDAYA": 38,
-    "ADAPTASI_TIK": 38,
-    "PROFESIONALISME": 40,
-    "ANTI_RADIKALISME": 40
+    "NASIONALISME": 55,
+    "INTEGRITAS": 55,
+    "BELA_NEGARA": 54,
+    "EMPAT_KONSENSUS": 54,
+    "BAHASA_INDONESIA": 53,
+    "PELAYANAN_PUBLIK": 50,
+    "JEJARING_KERJA": 48,
+    "SOSIAL_BUDAYA": 48,
+    "ADAPTASI_TIK": 48,
+    "PROFESIONALISME": 50,
+    "ANTI_RADIKALISME": 50
+  },
+  "staticCategoryTotals": {
+    "TWK": 271,
+    "TKP": 294,
+    "TIU": 21,
+    "TOTAL": 586
+  },
+  "verificationLevelCounts": {
+    "OFFICIAL_SOURCE": 43,
+    "AI_DUAL_CHECKED": 276,
+    "UNVERIFIED": 267
+  },
+  "reviewedTrueCount": 0,
+  "sealedTryOutCounts": {
+    "totalSealed": 225,
+    "freshTryOutsGuaranteed": 3,
+    "bySubCategory": {
+      "NASIONALISME": 18,
+      "INTEGRITAS": 18,
+      "BELA_NEGARA": 18,
+      "EMPAT_KONSENSUS": 18,
+      "BAHASA_INDONESIA": 18,
+      "PELAYANAN_PUBLIK": 24,
+      "PROFESIONALISME": 24,
+      "ANTI_RADIKALISME": 24,
+      "JEJARING_KERJA": 21,
+      "SOSIAL_BUDAYA": 21,
+      "ADAPTASI_TIK": 21
+    }
+  },
+  "noStemLlmAudit": {
+    "batch": "R5-BATCH4-AND-BATCH5",
+    "twk": { "hit": 57, "total": 60, "accuracy": 0.950, "limit": 0.35, "status": "FAIL" },
+    "tkp": { "scoreSum": 234, "total": 60, "avgScore": 3.900, "limit": 3.60, "status": "FAIL" },
+    "notes": "Temuan jujur: lolos 18/18 heuristik + Naive Bayes checkBank, tetapi LLM masih bisa menebak secara semantik karena pola distraktor 1 baik vs 4 buruk pada TWK dan sifat inheren SJT pada TKP. docs/PANDUAN_SOAL.md sudah diperbarui (bagian 2.1: aturan distraktor setara nilai) untuk Batch 6+ dan revisi TWK Batch 4+5."
   },
   "acceptedGeneratorCounts": {
     "SILOGISME": 13,
@@ -32,35 +67,43 @@
     "FIGURAL_MATRIKS": 10
   },
   "uniqueTiuVariations": {
-    "ANALITIS": 4503,
-    "BERHITUNG": 3733,
-    "DERET_ANGKA": 2368,
+    "ANALITIS": 4488,
+    "BERHITUNG": 3732,
+    "DERET_ANGKA": 2188,
     "FIGURAL_ANALOGI": 3934,
-    "FIGURAL_MATRIKS": 3174,
-    "FIGURAL_SERIAL": 3190,
-    "INDUKTIF": 2204,
-    "PERBANDINGAN_KUANTITATIF": 1814,
-    "SILOGISME": 1865,
-    "SOAL_CERITA": 10553,
-    "TOTAL": 37338
+    "FIGURAL_MATRIKS": 3324,
+    "FIGURAL_SERIAL": 3049,
+    "INDUKTIF": 2285,
+    "PERBANDINGAN_KUANTITATIF": 1731,
+    "SILOGISME": 1911,
+    "SOAL_CERITA": 10813,
+    "TOTAL": 37455
   },
   "rejectedHistory": [
     { "item": "bakuPairs: alpa/alfa, bus/bis, formal/formil", "reason": "Homonim baku / istilah hukum teknis di KBBI; diganti kuesioner/kuisioner, masjid/mesjid, saksama/seksama" },
-    { "item": "bakuPairs: intelijen/inteligen", "reason": "Keduanya baku di KBBI (intelijen = nomina dinas rahasia, inteligen = adjektiva cerdas); diganti kuantitas/kwantitas" }
+    { "item": "bakuPairs: intelijen/inteligen", "reason": "Keduanya baku di KBBI (intelijen = nomina dinas rahasia, inteligen = adjektiva cerdas); diganti kuantitas/kwantitas" },
+    { "item": "twk-r5-b4-014 (redaksi awal)", "reason": "Cacat hukum ditemukan Devil's Advocate 2: UU 23/2019 Pasal 4 ayat (2)-(3) & Penjelasan mendefinisikan ancaman hibrida sebagai perpaduan militer + nonmiliter; serangan siber tanpa unsur militer adalah ancaman nonmiliter. Redaksi ditulis ulang dan diverifikasi ulang oleh 2 pemeriksa buta." },
+    { "item": "56 soal TKP gagal Kerjakan Buta (14 B4-B5, 23 B1-B3, 19 v2)", "reason": "Peringkat skor 5/1 atau korelasi Spearman < 0,80 pada dua penilai buta; ditahan berstatus UNVERIFIED dan TIDAK disegel untuk Try Out. Daftar lengkap: tkp-r5-b1-002/007/010/013/023/025/028, tkp-r5-b2-009/014/018/022/027, tkp-r5-b3-004/008/013/014/017/020/021/023/027/028/030, tkp-r5-b4-001/004/007/011/017/026/029, tkp-r5-b5-001/002/008/012/014/024/029, tkp-v2-jk-06, tkp-v2-pro-03/04/06/07/12, tkp-v2-rad-01/04/05/10/13/15, tkp-v2-sb-02/03/04/06/08, tkp-v2-tik-01/02." }
   ],
   "batchesCompleted": [
     { "batch": "R2-STATIC-REWRITE", "accepted": 271, "notes": "12 file paket statis dirapikan mengikuti PANDUAN_SOAL.md; 18/18 submateri lulus checkBank (heuristik + Naive Bayes)" },
-    { "batch": "R2-TIU-EXPAND", "accepted": 37338, "notes": "10/10 generator TIU memenuhi batas minimum jenis & >= 1.814 variasi unik/submateri (total 37.338)" },
+    { "batch": "R2-TIU-EXPAND", "accepted": 37338, "notes": "10/10 generator TIU memenuhi batas minimum jenis & >= 1.814 variasi unik/submateri (total 37.338; audit WP6 terbaru: 37.455)" },
     { "batch": "R5-TWK-BATCH1", "accepted": 30, "notes": "pack_twk_r5_batch1.json (6/submateri, 3 kutipan terverifikasi, 0 duplikat)" },
     { "batch": "R5-TKP-BATCH1", "accepted": 30, "notes": "pack_tkp_r5_batch1.json (5/submateri, isu ASN modern, 0 duplikat)" },
     { "batch": "R5-LEGACY-POLISH", "accepted": 54, "notes": "22 BELA_NEGARA (0.387->0.258), 16 PELAYANAN_PUBLIK (3.966->2.724), 16 PROFESIONALISME (3.793->3.000)" },
     { "batch": "R5-TWK-BATCH2", "accepted": 30, "notes": "pack_twk_r5_batch2.json (8 BI, 6 NAS, 6 INT, 5 BN, 5 EK; 0 duplikat; checkBank PASS)" },
-    { "batch": "R5-TKP-BATCH2", "accepted": 30, "notes": "pack_tkp_r5_batch2.json (6 PEL/PRO/RAD, 4 JK/SB/TIK; 0 koma, 0 duplikat; Try Out segar 3->4; checkBank PASS)" },
-    { "batch": "R5-TWK-BATCH3", "accepted": 30, "notes": "pack_twk_r5_batch3.json (6/submateri, 0 duplikat, BI clf=0.122; checkBank PASS)" },
-    { "batch": "R5-TKP-BATCH3", "accepted": 30, "notes": "pack_tkp_r5_batch3.json (5/submateri, 0 koma, 0 duplikat; Try Out segar 4->5; checkBank PASS)" }
+    { "batch": "R5-TKP-BATCH2", "accepted": 30, "notes": "pack_tkp_r5_batch2.json (6 PEL/PRO/RAD, 4 JK/SB/TIK; 0 koma, 0 duplikat; checkBank PASS)" },
+    { "batch": "R5-TWK-BATCH3", "accepted": 30, "notes": "pack_twk_r5_batch3.json (6/submateri, 0 duplikat; checkBank PASS)" },
+    { "batch": "R5-TKP-BATCH3", "accepted": 30, "notes": "pack_tkp_r5_batch3.json (5/submateri, 0 koma, 0 duplikat; checkBank PASS)" },
+    { "batch": "WP5-ENRICH-LESSONS-AND-STATIC", "accepted": 466, "notes": "21 materi diperkaya TIPS+sitasi resmi; 466 soal statis diperkaya pembahasan (59 conceptId tanpa singleton, +18 OFFICIAL_SOURCE, 0 huruf A-E)" },
+    { "batch": "R5-TWK-BATCH4", "accepted": 30, "notes": "pack_twk_r5_batch4.json (6/submateri, 0 duplikat, 10 kutipan resmi; twk-r5-b4-014 diperbaiki sesuai UU 23/2019 Pasal 4)" },
+    { "batch": "R5-TKP-BATCH4", "accepted": 30, "notes": "pack_tkp_r5_batch4.json (5/submateri, 0 koma, 0 duplikat)" },
+    { "batch": "R5-TWK-BATCH5", "accepted": 30, "notes": "pack_twk_r5_batch5.json (6/submateri, 0 duplikat, 10 kutipan resmi)" },
+    { "batch": "R5-TKP-BATCH5", "accepted": 30, "notes": "pack_tkp_r5_batch5.json (5/submateri, 0 koma, 0 duplikat)" },
+    { "batch": "WP6-BLIND-VERIFY-AND-SEAL", "accepted": 300, "notes": "Kerjakan Buta selesai: 150/150 TWK (149 Wave 1 + twk-r5-b4-014 pasca-perbaikan) & 150/206 TKP (125/168 Wave 2 + 25/38 V2-extra; 56 gagal tetap UNVERIFIED). 225 soal terverifikasi disegel untuk 3 Try Out penuh (90 TWK + 135 TKP, familyId unik/submateri, sisa >= 26/sub untuk Latihan). No-Stem LLM jujur GAGAL (TWK 0.950, TKP 3.900); PANDUAN_SOAL.md diperbarui. 58/58 kutipan sumber OK, 18/18 statis PASS, 37.455 variasi unik TIU." }
   ],
   "nextBatch": {
-    "stage": "R5_BATCH4_TOWARD_M1",
-    "target": "Lanjutkan pabrik soal batch 4+ (saat ini TWK 211/750, TKP 234/900, Try Out segar 5) dengan fokus submateri tertipis (JEJARING_KERJA/SOSIAL_BUDAYA/ADAPTASI_TIK=38, BAHASA_INDONESIA=41)"
+    "stage": "R5_BATCH6_EQUAL_VALENCE_TOWARD_M1",
+    "target": "Lanjutkan pabrik soal Batch 6+ (saat ini TWK 271/750, TKP 294/900, Try Out bersegel terverifikasi 3) WAJIB menerapkan aturan distraktor setara nilai di docs/PANDUAN_SOAL.md bagian 2.1, serta revisi TWK Batch 4+5 agar lolos Uji Tanpa Stem LLM (<= 0.35). Prioritaskan submateri tertipis (JEJARING_KERJA/SOSIAL_BUDAYA/ADAPTASI_TIK=48, BAHASA_INDONESIA=53)."
   }
 }

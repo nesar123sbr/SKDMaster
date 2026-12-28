@@ -119,6 +119,10 @@ internal object TestAssetSupport {
             reviewed = raw.reviewed,
             active = true,
             reportedWrong = false,
+            familyId = raw.familyId,
+            conceptId = raw.conceptId,
+            sealedForTryOut = raw.sealedForTryOut,
+            verificationLevel = raw.verificationLevel,
         )
     }
 }

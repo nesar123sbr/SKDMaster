@@ -45,10 +45,10 @@
       ],
       "explanation": "Prioritas layanan untuk kelompok rentan dilakukan santun dan tertib: (5) membimbing ibu hamil ke kursi prioritas lalu memanggil lebih awal > (4) mengajak duduk dengan izin antrean sangat baik namun sedikit lebih lambat > (3) menempatkan di ruang samping menjauhkan dari pantauan antrean > (2) berdalih ketertiban mengabaikan empati > (1) menyuruh pulang besok merugikan warga. Cara cepat: dahulukan fasilitas dan giliran prioritas kelompok rentan.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pel-01",
       "conceptId": "pel-inklusi-prioritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pel-02",
@@ -90,10 +90,10 @@
       ],
       "explanation": "Kesalahan penerbitan dokumen dikoreksi cepat tanpa menyalahkan warga: (5) meminta maaf, memeriksa data, dan mencetak ulang segera > (4) menjadwalkan sore membuat warga menunggu lama > (3) menyuruh antre ulang membebani warga > (2) mencoret paraf membuat dokumen tidak rapi/sah > (1) menyalahkan tulisan warga tidak profesional. Cara cepat: akui salah, cek ulang, terbitkan perbaikan seketika.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pel-02",
       "conceptId": "pel-komunikasi-keluhan",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pel-03",
@@ -135,10 +135,10 @@
       ],
       "explanation": "Pungutan/uang terima kasih wajib ditolak tegas namun santun: (5) mengembalikan amplop sopan sambil menyampaikan prinsip layanan bebas pungutan > (4) menggeser balik tanpa penjelasan kurang mengedukasi > (3) meletakkan di sudut meja berisiko disalahpahami > (2) menyarankan kotak amal tetap menyalahi aturan penerimaan > (1) menerima uang adalah gratifikasi terlarang. Cara cepat: tolak santun dan tegaskan layanan bebas biaya/pungli.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pel-03",
       "conceptId": "pel-integritas-privasi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pel-04",
@@ -180,10 +180,10 @@
       ],
       "explanation": "Transparansi biaya dan waktu harus jelas bagi warga saat itu dan ke depan: (5) memaparkan biaya resmi serta mengajukan pembaruan papan > (4) membagikan selebaran hanya menjangkau yang bertanya > (3) menjawab lisan tidak permanen > (2) menyuruh cek web merepotkan warga di lokasi > (1) menunda tahun depan membiarkan ketidakpastian. Cara cepat: beri info akurat sekarang + perbaiki media info.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pel-04",
       "conceptId": "pel-integritas-privasi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pel-05",
@@ -228,7 +228,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-pel-05",
       "conceptId": "pel-inklusi-prioritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pel-06",
@@ -273,7 +273,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-pel-06",
       "conceptId": "pel-inklusi-prioritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-pel-07",
@@ -765,10 +765,10 @@
       ],
       "explanation": "Format data lintas unit disepakati melalui komunikasi setara: (5) mengajak diskusi santun untuk menyusun format tabel praktis bersama > (4) mengirim contoh sambil bertanya kendala bagus namun belum sampai kesepakatan > (3) mengolah ulang manual boros waktu > (2) langsung melapor ke pimpinan kurang kolaboratif > (1) mengembalikan berkas memicu hambatan. Cara cepat: ajak bicara setara untuk sepakati format bersama.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-jk-01",
       "conceptId": "jk-standar-berbagi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-jk-02",
@@ -810,10 +810,10 @@
       ],
       "explanation": "Ketegangan antaranggota diurai melalui mediasi netral: (5) memandu percakapan netral agar pembagian tugas objektif > (4) menyimak terpisah baik namun belum mempertemukan keduanya > (3) mengambil alih tugas tidak menyelesaikan konflik > (2) membiarkan berdua berisiko buntu > (1) memihak rekan akrab merusak keadilan tim. Cara cepat: fasilitasi dialog netral berbasis keadilan.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-jk-02",
       "conceptId": "jk-standar-berbagi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-jk-03",
@@ -855,10 +855,10 @@
       ],
       "explanation": "Permintaan ubah jadwal mitra dijawab fleksibel dan solutif: (5) mengecek jadwal luang tim untuk menawarkan tanggal pengganti yang pas > (4) membahas dampak dengan ketua belum menyiapkan opsi tanggal > (3) hanya menanyakan usulan mitra kurang proaktif > (2) memaksakan jadwal lama kaku > (1) menangguhkan kerja sama merugikan kedua pihak. Cara cepat: tawarkan opsi tanggal ganti sesuai ketersediaan tim.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-jk-03",
       "conceptId": "jk-koordinasi-jadwal",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-jk-04",
@@ -903,7 +903,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-jk-04",
       "conceptId": "jk-kemitraan-eksternal",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-jk-05",
@@ -948,7 +948,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-jk-05",
       "conceptId": "jk-koordinasi-jadwal",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-jk-06",
@@ -1038,7 +1038,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-jk-07",
       "conceptId": "jk-koordinasi-jadwal",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-jk-08",
@@ -1083,7 +1083,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-v2-jk-08",
       "conceptId": "jk-kolaborasi-tim",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     }
   ]
 }

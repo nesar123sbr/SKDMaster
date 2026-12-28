@@ -405,10 +405,10 @@
       ],
       "explanation": "Menghormati hari raya rekan berarti menjaga hak cuti dan target tim: (5) menghormati cuti, menyampaikan ucapan, dan menuntaskan target kantor > (4) mengirim ucapan tanpa mengganggu cuti sudah sangat baik namun belum menegaskan penyelesaian target > (3) sekadar ikut grup kurang personal > (2) bertanya berkas saat hari libur mengganggu ibadah > (1) mengeluhkan cuti melanggar toleransi. Cara cepat: hormati libur ibadah sekaligus jaga target tim.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-sb-01",
       "conceptId": "sb-agama-toleransi",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-sb-02",
@@ -585,10 +585,10 @@
       ],
       "explanation": "Penggunaan bahasa nasional menyatukan percakapan lintas daerah: (5) mengarahkan obrolan ke bahasa Indonesia agar seluruh rekan ikut aktif > (4) menerjemahkan membantu namun kurang alami dibanding bicara bahasa nasional > (3) mengajak topik lain memecah kelompok > (2) membiarkan saja membuat dua rekan terasing > (1) melanjutkan bahasa daerah mengabaikan inklusi. Cara cepat: gunakan bahasa Indonesia sebagai pemersatu.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-sb-05",
       "conceptId": "sb-adat-bahasa",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-sb-06",
@@ -675,10 +675,10 @@
       ],
       "explanation": "Gaya komunikasi lintas generasi disesuaikan menurut urgensi: (5) memakai tatap muka untuk hal penting dan pesan singkat untuk hal rutin > (4) menyesuaikan selera rekan fleksibel namun aturan berbasis kepentingan lebih jelas > (3) menyapa sebelum kirim pesan baru sopan santun dasar > (2) memakai cara sendiri mengabaikan kenyamanan rekan > (1) memaksa senior ikut pola muda tidak bijak. Cara cepat: padukan kedua saluran sesuai jenis urusan.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-sb-07",
       "conceptId": "sb-inklusi-kesetaraan",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-v2-sb-08",
