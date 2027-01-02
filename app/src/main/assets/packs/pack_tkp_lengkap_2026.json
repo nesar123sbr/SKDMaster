@@ -788,7 +788,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-ext-pro-01",
       "conceptId": "pro-waktu-prioritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-ext-pro-02",
@@ -833,7 +833,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-ext-pro-02",
       "conceptId": "pro-adaptif-kompeten",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-ext-pro-03",
@@ -878,7 +878,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-ext-pro-03",
       "conceptId": "pro-waktu-prioritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-ext-pro-04",
@@ -923,7 +923,7 @@
       "sealedForTryOut": false,
       "familyId": "fam-tkp-ext-pro-04",
       "conceptId": "pro-netral-integritas",
-      "verificationLevel": "UNVERIFIED"
+      "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
       "id": "tkp-ext-rad-01",

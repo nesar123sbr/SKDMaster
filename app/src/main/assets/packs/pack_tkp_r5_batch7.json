@@ -1,0 +1,1389 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "skd-2026-tkp-r5-batch7",
+  "title": "TKP R5 Batch 7 (Dilema Sumbu Kontinum ASN 2026)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "tkp-r5-b7-001",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "posyandu",
+        "bahasa_daerah"
+      ],
+      "difficulty": 2,
+      "stem": "Petugas posyandu desa adat melayani warga lansia yang lebih nyaman bertutur lokal setempat dan kesulitan membaca istilah teknis pada kuesioner kesehatan. Akurasi jawaban menjadi syarat utama sebelum input sore ini. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membuka pengisian daring otomatis untuk layanan survei.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Menyajikan panduan gambar visual guna memandu isi survei.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Membagikan format cetak standar untuk pengisian survei.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Memakai bahasa Indonesia ringkas guna memandu isi survei.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Menghadirkan juru bahasa daerah guna memandu isi survei.",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah hambatan bahasa daerah bagi lansia yang membutuhkan akurasi istilah teknis pada kuesioner. Menghadirkan juru bahasa daerah guna memandu isi survei langsung memastikan makna pertanyaan tertangkap tepat (5). Panduan gambar visual membantu gambaran umum tetapi kurang rinci bagi istilah teknis (4). Bahasa Indonesia ringkas memudahkan pembacaan umum namun belum sepenuhnya akrab bagi penutur daerah lansia (3). Format cetak standar menuntut literasi teks panjang yang menjadi kendala utama lansia (2). Pengisian daring otomatis cocok bagi pemohon muda serentak, tetapi bertentangan langsung dengan kondisi lansia desa adat (1). Cara cepat: utamakan pendamping bahasa setempat saat akurasi kuesioner lansia adat terhambat istilah teknis.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-001",
+      "conceptId": "sb-adat-bahasa",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-002",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "layanan_daring",
+        "pemuda_kota"
+      ],
+      "difficulty": 2,
+      "stem": "Ribuan mahasiswa perkotaan berliterasi digital tinggi hendak mengirim permohonan program magang nasional sebelum batas waktu malam ini. Seluruh peserta memahami bahasa resmi tertulis tanpa hambatan bacaan. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyajikan panduan gambar visual di layanan formulir.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Membuka pengisian daring otomatis bagi layanan formulir.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menghadirkan juru bahasa daerah di layanan formulir.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Memakai bahasa Indonesia ringkas di panduan formulir.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Membagikan format cetak standar untuk pengisian formulir.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah volume ribuan pendaftar perkotaan melek digital dengan tenggat malam ini. Membuka pengisian daring otomatis bagi layanan formulir langsung memproses kiriman massal secara cepat akurat (5). Format cetak standar tetap rapi untuk peserta literasi baik meski lambat bagi ribuan kiriman serentak (4). Bahasa Indonesia ringkas memperlancar pemahaman tanpa memberi kecepatan otomasi unggah (3). Panduan gambar visual berguna bagi pemula literasi tetapi tidak diperlukan peserta mahir baca (2). Juru bahasa daerah sangat tepat di desa adat, namun bertentangan dengan kebutuhan kecepatan massal peserta perkotaan (1). Cara cepat: pilih kanal daring otomatis saat volume pendaftar melek digital tinggi dengan tenggat rapat.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-002",
+      "conceptId": "sb-adat-bahasa",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-003",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "akses_rumah",
+        "disabilitas"
+      ],
+      "difficulty": 2,
+      "stem": "Dua warga penyandang disabilitas fisik berat yang sedang menjalani pemulihan di kediaman tidak mampu menempuh perjalanan ke kantor kecamatan untuk perekaman data bantuan sosial minggu ini. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyiapkan ruang hibrida layar kantor untuk jam layanan.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Menyediakan aula datar ramah roda untuk jadwal layanan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Mengatur kunjungan pendampingan rumah di sesi layanan.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Menggelar tayangan daring serentak lintas kota layanan.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Membuka ruang reguler berjadwal tetap di unit layanan.",
+          "score": 3
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah ketidakmampuan fisik warga meninggalkan rumah untuk perekaman data bantuan sosial. Mengatur kunjungan pendampingan rumah bagi sesi layanan langsung menjamin hak warga tanpa membahayakan pemulihan (5). Aula datar ramah roda sangat membantu bagi pengguna kursi roda yang mampu bepergian ke kantor (4). Ruang reguler berjadwal tetap melayani warga umum namun belum menjangkau kondisi di rumah (3). Ruang hibrida layar kantor masih menuntut kehadiran fisik atau perangkat penunjang setempat (2). Tayangan daring serentak lintas kota tepat bagi sosialisasi massal, tetapi bertentangan dengan kebutuhan perekaman privat warga di rumah (1). Cara cepat: datangi rumah warga saat kendala fisik berat menutup kemungkinan hadir di lokasi layanan.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-003",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-004",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "sosialisasi_nasional",
+        "lintas_pulau"
+      ],
+      "difficulty": 3,
+      "stem": "Pengarahan aturan kepegawaian terbaru bagi pegawai dinas di belasan pulau berbeda perlu dilaksanakan bersamaan sore ini. Tiap kantor cabang memiliki sambungan jaringan stabil tanpa kendala perangkat. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menggelar tayangan daring serentak bagi kegiatan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mengatur kunjungan tatap muka rumah pada agenda kegiatan.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Membuka ruang reguler berjadwal tetap bagi kegiatan.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menyediakan aula datar ramah roda di lokasi kegiatan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menyiapkan ruang hibrida layar kantor untuk kegiatan.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah sebaran geografis belasan pulau dengan jaringan stabil yang menuntut pelaksanaan serentak sore ini. Menggelar tayangan daring serentak lintas kota kegiatan menjangkau peserta merata tepat waktu (5). Ruang hibrida layar kantor tetap berguna bagi cabang terbatas namun kalah ringkas dibanding siaran terpadu (4). Ruang reguler berjadwal tetap cocok bagi kantor pusat tunggal bukan sebaran pulau (3). Aula datar ramah roda penting bagi acara tatap muka fisik tetapi tidak menyatukan peserta lintas pulau (2). Kunjungan tatap muka rumah mulia bagi warga rentan, namun bertentangan dengan pengarahan serentak ratusan pegawai lintas pulau (1). Cara cepat: gunakan tayangan daring serentak saat peserta tersebar luas dengan jaringan stabil.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-004",
+      "conceptId": "sb-inklusi-kesetaraan",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-005",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "musyawarah_adat",
+        "penataan_pasar"
+      ],
+      "difficulty": 1,
+      "stem": "Dinas berencana menata ulang zona bongkar muat pasar di wilayah adat yang menjunjung tradisi rembuk warga. Waktu pelaksanaan masih tersisa dua pekan penuh sehingga cukup bagi penyerapan aspirasi setempat. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memasang info jadwal di papan umum untuk isi rencana.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Membuka jajak pendapat tertulis warga bagi isi rencana.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Membuat diskusi kelompok kecil warga atas isi rencana.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Menempuh musyawarah tatap muka tokoh atas isi rencana.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Menjalankan pola baku dinas langsung atas isi rencana.",
+          "score": 1
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah nilai tradisi rembuk warga adat dengan kelonggaran waktu dua pekan penuh. Menempuh musyawarah tatap muka tokoh atas isi rencana langsung menghormati kearifan lokal sekaligus meredam gesekan (5). Diskusi kelompok kecil warga menyerap suara lapangan tetapi belum merangkum legitimasi tetua adat (4). Jajak pendapat tertulis menjaring pilihan dasar tanpa memberi ruang dialog utuh (3). Info papan umum menyampaikan kabar satu arah tanpa ruang tanggapan warga (2). Pola baku dinas langsung tepat pada keadaan darurat mendadak, tetapi bertentangan dengan tradisi rembuk saat waktu masih longgar (1). Cara cepat: dahulukan musyawarah tokoh lokal bila tradisi rembuk kuat dan waktu pelaksanaan masih lapang.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-005",
+      "conceptId": "sb-harmoni-lingkungan",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-006",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "pohon_tumbang",
+        "jalur_pasar"
+      ],
+      "difficulty": 2,
+      "stem": "Pohon besar tumbang menutup jalur keluar pasar akibat angin kencang sore ini. Arus kepulangan warga memuncak dalam satu jam sehingga pengalihan jalur sementara harus berjalan tanpa menunggu lama. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memasang info jadwal di papan umum untuk isi agenda.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Menempuh musyawarah tatap muka tokoh atas isi agenda.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Membuat diskusi kelompok kecil warga atas isi agenda.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Membuka jajak pendapat tertulis warga untuk isi agenda.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Menjalankan pola baku dinas langsung untuk isi agenda.",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah ancaman kemacetan dan keselamatan akibat pohon tumbang dalam waktu satu jam. Menjalankan pola baku dinas langsung untuk isi agenda segera mengamankan arus warga sesuai prosedur darurat (5). Info papan umum membantu mengarahkan pengunjung yang membaca jalur namun belum menggerakkan petugas (4). Jajak pendapat tertulis mengambil waktu lama di tengah situasi mendesak (3). Diskusi kelompok kecil warga tidak sebanding dengan sempitnya tenggat satu jam (2). Musyawarah tatap muka tokoh sangat ideal bagi penataan jangka menengah, tetapi bertentangan dengan kebutuhan pengamanan jalur menit ini (1). Cara cepat: terapkan prosedur baku langsung ketika keselamatan mendesak menyisakan waktu sangat sempit.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-006",
+      "conceptId": "sb-harmoni-lingkungan",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-007",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "jadwal_ibadah",
+        "pelatihan"
+      ],
+      "difficulty": 2,
+      "stem": "Pelatihan layanan publik berdurasi tiga jam terjadwal persis bertepatan dengan jam ibadah utama mingguan sebagian besar peserta. Tenggat penyelesaian laporan kegiatan masih tiga hari kerja mendatang. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memadatkan materi dalam satu waktu awal jam sesi.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Mempertahankan durasi reguler tetap pada jam sesi.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Membagi peserta menjadi dua giliran untuk isi sesi.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Memindah jadwal di hari pengganti untuk isi sesi.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Menyisipkan waktu jeda tenang di pertengahan sesi.",
+          "score": 3
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah benturan langsung jadwal pelatihan tiga jam dengan waktu ibadah utama sementara tenggat masih tiga hari. Memindah jadwal pada hari pengganti untuk isi sesi menjamin partisipasi utuh tanpa mengganggu kekhusyukan ibadah (5). Membagi peserta menjadi dua giliran tetap menjaga akses meski menambah beban fasilitator (4). Waktu jeda tenang membantu sebagian ibadah singkat namun memotong alur tiga jam berturut-turut (3). Durasi reguler tetap belum melonggarkan benturan jam ibadah utama peserta (2). Memadatkan materi di awal jam cocok saat tenggat hari ini tanpa benturan ibadah, tetapi bertentangan dengan penghormatan waktu ibadah peserta (1). Cara cepat: geser ke hari pengganti saat jadwal berbenturan penuh dengan ibadah utama dan tenggat longgar.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-007",
+      "conceptId": "sb-agama-toleransi",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-008",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "distribusi_beras",
+        "efisiensi"
+      ],
+      "difficulty": 3,
+      "stem": "Pembekalan teknis tim penyalur beras bantuan harus tuntas pagi ini sebelum truk logistik berangkat tepat pukul sebelas. Seluruh anggota tim mengonfirmasi tidak memiliki jadwal ibadah bersama pada jam tersebut. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mempertahankan durasi reguler tetap bagi kegiatan.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Memadatkan materi dalam satu waktu awal kegiatan.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menyisipkan waktu jeda tenang di tengah kegiatan.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Memindah jadwal pada hari pengganti isi kegiatan.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Membagi peserta menjadi dua giliran di kegiatan.",
+          "score": 2
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah tenggat keberangkatan truk logistik pukul sebelas pagi tanpa adanya benturan jadwal ibadah peserta. Memadatkan materi dalam satu waktu awal kegiatan memastikan tim siap berangkat tepat waktu membawa bantuan warga (5). Durasi reguler tetap masih layak dipertimbangkan jika selisih waktu menuju keberangkatan memadai (4). Waktu jeda tenang tidak diperlukan karena tidak ada benturan ibadah maupun jeda khusus (3). Membagi dua giliran justru memecah kesiapan tim sebelum truk berangkat bersama (2). Memindah jadwal ke hari pengganti tepat saat berbenturan ibadah, tetapi bertentangan keras dengan keberangkatan logistik pagi ini (1). Cara cepat: padatkan satu sesi pagi bila tenggat logistik mendesak tanpa benturan waktu ibadah.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-008",
+      "conceptId": "sb-agama-toleransi",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-009",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "SOSIAL_BUDAYA",
+      "tags": [
+        "apel_hujan",
+        "protokol_ringkas"
+      ],
+      "difficulty": 3,
+      "stem": "Apel gabungan lintas instansi di halaman terbuka diguyur gerimis yang mulai menebal. Pemimpin upacara perlu menyampaikan satu arahan teknis singkat lima menit agar pegawai lekas kembali bertugas di dalam gedung. Pendekatan paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memakai sapaan santun bahasa netral saat acara.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Menyelipkan salam adat daerah pembuka di acara.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Menutup pembukaan ringkas langsung inti acara.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Mengikuti tata tertib baku nasional pada acara.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Menggelar prosesi sambutan adat utuh di acara.",
+          "score": 1
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah hujan gerimis yang menebal dan kebutuhan menyampaikan arahan teknis singkat lima menit. Menutup pembukaan ringkas langsung inti acara melindungi kesehatan pegawai sekaligus menjaga efektivitas arahan (5). Tata tertib baku nasional menjaga kerapian upacara meski berisiko memperpanjang waktu di bawah hujan (4). Sapaan santun bahasa netral tetap ramah tetapi belum memangkas durasi penyampaian (3). Salam adat daerah memperkaya nilai budaya pada acara seremonial bukan apel darurat hujan (2). Prosesi sambutan adat utuh sangat luhur di peluncuran resmi dua jam, tetapi bertentangan dengan arahan lima menit di tengah gerimis (1). Cara cepat: pilih format ringkas langsung inti saat cuaca memburuk dan arahan sangat singkat.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-009",
+      "conceptId": "sb-adat-bahasa",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-010",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "audit_keuangan",
+        "ketepatan"
+      ],
+      "difficulty": 2,
+      "stem": "Laporan realisasi belanja tahunan menjadi bahan tinjauan lembaga pemeriksa negara yang menuntut ketepatan tinggi tanpa selisih satu rupiah pun. Batas unggah laporan masih tersisa empat hari kerja ke depan. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menjalankan audit penuh sumber primer atas angka.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menambahkan catatan asumsi ringkas pada angka.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Mengirimkan kiriman awal sementara atas angka.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Meminta konfirmasi pemilik data terkait angka.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Melakukan cek silang sampel inti terhadap angka.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah tuntutan akurasi ketat pemeriksaan resmi dengan kelonggaran waktu empat hari kerja. Menjalankan audit penuh sumber primer atas angka memastikan kebenaran setiap pos tanpa celah kekeliruan (5). Cek silang sampel inti cukup efisien bagi pemantauan rutin namun masih menyisakan peluang selisih kecil (4). Konfirmasi pemilik data membantu klarifikasi cepat tanpa verifikasi dokumen primer utuh (3). Catatan asumsi ringkas berguna bagi paparan awal bukan laporan pemeriksaan final (2). Kiriman awal sementara tepat pada kondisi darurat menit ini, tetapi bertentangan dengan standar pemeriksaan resmi yang ketat (1). Cara cepat: lakukan audit sumber primer penuh saat pemeriksaan resmi menuntut nol selisih dan waktu cukup.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-010",
+      "conceptId": "pro-akuntabel-mutu",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-011",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "evakuasi_banjir",
+        "info_cepat"
+      ],
+      "difficulty": 1,
+      "stem": "Daya tampung darurat tenda pengungsian banjir perlu diketahui warga yang sedang bergerak malam ini dalam lima menit ke depan. Posko lapangan akan memperbarui data rinci secara berkala setiap jam. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meminta konfirmasi pemilik data terkait angka.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Menjalankan audit penuh sumber primer atas angka.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Melakukan cek silang sampel inti terhadap angka.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Mengirimkan kiriman awal sementara atas angka.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Menambahkan catatan asumsi ringkas pada angka.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah kebutuhan penyelamatan warga malam ini dalam lima menit sementara posko memperbarui rincian tiap jam. Mengirimkan kiriman awal sementara atas angka membantu warga menuju tenda aman sebelum terlambat (5). Catatan asumsi ringkas tetap cepat meski sedikit memperlambat penayangan informasi utama (4). Konfirmasi pemilik data layak bagi laporan rutin namun memakan waktu berharga di situasi banjir (3). Cek silang sampel inti tidak sebanding dengan urgensi evakuasi menit ini (2). Audit penuh sumber primer sangat tepat bagi laporan tahunan, tetapi bertentangan langsung dengan kebutuhan info darurat lima menit (1). Cara cepat: utamakan kecepatan info awal bertahap saat keselamatan warga butuh arahan menit ini.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-011",
+      "conceptId": "pro-waktu-prioritas",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-012",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "konflik_kepentingan",
+        "izin_usaha"
+      ],
+      "difficulty": 3,
+      "stem": "Pemohon izin usaha bernilai besar yang masuk meja penilaian ternyata saudara kandung petugas verifikasi. Publik sedang menyoroti keterbukaan proses perizinan di dinas tersebut minggu ini. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengalihkan pemeriksaan ke petugas lain atas berkas.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menjalankan urutan cek standar rutin atas berkas.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Menyusun catatan netralitas resmi pada tiap berkas.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Memproses langsung dengan pemohon di meja berkas.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Menghadirkan saksi netral dalam proses atas berkas.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah hubungan keluarga kandung dengan pemohon bernilai besar di tengah sorotan keterbukaan publik. Mengalihkan pemeriksaan ke petugas lain atas berkas memutus total potensi konflik kepentingan sejak awal (5). Saksi netral menambah pengawasan meski tidak menghapus keterlibatan langsung kerabat (4). Catatan netralitas resmi mendokumentasikan sikap transparan tetapi belum memisahkan penilai dari kerabatnya (3). Urutan cek standar rutin baik bagi pemohon umum tanpa hubungan pribadi (2). Memproses langsung bersama pemohon cocok bagi antrean rutin asing, tetapi bertentangan dengan prinsip ketidakberpihakan kasus kerabat (1). Cara cepat: alihkan penanganan ke petugas lain bila ada hubungan keluarga dengan pemohon.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-012",
+      "conceptId": "pro-netral-integritas",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-013",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "loket_rutin",
+        "pemohon_umum"
+      ],
+      "difficulty": 2,
+      "stem": "Seorang warga umum tanpa relasi keluarga menyerahkan syarat izin rutin yang sudah lengkap. Antrean loket mulai memanjang siang ini sementara tiap meja verifikasi lain sedang terisi. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menghadirkan saksi netral dalam proses atas berkas.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Menjalankan urutan cek standar rutin atas berkas.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Mengalihkan pemeriksaan ke petugas lain atas berkas.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Menyusun catatan netralitas resmi pada tiap berkas.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Memproses langsung dengan pemohon di meja berkas.",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah antrean memanjang bagi pemohon umum bersyarat lengkap tanpa konflik kepentingan sedikit pun. Memproses langsung dengan pemohon di meja berkas menjaga kelancaran pelayanan serta kepuasan warga (5). Urutan cek standar rutin tetap tertib meski sedikit lebih lambat dari pemrosesan langsung lengkap (4). Catatan netralitas resmi menambah beban administrasi yang tidak dibutuhkan pada kasus netral (3). Saksi netral layak bagi situasi berisiko konflik kepentingan bukan layanan rutin (2). Mengalihkan pemeriksaan ke petugas lain saat meja lain penuh justru menghambat antrean tanpa alasan sah (1). Cara cepat: proses tuntas langsung bila syarat lengkap dan bebas benturan kepentingan.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-013",
+      "conceptId": "pro-netral-integritas",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-014",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "aturan_baru",
+        "pengarsipan"
+      ],
+      "difficulty": 3,
+      "stem": "Kebijakan baru pengarsipan elektronik wajib berlaku penuh tiga bulan ke depan. Seluruh staf unit belum pernah mempraktikkan alur terbaru sehingga rawan terkejut pada hari penerapan. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memakai panduan standar terkini bagi uji metode.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Menyusun uji coba modul kerja bagi tiap metode.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Mencoba satu fitur baru secara bertahap metode.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Mengikuti lokakarya singkat guna bahas metode.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Menggunakan prosedur lama teruji untuk metode.",
+          "score": 1
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah kesiapan staf menghadapi aturan baru yang wajib berlaku tiga bulan mendatang. Menyusun uji coba modul kerja bagi tiap metode melatih tim langsung menemukan kendala sebelum penerapan penuh (5). Lokakarya singkat meningkatkan pemahaman dasar meski perlu diikuti praktik nyata (4). Mencoba satu fitur bertahap baik sebagai pengenalan awal namun belum menguji alur utuh (3). Panduan standar terkini memberi acuan tertulis tanpa jaminan kecakapan praktik (2). Prosedur lama teruji cocok bagi tenggat hari ini, tetapi bertentangan dengan kewajiban kesiapan aturan baru tiga bulan lagi (1). Cara cepat: adakan uji coba modul nyata bila aturan baru memberi waktu persiapan tiga bulan.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-014",
+      "conceptId": "pro-adaptif-kompeten",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-015",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PROFESIONALISME",
+      "tags": [
+        "penggajian",
+        "stabilitas"
+      ],
+      "difficulty": 1,
+      "stem": "Dokumen pencairan gaji bulanan seluruh pegawai wajib masuk ke bank dua jam lagi. Perangkat kantor saat ini berjalan normal memakai sistem terdahulu yang terbukti stabil tanpa satu pun gangguan. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyusun uji coba modul kerja bagi tiap metode.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Mengikuti lokakarya singkat guna bahas metode.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Menggunakan prosedur lama teruji untuk metode.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Mencoba satu fitur baru secara bertahap metode.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Memakai panduan standar terkini bagi uji metode.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah tenggat pencairan gaji dua jam lagi yang tidak memberi ruang risiko kesalahan sistem baru. Menggunakan prosedur lama teruji untuk metode menjamin hak gaji pegawai cair tepat waktu tanpa hambatan (5). Panduan standar terkini aman dipakai selama tidak mengubah alur utama pencairan (4). Mencoba satu fitur baru bertahap berisiko memperlambat berkas dua jam menjelang batas bank (3). Lokakarya singkat tidak relevan dijalankan pada dua jam terakhir tenggat pencairan (2). Menyusun uji coba modul baru ideal saat persiapan tiga bulan, tetapi bertentangan dengan kebutuhan stabilitas penggajian hari ini (1). Cara cepat: pertahankan prosedur teruji stabil saat tenggat hak pegawai tinggal hitungan jam.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-015",
+      "conceptId": "pro-waktu-prioritas",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-016",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "rekrutmen_tertutup",
+        "pengawasan"
+      ],
+      "difficulty": 3,
+      "stem": "Dalam grup diskusi tertutup ditemukan ajakan terstruktur menolak dasar negara disertai upaya merekrut pegawai baru agar bergabung ke jaringan terlarang tersebut. Sikap paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyematkan panduan periksa pengelola isi pesan.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Memberi pengingat santun empat mata atas pesan.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Menyimpan tangkapan layar pesan ke tim pengawas.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Menulis rambu etika grup internal atas pesan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menerbitkan rujukan fakta resmi terkait pesan.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah ancaman terstruktur anti-konstitusi dan perekrutan pegawai di ruang tertutup. Menyimpan tangkapan layar pesan ke tim pengawas menjaga keutuhan arsip bagi penanganan berwenang secara profesional (5). Rujukan fakta resmi penting untuk publik luas namun kurang tepat untuk jaringan rekrutmen tertutup (4). Panduan periksa pengelola membantu literasi kanal tetapi belum menindak perekrutan aktif (3). Rambu etika grup internal cocok untuk kekeliruan sopan santun ringan bukan ancaman konstitusi (2). Pengingat santun empat mata efektif bagi candaan tak sadar, tetapi bertentangan dengan keseriusan ancaman rekrutmen tertutup (1). Cara cepat: eskalasikan ke tim pengawas saat muncul ajakan terstruktur menolak dasar negara.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-016",
+      "conceptId": "rad-deteksi-pencegahan",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-017",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "candaan_ringan",
+        "komunikasi_privat"
+      ],
+      "difficulty": 1,
+      "stem": "Seorang pegawai baru tanpa sengaja menyampaikan candaan stereotip ringan dalam obrolan pribadi dua orang di sela istirahat. Tidak tampak unsur kebencian maupun ajakan menyudutkan kelompok tertentu. Sikap paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memberi pengingat santun empat mata atas pesan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menyematkan panduan periksa pengelola isi pesan.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Menulis rambu etika grup internal atas pesan.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Menerbitkan rujukan fakta resmi terkait pesan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menyimpan tangkapan layar pesan ke tim pengawas.",
+          "score": 1
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah kekeliruan candaan tak disadari dalam percakapan dua orang tanpa niat memecah belah. Memberi pengingat santun empat mata atas pesan memperbaiki kesadaran rekan secara bermartabat tanpa mempermalukannya (5). Rambu etika grup internal relevan bila obrolan terjadi di grup kerja bersama (4). Panduan periksa pengelola kanal ditujukan bagi lalu lintas informasi digital bukan obrolan pribadi (3). Rujukan fakta resmi cocok bagi isu publik meluas bukan kekhilafan satu kalimat ringan (2). Menyimpan tangkapan layar ke tim pengawas wajib bagi ancaman serius, tetapi bertentangan proporsinya untuk candaan ringan tak sadar (1). Cara cepat: pilih pengingat santun empat mata untuk kekeliruan ringan di ruang pribadi.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-017",
+      "conceptId": "rad-moderasi-inklusi",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-018",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "hari_kebangsaan",
+        "simbol_negara"
+      ],
+      "difficulty": 3,
+      "stem": "Pemerintah kota menggelar peringatan hari kebangsaan terbuka di alun-alun yang dihadiri ribuan pelajar, pegawai, serta tokoh masyarakat guna meneguhkan persatuan dasar negara bersama. Sikap paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyapa akrab santai empat mata pada forum.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Menggelar deklarasi tekad nasional pada forum.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menjalankan diskusi lintas unit dalam forum.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Mengadakan kelas literasi bulanan pada forum.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Membuka seminar umum mitra tokoh pada forum.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah momentum kebangsaan terbuka berskala ribuan warga untuk meneguhkan kesepakatan dasar negara. Menggelar deklarasi tekad nasional pada forum menguatkan komitmen kolektif seluruh elemen secara simbolik kuat (5). Seminar umum mitra tokoh memperdalam wawasan peserta meski jangkauan energinya lebih terbatas (4). Kelas literasi bulanan tepat bagi pembinaan berkala bukan puncak peringatan alun-alun (3). Diskusi lintas unit cocok bagi internal kantor bukan ribuan masyarakat lintas unsur (2). Sapaan santai empat mata efektif mengakrabkan rekan baru, tetapi bertentangan dengan skala deklarasi kebangsaan terbuka (1). Cara cepat: pilih deklarasi komitmen nasional saat momentum persatuan massal terbuka.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-018",
+      "conceptId": "rad-konsensus-simbol",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-019",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "pegawai_baru",
+        "inklusi_meja"
+      ],
+      "difficulty": 2,
+      "stem": "Seorang pegawai pindahan dari pulau seberang tampak pendiam dan masih canggung berbaur di meja kerja yang sama pada hari pertama bertugas di unit baru. Sikap paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menjalankan diskusi lintas unit dalam forum.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Mengadakan kelas literasi bulanan pada forum.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Menggelar deklarasi tekad nasional pada forum.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Menyapa akrab santai empat mata pada forum.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Membuka seminar umum mitra tokoh pada forum.",
+          "score": 2
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah rasa canggung seorang rekan pindahan pada hari pertama kerja di meja yang sama. Menyapa akrab santai empat mata pada forum langsung membangun rasa diterima secara hangat wajar (5). Diskusi lintas unit membantu perkenalan bertahap setelah suasana pribadi cukup nyaman (4). Kelas literasi bulanan terlalu formal bagi penyambutan hari pertama satu pegawai (3). Seminar umum mitra tokoh cocok bagi edukasi publik luas bukan adaptasi meja kerja (2). Deklarasi tekad nasional sangat tepat di peringatan alun-alun, tetapi bertentangan dengan kebutuhan keakraban sederhana hari pertama (1). Cara cepat: dahulukan sapaan santai empat mata untuk mencairkan kecanggungan rekan baru.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-019",
+      "conceptId": "rad-moderasi-inklusi",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-020",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ANTI_RADIKALISME",
+      "tags": [
+        "surat_palsu",
+        "klarifikasi_publik"
+      ],
+      "difficulty": 2,
+      "stem": "Ribuan warganet di berbagai daerah menanyakan kebenaran surat edaran palsu bertanda tangan instansi yang beredar luas malam ini di luar jam kerja kantor. Sikap paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyematkan rujukan fakta di atas tampilan info.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Mengaktifkan saring komentar terpilih atas info.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Membuka diskusi terpimpin terbuka terkait info.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Mengirim tanggapan lewat pesan pribadi isi info.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Menyiarkan klarifikasi resmi serentak isi info.",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah kegaduhan ribuan warganet lintas daerah malam ini akibat surat edaran palsu yang beredar luas. Menyiarkan klarifikasi resmi serentak isi info langsung memutus kesimpangsiuran secara cepat merata (5). Diskusi terpimpin terbuka memberi ruang tanya jawab meski lebih lambat meredam kabar serentak (4). Rujukan fakta tersemat membantu pembaca yang membuka kiriman asli namun kurang menjangkau sebaran baru (3). Saring komentar terpilih menjaga kerapian kanal tanpa menerangkan kebenaran kepada publik luas (2). Tanggapan lewat pesan pribadi cocok bagi pertanyaan satu warga, tetapi bertentangan dengan skala kegaduhan ribuan warganet (1). Cara cepat: siarkan klarifikasi resmi serentak saat isu palsu beredar ke ribuan warga.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-020",
+      "conceptId": "rad-digital-disinformasi",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-021",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "data_medis",
+        "luring"
+      ],
+      "difficulty": 3,
+      "stem": "Tim analis wajib memproses catatan riwayat medis pribadi ribuan pasien yang dilarang keras keluar ke web terbuka maupun layanan kecerdasan buatan publik mana pun. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengolah dokumen luring terisolasi tanpa akses.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Mengunggah tautan baca-saja dokumen publik.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Mencetak dokumen ringkas bagi rapat terbatas.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menyimpan dokumen di ruang awan resmi tim.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Mengirim dokumen terenkripsi ke akun tertutup.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah larangan mutlak mengalirkan catatan medis pribadi ke jaringan luar maupun layanan publik. Mengolah dokumen luring terisolasi tanpa akses menjamin kerahasiaan data tetap tertutup rapat secara fisik (5). Kirim terenkripsi ke akun tertutup tetap menjaga perlindungan kuat bila pertukaran terbatas memang diperlukan (4). Cetak ringkas bagi rapat terbatas mengendalikan edaran namun memunculkan risiko salinan kertas (3). Ruang awan resmi tim cocok bagi bahan kerja kolaboratif bukan data medis terisolasi (2). Tautan baca-saja publik sangat tepat bagi tarif umum, tetapi bertentangan keras dengan larangan membuka data medis pribadi (1). Cara cepat: olah secara luring terisolasi bila data sensitif dilarang menyentuh jaringan luar.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-021",
+      "conceptId": "tik-ai-privasi",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-022",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "tarif_publik",
+        "keterbukaan_data"
+      ],
+      "difficulty": 1,
+      "stem": "Daftar resmi tarif retribusi daerah terbaru bersifat terbuka dan perlu dapat diunduh langsung ribuan warga tanpa perlu membuat akun maupun menunggu balasan surat. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mencetak dokumen ringkas bagi rapat terbatas.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Mengirim dokumen terenkripsi ke akun tertutup.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Menyimpan dokumen di ruang awan resmi tim.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Mengunggah tautan baca-saja dokumen publik.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Mengolah dokumen luring terisolasi tanpa akses.",
+          "score": 1
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah keterbukaan daftar tarif resmi yang harus mudah diunduh ribuan warga tanpa syarat masuk akun. Mengunggah tautan baca-saja dokumen publik langsung membuka akses luas tanpa mengubah isi asli (5). Ruang awan resmi tim bagus bagi kerja internal meski membatasi warga umum mengakses bebas (4). Cetak ringkas bagi rapat terbatas tidak menjangkau kebutuhan unduhan massal warga (3). Kirim terenkripsi ke akun tertutup cocok bagi bahan sensitif bukan daftar tarif terbuka (2). Olah luring terisolasi melindungi data medis rahasia, tetapi bertentangan langsung dengan prinsip keterbukaan tarif publik (1). Cara cepat: terbitkan tautan baca-saja publik untuk dokumen resmi terbuka bagi ribuan warga.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-022",
+      "conceptId": "tik-data-efisiensi",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-023",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "gangguan_jaringan",
+        "layanan_manual"
+      ],
+      "difficulty": 2,
+      "stem": "Tim keamanan membekukan jaringan komputer kantor akibat insiden peretasan pagi ini sehingga aplikasi daring berhenti, sementara warga di loket tetap mengurus berkas mendesak. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengisi portal daring resmi atas tiap catatan.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Memakai buku register manual bagi isi catatan.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Menyatukan koneksi antar sistem untuk catatan.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Memeriksa berkas pada perangkat lokal catatan.",
+          "score": 4
+        },
+        {
+          "id": "e",
+          "text": "Mengirim berkas lewat pesan unit atas catatan.",
+          "score": 3
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah pembekuan penuh jaringan daring akibat insiden siber saat warga mendesak tetap harus dilayani. Memakai buku register manual bagi isi catatan menjaga layanan berjalan aman tanpa memicu risiko jaringan terinfeksi (5). Pemeriksaan pada perangkat lokal aman selama dipastikan bebas dari sambungan jaringan kantor (4). Kirim lewat pesan unit masih membutuhkan jaringan aktif yang sedang dibekukan (3). Portal daring resmi tidak dapat dioperasikan ketika akses jaringan kantor dihentikan (2). Integrasi koneksi antar sistem ideal saat jaringan aman penuh, tetapi bertentangan dengan isolasi insiden keamanan siber (1). Cara cepat: kembali ke register manual aman saat jaringan daring dibekukan akibat insiden siber.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-023",
+      "conceptId": "tik-keamanan-siber",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-024",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "ADAPTASI_TIK",
+      "tags": [
+        "integrasi_sistem",
+        "efisiensi"
+      ],
+      "difficulty": 2,
+      "stem": "Tiga dinas mitra baru menuntaskan audit keamanan untuk memadukan ribuan transaksi layanan harian secara otomatis sehingga petugas tidak lagi mengetik ulang data sama. Langkah paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memeriksa berkas pada perangkat lokal catatan.",
+          "score": 2
+        },
+        {
+          "id": "b",
+          "text": "Mengisi portal daring resmi atas tiap catatan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menyatukan koneksi antar sistem untuk catatan.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Memakai buku register manual bagi isi catatan.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Mengirim berkas lewat pesan unit atas catatan.",
+          "score": 3
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah kebutuhan menyambungkan ribuan transaksi lintas tiga dinas setelah audit keamanan tuntas disahkan. Menyatukan koneksi antar sistem untuk catatan memangkas kerja ketik ulang dan mempercepat layanan otomatis (5). Portal daring resmi tertib dan cepat meski masih menyisakan entri berulang antar dinas (4). Pesan unit membantu pengiriman kecil namun rawan tercecer pada ribuan transaksi harian (3). Pemeriksaan perangkat lokal tidak menghubungkan tiga dinas mitra secara otomatis (2). Buku register manual tepat saat jaringan dibekukan, tetapi bertentangan dengan efisiensi sistem terintegrasi yang lolos audit keamanan (1). Cara cepat: aktifkan integrasi antar sistem saat audit keamanan selesai dan transaksi harian tinggi.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-024",
+      "conceptId": "tik-adopsi-aplikasi",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-025",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "keluhan_identitas",
+        "privasi_warga"
+      ],
+      "difficulty": 3,
+      "stem": "Seorang warga tampak cemas hendak menyampaikan dugaan penyalahgunaan identitas pribadinya sambil membawa salinan catatan tabungan di tengah ruang tunggu yang dipadati pengunjung. Moda paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyiarkan info keluhan lewat kanal resmi.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Menerima keluhan di meja loket pelayanan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Menunjuk alur keluhan di papan area tunggu.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Memandu isi keluhan di layar mesin mandiri.",
+          "score": 3
+        },
+        {
+          "id": "e",
+          "text": "Membahas keluhan di bilik privat tertutup.",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah sifat laporan identitas dan catatan keuangan pribadi yang sangat sensitif di tengah ruang tunggu ramai. Membahas keluhan di bilik privat tertutup langsung menjaga keamanan data maupun ketenangan warga pelapor (5). Meja loket pelayanan tetap melayani personal meski masih terdengar pengunjung sekitar (4). Layar mesin mandiri cocok bagi pengisian umum tetapi kurang aman untuk catatan keuangan sensitif (3). Papan area tunggu menjelaskan alur dasar tanpa menyediakan ruang mendengar aman (2). Siaran kanal resmi tepat bagi kabar layanan massal, tetapi bertentangan keras dengan privasi laporan keuangan pribadi warga (1). Cara cepat: bawa laporan sensitif keuangan atau identitas ke bilik konsultasi privat.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-025",
+      "conceptId": "pel-komunikasi-keluhan",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-026",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "perubahan_lokasi",
+        "info_publik"
+      ],
+      "difficulty": 1,
+      "stem": "Lokasi pengambilan kartu layanan bagi lima ribu warga besok pagi mendadak dipindahkan ke gedung baru. Masyarakat di berbagai kecamatan perlu mengetahui perubahan ini secepat mungkin malam ini. Moda paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyiarkan info jadwal melalui kanal resmi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Menyampaikan jadwal di meja loket layanan.",
+          "score": 2
+        },
+        {
+          "id": "c",
+          "text": "Menunjuk info jadwal pada papan area tunggu.",
+          "score": 4
+        },
+        {
+          "id": "d",
+          "text": "Membahas info jadwal di bilik privat aman.",
+          "score": 1
+        },
+        {
+          "id": "e",
+          "text": "Menampilkan jadwal di layar mesin mandiri.",
+          "score": 3
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah kebutuhan menyebarluaskan perubahan lokasi layanan besok pagi kepada lima ribu warga lintas kecamatan malam ini. Menyiarkan info jadwal lewat kanal resmi menjangkau masyarakat secara serentak tepat waktu (5). Papan area tunggu membantu warga yang sudah tiba fisik meski terlambat bagi pembaca dari rumah (4). Layar mesin mandiri informatif bagi pengunjung kantor saat jam operasional buka (3). Meja loket layanan melayani penanya langsung bukan penyebaran malam hari lintas kecamatan (2). Bilik privat aman ideal bagi isu sensitif pribadi, tetapi bertentangan dengan penyebaran informasi publik bagi lima ribu warga (1). Cara cepat: siarkan perubahan lokasi massal lewat kanal resmi publik.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-026",
+      "conceptId": "pel-layanan-digital",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-027",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "tunanetra_lansia",
+        "pendampingan"
+      ],
+      "difficulty": 2,
+      "stem": "Seorang warga lansia penyandang tunanetra hadir seorang diri tanpa membawa ponsel pintar dan memerlukan bantuan mengisi formulir permohonan bantuan sosial di kantor kecamatan. Moda paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Melayani satu pintu cek berkas permohonan.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Mendampingi penuh pengisian isi permohonan.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "Memandu di mesin layar mandiri permohonan.",
+          "score": 3
+        },
+        {
+          "id": "d",
+          "text": "Menunjuk petunjuk papan ruang permohonan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Membagikan tautan unduh daring permohonan.",
+          "score": 1
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah keterbatasan penglihatan dan ketiadaan ponsel pintar pada warga lansia yang hadir sendiri. Mendampingi penuh pengisian isi permohonan memastikan hak warga terpenuhi secara ramah bermartabat (5). Satu pintu cek berkas menjaga kecepatan alur meski perlu bantuan tambahan saat mengisi (4). Mesin layar mandiri berguna bagi warga umum namun belum tentu ramah tanpa pendampingan langsung (3). Petunjuk papan ruang mengandalkan penglihatan teks sehingga kurang menolong penyandang tunanetra (2). Tautan unduh daring cocok bagi pemohon melek gawai jarak jauh, tetapi bertentangan dengan kondisi lansia tunanetra tanpa ponsel (1). Cara cepat: berikan pendampingan tatap muka penuh bagi warga rentan tanpa perangkat digital.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-027",
+      "conceptId": "pel-inklusi-prioritas",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "tkp-r5-b7-028",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "PELAYANAN_PUBLIK",
+      "tags": [
+        "urai_antrean",
+        "unduh_mandiri"
+      ],
+      "difficulty": 2,
+      "stem": "Ratusan pekerja kantoran melek teknologi di luar daerah meminta format pengajuan izin rutin agar dapat diisi mandiri dari rumah malam ini tanpa memadati ruang tunggu loket esok pagi. Moda paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memandu di mesin layar mandiri permohonan.",
+          "score": 3
+        },
+        {
+          "id": "b",
+          "text": "Menunjuk petunjuk papan ruang permohonan.",
+          "score": 4
+        },
+        {
+          "id": "c",
+          "text": "Mendampingi penuh pengisian isi permohonan.",
+          "score": 1
+        },
+        {
+          "id": "d",
+          "text": "Melayani satu pintu cek berkas permohonan.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Membagikan tautan unduh daring permohonan.",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah permintaan ratusan pekerja melek teknologi di luar daerah untuk mengisi dari rumah guna mengurai antrean besok pagi. Membagikan tautan unduh daring permohonan langsung mengurangi kepadatan loket dan memudahkan pengisian mandiri (5). Petunjuk papan ruang membantu pemohon fisik yang sudah terlanjur hadir di kantor (4). Mesin layar mandiri tetap mengharuskan pekerja datang langsung ke gedung layanan (3). Satu pintu cek berkas mempercepat tatap muka namun belum mencegah penumpukan antrean esok pagi (2). Pendampingan penuh pengisian sangat tepat bagi warga rentan, tetapi bertentangan dengan kebutuhan ratusan pekerja mandiri jarak jauh (1). Cara cepat: arahkan tautan unduh mandiri bagi pemohon melek teknologi agar antrean loket terurai.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-028",
+      "conceptId": "pel-antrean-kontinuitas",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-029",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "JEJARING_KERJA",
+      "tags": [
+        "sunting_bersama",
+        "lintas_bidang"
+      ],
+      "difficulty": 2,
+      "stem": "Tiga bidang teknis wajib menyunting isi satu naskah anggaran yang sama setiap jam sebelum rapat malam ini agar angka antarbagian tidak saling bertabrakan atau memakai versi lama. Pola kerja paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Membagikan berkas akhir baca saja di proyek.",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "text": "Menunjuk penghubung satu pintu atas proyek.",
+          "score": 3
+        },
+        {
+          "id": "c",
+          "text": "Menyatukan format kerja di ruang proyek tim.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Mengirim ringkasan nota dinas bagi proyek.",
+          "score": 2
+        },
+        {
+          "id": "e",
+          "text": "Menjadwalkan cek harian operator di proyek.",
+          "score": 4
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah penyuntingan paralel satu naskah oleh tiga bidang setiap jam menjelang rapat malam ini. Menyatukan format kerja di ruang proyek tim langsung mencegah versi ganda dan benturan angka antartim (5). Cek harian operator baik bagi pembaruan berkala namun kalah cepat dari suntingan setiap jam (4). Penghubung satu pintu merapikan alur komunikasi tetapi rawan menumpuk di satu meja kerja (3). Ringkasan nota dinas tertulis resmi namun lambat mengimbangi revisi jam ke jam (2). Berkas akhir baca saja ideal bagi naskah final yang dikunci, tetapi bertentangan dengan kebutuhan penyuntingan aktif bersama (1). Cara cepat: pakai ruang kerja bersama saat banyak tim wajib menyunting satu dokumen secara aktif.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-029",
+      "conceptId": "jk-standar-berbagi",
+      "sealedForTryOut": false,
+      "verificationLevel": "UNVERIFIED"
+    },
+    {
+      "id": "tkp-r5-b7-030",
+      "kind": "STATIC",
+      "category": "TKP",
+      "subCategory": "JEJARING_KERJA",
+      "tags": [
+        "naskah_final",
+        "mitra_luar"
+      ],
+      "difficulty": 1,
+      "stem": "Surat keputusan tarif layanan sudah resmi ditandatangani pimpinan dan wajib diterima lima instansi mitra sebagai rujukan tetap tanpa boleh disunting ulang oleh pihak mana pun. Pola kerja paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengirim ringkasan nota dinas bagi proyek.",
+          "score": 4
+        },
+        {
+          "id": "b",
+          "text": "Menyatukan format kerja di ruang proyek tim.",
+          "score": 1
+        },
+        {
+          "id": "c",
+          "text": "Menjadwalkan cek harian operator di proyek.",
+          "score": 2
+        },
+        {
+          "id": "d",
+          "text": "Membagikan berkas akhir baca saja di proyek.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "Menunjuk penghubung satu pintu atas proyek.",
+          "score": 3
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kendala utama kasus ini adalah naskah keputusan resmi yang sudah final dan dilarang berubah saat diterima lima instansi mitra. Membagikan berkas akhir baca saja di proyek langsung menjaga keutuhan isi resmi tanpa membuka peluang perubahan (5). Ringkasan nota dinas tetap formal namun tidak menggantikan keutuhan dokumen resmi terkunci (4). Penghubung satu pintu berguna untuk tanya jawab bukan penguncian dokumen final (3). Cek harian operator relevan saat tahap penyusunan bukan setelah keputusan disahkan (2). Ruang proyek sunting aktif ideal bagi naskah draf lintas bidang, tetapi bertentangan dengan status naskah final yang dikunci (1). Cara cepat: bagikan versi baca saja ketika naskah resmi sudah final dan tidak boleh diubah.",
+      "reviewed": false,
+      "familyId": "fam-tkp-r5-b7-030",
+      "conceptId": "jk-kemitraan-eksternal",
+      "sealedForTryOut": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    }
+  ]
+}
