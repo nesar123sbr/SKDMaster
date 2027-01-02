@@ -48,7 +48,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-001",
       "conceptId": "sb-adat-bahasa",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -94,7 +94,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-002",
       "conceptId": "sb-adat-bahasa",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -186,7 +186,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-004",
       "conceptId": "sb-inklusi-kesetaraan",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -232,7 +232,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-005",
       "conceptId": "sb-harmoni-lingkungan",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -278,7 +278,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-006",
       "conceptId": "sb-harmoni-lingkungan",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -416,7 +416,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-009",
       "conceptId": "sb-adat-bahasa",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -462,7 +462,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-010",
       "conceptId": "pro-akuntabel-mutu",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -508,7 +508,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-011",
       "conceptId": "pro-waktu-prioritas",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -554,7 +554,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-012",
       "conceptId": "pro-netral-integritas",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -738,7 +738,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-016",
       "conceptId": "rad-deteksi-pencegahan",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -784,7 +784,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-017",
       "conceptId": "rad-moderasi-inklusi",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -830,7 +830,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-018",
       "conceptId": "rad-konsensus-simbol",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -876,7 +876,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-019",
       "conceptId": "rad-moderasi-inklusi",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -968,7 +968,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-021",
       "conceptId": "tik-ai-privasi",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -1014,7 +1014,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-022",
       "conceptId": "tik-data-efisiensi",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -1060,7 +1060,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-023",
       "conceptId": "tik-keamanan-siber",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -1106,7 +1106,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-024",
       "conceptId": "tik-adopsi-aplikasi",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -1152,7 +1152,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-025",
       "conceptId": "pel-komunikasi-keluhan",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -1244,7 +1244,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-027",
       "conceptId": "pel-inklusi-prioritas",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     },
     {
@@ -1382,7 +1382,7 @@
       "reviewed": false,
       "familyId": "fam-tkp-r5-b7-030",
       "conceptId": "jk-kemitraan-eksternal",
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "verificationLevel": "AI_DUAL_CHECKED"
     }
   ]

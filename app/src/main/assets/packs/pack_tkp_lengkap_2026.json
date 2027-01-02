@@ -785,7 +785,7 @@
       ],
       "explanation": "Fokus kerja dijaga dengan mengatur distraksi digital: (5) mengaktifkan mode senyap dan membalas saat istirahat > (4) menaruh di laci baik namun mode senyap lebih disiplin terhadap gangguan suara > (3) mengecek sekilas memecah konsentrasi analisis > (2) menjeda kerja 10 menit menunda tugas penting > (1) terus mengobrol mengorbankan tenggat. Cara cepat: pisahkan waktu fokus kerja dari urusan pribadi.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-ext-pro-01",
       "conceptId": "pro-waktu-prioritas",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -830,7 +830,7 @@
       ],
       "explanation": "Mutasi lintas bidang menuntut kesediaan belajar cepat: (5) mengkaji pedoman bersama rekan demi mencapai target baru > (4) menerima dan belajar bertahap baik tapi lebih lambat tanpa kolaborasi > (3) meminta tugas sesuai ijazah kurang adaptif > (2) berharap pindah melemahkan kinerja > (1) menolak mutasi melanggar disiplin ASN. Cara cepat: terima penugasan dan segera belajar bersama tim.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-ext-pro-02",
       "conceptId": "pro-adaptif-kompeten",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -875,7 +875,7 @@
       ],
       "explanation": "Efisiensi sumber daya dimulai dari kebiasaan lalu ditularkan: (5) mengoreksi naskah di layar dulu sebelum cetak bolak-balik sebagai kebiasaan bersama > (4) menerapkan pada tugas sendiri saja dampaknya terbatas > (3) memanfaatkan kertas bekas hanya mengurangi dampak pascacorek > (2) mengikuti stok saja belum menekan pemborosan > (1) selalu mencetak tiap revisi boros anggaran. Cara cepat: periksa digital dulu, cetak secukupnya.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-ext-pro-03",
       "conceptId": "pro-waktu-prioritas",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -920,7 +920,7 @@
       ],
       "explanation": "Konflik kepentingan wajib dikelola transparan: (5) memakai rubrik penilaian utuh sambil membuka potensi benturan kepentingan > (4) menilai sesuai rubrik tanpa deklarasi belum cukup transparan > (3) meminta cek ulang tanpa membuka relasi kurang tegas > (2) sengaja memperketat nilai tetap bias > (1) menambah poin jelas curang. Cara cepat: nilai objektif dan ungkapkan konflik kepentingan sejak awal.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-ext-pro-04",
       "conceptId": "pro-netral-integritas",
       "verificationLevel": "AI_DUAL_CHECKED"

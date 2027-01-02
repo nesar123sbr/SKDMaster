@@ -640,3 +640,24 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
   - Cold launch bersih `12,4 dtk`, Logcat **0 crash/ANR/FATAL `skdmaster`**.
   - Screenshot terang & gelap tajam tanpa cacat: Beranda (`img_latihan_hari_ini`), Pengaturan (`img_cadangan_progres`), dan **Statistik terisi** (`img_kesiapan_belum`, `img_peta_penguasaan`, `Perbandingan Ambang vs Target (Umum)`, `"Lolos ambang belum tentu lulus."`).
   - *Catatan jujur*: layar `Buku Kesalahan` kosong, dialog `img_lapor_soal`, `img_kesiapan_siap`, `img_diagnostik`, `img_waktu_habis`, `img_stok_habis`, dan bagian paling bawah Pengaturan (`img_offline`) sudah lulus kompilasi & lint `UnusedResources=0`, namun belum difoto ulang di emulator pada putaran ini.
+
+---
+
+## Pabrik Soal R5 Batch 6 & Batch 7 (+120 Soal Baru → Total 706 Statis, Try Out Segar 4) (2 Januari 2027)
+
+- **Pelajaran metodologi baru (`docs/PANDUAN_SOAL.md` §2.2, commit `727afd7`)**: 5 syarat anti-sinyal sintaksis TWK & pola **5 Moda Praktik Terbaik Berbalik Konteks + Simetri/Netralitas Objek + Sumbu Kontinum Tunggal & Kontradiksi Tegas Skor 1** untuk TKP.
+- **Batch 6 (`406d149`, +60 soal)**:
+  - `pack_twk_r5_batch6.json` (+30 TWK): **30/30 terverifikasi penuh** (`18 OFFICIAL_SOURCE`, `12 AI_DUAL_CHECKED`; perbaikan fatal `twk-r5-b6-019` sesuai Pasal 1 ayat (2) UUD 1945 + 6 catatan ringan, re-verify `7/7` kedua penjawab, **No-Stem LLM R3 = `5/30 = 0,167` PASS**).
+  - `pack_tkp_r5_batch6.json` (+30 TKP): **13 `AI_DUAL_CHECKED` + 17 `UNVERIFIED`** (29/30 tepat skor 5; 17 selisih urutan `1..4` ditahan jujur & tidak disegel). No-Stem LLM dicatat jujur FAIL (`R4 = 3,733`, `R5 = 4,133`, rerata `3,933 > 3,60`).
+- **Batch 7 + PRO-7 (`4b2b6f7`, +60 soal baru + 5 verifikasi lama)**:
+  - `pack_twk_r5_batch7.json` (+30 TWK, 6/submateri): **30/30 terverifikasi penuh** (`20 OFFICIAL_SOURCE`, `10 AI_DUAL_CHECKED`; perbaikan fatal `twk-r5-b7-027` + `023`/`029`, re-verify `3/3` kedua penjawab, **No-Stem LLM R2 = `9/30 = 0,300` PASS**).
+  - `pack_tkp_r5_batch7.json` (+30 TKP, alokasi strategis `SB 9, PRO 6, RAD 5, TIK 4, PEL 4, JK 2`): **No-Stem LLM draf 1 = `95/30 = 3,167` PASS telak** (acak = `3,000`!); **20/30 lulus Kerjakan Buta** (`10 UNVERIFIED` ditahan & tidak disegel).
+  - Verifikasi buta **PRO-7** (`pack_dasar_skd_2026.json` & `pack_tkp_lengkap_2026.json`): **5/7 lulus** (`tkp-ext-pro-01..04`, `tkp-pro-001`).
+- **Penyegelan Try Out #4 (+75 soal terverifikasi)**: total **`300` soal bersegel** (`120 TWK + 180 TKP`, `familyId` unik/submateri, sisa Latihan `26–43` soal/submateri) = **`4 Try Out penuh segar`**.
+- **Stok statis terbaru (`706` item, `reviewed: true = 0`)**:
+  - **TWK = 331** (`NASIONALISME 67`, `INTEGRITAS/BELA_NEGARA/EMPAT_KONSENSUS/BAHASA_INDONESIA 66`).
+  - **TKP = 354** (`SOSIAL_BUDAYA 63`, `PROFESIONALISME 60`, `ANTI_RADIKALISME 59`, `PELAYANAN_PUBLIK/ADAPTASI_TIK 58`, `JEJARING_KERJA 56`).
+  - **TIU = 21 statis** + **37.455 variasi unik** (10 generator).
+  - Status verifikasi: `OFFICIAL_SOURCE = 81`, `AI_DUAL_CHECKED = 336`, `UNVERIFIED = 289`.
+- **Bukti gerbang wajib penuh**: `assembleDebug testDebugUnitTest lintDebug checkBank` → **`BUILD SUCCESSFUL in 3m 48s`** (`92/92` unit test PASS, `lintDebug` **0 error** / 107 warning, `checkBank` **18/18 statis PASS** — TWK **`0,269–0,288`**, TKP **`3,000–3,448`** — **49/49 GEN+TPL + 3/3 clf PASS**, `C12 = 0`, trigram lintas paket = `0`, **`verify_source_quotes = 96/96 OK`**, `PlantedDefectMetaTest = 5/5`, `37.455` variasi TIU, `sealedTryOutPoolIsVerifiedAndSupportsThreeFreshTryOuts` PASS).
+- **Target tersisa**: M1 (`TWK 331/750`, `TKP 354/900`) & M2 (`TWK 331/1.500`, `TKP 354/1.800`). Lanjut Batch 8+ memakai resep sukses §2.2 Batch 7! *(Status perangkat pada putaran ini: `BELUM DIUJI DI PERANGKAT` — perubahan hanya data JSON paket soal & dokumentasi, kode Kotlin tidak diubah.)*

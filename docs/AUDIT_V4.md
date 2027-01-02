@@ -224,3 +224,45 @@ Seluruh 12 file paket statis dirapikan mengikuti `docs/PANDUAN_SOAL.md` (panjang
 ### E. Catatan Penandatanganan & Lingkungan Lokal
 - `rilis\sebelum-v4.apk` **tidak ada** di mesin lokal ini (`C:\Users\user\Documents\SKDMaster`), sehingga uji timpa dari APK pra-V4 tidak bisa diulang di sini (uji migrasi Room v1→v7 tetap lulus di `connectedDebugAndroidTest`).
 - Sertifikat debug APK (`rilis\skd-master-v4-final.apk`, `73.223.132` byte) di mesin ini memiliki SHA-256 **`ae1f71cf00160b445795a387999c609597056f5d52bb9489f649807e34e15ba0`**, berbeda dari catatan mesin sebelumnya (`C:\Users\nesar`: `bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`) karena debug build memakai `~/.android/debug.keystore` masing-masing komputer.
+
+## 7. Audit Pabrik Soal Batch 6 & Batch 7 + Segel Try Out ke-4 (2 Januari 2027)
+
+### A. Ringkasan Bank Soal Statis Final (`706 STATIC + 65 DYNAMIC = 771` item, `checkBank` **18/18 LULUS**)
+| Submateri | n | Pengklasifikasi NB (`checkBank`) | Bersegel Try Out | Sisa Latihan | Status |
+|---|---:|---:|---:|---:|---|
+| `ADAPTASI_TIK` | 58 | **3,241** (≤ 3,60) | 28 | 30 | **LULUS** |
+| `ANTI_RADIKALISME` | 59 | **3,119** (≤ 3,60) | 32 | 27 | **LULUS** |
+| `JEJARING_KERJA` | 56 | **3,304** (≤ 3,60) | 28 | 28 | **LULUS** |
+| `PELAYANAN_PUBLIK` | 58 | **3,448** (≤ 3,60) | 32 | 26 | **LULUS** |
+| `PROFESIONALISME` | 60 | **3,000** (≤ 3,60) | 32 | 28 | **LULUS** |
+| `SOSIAL_BUDAYA` | 63 | **3,302** (≤ 3,60) | 28 | 35 | **LULUS** |
+| `BAHASA_INDONESIA` | 66 | **0,273** (≤ 0,35) | 24 | 42 | **LULUS** |
+| `BELA_NEGARA` | 66 | **0,273** (≤ 0,35) | 24 | 42 | **LULUS** |
+| `EMPAT_KONSENSUS` | 66 | **0,273** (≤ 0,35) | 24 | 42 | **LULUS** |
+| `INTEGRITAS` | 66 | **0,288** (≤ 0,35) | 24 | 42 | **LULUS** |
+| `NASIONALISME` | 67 | **0,269** (≤ 0,35) | 24 | 43 | **LULUS** |
+| 7 Submateri TIU statis (`n=3`/sub) | 21 | **0,000** | 0 | 21 | **LULUS (7/7)** |
+
+- **Total statis**: **`706`** (`TWK: 331`, `TKP: 354`, `TIU: 21`).
+- **Sebaran `verificationLevel`**: `OFFICIAL_SOURCE = 81` (+38), `AI_DUAL_CHECKED = 336` (+60), `UNVERIFIED = 289`, **`reviewed: true = 0`**.
+- **Try Out bersegel**: **`300` soal terverifikasi** (`120 TWK + 180 TKP`, `familyId` unik/submateri, sisa Latihan `26–43` soal/submateri) → **`4 Try Out penuh segar`**.
+
+### B. Perkembangan Uji Tanpa Stem LLM (`docs/PANDUAN_SOAL.md` §2.2)
+| Batch | TWK (batas ≤ 0,350) | TKP (batas ≤ 3,600) | Catatan Jujur |
+|---|---:|---:|---|
+| Batch 4+5 (riwayat) | `57/60 = 0,950` **FAIL** | `234/60 = 3,900` **FAIL** | Pola lama *1 baik vs 4 buruk* (belum direvisi) |
+| Batch 6 | **`5/30 = 0,167` PASS** (R3) | `R4 3,733` / `R5 4,133` (**rerata `3,933` FAIL**) | TWK turun di bawah acak (`0,200`). TKP mencatat variansi tinggi `n=30` (submateri tak tersentuh melonjak `3,25→5,00`). |
+| Batch 7 | **`9/30 = 0,300` PASS** (R2) | **`95/30 = 3,167` PASS** (draf 1!) | Resep **Sumbu Kontinum Tunggal & Kontradiksi Tegas Skor 1** mencetak sebaran `{1:6, 2:5, 3:6, 4:4, 5:9}` (acak = `3,000`). |
+
+### C. Hasil Kerjakan Buta (Batch 6, Batch 7, & PRO-7)
+- **TWK Batch 6**: 2 Blind Solver **`30/30`**, Pembantah menangkap **1 FATAL** (`twk-r5-b6-019`: *"kekuasaan rakyat atas hukum dasar"* → diperbaiki menjadi *"menurut hukum dasar"* sesuai Pasal 1 ayat (2) UUD 1945) + poles 6 catatan ringan; re-verify 2 penjawab **`7/7`**, `0` fatal → **`18 OFFICIAL_SOURCE` + `12 AI_DUAL_CHECKED`**.
+- **TKP Batch 6**: 2 Blind Ranker → **`13/30` LULUS** penuh (`rank5`, `rank1`, `Spearman ≥ 0,80`; **29/30** tepat skor 5). **17 soal gagal** ditahan `UNVERIFIED` dan **tidak disegel**.
+- **TWK Batch 7**: 2 Blind Solver **`30/30`**, Pembantah menangkap **1 FATAL** (`twk-r5-b7-027`: stem mencampur orientasi pelayanan & akuntabilitas → diperbaiki fokus ramah/solutif/kepastian layanan) + poles `023`/`029`; re-verify 2 penjawab **`3/3`**, `0` fatal → **`20 OFFICIAL_SOURCE` + `10 AI_DUAL_CHECKED`**.
+- **TKP Batch 7**: 2 Blind Ranker → **`20/30` LULUS** (`SOSIAL_BUDAYA +6, ANTI_RADIKALISME +4, ADAPTASI_TIK +4, PROFESIONALISME +3, PELAYANAN_PUBLIK +2, JEJARING_KERJA +1`). **10 soal gagal** ditahan `UNVERIFIED` dan **tidak disegel**.
+- **PRO-7 lama (`pack_dasar_skd_2026.json` & `pack_tkp_lengkap_2026.json`)**: **`5/7` LULUS** (`tkp-ext-pro-01..04`, `tkp-pro-001`, `rho = 0,90–1,00`); `tkp-pro-002/003` tetap `UNVERIFIED`.
+
+### D. Bukti Gerbang Wajib Penuh (`assembleDebug testDebugUnitTest lintDebug checkBank`)
+- **`BUILD SUCCESSFUL in 3m 48s`** (62 actionable tasks: 34 executed, 28 up-to-date).
+- **`testDebugUnitTest`**: **`92/92 PASS`** (31 suite, 0 fail, 0 skip).
+- **`lintDebug`**: **`0 error`** (`107 warning`).
+- **`checkBank`**: **`18/18` statis PASS**, **`49/49` GEN+TPL + `3/3` pengklasifikasi teks PASS**, `C12 = 0`, trigram lintas paket `≥ 0,70` = **`0`**, **`verify_source_quotes = 96/96 OK`**, **`PlantedDefectMetaTest = 5/5 (100%)`**, **`TiuUniquenessAuditTest = 37.455 variasi unik TIU`**, **`sealedTryOutPoolIsVerifiedAndSupportsThreeFreshTryOuts` PASS**.

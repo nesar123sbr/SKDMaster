@@ -900,7 +900,7 @@
       ],
       "explanation": "Layanan publik tidak boleh mendiskriminasi warga yang telah dibina: (5) melayani setara sesuai syarat izin tanpa prasangka > (4) memproses mengikuti alur baku sudah tepat > (3) mengecek ekstra tanpa alasan memicu diskriminasi > (2) bersikap dingin melanggar etika pelayanan > (1) menunda izin melanggar hak warga. Cara cepat: terapkan SOP yang sama rata tanpa stigma.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-12",
       "conceptId": "rad-deteksi-pencegahan",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -990,7 +990,7 @@
       ],
       "explanation": "Teori konspirasi kesehatan diluruskan dengan data kredibel: (5) menjawab klaim memakai data Kemenkes dan bacaan ringan > (4) mengarahkan ke kanal dinas resmi aman dan tepat > (3) berbagi pengalaman pribadi baik tapi kurang kuat secara ilmiah > (2) diam membiarkan salah paham > (1) menegur keras memicu penolakan. Cara cepat: luruskan hoaks dengan data resmi secara ramah.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-rad-14",
       "conceptId": "rad-digital-disinformasi",
       "verificationLevel": "AI_DUAL_CHECKED"

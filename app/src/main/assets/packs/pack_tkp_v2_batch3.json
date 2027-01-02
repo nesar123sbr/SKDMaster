@@ -180,7 +180,7 @@
       ],
       "explanation": "Pengelolaan versi dokumen harus terpusat dan terstandar: (5) mengajukan penyimpanan terpusat lengkap aturan kode versi bersama > (4) folder bersama bertanggal baik tapi aturan versi terpusat lebih rapi > (3) satu pintu pesan tetap rawan tertimbun > (2) memeriksa waktu kirim manual rawan salah > (1) menyimpan lokal saja menghambat kolaborasi. Cara cepat: terapkan satu sumber penyimpanan terpusat berversi.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-tik-04",
       "conceptId": "tik-data-efisiensi",
       "verificationLevel": "AI_DUAL_CHECKED"

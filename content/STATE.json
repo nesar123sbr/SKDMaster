@@ -1,58 +1,67 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-28",
-  "phase": "V4-WP6",
+  "updatedAt": "2027-01-02",
+  "phase": "V4-R5-BATCH7",
   "milestones": {
     "M1": { "twkTarget": 750, "tkpTarget": 900, "perSubMin": 150, "achieved": false },
     "M2": { "twkTarget": 1500, "tkpTarget": 1800, "perSubMin": 250, "achieved": false }
   },
   "acceptedStaticCounts": {
-    "NASIONALISME": 55,
-    "INTEGRITAS": 55,
-    "BELA_NEGARA": 54,
-    "EMPAT_KONSENSUS": 54,
-    "BAHASA_INDONESIA": 53,
-    "PELAYANAN_PUBLIK": 50,
-    "JEJARING_KERJA": 48,
-    "SOSIAL_BUDAYA": 48,
-    "ADAPTASI_TIK": 48,
-    "PROFESIONALISME": 50,
-    "ANTI_RADIKALISME": 50
+    "NASIONALISME": 67,
+    "INTEGRITAS": 66,
+    "BELA_NEGARA": 66,
+    "EMPAT_KONSENSUS": 66,
+    "BAHASA_INDONESIA": 66,
+    "PELAYANAN_PUBLIK": 58,
+    "JEJARING_KERJA": 56,
+    "SOSIAL_BUDAYA": 63,
+    "ADAPTASI_TIK": 58,
+    "PROFESIONALISME": 60,
+    "ANTI_RADIKALISME": 59
   },
   "staticCategoryTotals": {
-    "TWK": 271,
-    "TKP": 294,
+    "TWK": 331,
+    "TKP": 354,
     "TIU": 21,
-    "TOTAL": 586
+    "TOTAL": 706
   },
   "verificationLevelCounts": {
-    "OFFICIAL_SOURCE": 43,
-    "AI_DUAL_CHECKED": 276,
-    "UNVERIFIED": 267
+    "OFFICIAL_SOURCE": 81,
+    "AI_DUAL_CHECKED": 336,
+    "UNVERIFIED": 289
   },
   "reviewedTrueCount": 0,
   "sealedTryOutCounts": {
-    "totalSealed": 225,
-    "freshTryOutsGuaranteed": 3,
+    "totalSealed": 300,
+    "freshTryOutsGuaranteed": 4,
     "bySubCategory": {
-      "NASIONALISME": 18,
-      "INTEGRITAS": 18,
-      "BELA_NEGARA": 18,
-      "EMPAT_KONSENSUS": 18,
-      "BAHASA_INDONESIA": 18,
-      "PELAYANAN_PUBLIK": 24,
-      "PROFESIONALISME": 24,
-      "ANTI_RADIKALISME": 24,
-      "JEJARING_KERJA": 21,
-      "SOSIAL_BUDAYA": 21,
-      "ADAPTASI_TIK": 21
+      "NASIONALISME": 24,
+      "INTEGRITAS": 24,
+      "BELA_NEGARA": 24,
+      "EMPAT_KONSENSUS": 24,
+      "BAHASA_INDONESIA": 24,
+      "PELAYANAN_PUBLIK": 32,
+      "PROFESIONALISME": 32,
+      "ANTI_RADIKALISME": 32,
+      "JEJARING_KERJA": 28,
+      "SOSIAL_BUDAYA": 28,
+      "ADAPTASI_TIK": 28
     }
   },
   "noStemLlmAudit": {
-    "batch": "R5-BATCH4-AND-BATCH5",
-    "twk": { "hit": 57, "total": 60, "accuracy": 0.950, "limit": 0.35, "status": "FAIL" },
-    "tkp": { "scoreSum": 234, "total": 60, "avgScore": 3.900, "limit": 3.60, "status": "FAIL" },
-    "notes": "Temuan jujur: lolos 18/18 heuristik + Naive Bayes checkBank, tetapi LLM masih bisa menebak secara semantik karena pola distraktor 1 baik vs 4 buruk pada TWK dan sifat inheren SJT pada TKP. docs/PANDUAN_SOAL.md sudah diperbarui (bagian 2.1: aturan distraktor setara nilai) untuk Batch 6+ dan revisi TWK Batch 4+5."
+    "batch4_5": {
+      "twk": { "hit": 57, "total": 60, "accuracy": 0.950, "limit": 0.35, "status": "FAIL" },
+      "tkp": { "scoreSum": 234, "total": 60, "avgScore": 3.900, "limit": 3.60, "status": "FAIL" },
+      "notes": "Riwayat pra-§2.2: lolos heuristik + Naive Bayes checkBank, tetapi LLM masih menebak secara semantik karena pola 1 baik vs 4 buruk pada TWK dan sifat inheren SJT pada TKP."
+    },
+    "batch6": {
+      "twk": { "hit": 5, "total": 30, "accuracy": 0.167, "limit": 0.35, "status": "PASS", "round": "R3 (setelah §2.2 + 7 item re-verify 7/7)" },
+      "tkp": { "scoreSum": 236, "total": 60, "avgScore": 3.933, "r4Avg": 3.733, "r5Avg": 4.133, "limit": 3.60, "status": "FAIL", "notes": "Variansi tinggi sampel tunggal n=30 (submateri tak tersentuh PROFESIONALISME melonjak 3.25->5.00). Dicatat jujur FAIL tanpa melonggarkan batas; hanya 13/30 yang lulus Kerjakan Buta ganda dipromosikan AI_DUAL_CHECKED." }
+    },
+    "batch7": {
+      "twk": { "hit": 9, "total": 30, "accuracy": 0.300, "limit": 0.35, "status": "PASS", "round": "R2 (setelah revisi sintaksis 7 item)" },
+      "tkp": { "scoreSum": 95, "total": 30, "avgScore": 3.167, "limit": 3.60, "status": "PASS", "notes": "Draf pertama langsung lulus telak berkat §2.2 Sumbu Kontinum Tunggal & Kontradiksi Tegas Skor 1 (sebaran {1:6, 2:5, 3:6, 4:4, 5:9}, acak=3.000)." }
+    }
   },
   "acceptedGeneratorCounts": {
     "SILOGISME": 13,
@@ -83,7 +92,11 @@
     { "item": "bakuPairs: alpa/alfa, bus/bis, formal/formil", "reason": "Homonim baku / istilah hukum teknis di KBBI; diganti kuesioner/kuisioner, masjid/mesjid, saksama/seksama" },
     { "item": "bakuPairs: intelijen/inteligen", "reason": "Keduanya baku di KBBI (intelijen = nomina dinas rahasia, inteligen = adjektiva cerdas); diganti kuantitas/kwantitas" },
     { "item": "twk-r5-b4-014 (redaksi awal)", "reason": "Cacat hukum ditemukan Devil's Advocate 2: UU 23/2019 Pasal 4 ayat (2)-(3) & Penjelasan mendefinisikan ancaman hibrida sebagai perpaduan militer + nonmiliter; serangan siber tanpa unsur militer adalah ancaman nonmiliter. Redaksi ditulis ulang dan diverifikasi ulang oleh 2 pemeriksa buta." },
-    { "item": "56 soal TKP gagal Kerjakan Buta (14 B4-B5, 23 B1-B3, 19 v2)", "reason": "Peringkat skor 5/1 atau korelasi Spearman < 0,80 pada dua penilai buta; ditahan berstatus UNVERIFIED dan TIDAK disegel untuk Try Out. Daftar lengkap: tkp-r5-b1-002/007/010/013/023/025/028, tkp-r5-b2-009/014/018/022/027, tkp-r5-b3-004/008/013/014/017/020/021/023/027/028/030, tkp-r5-b4-001/004/007/011/017/026/029, tkp-r5-b5-001/002/008/012/014/024/029, tkp-v2-jk-06, tkp-v2-pro-03/04/06/07/12, tkp-v2-rad-01/04/05/10/13/15, tkp-v2-sb-02/03/04/06/08, tkp-v2-tik-01/02." }
+    { "item": "56 soal TKP gagal Kerjakan Buta (14 B4-B5, 23 B1-B3, 19 v2)", "reason": "Peringkat skor 5/1 atau korelasi Spearman < 0,80 pada dua penilai buta; ditahan berstatus UNVERIFIED dan TIDAK disegel untuk Try Out. Daftar lengkap: tkp-r5-b1-002/007/010/013/023/025/028, tkp-r5-b2-009/014/018/022/027, tkp-r5-b3-004/008/013/014/017/020/021/023/027/028/030, tkp-r5-b4-001/004/007/011/017/026/029, tkp-r5-b5-001/002/008/012/014/024/029, tkp-v2-jk-06, tkp-v2-pro-03/04/06/07/12, tkp-v2-rad-01/04/05/10/13/15, tkp-v2-sb-02/03/04/06/08, tkp-v2-tik-01/02." },
+    { "item": "twk-r5-b6-019 (redaksi awal)", "reason": "Temuan fatal Pembantah: 'kekuasaan rakyat atas hukum dasar' membalik makna Pasal 1 ayat (2) UUD 1945 ('menurut Undang-Undang Dasar'). Diperbaiki menjadi 'kekuasaan rakyat menurut hukum dasar.' dan lolos verifikasi ulang 2 penjawab (7/7 PASS, 0 fatal)." },
+    { "item": "17 soal TKP Batch 6 gagal Kerjakan Buta", "reason": "29/30 tepat skor 5, tetapi 17 soal selisih urutan tengah/bawah (1<->2 atau 2<->4) atau Spearman < 0,80; ditahan UNVERIFIED dan TIDAK disegel: tkp-r5-b6-001/002/003/004/006/007/009/011/014/015/016/018/023/024/025/027/028." },
+    { "item": "twk-r5-b7-027 (redaksi awal)", "reason": "Temuan fatal Pembantah: stem mencampur indikator orientasi pelayanan dan akuntabilitas ('secara transparan', 'tanpa menawarkan jalan pintas'). Diperbaiki fokus ramah/solutif/kepastian layanan dan lolos verifikasi ulang 2 penjawab (3/3 PASS, 0 fatal)." },
+    { "item": "10 soal TKP Batch 7 & 2 soal PRO-7 gagal Kerjakan Buta", "reason": "Ditahan UNVERIFIED dan TIDAK disegel: tkp-r5-b7-003/007/008/013/014/015/020/026/028/029, tkp-pro-002/003." }
   ],
   "batchesCompleted": [
     { "batch": "R2-STATIC-REWRITE", "accepted": 271, "notes": "12 file paket statis dirapikan mengikuti PANDUAN_SOAL.md; 18/18 submateri lulus checkBank (heuristik + Naive Bayes)" },
@@ -100,10 +113,12 @@
     { "batch": "R5-TKP-BATCH4", "accepted": 30, "notes": "pack_tkp_r5_batch4.json (5/submateri, 0 koma, 0 duplikat)" },
     { "batch": "R5-TWK-BATCH5", "accepted": 30, "notes": "pack_twk_r5_batch5.json (6/submateri, 0 duplikat, 10 kutipan resmi)" },
     { "batch": "R5-TKP-BATCH5", "accepted": 30, "notes": "pack_tkp_r5_batch5.json (5/submateri, 0 koma, 0 duplikat)" },
-    { "batch": "WP6-BLIND-VERIFY-AND-SEAL", "accepted": 300, "notes": "Kerjakan Buta selesai: 150/150 TWK (149 Wave 1 + twk-r5-b4-014 pasca-perbaikan) & 150/206 TKP (125/168 Wave 2 + 25/38 V2-extra; 56 gagal tetap UNVERIFIED). 225 soal terverifikasi disegel untuk 3 Try Out penuh (90 TWK + 135 TKP, familyId unik/submateri, sisa >= 26/sub untuk Latihan). No-Stem LLM jujur GAGAL (TWK 0.950, TKP 3.900); PANDUAN_SOAL.md diperbarui. 58/58 kutipan sumber OK, 18/18 statis PASS, 37.455 variasi unik TIU." }
+    { "batch": "WP6-BLIND-VERIFY-AND-SEAL", "accepted": 300, "notes": "Kerjakan Buta selesai: 150/150 TWK (149 Wave 1 + twk-r5-b4-014 pasca-perbaikan) & 150/206 TKP (125/168 Wave 2 + 25/38 V2-extra; 56 gagal tetap UNVERIFIED). 225 soal terverifikasi disegel untuk 3 Try Out penuh (90 TWK + 135 TKP, familyId unik/submateri, sisa >= 26/sub untuk Latihan). No-Stem LLM jujur GAGAL (TWK 0.950, TKP 3.900); PANDUAN_SOAL.md diperbarui. 58/58 kutipan sumber OK, 18/18 statis PASS, 37.455 variasi unik TIU." },
+    { "batch": "R5-BATCH6-EQUAL-VALENCE", "accepted": 60, "notes": "pack_twk_r5_batch6.json (30 TWK: 18 OFFICIAL_SOURCE + 12 AI_DUAL_CHECKED, No-Stem R3=0.167 PASS, 30/30 Blind Solvers, 7/7 re-verify pasca-perbaikan twk-r5-b6-019) & pack_tkp_r5_batch6.json (30 TKP: 13 AI_DUAL_CHECKED + 17 UNVERIFIED; No-Stem R4=3.733/R5=4.133 rerata 3.933 FAIL jujur). PANDUAN_SOAL.md §2.2 ditambahkan." },
+    { "batch": "R5-BATCH7-CONTINUUM-AND-SEAL4", "accepted": 60, "notes": "pack_twk_r5_batch7.json (30 TWK: 20 OFFICIAL_SOURCE + 10 AI_DUAL_CHECKED, No-Stem R2=0.300 PASS, 30/30 Blind Solvers, 3/3 re-verify pasca-perbaikan twk-r5-b7-027) & pack_tkp_r5_batch7.json (30 TKP: 20 AI_DUAL_CHECKED + 10 UNVERIFIED, No-Stem=3.167 PASS telak). +5 PRO-7 terverifikasi (tkp-ext-pro-01..04, tkp-pro-001). +75 soal disegel -> 300 soal terverifikasi = 4 Try Out segar (sisa Latihan 26-43/sub). checkBank 18/18 PASS (TWK 0.269-0.288, TKP 3.000-3.448), 96/96 kutipan OK, 92/92 unit test, lintDebug 0 error." }
   ],
   "nextBatch": {
-    "stage": "R5_BATCH6_EQUAL_VALENCE_TOWARD_M1",
-    "target": "Lanjutkan pabrik soal Batch 6+ (saat ini TWK 271/750, TKP 294/900, Try Out bersegel terverifikasi 3) WAJIB menerapkan aturan distraktor setara nilai di docs/PANDUAN_SOAL.md bagian 2.1, serta revisi TWK Batch 4+5 agar lolos Uji Tanpa Stem LLM (<= 0.35). Prioritaskan submateri tertipis (JEJARING_KERJA/SOSIAL_BUDAYA/ADAPTASI_TIK=48, BAHASA_INDONESIA=53)."
+    "stage": "R5_BATCH8_EQUAL_VALENCE_TOWARD_M1",
+    "target": "Lanjutkan pabrik soal Batch 8+ (saat ini TWK 331/750, TKP 354/900, Try Out bersegel terverifikasi 4 = 300 soal) dengan langsung menerapkan resep sukses Batch 7 (PANDUAN_SOAL.md §2.2: 5 syarat sintaksis TWK + Sumbu Kontinum Tunggal & Kontradiksi Tegas Skor 1 TKP). Prioritaskan submateri tertipis (JEJARING_KERJA=56, PELAYANAN_PUBLIK/ADAPTASI_TIK=58, ANTI_RADIKALISME=59, PROFESIONALISME=60, SOSIAL_BUDAYA=63)."
   }
 }

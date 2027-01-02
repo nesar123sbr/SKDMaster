@@ -225,7 +225,7 @@
       ],
       "explanation": "Komunikasi dengan pemohon disabilitas rungu wajib memakai media visual jelas: (5) menyajikan syarat tertulis berurutan di layar tablet meja loket > (4) menulis di kertas membantu namun media terstruktur lebih rapi > (3) bicara pelan belum menjamin seluruh syarat terpahami > (2) melempar ke rekan tanpa menyesuaikan media > (1) menyuruh datang ulang bersama kerabat melanggar inklusivitas. Cara cepat: alihkan komunikasi ke teks/visual yang jelas.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pel-05",
       "conceptId": "pel-inklusi-prioritas",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -270,7 +270,7 @@
       ],
       "explanation": "Kemudahan layanan memanfaatkan dokumen digital sah: (5) meninjau salinan digital resmi sesuai ketentuan agar proses berlanjut > (4) mencatat berkas dulu mengharuskan warga kembali > (3) menyuruh cetak di kios menambah biaya > (2) mewajibkan lembar fisik mengabaikan transformasi digital > (1) menutup verifikasi merugikan warga dari jauh. Cara cepat: terima bukti digital resmi bila aturan memungkinkan.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-pel-06",
       "conceptId": "pel-inklusi-prioritas",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -900,7 +900,7 @@
       ],
       "explanation": "Serah terima jabatan yang baik menjaga kesinambungan kemitraan: (5) menyusun catatan serah terima rinci lengkap pengenalan mitra kunci > (4) menyiapkan daftar kontak dan status belum sampai pengenalan langsung > (3) menjelaskan lisan saja rawan lupa > (2) menunggu dihubungi bersifat pasif > (1) langsung fokus unit baru meninggalkan masalah. Cara cepat: tinggalkan dokumentasi lengkap dan kenalkan mitra kunci.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-jk-04",
       "conceptId": "jk-kemitraan-eksternal",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -945,7 +945,7 @@
       ],
       "explanation": "Masukan lintas divisi menjadikan panduan lebih mudah diterapkan: (5) menerima lapang dan menyederhanakan bagian rumit bersama tim > (4) mencatat untuk nanti kalah cepat dari revisi kolaboratif > (3) menjelaskan dasar sambil minta contoh kurang langsung menerima > (2) mempertahankan istilah rumit menyulitkan lapangan > (1) menyuruh menyusun sendiri menolak sinergi. Cara cepat: serap masukan dan sederhanakan bersama.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-jk-05",
       "conceptId": "jk-koordinasi-jadwal",
       "verificationLevel": "AI_DUAL_CHECKED"
@@ -1035,7 +1035,7 @@
       ],
       "explanation": "Forum antarinstansi memperluas jejaring dan praktik baik: (5) meminta izin pimpinan dan merangkum praktik baik untuk unit > (4) hadir penuh baik namun tanpa ringkasan dampaknya kurang bagi unit > (3) ikut pembukaan saja kurang maksimal > (2) mengalihkan ke rekan melewatkan kesempatan > (1) menolak undangan menutup peluang belajar. Cara cepat: izin atasan, hadir, lalu bawa pulang praktik baik.",
       "reviewed": false,
-      "sealedForTryOut": false,
+      "sealedForTryOut": true,
       "familyId": "fam-tkp-v2-jk-07",
       "conceptId": "jk-koordinasi-jadwal",
       "verificationLevel": "AI_DUAL_CHECKED"
