@@ -1,0 +1,1460 @@
+{
+  "schemaVersion": 1,
+  "syllabus": "2026",
+  "packId": "skd-2026-twk-r5-batch6",
+  "title": "TWK R5 Batch 6 (Kasus Setara Nilai 2026)",
+  "version": 1,
+  "questions": [
+    {
+      "id": "twk-r5-b6-001",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "gagasan_utama",
+        "literasi_warga"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-001",
+      "conceptId": "bi-gagasan-ringkasan",
+      "sealedForTryOut": false,
+      "passage": "Pengelola taman bacaan di Kampung Melati memfokuskan program unggulan berupa klub diskusi buku yang digelar rutin setiap akhir pekan. Peserta membahas bacaan fiksi hingga buku keterampilan bersama moderator relawan dari warga setempat. Meski tersedia pula meja tugas sekolah dan rak majalah anak, klub diskusi buku terbukti menjadi penggerak utama yang menambah anggota aktif secara konsisten sepanjang tahun.",
+      "stem": "Pokok bahasan utama yang merangkum keseluruhan isi paragraf tentang layanan Kampung Melati adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lokakarya kriya menambah peserta pekanan.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Sudut baca tematik menambah minat anak.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Klub diskusi buku menambah anggota rutin.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "Pameran karya warga menambah tamu sore.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Kelas dongeng pagi menambah siswa aktif.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Paragraf menegaskan bahwa klub diskusi buku menjadi program utama yang secara konsisten menambah anggota aktif taman bacaan. Lokakarya kriya, sudut baca tematik, pameran karya warga, maupun kelas dongeng pagi tidak dibahas sebagai isi utama bacaan tersebut. Cara cepat: cocokkan pokok bahasan langsung dengan program yang paling banyak dijelaskan pada paragraf.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-002",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "simpulan",
+        "lingkungan"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-002",
+      "conceptId": "bi-simpulan-evaluasi",
+      "sealedForTryOut": false,
+      "passage": "Sejak awal tahun, pengelola pasar tradisional di Kota Damai menetapkan jadwal pengangkutan rutin setiap subuh dan menjelang siang pada titik penampungan sementara. Meski jumlah kios pedagang aktif bertambah sepuluh persen dibanding tahun sebelumnya, tumpukan sampah di TPS lingkungan pasar berkurang tajam sehingga halaman belakang pasar tetap lapang bagi arus bongkar muat barang setiap pagi.",
+      "stem": "Simpulan logis yang paling tepat ditarik dari pengelolaan sampah pasar tradisional di Kota Damai tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jadwal angkut rutin menekan tumpukan di TPS.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Pemilahan sisa sayur menekan volume di TPA.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kompos bahan organik menekan bau di saluran.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Pencacahan plastik bersih menekan biaya olah.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Wadah tertutup kios menekan lalat di lapak.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Bacaan menyatakan bahwa penetapan jadwal pengangkutan rutin dua kali sehari membuat tumpukan sampah di TPS berkurang tajam walau jumlah kios aktif meningkat. Pemilahan sisa sayur ke TPA, pembuatan kompos, pencacahan plastik, maupun wadah tertutup kios tidak diceritakan dalam paragraf. Cara cepat: simpulan harus ditopang langsung oleh sebab dan akibat yang tertulis di paragraf.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-003",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "makna_kontekstual",
+        "kosakata"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-003",
+      "conceptId": "bi-makna-pengembangan",
+      "sealedForTryOut": false,
+      "passage": "Pemerintah daerah menjalankan program konsolidasi lahan di kawasan permukiman padat yang memiliki banyak bidang tanah sempit tidak beraturan. Melalui kesepakatan bersama pemilik, petak-petak tanah yang semula terpencar disatukan serta ditata ulang agar garis batas menjadi jelas. Penataan terpadu ini memudahkan penyediaan akses jalan lingkungan maupun jaringan drainase warga secara merata tanpa mengurangi hak milik masing-masing.",
+      "stem": "Makna kontekstual kata konsolidasi pada paragraf tentang penataan permukiman itu merujuk pada...",
+      "options": [
+        {
+          "id": "a",
+          "text": "pemindahan aktivitas usaha ke zona pinggir.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "perluasan batas kawasan ke area penyangga.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "pelestarian bangunan asli pada situs sejarah.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "penggiatan fungsi kawasan di tepian sungai.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "penggabungan petak lahan demi tertib batas.",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kata konsolidasi dalam konteks tata ruang berarti penyatuan atau penggabungan bidang-bidang tanah yang terpencar agar batas dan akses lingkungan menjadi tertib. Pemindahan aktivitas (relokasi), perluasan batas (ekspansi), pelestarian situs (konservasi), maupun penggiatan fungsi kawasan (revitalisasi) merupakan istilah penataan ruang yang berbeda. Cara cepat: konsolidasi berarti menyatukan dan menata ulang agar rapi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-004",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "koherensi",
+        "antarparagraf"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-004",
+      "conceptId": "bi-efektif-kohesi",
+      "sealedForTryOut": false,
+      "passage": "Paragraf pertama: Promosi budaya lokal mampu memperluas jangkauan wisata berbasis komunitas apabila dikelola bersama warga serta didukung kualitas layanan dasar yang baik.\n\nParagraf kedua: Sebagai contoh nyata, Desa Soka memadukan video pendek budaya dengan pelatihan pemandu lokal, penataan rumah singgah, serta standar kebersihan bersama sehingga kunjungan akhir pekan berjalan nyaman dan teratur.",
+      "stem": "Hubungan antara paragraf pertama dan kedua pada bacaan tersebut paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "klarifikasi data resmi",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "ilustrasi pendukung tema",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "perbandingan dua kebijakan",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "tindak lanjut masalah",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "penekanan simpulan teks",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Paragraf pertama menyampaikan gagasan umum tentang potensi wisata berbasis komunitas, lalu paragraf kedua dibuka frasa Sebagai contoh nyata untuk menyajikan gambaran konkret penerapan pada Desa Soka sebagai ilustrasi pendukung tema. Paragraf tidak berisi klarifikasi data, perbandingan dua kebijakan, tindak lanjut atas krisis, maupun simpulan penutup. Cara cepat: frasa Sebagai contoh nyata menandai ilustrasi pendukung.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-005",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "diksi_baku",
+        "kbbi"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-005",
+      "conceptId": "bi-kbbi-ejaan",
+      "sealedForTryOut": false,
+      "passage": "Setelah kegiatan penyuluhan gizi balita selesai dilaksanakan di aula kecamatan, petugas sekretariat menjalankan tahapan [...]. Pada proses tersebut, seluruh foto pelaksanaan, daftar hadir peserta, serta salinan berita acara dihimpun ke dalam map bernomor indeks lalu ditata rapi di lemari penyimpanan agar bukti pelaksanaan mudah ditemukan saat dibutuhkan pada masa mendatang.",
+      "stem": "Frasa istilah baku yang paling tepat mengisi bagian rumpang paragraf tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "sosialisasi layanan publik",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "koordinasi lintas instansi",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "evaluasi capaian program",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "dokumentasi arsip kegiatan",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "verifikasi data lapangan",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kalimat kedua menjabarkan tindakan menghimpun foto, daftar hadir, dan berita acara ke dalam map bernomor untuk disimpan rapi, yang merupakan pengertian dokumentasi arsip kegiatan. Sosialisasi merujuk penyebarluasan informasi, koordinasi pada penyelarasan antarunit, evaluasi pada penilaian hasil program, serta verifikasi pada pemeriksaan keabsahan data. Cara cepat: cocokkan istilah dengan tindakan menghimpun bukti tertulis.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-006",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "tujuan_penulis",
+        "pelestarian"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-006",
+      "conceptId": "bi-gagasan-ringkasan",
+      "sealedForTryOut": false,
+      "passage": "Pustakawan daerah menyusun daftar induk bagi ratusan naskah lontar dan manuskrip abad kesembilan belas yang tersimpan di ruang koleksi khusus. Setiap naskah diberi nomor inventaris, ringkasan judul, bahasa penulisan, serta perkiraan tahun pembuatan berdasarkan catatan asal daerahnya. Pengelompokan sistematis tersebut mempermudah pengunjung maupun peneliti menelusuri koleksi yang dibutuhkan secara cepat dan akurat.",
+      "stem": "Kegiatan utama pelestarian yang disoroti bacaan di atas adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "katalogisasi naskah kuno secara terpadu.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "digitalisasi naskah kuno secara berkala.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "restorasi fisik naskah kuno secara rutin.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "alih aksara naskah kuno secara bertahap.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "pameran publik naskah kuno secara terbuka.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Bacaan berpusat pada pembuatan daftar induk berisi nomor inventaris, judul, bahasa, dan perkiraan tahun asal naskah, yang merupakan kegiatan katalogisasi. Paragraf tidak membahas pemindaian digital ke server, restorasi fisik lembaran aus, alih aksara ke huruf latin, ataupun penyelenggaraan pameran publik. Cara cepat: pencatatan daftar induk terstruktur disebut katalogisasi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-007",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BAHASA_INDONESIA",
+      "tags": [
+        "kesesuaian_isi",
+        "pelayanan_publik"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-007",
+      "conceptId": "bi-simpulan-evaluasi",
+      "sealedForTryOut": false,
+      "passage": "Pembukaan loket sore pada layanan kependudukan berhasil mengurai kepadatan antrean pagi serta menaikkan indeks kepuasan warga selama triwulan berjalan. Meskipun demikian, kepala unit mencatat perlunya penataan jadwal istirahat bergiliran bagi seluruh petugas loket agar ketelitian verifikasi berkas pada jam tambahan sore tetap terjaga baik sepanjang minggu kerja di kantor pelayanan daerah tersebut.",
+      "stem": "Pernyataan yang paling selaras dengan keseluruhan isi bacaan layanan kependudukan tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "penambahan jam tutup loket pada hari kerja.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "pembatasan kuota antrean tiap sesi harian.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "penjadwalan ulang rehat bagi petugas loket.",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "rotasi meja tugas antarpetugas setiap pagi.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "penyiapan petugas cadangan pada jam sibuk.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Paragraf menegaskan bahwa meskipun loket sore berhasil mengurai antrean pagi, kepala unit mencatat perlunya penataan jadwal istirahat bergiliran bagi petugas loket agar ketelitian verifikasi tetap terjaga. Penambahan jam tutup baru, pembatasan kuota sesi, rotasi meja pagi, maupun petugas cadangan tidak tercantum dalam bacaan. Cara cepat: cocokkan subjek dan solusi yang benar-benar ada di bacaan.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-008",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "nilai_dasar",
+        "uu_23_2019",
+        "kesiapsiagaan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-008",
+      "conceptId": "bn-nilai-profesi-hukum",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "Pasal 7 ayat (3)",
+      "sourceQuote": "kemampuan awal Bela Negara.",
+      "stem": "Seorang bidan desa rutin melatih warga melakukan pertolongan pertama kegawatdaruratan sekaligus menjaga kebugaran fisik kelompok relawan menghadapi musim banjir. Sesuai UU 23/2019 Pasal 7 ayat (3), nilai dasar bela negara yang paling menonjol adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "menumbuhkan rasa cinta tanah air kuat.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "menjaga sadar berbangsa bernegara.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "memegang kesetiaan pada Pancasila.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "menguasai kesiapsiagaan awal warga.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "memupuk sikap rela berkorban besar.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Keterampilan pertolongan pertama dan kesiapsiagaan fisik merupakan wujud nyata nilai kemampuan awal bela negara sebagaimana tercantum pada UU 23/2019 Pasal 7 ayat (3) huruf e. Nilai cinta tanah air lebih terkait pelestarian wilayah, sadar berbangsa pada kepatuhan aturan negara, setia Pancasila pada pengamalan ideologi, dan rela berkorban pada kesediaan mendahulukan kepentingan umum. Cara cepat: kesiapan fisik, kesehatan, dan tanggap darurat merujuk kemampuan awal bela negara.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-009",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "nilai_dasar",
+        "uu_23_2019",
+        "lingkungan"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-009",
+      "conceptId": "bn-ekonomi-pajak",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "Pasal 7 ayat (3)",
+      "sourceQuote": "sadar berbangsa dan bernegara;",
+      "stem": "Pengusaha makanan kecil di daerah tertib memperbarui izin usaha, mengikuti standar keamanan pangan, serta melaporkan kewajiban pajak daerah tepat waktu. Dalam UU 23/2019 Pasal 7 ayat (3), perilaku taat aturan negara ini paling langsung mencerminkan nilai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "cinta tanah air",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "sadar berbangsa",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "setia Pancasila",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "rela berkorban",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "kemampuan awal",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kepatuhan terhadap perizinan, standar hukum, dan kewajiban pajak merupakan wujud nyata nilai sadar berbangsa dan bernegara pada UU 23/2019 Pasal 7 ayat (3) huruf b. Cinta tanah air menitikberatkan pelestarian ruang wilayah, setia Pancasila pada pengamalan ideologi, rela berkorban pada mendahulukan kepentingan umum, dan kemampuan awal pada kesiapsiagaan fisik maupun keterampilan. Cara cepat: patuh aturan, izin, dan pajak merujuk sadar berbangsa dan bernegara.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-010",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "komponen_pertahanan",
+        "uu_23_2019"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-010",
+      "conceptId": "bn-sishankamrata-wilayah",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "Pasal 1",
+      "sourceQuote": "Komponen Pendukung: Sumber Daya Nasional yang dapat digunakan untuk meningkatkan kekuatan dan kemampuan Komponen Utama dan Komponen Cadangan.",
+      "stem": "Dalam sistem pengelolaan sumber daya nasional menurut UU 23/2019 Pasal 1, sumber daya yang dapat digunakan untuk meningkatkan kekuatan serta kemampuan Komponen Utama maupun Komponen Cadangan disebut...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Komponen Utama Negara",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "Komponen Cadangan",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Kekuatan Utama TNI",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Kekuatan Utama Polri",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Komponen Pendukung",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "UU 23/2019 Pasal 1 mendefinisikan Komponen Pendukung sebagai Sumber Daya Nasional yang dapat digunakan untuk meningkatkan kekuatan dan kemampuan Komponen Utama serta Komponen Cadangan. Komponen Utama merujuk TNI, Komponen Cadangan disiapkan melalui mobilisasi untuk memperbesar Komponen Utama, sedangkan kekuatan utama TNI dan Polri adalah istilah sistem pertahanan dan keamanan rakyat semesta pada UUD 1945 Pasal 30 ayat (2). Cara cepat: ingat urutan Utama (TNI) — Cadangan (mobilisasi) — Pendukung (peningkat kekuatan).",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-011",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "ancaman_hibrida",
+        "uu_23_2019",
+        "siber"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-011",
+      "conceptId": "bn-siber-informasi",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "Pasal 4 ayat (2)",
+      "sourceQuote": "Ancaman terdiri atas: a. Ancaman militer; b. Ancaman nonmiliter; dan/atau c. Ancaman hibrida.",
+      "stem": "Suatu gangguan keamanan berupa serangan peretasan siber terhadap jaringan layanan informasi serta sistem distribusi pangan daerah berlangsung tanpa pengerahan kekuatan bersenjata. Sesuai UU 23/2019 Pasal 4 ayat (2), bentuk tersebut tergolong...",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ancaman nonmiliter",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "Ancaman militer",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "Ancaman hibrida",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "Agresi wilayah",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "Pelanggaran batas",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Serangan siber yang mengganggu layanan informasi dan pangan tanpa keterlibatan kekuatan bersenjata diklasifikasikan sebagai ancaman nonmiliter berdasarkan UU 23/2019 Pasal 4 ayat (2) huruf b. Ancaman militer melibatkan kekuatan bersenjata, ancaman hibrida merupakan campuran militer dan nonmiliter, sedangkan agresi dan pelanggaran batas tercantum sebagai wujud ancaman lain pada Pasal 4 ayat (3). Cara cepat: gangguan siber murni tanpa senjata termasuk ancaman nonmiliter.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-012",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "nilai_dasar",
+        "uu_23_2019",
+        "pengabdian"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-012",
+      "conceptId": "bn-tangguh-krisis",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_23_2019_bela_negara.md",
+      "sourceRef": "Pasal 7 ayat (3)",
+      "sourceQuote": "setia pada Pancasila sebagai ideologi negara;",
+      "stem": "Seorang tokoh pemuda memfasilitasi dialog warga ketika muncul perbedaan pandangan di kampung serta mengajak seluruh pihak berpegang pada musyawarah, persatuan, dan keadilan sosial sesuai dasar negara. Nilai dasar bela negara yang paling dominan menurut UU 23/2019 adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "cinta tanah air",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "sadar berbangsa",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "setia Pancasila",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "rela berkorban",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "kemampuan awal",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Mengamalkan musyawarah, persatuan, dan keadilan sosial sebagai pedoman menyelesaikan perbedaan di masyarakat mencerminkan nilai setia pada Pancasila sebagai ideologi negara sesuai UU 23/2019 Pasal 7 ayat (3) huruf c. Cinta tanah air terkait wilayah, sadar berbangsa pada kepatuhan hukum, rela berkorban pada mendahulukan kepentingan umum, dan kemampuan awal pada kesiapsiagaan fisik maupun keterampilan. Cara cepat: mengamalkan sila dasar negara merujuk setia Pancasila.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-013",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "BELA_NEGARA",
+      "tags": [
+        "sishankamrata",
+        "uud_1945"
+      ],
+      "difficulty": 1,
+      "familyId": "fam-twk-r5-b6-013",
+      "conceptId": "bn-sishankamrata-wilayah",
+      "sealedForTryOut": false,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pasal 30 ayat (2)",
+      "sourceQuote": "Usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia, sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.",
+      "stem": "Dalam sistem pertahanan dan keamanan rakyat semesta sebagaimana diatur Pasal 30 ayat (2) UUD NRI Tahun 1945, kedudukan Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia ditetapkan sebagai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "komponen cadangan negara",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "kekuatan utama hankam",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "komponen pendukung sipil",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "kekuatan pendukung rakyat",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "komponen utama pertahanan",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Pasal 30 ayat (2) UUD 1945 menempatkan Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia sebagai kekuatan utama usaha pertahanan dan keamanan negara (hankam), sedangkan rakyat sebagai kekuatan pendukung dalam sistem pertahanan dan keamanan rakyat semesta. Istilah komponen utama, cadangan, dan pendukung merujuk ketentuan pengelolaan sumber daya nasional dalam UU 23/2019 Pasal 1. Cara cepat: di Pasal 30 ayat (2) UUD 1945, TNI dan Polri disebut kekuatan utama.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-014",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "garuda_pancasila",
+        "perisai",
+        "sila_4"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-014",
+      "conceptId": "ek-pancasila-sila",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "Pasal 48 ayat (2)",
+      "sourceQuote": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan dilambangkan dengan kepala banteng di bagian kanan atas.",
+      "stem": "Panitia pembangunan embung desa menampung seluruh usulan warga melalui forum rembuk terbuka sebelum menetapkan jadwal kerja berdasarkan mufakat. Sesuai UU 24/2009 Pasal 48 ayat (2), sila yang tercermin dilambangkan pada ruang perisai berupa...",
+      "options": [
+        {
+          "id": "a",
+          "text": "bintang emas di bagian tengah.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "tali rantai di ruang kiri bawah.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "pohon beringin pada kiri atas.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "kepala banteng di kanan atas.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "kapas padi di ruang kanan bawah.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Musyawarah mufakat dalam forum rembuk warga mengamalkan sila keempat, yang menurut UU 24/2009 Pasal 48 ayat (2) dilambangkan kepala banteng di bagian kanan atas perisai. Bintang di tengah melambangkan sila pertama, rantai kiri bawah sila kedua, pohon beringin kiri atas sila ketiga, dan kapas padi kanan bawah sila kelima. Cara cepat: musyawarah berarti banteng di kanan atas.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-015",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "garuda_pancasila",
+        "sila_5",
+        "keadilan_sosial"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-015",
+      "conceptId": "ek-pancasila-ideologi",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "Pasal 48 ayat (2)",
+      "sourceQuote": "Keadilan Sosial bagi Seluruh Rakyat Indonesia dilambangkan dengan kapas dan padi di bagian kanan bawah.",
+      "stem": "Pembangunan jembatan gantung di daerah pegunungan terpencil sekaligus menjaga keterjangkauan harga pangan pokok antarpulau paling langsung mewujudkan makna ruang perisai kanan bawah Garuda Pancasila, yaitu...",
+      "options": [
+        {
+          "id": "a",
+          "text": "kemakmuran merata bagi segenap lapisan.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "kehidupan religius umat beragama daerah.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "penghargaan martabat sesama masyarakat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "penguatan persatuan lintas suku bangsa.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "pengambilan keputusan lewat musyawarah.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Ruang kanan bawah perisai berisi kapas dan padi sebagai lambang sila kelima, Keadilan Sosial bagi Seluruh Rakyat Indonesia, yang tercermin melalui pemerataan akses infrastruktur dan keterjangkauan pangan. Kehidupan religius merupakan sila pertama, martabat kemanusiaan sila kedua, persatuan suku sila ketiga, dan musyawarah sila keempat. Cara cepat: kapas-padi (pangan dan sandang) merujuk keadilan sosial.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-016",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "uud_1945",
+        "negara_hukum"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-016",
+      "conceptId": "ek-uud-konstitusi",
+      "sealedForTryOut": false,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pasal 1 ayat (3)",
+      "sourceQuote": "Negara Indonesia adalah negara hukum.",
+      "stem": "Suatu peraturan daerah mengenai retribusi pasar diajukan untuk diuji ke lembaga peradilan agar dipastikan tidak bertentangan dengan aturan yang lebih tinggi. Mekanisme tersebut bertumpu langsung pada asas UUD 1945 Pasal 1 ayat (3), yaitu...",
+      "options": [
+        {
+          "id": "a",
+          "text": "asas otonomi daerah",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "asas kesatuan RI",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "asas kedaulatan",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "asas perwakilan",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "asas negara hukum",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Pengujian peraturan melalui jalur peradilan untuk menjaga hierarki norma perundang-undangan merupakan perwujudan Pasal 1 ayat (3) UUD 1945 bahwa Negara Indonesia adalah negara hukum. Bentuk kesatuan diatur pada ayat (1), kedaulatan rakyat pada ayat (2), sedangkan otonomi daerah dan demokrasi perwakilan bukan rumusan langsung ayat (3). Cara cepat: uji norma di pengadilan mengacu negara hukum.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-017",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "garuda_pancasila",
+        "uu_24_2009"
+      ],
+      "difficulty": 1,
+      "familyId": "fam-twk-r5-b6-017",
+      "conceptId": "ek-bhinneka",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "Pasal 47 ayat (2)",
+      "sourceQuote": "Garuda memiliki sayap yang masing-masing berbulu 17, ekor berbulu 8, pangkal ekor berbulu 19, dan leher berbulu 45.",
+      "stem": "Saat menjelaskan susunan lambang negara kepada rombongan pelajar di museum nasional, kurator menunjuk empat puluh lima helai bulu yang melambangkan angka akhir tahun kemerdekaan. Menurut UU 24/2009 Pasal 47 ayat (2), bulu tersebut terletak pada...",
+      "options": [
+        {
+          "id": "a",
+          "text": "bagian sisi sayap",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "bagian ujung ekor",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "bagian bulu leher",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "bagian pangkal ekor",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "bagian tali rantai",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "UU 24/2009 Pasal 47 ayat (2) menetapkan sayap masing-masing berbulu 17, ekor berbulu 8, pangkal ekor berbulu 19, dan leher berbulu 45. Oleh karena itu empat puluh lima helai bulu terletak pada bagian leher Garuda, bukan sayap, ujung ekor, pangkal ekor, ataupun tali rantai perisai. Cara cepat: ingat urutan 17 (sayap) - 8 (ekor) - 19 (pangkal ekor) - 45 (leher).",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-018",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "nkri",
+        "uud_1945"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-018",
+      "conceptId": "ek-nkri-otonomi",
+      "sealedForTryOut": false,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pasal 1 ayat (1)",
+      "sourceQuote": "Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik.",
+      "stem": "Kepala daerah menyesuaikan kebijakan tarif pelabuhan lokal agar tetap selaras dengan regulasi pelayaran nasional dalam satu susunan hukum. Keselarasan kewenangan pusat serta daerah tersebut mencerminkan ketentuan Pasal 1 ayat (1) UUD 1945 tentang...",
+      "options": [
+        {
+          "id": "a",
+          "text": "pemerintahan atas dasar konstitusi.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "tatanan tunggal berbentuk republik.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "kedaulatan berada di tangan rakyat.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "supremasi aturan pada sistem hukum.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "persamaan hak membela negara warga.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Pasal 1 ayat (1) UUD 1945 menegaskan Indonesia sebagai Negara Kesatuan yang berbentuk Republik, sehingga daerah otonom tetap berada dalam satu sistem nasional utuh. Kedaulatan rakyat tercantum pada ayat (2), negara hukum pada ayat (3), dan hak pembelaan negara pada Pasal 27 ayat (3). Cara cepat: kesatuan pusat dan daerah selalu merujuk Pasal 1 ayat (1).",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-019",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "EMPAT_KONSENSUS",
+      "tags": [
+        "kedaulatan_rakyat",
+        "uud_1945"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-019",
+      "conceptId": "ek-uud-konstitusi",
+      "sealedForTryOut": false,
+      "sourceFile": "uud_1945_ringkasan.md",
+      "sourceRef": "Pasal 1 ayat (2)",
+      "sourceQuote": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.",
+      "stem": "Dalam diskusi hari konstitusi, narasumber menekankan bahwa kewenangan lembaga legislatif maupun eksekutif bersumber dari mandat pemilih serta dijalankan sesuai batas konstitusi. Ketentuan Pasal 1 ayat (2) UUD 1945 merumuskan asas tersebut sebagai...",
+      "options": [
+        {
+          "id": "a",
+          "text": "negara hukum yang menjamin adil.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "bentuk negara kesatuan republik.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "kewajiban pertahanan warga negara.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "kekuasaan rakyat menurut hukum dasar.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "semboyan persatuan lambang negara.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Pasal 1 ayat (2) UUD 1945 menyatakan kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar, sehingga kekuasaan rakyat dijalankan menurut hukum dasar tersebut. Bentuk negara kesatuan berada di ayat (1), negara hukum di ayat (3), pertahanan di Pasal 30, dan lambang negara di Pasal 36A. Cara cepat: mandat pemilih yang dilaksanakan menurut UUD berarti kedaulatan rakyat.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-020",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "lambang_negara",
+        "uu_24_2009"
+      ],
+      "difficulty": 1,
+      "familyId": "fam-twk-r5-b6-020",
+      "conceptId": "nas-sejarah-simbol",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_24_2009_lambang_negara.md",
+      "sourceRef": "Pasal 47 ayat (2)",
+      "sourceQuote": "Garuda memiliki sayap yang masing-masing berbulu 17, ekor berbulu 8, pangkal ekor berbulu 19, dan leher berbulu 45.",
+      "stem": "Aturan resmi lambang Garuda Pancasila pada UU 24/2009 Pasal 47 ayat (2) yang melambangkan bulan kemerdekaan Indonesia adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "jumlah bulu sayap tujuh belas",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "arah kepala menoleh ke kanan",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "bentuk perisai seperti jantung",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "tulisan semboyan di pita kaki",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "bulu ekor berjumlah delapan",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kelima pernyataan merupakan ketentuan sah dalam UU 24/2009 Pasal 46–47, tetapi yang mengatur simbol bulan kemerdekaan (Agustus) adalah jumlah bulu ekor sebanyak delapan helai sesuai Pasal 47 ayat (2). Bulu sayap tujuh belas melambangkan tanggal, sedangkan arah kepala, perisai jantung, serta semboyan pada pita tercantum dalam Pasal 46. Cara cepat: bulan delapan (Agustus) diwakili delapan bulu ekor.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-021",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "netralitas_asn",
+        "uu_20_2023"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-021",
+      "conceptId": "nas-persatuan-asn",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "Pasal 3 ayat (2)",
+      "sourceQuote": "Pegawai ASN mengimplementasikan nilai dasar ASN yang terdiri atas: a. berorientasi pelayanan; b. akuntabel; c. kompeten; d. harmonis; e. loyal; f. adaptif; dan g. kolaboratif.",
+      "stem": "Sejumlah dinas di tingkat kabupaten menyatukan portal pengaduan serta membentuk tim lapangan gabungan agar penanganan kebutuhan warga berjalan selaras tanpa sekat sektoral. Nilai dasar UU 20/2023 Pasal 3 ayat (2) yang paling menonjol adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "kolaborasi bersama",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "netralitas pegawai",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "kompetensi jabatan",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "akuntabilitas unit",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "adaptasi teknologi",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Menyatukan portal pengaduan dan membentuk tim lapangan lintas dinas merupakan perwujudan nilai kolaboratif dalam UU 20/2023 Pasal 3 ayat (2). Netralitas diatur sebagai asas Pasal 2 huruf f terkait bebas keberpihakan politik, sedangkan kompetensi fokus pada keahlian, akuntabilitas pada pertanggungjawaban, dan adaptasi pada perubahan cara kerja. Cara cepat: sinergi lintas dinas tanpa ego sektoral merujuk kolaborasi.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-022",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "bahasa_negara",
+        "ruang_publik"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-022",
+      "conceptId": "nas-budaya-bahasa",
+      "sealedForTryOut": false,
+      "stem": "Pemerintah kota menyelenggarakan festival tahunan di alun-alun yang menampilkan tari klasik, tenun ikat, serta musik bambu dari beragam komunitas adat sebagai sarana edukasi generasi muda. Dimensi kebangsaan yang paling menonjol adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "kemandirian ekonomi lokal",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "kerukunan warga daerah",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "pelestarian budaya asli",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "kedaulatan bahasa negara",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "penghormatan simbol bangsa",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Menghadirkan tari klasik, tenun ikat, dan musik bambu lintas komunitas adat dalam festival edukasi publik merupakan wujud pelestarian budaya asli bangsa. Dimensi ekonomi lokal, kerukunan warga, kedaulatan bahasa negara, maupun penghormatan simbol kenegaraan sama-sama bernilai positif namun tidak menjadi inti kegiatan seni tradisi tersebut. Cara cepat: tari, tenun, dan musik adat merujuk pelestarian budaya.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-023",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "produk_lokal",
+        "umkm"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-023",
+      "conceptId": "nas-ekonomi-lokal",
+      "sealedForTryOut": false,
+      "stem": "Pemerintah kabupaten memprioritaskan katalog belanja daring khusus produk tenun, rempah olahan, serta kerajinan perajin setempat untuk memenuhi kebutuhan suvenir acara resmi daerah. Semangat kebangsaan yang paling langsung diperkuat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "pelestarian bahasa resmi papan dinas.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "penguatan sikap netral saat pemilu.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "penghormatan atas simbol kenegaraan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "penguatan daya usaha ekonomi lokal.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "kerja sama riset teknologi antarnegara.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Memprioritaskan hasil tenun, rempah, dan kerajinan setempat dalam pengadaan resmi menggerakkan usaha kecil sekaligus memperkuat kemandirian ekonomi nasional. Pengutamaan bahasa resmi, netralitas pemilu, penghormatan simbol kenegaraan, serta kerja sama riset global merupakan wujud positif lain namun tidak menjawab inti pengadaan produk daerah. Cara cepat: belanja UMKM lokal menguatkan kemandirian ekonomi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-024",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "gotong_royong",
+        "lintas_wilayah"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-024",
+      "conceptId": "nas-wilayah-gotong",
+      "sealedForTryOut": false,
+      "stem": "Warga dari dua kecamatan bertetangga menyepakati kerja bakti bergiliran membersihkan saluran irigasi penghubung lahan persawahan guna menjaga kelancaran tanam musim hujan. Penguatan nilai kebangsaan yang langsung tampak adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "ekspor olahan pangan lokal",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "bahu-membahu antarwilayah",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "bahasa baku surat dinas",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "tata letak simbol negara",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "diplomasi riset teknologi",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kerja bakti bergiliran lintas kecamatan untuk merawat irigasi bersama menumbuhkan solidaritas gotong royong antarwilayah demi kepentingan bersama. Aspek ekspor lokal, bahasa resmi surat, tata letak simbol negara, dan diplomasi riset global sama-sama positif tetapi bukan tema kerja bakti warga. Cara cepat: kerja bersama lintas desa identik dengan gotong royong wilayah.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-025",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "NASIONALISME",
+      "tags": [
+        "nilai_dasar_asn",
+        "kolaboratif",
+        "uu_20_2023"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-025",
+      "conceptId": "nas-terbuka-anti-sempit",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "Pasal 3 ayat (2)",
+      "sourceQuote": "Pegawai ASN mengimplementasikan nilai dasar ASN yang terdiri atas: a. berorientasi pelayanan; b. akuntabel; c. kompeten; d. harmonis; e. loyal; f. adaptif; dan g. kolaboratif.",
+      "stem": "Peneliti kementerian energi membuka kemitraan riset baterai ramah lingkungan bersama perguruan tinggi luar negeri agar hilirisasi mineral Indonesia makin berdaya saing. Berdasarkan UU 20/2023 Pasal 3 ayat (2), nilai dasar ASN yang paling menonjol adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "layanan publik",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "kerja akuntabel",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "mutu kompeten",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "sikap harmonis",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "sikap kolaboratif",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Membuka kemitraan riset lintas negara untuk meningkatkan nilai tambah sumber daya dalam negeri merupakan ciri nasionalisme terbuka sekaligus implementasi nilai kolaboratif pada UU 20/2023 Pasal 3 ayat (2). Berorientasi pelayanan fokus pada kebutuhan masyarakat, akuntabel pada pertanggungjawaban, kompeten pada pengembangan diri, dan harmonis pada kerukunan kerja. Cara cepat: kata kunci kemitraan dan sinergi merujuk nilai kolaboratif.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-026",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "akuntabilitas",
+        "pengadaan",
+        "uu_20_2023"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-026",
+      "conceptId": "int-anggaran-pengadaan",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "Pasal 3 ayat (2)",
+      "sourceQuote": "Pegawai ASN mengimplementasikan nilai dasar ASN yang terdiri atas: a. berorientasi pelayanan; b. akuntabel; c. kompeten; d. harmonis; e. loyal; f. adaptif; dan g. kolaboratif.",
+      "stem": "Panitia pengadaan laboratorium menyajikan rincian harga satuan, berita acara evaluasi teknis, beserta laporan realisasi anggaran secara terbuka bagi pemeriksaan auditor internal. Nilai dasar ASN UU 20/2023 Pasal 3 ayat (2) yang paling tepat adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "loyal pada dasar negara.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "akuntabel kelola biaya.",
+          "score": 5
+        },
+        {
+          "id": "c",
+          "text": "adaptif atas perubahan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "harmonis antarpegawai.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "kompeten olah keahlian.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Penyajian bukti harga, berita acara evaluasi, serta realisasi anggaran secara lengkap untuk diaudit mencerminkan nilai akuntabel dalam UU 20/2023 Pasal 3 ayat (2). Loyal menekankan kesetiaan bernegara, adaptif pada pembaruan cara kerja, harmonis pada saling menghargai, dan kompeten pada peningkatan kapabilitas. Cara cepat: keterbukaan bukti anggaran dan kesiapan audit berarti akuntabel.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-027",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "konflik_kepentingan",
+        "seleksi"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-027",
+      "conceptId": "int-konflik-nepotisme",
+      "sealedForTryOut": false,
+      "stem": "Seorang anggota panitia seleksi beasiswa mengetahui keponakannya ikut mendaftar, lalu segera mengajukan surat pernyataan tertulis kepada ketua agar dirinya tidak menilai berkas peserta tersebut. Mekanisme tata kelola integritas yang sedang diterapkan adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "pelaporan penerimaan gratifikasi.",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "pemeriksaan audit laporan biaya.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "keterbukaan informasi publik.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "deklarasi konflik kepentingan.",
+          "score": 5
+        },
+        {
+          "id": "e",
+          "text": "penjagaan netralitas berpolitik.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Menyampaikan hubungan keluarga secara tertulis dan menarik diri dari penilaian peserta merupakan mekanisme deklarasi konflik kepentingan guna menjaga objektivitas seleksi. Pelaporan gratifikasi terkait pemberian barang atau fasilitas, audit laporan biaya terkait keuangan, keterbukaan informasi terkait akses publik, dan netralitas politik terkait pemilu. Cara cepat: hubungan keluarga dalam seleksi diatasi lewat deklarasi konflik kepentingan.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-028",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "gratifikasi",
+        "tata_kelola"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-028",
+      "conceptId": "int-gratifikasi-suap",
+      "sealedForTryOut": false,
+      "stem": "Seusai rapat koordinasi proyek, rekanan usaha menitipkan parsel bernilai tinggi kepada staf pengawas yang langsung meneruskannya ke unit pengendalian instansi guna pencatatan resmi. Instrumen integritas yang sedang dilaksanakan pegawai tersebut adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "pelaporan penerimaan gratifikasi.",
+          "score": 5
+        },
+        {
+          "id": "b",
+          "text": "deklarasi hubungan kekerabatan.",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "evaluasi capaian audit tahunan.",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "pemeliharaan netralitas pemilu.",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "penataan arsip pemakaian aset.",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Meneruskan pemberian rekanan kepada unit pengendalian untuk dicatat resmi adalah prosedur pelaporan penerimaan gratifikasi. Deklarasi kekerabatan digunakan dalam konflik kepentingan, evaluasi audit terkait kepatuhan keuangan, netralitas terkait aktivitas politik, dan penataan arsip aset terkait barang milik dinas. Cara cepat: bingkisan dari rekanan dilaporkan lewat mekanisme gratifikasi.",
+      "reviewed": false,
+      "verificationLevel": "AI_DUAL_CHECKED"
+    },
+    {
+      "id": "twk-r5-b6-029",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "bebas_intervensi",
+        "uu_20_2023",
+        "kejujuran"
+      ],
+      "difficulty": 3,
+      "familyId": "fam-twk-r5-b6-029",
+      "conceptId": "int-kejujuran-lapor",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "Pasal 3 ayat (2)",
+      "sourceQuote": "Pegawai ASN mengimplementasikan nilai dasar ASN yang terdiri atas: a. berorientasi pelayanan; b. akuntabel; c. kompeten; d. harmonis; e. loyal; f. adaptif; dan g. kolaboratif.",
+      "stem": "Bendahara kegiatan melampirkan seluruh kuitansi belanja, mutasi rekening resmi, serta laporan sisa kas kepada tim pemeriksa internal tanpa menutupi kekurangan administrasi. Prinsip yang paling langsung diterapkan menurut UU 20/2023 Pasal 3 ayat (2) adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "pelayanan publik terpadu",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "bebas intervensi golongan",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "akuntabilitas dana instansi",
+          "score": 5
+        },
+        {
+          "id": "d",
+          "text": "keharmonisan hubungan kerja",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "kompetensi teknis jabatan",
+          "score": 0
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Menyajikan kuitansi, mutasi rekening, dan laporan sisa kas secara transparan kepada pemeriksa merupakan implementasi nilai akuntabel pada UU 20/2023 Pasal 3 ayat (2). Pelayanan publik, keharmonisan, dan kompetensi merupakan nilai dasar lain yang berbeda fokus, sedangkan bebas intervensi golongan diatur pada Pasal 9 ayat (2). Cara cepat: keterbukaan bukti belanja dan sisa kas merujuk akuntabilitas dana.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    },
+    {
+      "id": "twk-r5-b6-030",
+      "kind": "STATIC",
+      "category": "TWK",
+      "subCategory": "INTEGRITAS",
+      "tags": [
+        "kode_etik",
+        "aset_dinas",
+        "uu_20_2023"
+      ],
+      "difficulty": 2,
+      "familyId": "fam-twk-r5-b6-030",
+      "conceptId": "int-disiplin-aset",
+      "sealedForTryOut": false,
+      "sourceFile": "uu_20_2023_asn.md",
+      "sourceRef": "Pasal 4 ayat (1)",
+      "sourceQuote": "Kode etik dan kode perilaku bertujuan untuk menjaga martabat dan kehormatan ASN serta kepentingan bangsa dan negara.",
+      "stem": "Seusai tugas sosialisasi daerah, seorang pejabat mengembalikan kendaraan dinas lengkap beserta catatan kilometer, struk bahan bakar, serta berita acara kondisi fisik kepada bagian umum. Tujuan kode etik menurut UU 20/2023 Pasal 4 ayat (1) yang tecermin adalah...",
+      "options": [
+        {
+          "id": "a",
+          "text": "melaksanakan arahan pimpinan unit",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "text": "menjamin netralitas layanan publik",
+          "score": 0
+        },
+        {
+          "id": "c",
+          "text": "meningkatkan mutu kompetensi kerja",
+          "score": 0
+        },
+        {
+          "id": "d",
+          "text": "memperkuat kepercayaan warga daerah",
+          "score": 0
+        },
+        {
+          "id": "e",
+          "text": "menjaga martabat aparatur negara",
+          "score": 5
+        }
+      ],
+      "shuffleOptions": true,
+      "explanation": "Kedisiplinan mengembalikan serta mendokumentasikan kendaraan dinas mendukung tujuan kode etik dan kode perilaku pada UU 20/2023 Pasal 4 ayat (1), yakni menjaga martabat serta kehormatan aparatur negara demi kepentingan bangsa. Arahan pimpinan diatur Pasal 9 ayat (1), netralitas pada Pasal 2 huruf f, kompetensi pada Pasal 3 ayat (2), dan kepercayaan warga merupakan dampak lanjutan layanan. Cara cepat: Pasal 4 ayat (1) berfokus menjaga martabat dan kehormatan.",
+      "reviewed": false,
+      "verificationLevel": "OFFICIAL_SOURCE"
+    }
+  ]
+}
