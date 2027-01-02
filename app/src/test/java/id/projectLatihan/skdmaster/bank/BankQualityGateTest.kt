@@ -265,7 +265,7 @@ class BankQualityGateTest {
         }
 
         val freshRuns = LiveTestComposer.computeFreshTryOutsRemaining(config, allStored, emptySet(), emptySet())
-        assertTrue("Try Out segar bersegel harus >= 3, aktual=$freshRuns", freshRuns >= 3)
+        assertTrue("Try Out segar bersegel harus >= 4, aktual=$freshRuns", freshRuns >= 4)
     }
 
     private fun runPython(vararg args: String): Pair<Int, String> {

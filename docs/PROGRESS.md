@@ -661,3 +661,14 @@ Memeriksa ulang seluruh kode sumber, manifest, konfigurasi Gradle, aset JSON, da
   - Status verifikasi: `OFFICIAL_SOURCE = 81`, `AI_DUAL_CHECKED = 336`, `UNVERIFIED = 289`.
 - **Bukti gerbang wajib penuh**: `assembleDebug testDebugUnitTest lintDebug checkBank` → **`BUILD SUCCESSFUL in 3m 48s`** (`92/92` unit test PASS, `lintDebug` **0 error** / 107 warning, `checkBank` **18/18 statis PASS** — TWK **`0,269–0,288`**, TKP **`3,000–3,448`** — **49/49 GEN+TPL + 3/3 clf PASS**, `C12 = 0`, trigram lintas paket = `0`, **`verify_source_quotes = 96/96 OK`**, `PlantedDefectMetaTest = 5/5`, `37.455` variasi TIU, `sealedTryOutPoolIsVerifiedAndSupportsThreeFreshTryOuts` PASS).
 - **Target tersisa**: M1 (`TWK 331/750`, `TKP 354/900`) & M2 (`TWK 331/1.500`, `TKP 354/1.800`). Lanjut Batch 8+ memakai resep sukses §2.2 Batch 7! *(Status perangkat pada putaran ini: `BELUM DIUJI DI PERANGKAT` — perubahan hanya data JSON paket soal & dokumentasi, kode Kotlin tidak diubah.)*
+
+---
+
+## Fixing Tipis Live Test + Build APK Bersih & Push GitHub (2 Januari 2027)
+
+- **`LiveTestSessionScreen.kt`**: mengganti `Row` (`horizontalScroll`) pada baris chip metadata sesi Live Test dengan **`FlowRow`** agar chip `Lewati` tidak terpotong di layar potret sempit (menghapus import `horizontalScroll`/`rememberScrollState`).
+- **`BankQualityGateTest.kt`**: memperketat guard `freshRuns >= 3` → **`freshRuns >= 4`** (`300` soal terverifikasi bersegel = 4 Try Out segar).
+- **Build & gerbang penuh**:
+  - `clean assembleDebug --no-build-cache`: **BUILD SUCCESSFUL in 1m 49s** (43/43 executed).
+  - `testDebugUnitTest lintDebug checkBank`: **BUILD SUCCESSFUL in 2m 19s** (`92/92` unit test PASS, 31 suite, 0 fail, 0 skip; `lintDebug` **0 error** / 107 warning; `checkBank` **18/18 statis + 49/49 GEN+TPL + 3/3 clf + 96/96 kutipan + 5/5 meta-test + 37.455 variasi TIU + `freshRuns >= 4` PASS**).
+- **APK siap pasang di HP**: `rilis\skd-master-v4-batch7.apk` (**`73.345.981` byte**, tidak di-commit), `SkdMasterApp_GeneratedInjector` ada di `classes3.dex`, SHA-256 V2 **`bbf97ba48e7aa77537aa869cbdcd5dc72bea717f6708f82c2dd7cd2d58d5f6af`** (sama persis dengan `rilis\sebelum-v4.apk`). Status perangkat: **`BELUM DIUJI DI PERANGKAT`**.
