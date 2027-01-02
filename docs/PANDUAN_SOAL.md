@@ -46,6 +46,25 @@ Pada audit Uji Tanpa Stem memakai subagent LLM (Batch 4+5, tanpa melihat stem/ba
 2. **TKP Wajib Menjaga Ketegangan Dilema**: Hindari opsi skor 5 yang menggabungkan dua tindakan positif sekaligus sementara opsi lain hanya satu tindakan sederhana. Usahakan kelima opsi sama-sama terdengar wajar dan beritikad baik dengan panjang/kerumitan seimbang; pembeda skor berasal dari ketepatan **prioritas, batas kewenangan, prosedur, dan dampak** terhadap situasi spesifik di stem (bukan sekadar kebaikan umum).
 3. **Audit ganda wajib**: Setiap batch baru (Batch 6+) tetap dicek dengan Naive Bayes (`checkBank`) **dan** subagent Tanpa Stem LLM sebagai gerbang tambahan.
 
+### 2.2 Aturan Anti-Kebocoran Generasi ke-2 (Pelajaran Audit Batch 6)
+Audit Uji Tanpa Stem LLM pada Batch 6 putaran 1–2 membuktikan bahwa menghapus frasa buruk/tunda saja **belum cukup** (TWK R2 `16/30 = 0,533 > 0,35`; TKP R2 `145/30 = 4,833 > 3,60`). Auditor LLM bersih tetap mampu menebak kunci melalui **sinyal sintaksis halus** pada TWK dan **rekonstruksi skenario** dari tindakan yang kalah secara universal pada TKP. Karena batas resmi (`TWK ≤ 0,35`, `TKP ≤ 3,60`) dan kekuatan auditor tidak boleh dilonggarkan, terapkan dua teknik wajib berikut:
+
+1. **TWK — 5 Syarat Anti-Sinyal Sintaksis & Kesetaraan Konsep**:
+   - **Setara cakupan**: dilarang membuat 1 opsi payung luas/holistik vs 4 contoh sempit (semua spesifik setara atau semua tematik setara).
+   - **Bingkai sintaksis identik**: seluruh 5 opsi wajib memiliki pola kelas kata dan struktur sama (semua frasa nomina atau semua frasa verba; semua memakai klausa tujuan `agar...` atau tidak satu pun memakainya).
+   - **Tanpa kata pengisi buatan**: dilarang menambahkan kata pengisi seperti `baru`, `lain`, atau `luar` khusus pada pengecoh.
+   - **5-dari-5 sejajar resmi**: bila kunci berupa istilah/ketentuan undang-undang (mis. Nilai Dasar Bela Negara UU 23/2019, nilai BerAKHLAK UU 20/2023, ruang perisai Garuda UU 24/2009, jenis ancaman Pasal 4 UU 23/2019), keempat pengecoh **wajib** sesama ketentuan resmi sejajar dengan gaya penulisan identik.
+   - **Gilir kunci non-stereotip**: jangan selalu menjadikan istilah paling populer/modern (`netralitas`, `ancaman hibrida`, `digitalisasi`, `verifikasi`) sebagai kunci; arahkan kasus pada nilai/konsep lain yang sama sahnya agar tidak bisa ditebak dari prior "paling sering keluar".
+
+2. **TKP — Pola "5 Moda Praktik Terbaik Berbalik Konteks" (*Context-Inverted Best-Practice Modes*)**:
+   - **Dilarang** memasukkan tindakan yang secara universal berisiko, lemah, atau melanggar etika bila dibaca tanpa `stem` (mis. membuka akses penuh basis data, memakai antivirus gratis, menyalin data warga ke PC loket, mendahulukan karena iba, pindah gedung mendadak saat acara besok, siaran debat konflik).
+   - **Wajib** kelima opsi (skor `5, 4, 3, 2, 1`) merupakan **5 tindakan ASN aktif, legal, sopan, dan berstandar skor 5 pada konteks yang berbeda** dalam ranah kerja yang sama:
+     - *Contoh ranah dokumen digital*: (A) olah luring internal, (B) kolaborasi awan resmi, (C) cetak ringkasan untuk pertemuan tatap muka, (D) kirim terenkripsi ke pejabat berwenang, (E) tautan baca-saja di portal publik.
+     - *Contoh ranah loket layanan*: (A) nomor bukti manual, (B) pandu anjungan daring, (C) loket prioritas, (D) cek syarat urut antrean, (E) ruang konsultasi tertutup.
+   - **Kendala tajam di `stem`**: `stem` wajib memuat kondisi penentu tegas (mis. *server padam total*, *data medis rahasia NIK*, *warga lansia tanpa ponsel*, *tekanan calo menyelak antrean*, *tarif publik untuk 1.000 warga*) yang secara langsung membentuk tangga kesesuaian tegas `5 > 4 > 3 > 2 > 1` saat `stem` dibaca (agar kedua penilai Kerjakan Buta sepakat pada skor 5 & 1 + Spearman ≥ 0,80), namun tetap tak tertebak (~3,0–3,4) bila `stem` disembunyikan.
+   - **Simetri objek skenario**: dalam satu soal, **seluruh 5 opsi** wajib menyebut objek skenario yang sama pada tingkat kekhususan yang sama persis — dilarang hanya opsi skor 5 yang menyelipkan kata benda khusus dari `stem` sementara opsi 1–4 memakai kata generik (`berkas`, `dokumen`, `kegiatan`). Selain itu, **objek bersama di opsi harus netral** (mis. `dokumen`, `permohonan`, `info jadwal`), bukan kata yang sudah membocorkan sifat kendala di `stem` (seperti `bukti`, `aduan`, atau `ralat`).
+   - **Sumbu kontinum tunggal & kontradiksi tegas skor 1**: susun kelima moda pada satu sumbu logis yang jelas (mis. *privat 1-lawan-1 ↔ loket ↔ anjungan ↔ papan ↔ siaran publik*; *luring terisolasi ↔ terenkripsi ↔ cetak tatap muka ↔ awan tim ↔ portal publik*; *klarifikasi empat mata ↔ rambu grup ↔ panduan kanal ↔ fakta resmi ↔ arsip pengawas*; *dialog tokoh adat ↔ pendamping bahasa ↔ visual terstruktur ↔ pembagian sesi ↔ standar umum seragam*), sehingga **skor 5 menjawab tepat kendala `stem`** dan **skor 1 secara langsung bertentangan dengan kendala `stem`** — dilarang menaruh dua opsi yang sama-sama tidak relevan di posisi 1 dan 2.
+
 ## 3. Struktur Soal per Kategori
 ### TWK (5 submateri sesuai Kepmen 674/2026)
 - `NASIONALISME`, `INTEGRITAS`, `BELA_NEGARA`, `EMPAT_KONSENSUS`, `BAHASA_INDONESIA`.
